@@ -157,10 +157,15 @@ def media(punt):
 def procesar_fotos(p, cat):
     destino = SALIDA / "assets" / "img"
     destino.mkdir(parents=True, exist_ok=True)
+    ext = (".jpg", ".jpeg", ".png", ".webp")
     origenes = sorted(
-        [f for f in FOTOS.glob(f"{p['id']}-*") if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")],
+        [f for f in FOTOS.glob(f"{p['id']}-*") if f.suffix.lower() in ext],
         key=lambda f: int(re.sub(r"\D", "", f.stem.rsplit("-", 1)[-1]) or 0),
     )
+    # También vale una carpeta por producto (fotos/<id>/) con fotos de cualquier nombre
+    carpeta = FOTOS / p["id"]
+    if carpeta.is_dir():
+        origenes += sorted(f for f in carpeta.iterdir() if f.is_file() and f.suffix.lower() in ext)
     rutas = []
     for i, f in enumerate(origenes, 1):
         out = destino / f"{p['id']}-{i}.webp"
@@ -179,7 +184,7 @@ def procesar_fotos(p, cat):
         out = destino / f"{p['id']}-pendiente.svg"
         out.write_text(svg_pendiente(p, cat), encoding="utf-8")
         rutas.append(f"assets/img/{out.name}")
-        avisar(f"{p['id']}: sin fotos (pon fotos/{p['id']}-1.jpg)")
+        avisar(f"{p['id']}: sin fotos (pon fotos en la carpeta fotos/{p['id']}/)")
     return rutas
 
 
