@@ -116,6 +116,11 @@ def cargar():
         for k in (p.get("specs") or {}):
             if k not in conocidos:
                 avisar(f"{p['id']}: dato tecnico '{k}' no esta en el esquema (muevelo a specs_extra)")
+    # "oculto": true -> el producto se guarda pero no se publica (ni página, ni listas, ni sitemap)
+    ocultos = [p["id"] for p in productos if p.get("oculto")]
+    if ocultos:
+        avisar(f"Productos ocultos (no se publican): {', '.join(ocultos)}")
+    productos = [p for p in productos if not p.get("oculto")]
     return esquema, productos, cats
 
 
