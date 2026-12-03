@@ -288,3 +288,13 @@ mark { background: #fff3c4; color: #5a4500; padding: 0 .3em; border-radius: 4px;
 .ficha-paraque{font-size:1.05rem;margin:.4rem 0 .8rem}
 .tabla-comp .fila-paraque td{font-weight:600;color:var(--texto)}
 .tabla-comp td.sin-dato{color:var(--texto-3)}
+
+/* Varias versiones del mismo producto en Amazon */
+.versiones{margin:.9rem 0 .4rem;padding:.8rem 1rem;border:1px solid var(--borde);border-radius:var(--radio-peq);background:var(--superficie-2)}
+.versiones-titulo{margin:0 0 .5rem;font-weight:600}
+.versiones ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.version{display:inline-block;padding:.45rem .8rem;border-radius:999px;border:1px solid var(--borde);background:var(--superficie);color:var(--texto);text-decoration:none;font-size:.92rem;line-height:1.3}
+.version:hover,.version:focus-visible{border-color:var(--prim);color:var(--prim)}
+.version small{color:var(--texto-3)}
+.versiones-aviso{margin:.6rem 0 0;font-size:.9rem;color:var(--texto-2)}
+.chapa-versiones{background:var(--prim-suave);color:var(--prim)}

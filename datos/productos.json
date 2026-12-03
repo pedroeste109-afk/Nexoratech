@@ -2809,7 +2809,7 @@
   "categoria": "drones",
   "nombre": "DJI Mini 5 Pro",
   "marca": "DJI",
-  "variante": "Solo dron con mando RC-N3 (sin Fly More)",
+  "variante": "Dron con mando RC-N3",
   "asin": "B0F6XJ7W9M",
   "affiliate_url": "https://www.amazon.es/dp/B0F6XJ7W9M?tag=minijowi-21",
   "precio": null,
@@ -2857,7 +2857,21 @@
    }
   ],
   "no_ideal_para": "Quien solo busca un primer dron barato para probar.",
-  "para_que": "Fotos y vídeos aéreos de nivel profesional en un dron ligero"
+  "para_que": "Fotos y vídeos aéreos de nivel profesional en un dron ligero",
+  "versiones": [
+   {
+    "nombre": "Dron con mando RC-N3",
+    "asin": "B0F6XJ7W9M"
+   },
+   {
+    "nombre": "Pack Vuela Más con mando RC-N3",
+    "asin": "B0F6W94FL4"
+   },
+   {
+    "nombre": "Pack Vuela Más con mando DJI RC 2 (con pantalla)",
+    "asin": "B0F6XN1J7K"
+   }
+  ]
  },
  {
   "id": "dji-mini-4k",
@@ -2971,7 +2985,21 @@
    }
   ],
   "no_ideal_para": "Quien busca tomas paisajísticas lejanas o máxima calidad de imagen.",
-  "para_que": "Que un dron te siga y te grabe solo, despegando desde tu mano"
+  "para_que": "Que un dron te siga y te grabe solo, despegando desde tu mano",
+  "versiones": [
+   {
+    "nombre": "Solo dron",
+    "asin": "B0FJ1S18HF"
+   },
+   {
+    "nombre": "Pack Vuela Más, solo dron (3 baterías)",
+    "asin": "B0FJ1F5QZM"
+   },
+   {
+    "nombre": "Pack Vuela Más con mando RC-N3",
+    "asin": "B0FJ1STVP4"
+   }
+  ]
  },
  {
   "id": "dji-flip",
@@ -3206,7 +3234,7 @@
   "categoria": "cine",
   "nombre": "Samsung The Freestyle 2.ª generación",
   "marca": "Samsung",
-  "variante": "SP-LFF3CLAXXXE (modelo europeo)",
+  "variante": "Modelo europeo SP-LFF3CLAXXXE",
   "asin": "B0CB8W33JH",
   "affiliate_url": "https://www.amazon.es/dp/B0CB8W33JH?tag=minijowi-21",
   "precio": null,
@@ -3256,7 +3284,8 @@
    }
   ],
   "no_ideal_para": "Quien busca la mejor imagen por euro.",
-  "para_que": "Proyectar en pared, techo o suelo con apps de tele incluidas"
+  "para_que": "Proyectar en pared, techo o suelo con apps de tele incluidas",
+  "aviso_versiones": "Ojo: en Amazon también salen la versión de Estados Unidos (código acabado en XXZA, con otro enchufe) y la 1.ª generación de 2022. La buena para España es la SP-LFF3CLAXXXE, que es la que enlazamos."
  },
  {
   "id": "dangbei-atom",
@@ -3598,7 +3627,17 @@
    }
   ],
   "no_ideal_para": "Quien usa Android o quiere cargar el reloj solo una vez a la semana.",
-  "para_que": "El reloj más completo si tienes iPhone: salud, deporte y avisos"
+  "para_que": "El reloj más completo si tienes iPhone: salud, deporte y avisos",
+  "versiones": [
+   {
+    "nombre": "Caja de 42 mm",
+    "asin": "B0FQFBVBZ7"
+   },
+   {
+    "nombre": "Caja de 46 mm",
+    "asin": "B0FQGYR7F5"
+   }
+  ]
  },
  {
   "id": "apple-watch-se-3",
@@ -4281,7 +4320,17 @@
    }
   ],
   "no_ideal_para": "Quien busca el micro más pequeño o la máxima autonomía.",
-  "para_que": "Sonido de calidad para entrevistas y vídeos, con grabación de respaldo"
+  "para_que": "Sonido de calidad para entrevistas y vídeos, con grabación de respaldo",
+  "versiones": [
+   {
+    "nombre": "Negro",
+    "asin": "B0DN1PGH94"
+   },
+   {
+    "nombre": "Blanco",
+    "asin": "B0FBW9NBHD"
+   }
+  ]
  },
  {
   "id": "dji-osmo-mobile-7p",
@@ -4343,7 +4392,17 @@
    }
   ],
   "no_ideal_para": "Quien graba siempre fijo en una mesa y no necesita estabilización.",
-  "para_que": "Grabar con el móvil sin que tiemble y que te siga solo"
+  "para_que": "Grabar con el móvil sin que tiemble y que te siga solo",
+  "versiones": [
+   {
+    "nombre": "Solo estabilizador",
+    "asin": "B07FTG84SW"
+   },
+   {
+    "nombre": "Con micrófono DJI Mic Mini",
+    "asin": "B0DXP9WHBP"
+   }
+  ]
  },
  {
   "id": "insta360-flow-2-pro",
@@ -4405,7 +4464,17 @@
    }
   ],
   "no_ideal_para": "Quien busca el estabilizador más barato o más ligero.",
-  "para_que": "Estabilizar el móvil y que te siga la cámara automáticamente"
+  "para_que": "Estabilizar el móvil y que te siga la cámara automáticamente",
+  "versiones": [
+   {
+    "nombre": "Gris",
+    "asin": "B0DPKV8LP7"
+   },
+   {
+    "nombre": "Blanco",
+    "asin": "B0DPKRKLHY"
+   }
+  ]
  },
  {
   "id": "elgato-stream-deck-mk2",
@@ -4466,7 +4535,17 @@
    }
   ],
   "no_ideal_para": "Quien graba solo con el móvil o no usa programas de escritorio.",
-  "para_que": "Controlar tus directos y atajos del ordenador con botones"
+  "para_que": "Controlar tus directos y atajos del ordenador con botones",
+  "versiones": [
+   {
+    "nombre": "Negro",
+    "asin": "B09738CV2G"
+   },
+   {
+    "nombre": "Blanco",
+    "asin": "B09RMXK59C"
+   }
+  ]
  },
  {
   "id": "elgato-key-light-air",
@@ -4527,7 +4606,17 @@
    }
   ],
   "no_ideal_para": "Quien graba fuera de casa o necesita una luz con batería.",
-  "para_que": "Buena luz en la cara para videollamadas y directos"
+  "para_que": "Buena luz en la cara para videollamadas y directos",
+  "versiones": [
+   {
+    "nombre": "Modelo original",
+    "asin": "B082QHRZFW"
+   },
+   {
+    "nombre": "Key Light Air MK.2 (modelo nuevo)",
+    "asin": "B0GYDFGCCQ"
+   }
+  ]
  },
  {
   "id": "rode-podmic-usb",
@@ -4588,7 +4677,17 @@
    }
   ],
   "no_ideal_para": "Quien graba fuera de casa o necesita algo ligero y portátil.",
-  "para_que": "Grabar pódcast o hacer directos con voz de radio"
+  "para_que": "Grabar pódcast o hacer directos con voz de radio",
+  "versiones": [
+   {
+    "nombre": "Negro",
+    "asin": "B0BQM4TKF7"
+   },
+   {
+    "nombre": "Blanco",
+    "asin": "B0D9LXG8LH"
+   }
+  ]
  },
  {
   "id": "irobot-roomba-combo-j9-plus",
@@ -5128,7 +5227,17 @@
    }
   ],
   "no_ideal_para": "Quien busque luz de colores sin comprar un puente.",
-  "para_que": "Luz de colores detrás de la tele o el escritorio"
+  "para_que": "Luz de colores detrás de la tele o el escritorio",
+  "versiones": [
+   {
+    "nombre": "1 barra, negra",
+    "asin": "B07FXRS4ZW"
+   },
+   {
+    "nombre": "2 barras, blancas",
+    "asin": "B07FY1PWLP"
+   }
+  ]
  },
  {
   "id": "nanoleaf-shapes-hexagonos-kit-inicio",
@@ -5300,7 +5409,17 @@
   ],
   "fuentes": [],
   "no_ideal_para": "Quien solo lee novelas: un Paperwhite cuesta mucho menos.",
-  "para_que": "Leer y escribir a mano como en un cuaderno de papel"
+  "para_que": "Leer y escribir a mano como en un cuaderno de papel",
+  "versiones": [
+   {
+    "nombre": "32 GB",
+    "asin": "B0FPBCBBLY"
+   },
+   {
+    "nombre": "64 GB",
+    "asin": "B0FC254WQH"
+   }
+  ]
  },
  {
   "id": "remarkable-paper-pro",

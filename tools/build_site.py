@@ -314,6 +314,22 @@ def boton_amazon(p, clase="btn btn-amazon", texto="Ver en Amazon"):
             f'{e(texto)} <span aria-hidden="true">↗</span></a>')
 
 
+def bloque_versiones(p):
+    """Varias versiones del mismo producto en Amazon (color, tamaño, pack)."""
+    vs = p.get("versiones") or []
+    aviso = p.get("aviso_versiones")
+    if len(vs) < 2 and not aviso:
+        return ""
+    base = p.get("affiliate_url") or ""
+    items = "".join(
+        f'<li><a class="version" href="{e(base.replace(p["asin"], v["asin"]))}" target="_blank" rel="sponsored nofollow noopener">'
+        f'{e(v["nombre"])}{" <small>(la que analizamos)</small>" if i == 0 else ""} <span aria-hidden="true">↗</span></a></li>'
+        for i, v in enumerate(vs)) if len(vs) >= 2 and base else ""
+    titulo = '<p class="versiones-titulo">Hay varias versiones en Amazon. Elige la tuya:</p>' if items else ""
+    return (f'<div class="versiones">{titulo}{"<ul>" + items + "</ul>" if items else ""}'
+            f'{f"<p class=versiones-aviso>{e(aviso)}</p>" if aviso else ""}</div>')
+
+
 def bloque_precio(p, grande=False):
     precio, antes = p.get("precio"), p.get("precio_antes")
     if precio is None:
@@ -330,6 +346,8 @@ def tarjeta(p, cat, extra=None):
     nota = media(extra["punt"]) if extra else None
     img = p["_imgs"][0]
     chapa_ej = '<span class="chapa chapa-ejemplo">Ejemplo</span>' if p.get("ejemplo") else ""
+    if len(p.get("versiones") or []) >= 2:
+        chapa_ej += f'<span class="chapa chapa-versiones">{len(p["versiones"])} versiones</span>'
     nota_html = f'<span class="nota" title="Nota media del editor">{num(nota)}</span>' if nota is not None else ""
     return f"""<article class="tarjeta" data-producto="{e(p['id'])}" data-precio="{p.get('precio') or ''}" data-nota="{nota or ''}" data-nombre="{e(p['nombre'].lower())} {e(p.get('marca','').lower())}">
   <a class="tarjeta-img" href="producto-{e(p['id'])}.html" tabindex="-1" aria-hidden="true"><img src="{e(img)}" alt="" loading="lazy" width="800" height="600"></a>
@@ -410,6 +428,7 @@ def pag_producto(p, cat, sitio, cats, similares):
         {boton_amazon(p, "btn btn-amazon btn-grande")}
         <a class="btn btn-sec" href="comparador.html#c={e(p['id'])}" data-comparar="{e(p['id'])}" data-cat="{e(cat['id'])}">+ Añadir al comparador</a>
       </div>
+      {bloque_versiones(p)}
       <p class="mini-aviso">Enlace de afiliado: si compras, ganamos una pequeña comisión sin coste extra para ti.</p>
       {video}
     </header>
