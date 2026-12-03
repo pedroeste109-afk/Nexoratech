@@ -282,3 +282,9 @@ mark { background: #fff3c4; color: #5a4500; padding: 0 .3em; border-radius: 4px;
   .barra-movil .precio-nota { display: none; }
   .tarjeta-acciones .btn { flex: 1; }
 }
+
+/* Lenguaje llano: «para qué sirve» y datos que la marca no publica */
+.tarjeta-paraque{margin:.2rem 0 .3rem;font-weight:600;color:var(--prim);font-size:.95rem;line-height:1.35}
+.ficha-paraque{font-size:1.05rem;margin:.4rem 0 .8rem}
+.tabla-comp .fila-paraque td{font-weight:600;color:var(--texto)}
+.tabla-comp td.sin-dato{color:var(--texto-3)}

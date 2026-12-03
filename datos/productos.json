@@ -72,7 +72,8 @@
     "titulo": "Tom's Guide · análisis",
     "url": "https://www.tomsguide.com/cameras-photography/dji-osmo-pocket-4-review"
    }
-  ]
+  ],
+  "para_que": "Grabar vlogs y viajes caminando, con el vídeo siempre estable"
  },
  {
   "id": "dji-osmo-action-6",
@@ -143,7 +144,8 @@
     "titulo": "Tom's Guide · mejores cámaras de acción",
     "url": "https://www.tomsguide.com/us/best-action-cameras%2Creview-3046.html"
    }
-  ]
+  ],
+  "para_que": "Grabar deporte, bici o agua sin miedo a golpes"
  },
  {
   "id": "insta360-x6",
@@ -215,7 +217,8 @@
     "titulo": "Tom's Guide · mejores cámaras 360",
     "url": "https://www.tomsguide.com/us/best-360-cameras%2Creview-3737.html"
    }
-  ]
+  ],
+  "para_que": "Grabarlo todo a tu alrededor y elegir el encuadre después"
  },
  {
   "id": "sony-zv-e10-ii",
@@ -289,7 +292,8 @@
     "titulo": "Sony · página oficial",
     "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2w"
    }
-  ]
+  ],
+  "para_que": "Vídeos de YouTube con fondo desenfocado y aspecto profesional"
  },
  {
   "id": "canon-eos-r50-v",
@@ -361,7 +365,8 @@
     "titulo": "DPReview · análisis",
     "url": "https://www.dpreview.com/?p=182978"
    }
-  ]
+  ],
+  "para_que": "Empezar en vídeo de calidad con objetivos intercambiables"
  },
  {
   "id": "ray-ban-meta-gen-2",
@@ -379,9 +384,9 @@
   "resumen": "Gafas con cámara, audio abierto y asistente Meta AI. La entrada más sencilla al mundo de las gafas inteligentes.",
   "destacado_editorial": "La más fácil para empezar con gafas inteligentes",
   "specs": {
-   "tipo": "Gafas con cámara y asistente",
+   "tipo": "Gafas con cámara",
    "camara_mp": null,
-   "pantalla": "Sin pantalla",
+   "pantalla": "No",
    "asistente": "Meta AI",
    "bateria_h": null,
    "peso_g": null,
@@ -390,7 +395,9 @@
   },
   "specs_extra": {},
   "puntuaciones_editor": {
-   "funciones": 8,
+   "ver": 0,
+   "grabar": 8,
+   "comodidad": 9,
    "estilo": 9,
    "calidad_precio": 7
   },
@@ -421,7 +428,8 @@
    }
   ],
   "no_ideal_para": "No proyecta una pantalla delante de los ojos. Revisar talla, tipo de lente y funciones disponibles en España.",
-  "resenas_resumen": "La selección basada en pruebas de Tom’s Guide mantiene Gen 2 como opción para IA de uso cotidiano."
+  "resenas_resumen": "La selección basada en pruebas de Tom’s Guide mantiene Gen 2 como opción para IA de uso cotidiano.",
+  "para_que": "Hacer fotos, grabar y escuchar música sin sacar el móvil"
  },
  {
   "id": "oakley-meta-vanguard",
@@ -441,7 +449,7 @@
   "specs": {
    "tipo": "Gafas deportivas con cámara",
    "camara_mp": 12,
-   "pantalla": "Sin pantalla",
+   "pantalla": "No",
    "asistente": "Meta AI",
    "bateria_h": 5,
    "peso_g": null,
@@ -454,7 +462,9 @@
    "Autonomía": "Hasta 5 h escuchando música, según Oakley"
   },
   "puntuaciones_editor": {
-   "funciones": 8,
+   "ver": 0,
+   "grabar": 9,
+   "comodidad": 8,
    "estilo": 7,
    "calidad_precio": 7
   },
@@ -485,7 +495,8 @@
    }
   ],
   "no_ideal_para": "Confirmar integración con el reloj o aplicación del comprador. Es una montura deportiva, sin pantalla visual.",
-  "resenas_resumen": "Tom’s Guide la incluye entre sus opciones para deporte tras probar la gama."
+  "resenas_resumen": "Tom’s Guide la incluye entre sus opciones para deporte tras probar la gama.",
+  "para_que": "Grabar tus entrenos en primera persona mientras haces deporte"
  },
  {
   "id": "xreal-one-pro",
@@ -503,9 +514,9 @@
   "resumen": "Gafas con pantalla Micro-OLED de 1080p a 120 Hz y 57° de campo de visión. Una pantalla grande para el portátil, la consola o películas.",
   "destacado_editorial": "La mejor pantalla personal",
   "specs": {
-   "tipo": "Gafas con pantalla",
+   "tipo": "Gafas con pantalla (se conectan por cable)",
    "camara_mp": null,
-   "pantalla": "Micro-OLED Sony 0,55\", 1920 × 1080, 120 Hz, 57°",
+   "pantalla": "Sí: imagen OLED Full HD muy fluida (120 Hz)",
    "asistente": null,
    "bateria_h": null,
    "peso_g": 87,
@@ -515,10 +526,13 @@
   "specs_extra": {
    "Brillo": "700 nits",
    "Latencia": "3 ms",
-   "Conexión": "USB-C con vídeo"
+   "Conexión": "USB-C con vídeo",
+   "Pantalla (dato técnico)": "Micro-OLED Sony 0,55\", 1920 × 1080, 120 Hz, 57°"
   },
   "puntuaciones_editor": {
-   "funciones": 8,
+   "ver": 9,
+   "grabar": 0,
+   "comodidad": 7,
    "estilo": 7,
    "calidad_precio": 7
   },
@@ -544,7 +558,8 @@
     "url": "https://tutorials.xreal.com/es/docs/glasses/one-series/spec/"
    }
   ],
-  "no_ideal_para": "Requiere una fuente compatible con vídeo por USB-C o adaptador adecuado. Elegir la talla según distancia entre pupilas."
+  "no_ideal_para": "Requiere una fuente compatible con vídeo por USB-C o adaptador adecuado. Elegir la talla según distancia entre pupilas.",
+  "para_que": "Ver pelis y jugar como en una pantalla gigante, en cualquier sitio"
  },
  {
   "id": "viture-beast",
@@ -562,9 +577,9 @@
   "resumen": "Gafas con pantalla Micro-OLED de Sony, 58° de campo de visión y oscurecimiento electrocrómico de 9 niveles. Gama alta para cine y juegos.",
   "destacado_editorial": "La pantalla más amplia",
   "specs": {
-   "tipo": "Gafas con pantalla",
+   "tipo": "Gafas con pantalla (se conectan por cable)",
    "camara_mp": null,
-   "pantalla": "Micro-OLED Sony, 58° (equivale a 174\" a 4 m)",
+   "pantalla": "Sí: imagen OLED, como una tele de 174\" a 4 m",
    "asistente": null,
    "bateria_h": null,
    "peso_g": null,
@@ -572,10 +587,13 @@
    "audio": null
   },
   "specs_extra": {
-   "Oscurecimiento": "Electrocrómico de 9 niveles"
+   "Oscurecimiento": "Electrocrómico de 9 niveles",
+   "Pantalla (dato técnico)": "Micro-OLED Sony, 58° (equivale a 174\" a 4 m)"
   },
   "puntuaciones_editor": {
-   "funciones": 8,
+   "ver": 10,
+   "grabar": 0,
+   "comodidad": 6,
    "estilo": 7,
    "calidad_precio": 6
   },
@@ -606,7 +624,8 @@
    }
   ],
   "no_ideal_para": "No tiene ajuste de miopía mediante ruedas. Puede necesitar insertos graduados; comprobar talla, conexión y firmware.",
-  "resenas_resumen": "Tom's Guide (abril de 2026) valora la imagen y la construcción, después de actualizaciones que resolvieron problemas iniciales."
+  "resenas_resumen": "Tom's Guide (abril de 2026) valora la imagen y la construcción, después de actualizaciones que resolvieron problemas iniciales.",
+  "para_que": "Cine en casa o de viaje con la pantalla virtual más grande"
  },
  {
   "id": "viture-luma-pro",
@@ -624,9 +643,9 @@
   "resumen": "Gafas con pantalla de 1200p y 1000 nits, equivalente a 152 pulgadas, con ajuste de miopía integrado hasta −4 dioptrías.",
   "destacado_editorial": "La mejor si tienes miopía",
   "specs": {
-   "tipo": "Gafas con pantalla",
+   "tipo": "Gafas con pantalla (se conectan por cable)",
    "camara_mp": null,
-   "pantalla": "1200p, 52°, 1000 nits (equivale a 152\")",
+   "pantalla": "Sí: muy brillante, como una tele de 152\"",
    "asistente": null,
    "bateria_h": null,
    "peso_g": null,
@@ -634,10 +653,13 @@
    "audio": "Sonido HARMAN"
   },
   "specs_extra": {
-   "Tallas": "Regular (IPD 64 ± 6 mm) y Large (IPD 68 ± 6 mm)"
+   "Tallas": "Regular (IPD 64 ± 6 mm) y Large (IPD 68 ± 6 mm)",
+   "Pantalla (dato técnico)": "1200p, 52°, 1000 nits (equivale a 152\")"
   },
   "puntuaciones_editor": {
-   "funciones": 7,
+   "ver": 8,
+   "grabar": 0,
+   "comodidad": 7,
    "estilo": 7,
    "calidad_precio": 8
   },
@@ -663,7 +685,8 @@
     "url": "https://www.viture.com/faq"
    }
   ],
-  "no_ideal_para": "El ajuste llega hasta −4 dioptrías según VITURE; no corrige cualquier problema visual. Verificar compatibilidad y adaptadores."
+  "no_ideal_para": "El ajuste llega hasta −4 dioptrías según VITURE; no corrige cualquier problema visual. Verificar compatibilidad y adaptadores.",
+  "para_que": "Pantalla gigante para pelis aunque tengas miopía"
  },
  {
   "id": "razer-anzu",
@@ -681,9 +704,9 @@
   "resumen": "Gafas con altavoces y micrófono para escuchar música y atender llamadas, con filtro de luz azul. Sin cámara ni pantalla.",
   "destacado_editorial": "Gafas con audio a buen precio",
   "specs": {
-   "tipo": "Gafas con audio",
+   "tipo": "Gafas con altavoces",
    "camara_mp": null,
-   "pantalla": "Sin pantalla",
+   "pantalla": "No",
    "asistente": "El del móvil",
    "bateria_h": 5,
    "peso_g": null,
@@ -696,7 +719,9 @@
    "Lentes": "Filtro de luz azul"
   },
   "puntuaciones_editor": {
-   "funciones": 4,
+   "ver": 0,
+   "grabar": 0,
+   "comodidad": 7,
    "estilo": 6,
    "calidad_precio": 7
   },
@@ -719,7 +744,8 @@
     "url": "https://www.laptopmag.com/reviews/razer-anzu-smart-glasses"
    }
   ],
-  "resenas_resumen": "LaptopMag confirma más de 5 horas de batería y buenos micrófonos, pero critica un sonido algo metálico y que molestan tras un par de horas."
+  "resenas_resumen": "LaptopMag confirma más de 5 horas de batería y buenos micrófonos, pero critica un sonido algo metálico y que molestan tras un par de horas.",
+  "para_que": "Escuchar música y hablar por teléfono sin auriculares"
  },
  {
   "id": "energy-sistem-rayflex-music",
@@ -737,9 +763,9 @@
   "resumen": "Gafas de sol con audio Bluetooth y micrófono para llamadas. La opción más barata para escuchar música sin auriculares.",
   "destacado_editorial": "Las más baratas con audio",
   "specs": {
-   "tipo": "Gafas de sol con audio",
+   "tipo": "Gafas de sol con altavoces",
    "camara_mp": null,
-   "pantalla": "Sin pantalla",
+   "pantalla": "No",
    "asistente": "El del móvil",
    "bateria_h": null,
    "peso_g": null,
@@ -748,7 +774,9 @@
   },
   "specs_extra": {},
   "puntuaciones_editor": {
-   "funciones": 3,
+   "ver": 0,
+   "grabar": 0,
+   "comodidad": 7,
    "estilo": 6,
    "calidad_precio": 7
   },
@@ -765,7 +793,8 @@
    "Sin cámara ni pantalla",
    "Pocos datos técnicos publicados"
   ],
-  "fuentes": []
+  "fuentes": [],
+  "para_que": "Gafas de sol que además ponen música y atienden llamadas"
  },
  {
   "id": "logitech-c270",
@@ -826,7 +855,8 @@
     "titulo": "Logitech · ficha técnica (PDF)",
     "url": "https://secure.logitech.com/assets/64996/2/hd-webcam-c270.pdf"
    }
-  ]
+  ],
+  "para_que": "Clases online y videollamadas sin gastar casi nada"
  },
  {
   "id": "logitech-c920-hd-pro",
@@ -882,7 +912,8 @@
     "titulo": "Logitech · página oficial",
     "url": "https://news.logitech.com/press-releases/news-details/2012/Logitech-Unveils-Full-HD-Webcam-for-1080p-Video-Calling/default.aspx"
    }
-  ]
+  ],
+  "para_que": "Videollamadas y clases con imagen nítida en Full HD"
  },
  {
   "id": "ankerwork-c200",
@@ -941,7 +972,8 @@
     "titulo": "AnkerWork · página oficial",
     "url": "https://uk.ankerwork.com/products/a3369"
    }
-  ]
+  ],
+  "para_que": "Reuniones con más nitidez y una tapa para tu privacidad"
  },
  {
   "id": "akaso-brave-4",
@@ -997,7 +1029,8 @@
     "titulo": "AKASO · página oficial",
     "url": "https://www.akasotech.com/product/brave-4/"
    }
-  ]
+  ],
+  "para_que": "Probar a grabar rutas y aventuras por poco dinero"
  },
  {
   "id": "kodak-pixpro-fz55",
@@ -1057,7 +1090,8 @@
     "titulo": "Kodak Pixpro · ficha oficial",
     "url": "https://kodakpixpro.com/cameras/friendly-zoom/fz55/"
    }
-  ]
+  ],
+  "para_que": "Fotos de viaje con zoom sin depender del móvil"
  },
  {
   "id": "ipad-air-11-m4",
@@ -1114,7 +1148,8 @@
     "url": "https://support.apple.com/en-us/126471"
    }
   ],
-  "no_ideal_para": "El Apple Pencil y el teclado se compran aparte. Confirmar que las aplicaciones de los estudios funcionan en iPadOS."
+  "no_ideal_para": "El Apple Pencil y el teclado se compran aparte. Confirmar que las aplicaciones de los estudios funcionan en iPadOS.",
+  "para_que": "Tomar apuntes, estudiar y crear con una tableta potente"
  },
  {
   "id": "galaxy-tab-s11",
@@ -1173,7 +1208,8 @@
     "url": "https://www.samsung.com/us/tablets/galaxy-tab-s11/"
    }
   ],
-  "no_ideal_para": "El teclado es adicional. Confirmar que el anuncio es la versión española y qué incluye la caja."
+  "no_ideal_para": "El teclado es adicional. Confirmar que el anuncio es la versión española y qué incluye la caja.",
+  "para_que": "Apuntes a mano con el lápiz incluido, en Android"
  },
  {
   "id": "kobo-elipsa-2e",
@@ -1235,7 +1271,8 @@
    }
   ],
   "no_ideal_para": "No sustituye una tableta para vídeos o aplicaciones. La prueba externa considera mejorable la sensación de escritura.",
-  "resenas_resumen": "TechRadar destaca las herramientas para notas y los formatos que admite; señala que la sensación al escribir no alcanza la de Kindle Scribe."
+  "resenas_resumen": "TechRadar destaca las herramientas para notas y los formatos que admite; señala que la sensación al escribir no alcanza la de Kindle Scribe.",
+  "para_que": "Leer y subrayar PDF sin cansar la vista"
  },
  {
   "id": "logitech-mx-keys-mini",
@@ -1293,7 +1330,8 @@
     "url": "https://www.logitech.com/es-es/shop/p/mx-keys-mini.920-010813"
    }
   ],
-  "no_ideal_para": "No tiene teclado numérico. Confirmar distribución española y compatibilidad; revisar si hace falta receptor aparte."
+  "no_ideal_para": "No tiene teclado numérico. Confirmar distribución española y compatibilidad; revisar si hace falta receptor aparte.",
+  "para_que": "Escribir horas con comodidad en un teclado pequeño"
  },
  {
   "id": "anker-prime-27650-250w",
@@ -1353,7 +1391,8 @@
     "url": "https://www.anker.com/products/a1340-250w-power-bank?variant=42691851190422"
    }
   ],
-  "no_ideal_para": "250 W es la potencia conjunta, no la de un único puerto. Confirmar carga USB-C del portátil y cable adecuado."
+  "no_ideal_para": "250 W es la potencia conjunta, no la de un único puerto. Confirmar carga USB-C del portátil y cable adecuado.",
+  "para_que": "Cargar el portátil y el móvil lejos de un enchufe"
  },
  {
   "id": "logitech-pebble-keys-2-k380s",
@@ -1407,7 +1446,8 @@
     "titulo": "Logitech · página oficial",
     "url": "https://www.logitech.com/en-us/shop/p/pebble-keys-2.920-011775?gclsrc=aw.ds"
    }
-  ]
+  ],
+  "para_que": "Escribir en la tableta o el móvil como en un ordenador"
  },
  {
   "id": "logitech-pebble-mouse-2-m350s",
@@ -1463,7 +1503,8 @@
     "titulo": "TechRadar · análisis",
     "url": "https://www.techradar.com/computing/peripherals-accessories/logitech-pebble-mouse-2-review"
    }
-  ]
+  ],
+  "para_que": "Un ratón pequeño y silencioso para llevar con el portátil"
  },
  {
   "id": "anker-nano-10000-cable",
@@ -1518,7 +1559,8 @@
     "titulo": "Anker · página oficial",
     "url": "https://www.anker.com/products/a1259-built-in-cable-power-bank-10000mah"
    }
-  ]
+  ],
+  "para_que": "Cargar el móvil fuera de casa sin acordarte del cable"
  },
  {
   "id": "kingston-exodia-128gb",
@@ -1571,7 +1613,8 @@
     "titulo": "Kingston · página oficial",
     "url": "https://www.kingston.com/datasheets/dtx_en.pdf"
    }
-  ]
+  ],
+  "para_que": "Llevar tus archivos de un ordenador a otro"
  },
  {
   "id": "amazon-alexa-tablet-8",
@@ -1620,7 +1663,8 @@
    "Muestra anuncios",
    "Potencia justa"
   ],
-  "fuentes": []
+  "fuentes": [],
+  "para_que": "Leer, ver vídeos y repasar apuntes con una tableta barata"
  },
  {
   "id": "sony-wh-1000xm6",
@@ -1682,7 +1726,8 @@
    }
   ],
   "no_ideal_para": "El ajuste puede cambiar el aislamiento, especialmente con gafas. No elegirlos como auriculares deportivos.",
-  "resenas_resumen": "RTINGS los ha medido y los recomienda para cancelación de ruido; conviene valorar el ajuste personal."
+  "resenas_resumen": "RTINGS los ha medido y los recomienda para cancelación de ruido; conviene valorar el ajuste personal.",
+  "para_que": "Aislarte del ruido en viajes, oficina o biblioteca"
  },
  {
   "id": "bose-quietcomfort-ultra-2",
@@ -1744,7 +1789,8 @@
    }
   ],
   "no_ideal_para": "Confirmar que son los Headphones de segunda generación, no los Earbuds ni la primera generación.",
-  "resenas_resumen": "La prueba independiente de RTINGS valora la comodidad; no los considera adecuados para ejercicio intenso."
+  "resenas_resumen": "La prueba independiente de RTINGS valora la comodidad; no los considera adecuados para ejercicio intenso.",
+  "para_que": "Escuchar horas y horas con unos cascos muy cómodos"
  },
  {
   "id": "sennheiser-momentum-4",
@@ -1803,7 +1849,8 @@
    }
   ],
   "no_ideal_para": "Es una generación anterior: ya existe MOMENTUM 5. No tiene protección para sudor indicada para entrenamiento.",
-  "resenas_resumen": "RTINGS confirma la buena autonomía y comodidad, y señala sus límites para deporte."
+  "resenas_resumen": "RTINGS confirma la buena autonomía y comodidad, y señala sus límites para deporte.",
+  "para_que": "Música durante semanas sin acordarte de cargarlos"
  },
  {
   "id": "airpods-pro-3",
@@ -1860,7 +1907,8 @@
     "url": "https://www.apple.com/es/airpods-pro/specs/"
    }
   ],
-  "no_ideal_para": "Varias funciones dependen del dispositivo Apple y su software. Confirmar ajuste de las almohadillas."
+  "no_ideal_para": "Varias funciones dependen del dispositivo Apple y su software. Confirmar ajuste de las almohadillas.",
+  "para_que": "Auriculares pequeños con cancelación de ruido, ideales con iPhone"
  },
  {
   "id": "sonos-era-100",
@@ -1922,7 +1970,8 @@
    }
   ],
   "no_ideal_para": "Necesita alimentación de corriente. La entrada de línea requiere adaptador y no reproduce Dolby Atmos.",
-  "resenas_resumen": "RTINGS valora su sonido equilibrado y funciones domésticas; señala graves profundos limitados."
+  "resenas_resumen": "RTINGS valora su sonido equilibrado y funciones domésticas; señala graves profundos limitados.",
+  "para_que": "Llenar de música una habitación de casa"
  },
  {
   "id": "soundcore-p20i",
@@ -1975,7 +2024,8 @@
     "titulo": "Soundcore · página oficial",
     "url": "https://www.soundcore.com/products/p20i"
    }
-  ]
+  ],
+  "para_que": "Música y llamadas sin cables gastando lo mínimo"
  },
  {
   "id": "soundcore-q20i",
@@ -2028,7 +2078,8 @@
     "titulo": "Soundcore · página oficial",
     "url": "https://www.soundcore.com/eu/products/q20i-a3004g11"
    }
-  ]
+  ],
+  "para_que": "Cancelar ruido sin gastar mucho dinero"
  },
  {
   "id": "sony-wh-ch520",
@@ -2085,7 +2136,8 @@
     "titulo": "Sony · página oficial",
     "url": "https://www.sony.es/headphones/products/wh-ch520"
    }
-  ]
+  ],
+  "para_que": "Escuchar música ligero y cómodo durante el día"
  },
  {
   "id": "jbl-go-4",
@@ -2139,7 +2191,8 @@
     "titulo": "JBL · página oficial",
     "url": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7291eb1a/pdfs/JBL%20Go%204_%20Specsheet_PT-BR.pdf"
    }
-  ]
+  ],
+  "para_que": "Llevar música en el bolsillo a cualquier sitio"
  },
  {
   "id": "sony-mdr-zx110",
@@ -2194,7 +2247,8 @@
     "titulo": "Sony · especificaciones",
     "url": "https://www.sony.es/electronics/support/wired-headphones-headband/mdr-zx110/specifications"
    }
-  ]
+  ],
+  "para_que": "Escuchar con cable sin preocuparte nunca de la batería"
  },
  {
   "id": "roborock-saros-10r",
@@ -2257,7 +2311,8 @@
    }
   ],
   "no_ideal_para": "Necesita mantenimiento, consumibles y espacio para la base. El resultado depende del suelo y los obstáculos.",
-  "resenas_resumen": "RTINGS lo ha probado y lo incluye entre sus recomendaciones de robots, sobre todo para suelos duros."
+  "resenas_resumen": "RTINGS lo ha probado y lo incluye entre sus recomendaciones de robots, sobre todo para suelos duros.",
+  "para_que": "Olvidarte de barrer y fregar: lo hace solo y se limpia solo"
  },
  {
   "id": "tapo-c225",
@@ -2314,7 +2369,8 @@
     "url": "https://www.tapo.com/en/product/smart-camera/tapo-c225/"
    }
   ],
-  "no_ideal_para": "Es para interior y necesita corriente. La tarjeta se compra aparte; comprobar versión del hardware y servicio de nube."
+  "no_ideal_para": "Es para interior y necesita corriente. La tarjeta se compra aparte; comprobar versión del hardware y servicio de nube.",
+  "para_que": "Ver tu casa o tu mascota desde el móvil cuando no estás"
  },
  {
   "id": "eufy-solocam-s340",
@@ -2371,7 +2427,8 @@
     "url": "https://www.eufy.com/products/T81701W1"
    }
   ],
-  "no_ideal_para": "El panel necesita exposición solar suficiente. No prometer grabación continua ni autonomía ilimitada."
+  "no_ideal_para": "El panel necesita exposición solar suficiente. No prometer grabación continua ni autonomía ilimitada.",
+  "para_que": "Vigilar la entrada o el jardín sin pasar cables"
  },
  {
   "id": "aqara-fp2",
@@ -2429,7 +2486,8 @@
     "url": "https://www.aqara.com/wp-content/uploads/2023/06/Presence-Sensor-FP2_User-Manual.pdf"
    }
   ],
-  "no_ideal_para": "Requiere alimentación USB y configurar bien las zonas. No venderlo como dispositivo médico o garantía contra caídas."
+  "no_ideal_para": "Requiere alimentación USB y configurar bien las zonas. No venderlo como dispositivo médico o garantía contra caídas.",
+  "para_que": "Que las luces se enciendan solas cuando entras en una habitación"
  },
  {
   "id": "philips-hue-essential-kit-e27",
@@ -2479,7 +2537,8 @@
    "Más caro que bombillas Wi-Fi"
   ],
   "fuentes": [],
-  "no_ideal_para": "Revisar casquillo E27 y luminosidad. El paquete observado es Essential con Bridge, no Bridge Pro."
+  "no_ideal_para": "Revisar casquillo E27 y luminosidad. El paquete observado es Essential con Bridge, no Bridge Pro.",
+  "para_que": "Cambiar el color y la intensidad de la luz desde el móvil o con la voz"
  },
  {
   "id": "tapo-c230",
@@ -2534,7 +2593,8 @@
     "titulo": "TP-Link · página oficial",
     "url": "https://www.tapo.com/en/product/smart-camera/tapo-c230/"
    }
-  ]
+  ],
+  "para_que": "Vigilar la casa desde el móvil por poco dinero"
  },
  {
   "id": "tapo-p110",
@@ -2587,7 +2647,8 @@
     "titulo": "TP-Link · página oficial",
     "url": "https://www.tapo.com/es/product/smart-plug/tapo-p110/v1/"
    }
-  ]
+  ],
+  "para_que": "Encender y apagar aparatos desde el móvil y ver cuánto gastan"
  },
  {
   "id": "tapo-l530e",
@@ -2635,7 +2696,8 @@
   "contras": [
    "Depende del Wi-Fi"
   ],
-  "fuentes": []
+  "fuentes": [],
+  "para_que": "Una bombilla de colores que controlas desde el móvil"
  },
  {
   "id": "switchbot-meter-plus",
@@ -2689,7 +2751,8 @@
     "titulo": "SwitchBot · página oficial",
     "url": "https://eu.switch-bot.com/products/switchbot-meter-plus"
    }
-  ]
+  ],
+  "para_que": "Saber la temperatura y la humedad de casa de un vistazo"
  },
  {
   "id": "echo-dot-5",
@@ -2738,6 +2801,3177 @@
    "Sonido básico",
    "Solo Alexa"
   ],
-  "fuentes": []
+  "fuentes": [],
+  "para_que": "Poner música, alarmas y controlar la casa con la voz"
+ },
+ {
+  "id": "dji-mini-5-pro",
+  "categoria": "drones",
+  "nombre": "DJI Mini 5 Pro",
+  "marca": "DJI",
+  "variante": "Solo dron con mando RC-N3 (sin Fly More)",
+  "asin": "B0F6XJ7W9M",
+  "affiliate_url": "https://www.amazon.es/dp/B0F6XJ7W9M?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Dron plegable DJI Mini 5 Pro en gris con su mando",
+  "resumen": "El mini dron más ambicioso de DJI: cámara de sensor grande en un aparato muy ligero. Para quien quiere la mejor imagen posible sin pasar a un dron más pesado.",
+  "destacado_editorial": "El mini dron con mejor cámara",
+  "specs": {
+   "tipo": "Mini dron plegable con cámara",
+   "camara": null,
+   "video_max": null,
+   "tiempo_vuelo_min": null,
+   "alcance_km": null,
+   "obstaculos": null,
+   "peso_g": null,
+   "clase_ue": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "facilidad": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Viajeros y aficionados exigentes que quieren calidad de imagen alta en un dron que cabe en cualquier mochila.",
+  "cuerpo_editorial": [
+   "El Mini 5 Pro es la gama alta de la familia Mini: DJI lo vende como un dron ligero con sensor de 1 pulgada, detección de obstáculos en todas direcciones y seguimiento automático.",
+   "Esta versión incluye el mando básico RC-N3, que usa tu móvil como pantalla. Es la forma más económica de tenerlo, aunque solo trae una batería.",
+   "Si vas a volar mucho, plantéate el pack Fly More con más baterías. Si solo quieres iniciarte, hay opciones bastante más baratas."
+  ],
+  "pros": [
+   "Calidad de imagen de las mejores en un mini dron",
+   "Muy portátil",
+   "Ayudas al vuelo completas para principiantes"
+  ],
+  "contras": [
+   "Precio alto para la categoría",
+   "Solo una batería en esta versión"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/de/mini-5-pro/specs"
+   }
+  ],
+  "no_ideal_para": "Quien solo busca un primer dron barato para probar.",
+  "para_que": "Fotos y vídeos aéreos de nivel profesional en un dron ligero"
+ },
+ {
+  "id": "dji-mini-4k",
+  "categoria": "drones",
+  "nombre": "DJI Mini 4K",
+  "marca": "DJI",
+  "variante": "Dron con mando y 1 batería",
+  "asin": "B0CXJ9GM3G",
+  "affiliate_url": "https://www.amazon.es/dp/B0CXJ9GM3G?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Dron DJI Mini 4K plegado en gris claro",
+  "resumen": "El dron de DJI más asequible con vídeo 4K y estabilizador de 3 ejes. Pensado para quien empieza y no quiere gastar mucho.",
+  "destacado_editorial": "El mejor dron barato para empezar",
+  "specs": {
+   "tipo": "Mini dron plegable con cámara",
+   "camara": "CMOS de 1/2,3 pulgadas, 12 MP",
+   "video_max": "4K a 30 fps",
+   "tiempo_vuelo_min": 31,
+   "alcance_km": 6,
+   "obstaculos": "No tiene detección de obstáculos (solo posicionamiento hacia abajo)",
+   "peso_g": 246,
+   "clase_ue": "C0"
+  },
+  "specs_extra": {
+   "Estabilizador": "Gimbal de 3 ejes"
+  },
+  "puntuaciones_editor": {
+   "imagen": 6,
+   "facilidad": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Principiantes que quieren vídeo 4K estable gastando lo mínimo.",
+  "cuerpo_editorial": [
+   "El Mini 4K es la puerta de entrada a DJI: pesa menos de 250 g, entra en la clase C0 y graba en 4K con estabilizador mecánico.",
+   "Su gran carencia es que no detecta obstáculos, así que hay que volar con cuidado. A cambio, es sencillo, ligero y tiene una autonomía oficial de 31 minutos.",
+   "Para aprender a volar y sacar tomas de viaje decentes, es difícil encontrar algo más equilibrado por su precio."
+  ],
+  "pros": [
+   "Muy asequible",
+   "Clase C0 y menos de 250 g",
+   "Vídeo 4K con gimbal de 3 ejes",
+   "31 minutos de vuelo oficiales"
+  ],
+  "contras": [
+   "Sin detección de obstáculos",
+   "Sensor pequeño: flojo con poca luz",
+   "4K limitado a 30 fps"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/mini-2-se/specs"
+   }
+  ],
+  "no_ideal_para": "Quien vuela cerca de árboles o edificios y necesita que el dron esquive obstáculos solo.",
+  "para_que": "Empezar a volar y grabar desde el aire por poco dinero"
+ },
+ {
+  "id": "dji-neo-2",
+  "categoria": "drones",
+  "nombre": "DJI Neo 2",
+  "marca": "DJI",
+  "variante": "Solo dron (sin mando)",
+  "asin": "B0FJ1S18HF",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJ1S18HF?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Mini dron DJI Neo 2 despegando desde la palma de la mano",
+  "resumen": "Un dron diminuto que despega de la mano y te sigue grabando sin mando. Para selfies aéreos y vídeos de redes sin complicaciones.",
+  "destacado_editorial": "El dron selfie más fácil",
+  "specs": {
+   "tipo": "Mini dron de seguimiento (selfie)",
+   "camara": null,
+   "video_max": null,
+   "tiempo_vuelo_min": null,
+   "alcance_km": null,
+   "obstaculos": null,
+   "peso_g": null,
+   "clase_ue": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 5,
+   "facilidad": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien quiere grabarse haciendo deporte o viajando sin aprender a pilotar.",
+  "cuerpo_editorial": [
+   "El Neo 2 está pensado para usarse sin mando: despega desde la palma, se controla con gestos o con el móvil y te sigue de forma automática.",
+   "DJI anuncia en esta generación detección de obstáculos en todas direcciones, una mejora importante frente al primer Neo.",
+   "Esta versión es solo el dron. Si quieres volarlo más lejos, existe el combo con mando RC-N3."
+  ],
+  "pros": [
+   "Despegue desde la mano y control por gestos",
+   "Muy pequeño y ligero",
+   "Seguimiento automático"
+  ],
+  "contras": [
+   "Imagen por debajo de un Mini",
+   "Sin mando incluido en esta versión"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · anuncio oficial del Neo 2",
+    "url": "https://www.dji.com/ca/media-center/announcements/dji-release-neo-2"
+   }
+  ],
+  "no_ideal_para": "Quien busca tomas paisajísticas lejanas o máxima calidad de imagen.",
+  "para_que": "Que un dron te siga y te grabe solo, despegando desde tu mano"
+ },
+ {
+  "id": "dji-flip",
+  "categoria": "drones",
+  "nombre": "DJI Flip",
+  "marca": "DJI",
+  "variante": "Dron con mando RC-N3",
+  "asin": "B0DJ1H6KCP",
+  "affiliate_url": "https://www.amazon.es/dp/B0DJ1H6KCP?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Dron DJI Flip con protectores de hélice plegados",
+  "resumen": "Un dron plegable con protectores de hélice integrados, pensado para vlogs y para volar cerca de personas. Une la sencillez del Neo con la imagen de un Mini.",
+  "destacado_editorial": "El dron para vlogueros",
+  "specs": {
+   "tipo": "Mini dron plegable con protectores de hélice",
+   "camara": "Sensor de 1/1,3 pulgadas, fotos de 48 MP",
+   "video_max": "4K a 100 fps",
+   "tiempo_vuelo_min": 31,
+   "alcance_km": 8,
+   "obstaculos": "Sensor infrarrojo 3D frontal y sensores hacia abajo",
+   "peso_g": 249,
+   "clase_ue": "C0"
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 7,
+   "facilidad": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Creadores de contenido que se graban a sí mismos y quieren un dron seguro de usar cerca de gente.",
+  "cuerpo_editorial": [
+   "El Flip lleva las hélices protegidas por un armazón plegable, lo que da tranquilidad al volar cerca de personas y permite despegar desde la mano.",
+   "Su cámara es claramente mejor que la de un Neo y graba 4K hasta 100 fps. La detección de obstáculos es solo frontal, así que conviene vigilar los lados.",
+   "Con el mando RC-N3 incluido puedes usarlo como un dron normal, con 31 minutos oficiales de vuelo."
+  ],
+  "pros": [
+   "Hélices protegidas",
+   "Buena cámara para su tamaño",
+   "Clase C0, menos de 250 g",
+   "Incluye mando"
+  ],
+  "contras": [
+   "Obstáculos solo hacia delante",
+   "Más voluminoso que un Mini al plegarlo"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/flip/specs"
+   }
+  ],
+  "no_ideal_para": "Quien vuela con viento fuerte o necesita detección de obstáculos en todas direcciones.",
+  "para_que": "Grabarte desde el aire con un dron seguro cerca de la gente"
+ },
+ {
+  "id": "dji-air-3s",
+  "categoria": "drones",
+  "nombre": "DJI Air 3S",
+  "marca": "DJI",
+  "variante": "Dron con mando RC-N3",
+  "asin": "B07FVZFX73",
+  "affiliate_url": "https://www.amazon.es/dp/B07FVZFX73?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Dron DJI Air 3S con su doble cámara frontal",
+  "resumen": "Dron de doble cámara para fotografía de viaje seria: sensor de 1 pulgada, teleobjetivo y mucha autonomía. Para aficionados avanzados.",
+  "destacado_editorial": "El mejor dron para fotografía de viaje",
+  "specs": {
+   "tipo": "Dron plegable de doble cámara",
+   "camara": "Gran angular CMOS 1\" 50 MP + teleobjetivo medio CMOS 1/1,3\" 48 MP",
+   "video_max": "4K a 120 fps",
+   "tiempo_vuelo_min": 45,
+   "alcance_km": 10,
+   "obstaculos": "Visión binocular omnidireccional + LiDAR frontal + infrarrojo hacia abajo",
+   "peso_g": 724,
+   "clase_ue": "C1"
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 10,
+   "facilidad": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Fotógrafos y viajeros que quieren la mejor imagen y dos focales en un dron transportable.",
+  "cuerpo_editorial": [
+   "El Air 3S combina una cámara principal de 1 pulgada con un teleobjetivo medio, algo muy útil para encuadrar paisajes y edificios sin acercarse.",
+   "La detección de obstáculos es la más completa de esta lista, con LiDAR frontal que ayuda también de noche, y la autonomía oficial llega a 45 minutos.",
+   "A cambio pesa 724 g y es clase C1, lo que en la UE implica más requisitos de registro y formación que un dron C0."
+  ],
+  "pros": [
+   "Mejor calidad de imagen de la lista",
+   "Dos cámaras",
+   "45 minutos de vuelo oficiales",
+   "Detección de obstáculos completa"
+  ],
+  "contras": [
+   "Clase C1: más trámites",
+   "Más pesado y caro"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/air-3s/specs"
+   }
+  ],
+  "no_ideal_para": "Principiantes que no quieren lidiar con la normativa de clase C1.",
+  "para_que": "Viajes y paisajes con dos cámaras y la mejor calidad de imagen"
+ },
+ {
+  "id": "dji-avata-2",
+  "categoria": "drones",
+  "nombre": "DJI Avata 2",
+  "marca": "DJI",
+  "variante": "Fly More Combo (1 batería) con Goggles 3 y RC Motion 3",
+  "asin": "B0CS6GJJJG",
+  "affiliate_url": "https://www.amazon.es/dp/B0CS6GJJJG?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Dron FPV DJI Avata 2 junto a las gafas Goggles 3 y el mando RC Motion 3",
+  "resumen": "Dron FPV para volar en primera persona con gafas, con hélices protegidas y acrobacias con un botón. Para quien busca emoción más que fotos tranquilas.",
+  "destacado_editorial": "La forma más fácil de volar en FPV",
+  "specs": {
+   "tipo": "Dron FPV con gafas",
+   "camara": "Sensor de 1/1,3 pulgadas, 12 MP",
+   "video_max": "4K a 100 fps",
+   "tiempo_vuelo_min": 23,
+   "alcance_km": 10,
+   "obstaculos": "Sin detección de obstáculos; posicionamiento visual hacia abajo y hacia atrás",
+   "peso_g": 377,
+   "clase_ue": "C1"
+  },
+  "specs_extra": {
+   "Incluye": "Gafas Goggles 3 y mando RC Motion 3"
+  },
+  "puntuaciones_editor": {
+   "imagen": 7,
+   "facilidad": 5,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Quien quiere la sensación de volar en primera persona y grabar planos dinámicos.",
+  "cuerpo_editorial": [
+   "El Avata 2 se vuela con gafas, como si fueras dentro del dron. El mando de movimiento lo hace accesible y los protectores de hélice perdonan pequeños golpes.",
+   "No detecta obstáculos y la autonomía oficial es de unos 23 minutos, más corta que en un dron de cámara clásico.",
+   "Este combo trae una sola batería; si te engancha, la versión con tres baterías sale más a cuenta."
+  ],
+  "pros": [
+   "Experiencia FPV inmersiva",
+   "Acrobacias con un botón",
+   "Hélices protegidas",
+   "Todo incluido para empezar"
+  ],
+  "contras": [
+   "Sin detección de obstáculos",
+   "Autonomía corta",
+   "Clase C1 y precio alto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/avata-2/specs"
+   }
+  ],
+  "no_ideal_para": "Quien busca fotos de paisaje o un dron sencillo y barato.",
+  "para_que": "Volar como un pájaro con gafas en primera persona"
+ },
+ {
+  "id": "xgimi-mogo-3-pro",
+  "categoria": "cine",
+  "nombre": "XGIMI MoGo 3 Pro",
+  "marca": "XGIMI",
+  "variante": "Proyector (unidad básica)",
+  "asin": "B0D7HKKC65",
+  "affiliate_url": "https://www.amazon.es/dp/B0D7HKKC65?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Mini proyector XGIMI MoGo 3 Pro en su soporte orientable",
+  "resumen": "Proyector portátil del tamaño de una lata con Google TV y Netflix oficial. Para ver pelis en cualquier habitación o de acampada.",
+  "destacado_editorial": "El proyector portátil más práctico",
+  "specs": {
+   "tipo": "Mini proyector portátil",
+   "resolucion": null,
+   "brillo": null,
+   "hdr": null,
+   "sonido": null,
+   "sistema": null,
+   "conexiones": null,
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 6,
+   "sonido": 6,
+   "facilidad": 8,
+   "funciones": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere un cine improvisado en el dormitorio o al aire libre.",
+  "cuerpo_editorial": [
+   "El MoGo 3 Pro es muy pequeño y trae soporte orientable, así que puedes proyectar en pared o techo en segundos.",
+   "Lleva Google TV con Netflix oficial, algo que no todos los proyectores baratos ofrecen. Su brillo es modesto: rinde a oscuras.",
+   "Para usarlo sin enchufe puede alimentarse con una batería externa (power bank), algo práctico para llevarlo de acampada."
+  ],
+  "pros": [
+   "Muy compacto",
+   "Google TV con Netflix oficial",
+   "Montaje rapidísimo"
+  ],
+  "contras": [
+   "Brillo limitado",
+   "Sonido justo para estancias grandes"
+  ],
+  "fuentes": [
+   {
+    "titulo": "XGIMI · página oficial del producto",
+    "url": "https://global.xgimi.com/products/mogo-3-pro"
+   }
+  ],
+  "no_ideal_para": "Salones con mucha luz o quien busca sustituir una tele grande.",
+  "para_que": "Cine en cualquier pared, también fuera de casa"
+ },
+ {
+  "id": "samsung-the-freestyle-2",
+  "categoria": "cine",
+  "nombre": "Samsung The Freestyle 2.ª generación",
+  "marca": "Samsung",
+  "variante": "SP-LFF3CLAXXXE (modelo europeo)",
+  "asin": "B0CB8W33JH",
+  "affiliate_url": "https://www.amazon.es/dp/B0CB8W33JH?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Proyector Samsung The Freestyle en su soporte cilíndrico",
+  "resumen": "Proyector portátil con forma de foco que gira para proyectar en pared, techo o suelo, con el sistema Tizen de las teles Samsung.",
+  "destacado_editorial": "El proyector con más diseño",
+  "specs": {
+   "tipo": "Proyector portátil",
+   "resolucion": "Full HD",
+   "brillo": null,
+   "hdr": "HDR10+ y HLG",
+   "sonido": "Altavoz 360° de 5 W, Dolby Digital Plus",
+   "sistema": "Tizen (Smart TV Samsung)",
+   "conexiones": "Micro HDMI, Wi-Fi 5, Bluetooth 5.2",
+   "peso_g": 800
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 6,
+   "sonido": 6,
+   "facilidad": 7,
+   "funciones": 8,
+   "calidad_precio": 5
+  },
+  "ideal_para": "Quien ya usa ecosistema Samsung y valora el diseño y la versatilidad.",
+  "cuerpo_editorial": [
+   "The Freestyle destaca por su diseño giratorio y por traer el mismo sistema de apps que una Smart TV Samsung, incluido Gaming Hub.",
+   "Se ajusta solo (enfoque y nivelación) y suena en 360 grados, pero su brillo es el de un proyector portátil: pide oscuridad.",
+   "Es más caro que alternativas con prestaciones parecidas; pagas parte por el diseño y la marca."
+  ],
+  "pros": [
+   "Diseño giratorio muy versátil",
+   "Apps de Smart TV Samsung",
+   "Ajuste automático"
+  ],
+  "contras": [
+   "Precio alto para su brillo",
+   "Necesita oscuridad"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Samsung España · ficha oficial",
+    "url": "https://www.samsung.com/es/projectors/the-freestyle/lff3c-the-freestyle-2nd-gen-sp-lff3claxxxe/"
+   }
+  ],
+  "no_ideal_para": "Quien busca la mejor imagen por euro.",
+  "para_que": "Proyectar en pared, techo o suelo con apps de tele incluidas"
+ },
+ {
+  "id": "dangbei-atom",
+  "categoria": "cine",
+  "nombre": "Dangbei Atom",
+  "marca": "Dangbei",
+  "variante": "Proyector láser 1080p",
+  "asin": "B0D17VDS2B",
+  "affiliate_url": "https://www.amazon.es/dp/B0D17VDS2B?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Proyector láser ultrafino Dangbei Atom",
+  "resumen": "Proyector láser muy fino con Google TV, más luminoso que los portátiles. Para montar una pantalla grande en el salón sin ocupar espacio.",
+  "destacado_editorial": "El proyector de salón más compacto",
+  "specs": {
+   "tipo": "Proyector láser compacto",
+   "resolucion": null,
+   "brillo": null,
+   "hdr": null,
+   "sonido": null,
+   "sistema": null,
+   "conexiones": null,
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "sonido": 6,
+   "facilidad": 8,
+   "funciones": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere una pantalla grande en el salón con un aparato discreto.",
+  "cuerpo_editorial": [
+   "El Atom usa fuente de luz láser en un cuerpo plano como un libro, y trae Google TV con Netflix oficial.",
+   "Es claramente más luminoso que los mini proyectores portátiles, lo que lo hace más usable con algo de luz ambiente.",
+   "Está pensado para un sitio fijo más que para llevarlo de viaje. Para buen sonido, conviene sumarle una barra."
+  ],
+  "pros": [
+   "Fuente láser",
+   "Muy delgado",
+   "Google TV con Netflix oficial"
+  ],
+  "contras": [
+   "Pensado para uso fijo",
+   "Resolución Full HD, no 4K nativa"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Dangbei · página oficial del producto",
+    "url": "https://us.dangbei.com/products/dangbei-atom-laser-projector-with-google-tv"
+   }
+  ],
+  "no_ideal_para": "Quien quiere llevárselo de viaje o necesita 4K nativo.",
+  "para_que": "Una pantalla grande de cine en casa con un proyector muy fino"
+ },
+ {
+  "id": "fire-tv-stick-4k-max",
+  "categoria": "cine",
+  "nombre": "Amazon Fire TV Stick 4K Max (2.ª gen)",
+  "marca": "Amazon",
+  "variante": "2.ª generación (2023)",
+  "asin": "B0CW4HD359",
+  "affiliate_url": "https://www.amazon.es/dp/B0CW4HD359?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Amazon Fire TV Stick 4K Max con su mando por voz",
+  "resumen": "Stick que convierte cualquier tele en Smart TV con 4K, HDR y Dolby Atmos. La opción más barata para modernizar una tele.",
+  "destacado_editorial": "El streamer con mejor relación calidad-precio",
+  "specs": {
+   "tipo": "Reproductor multimedia (stick HDMI)",
+   "resolucion": null,
+   "brillo": null,
+   "hdr": null,
+   "sonido": null,
+   "sistema": null,
+   "conexiones": null,
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "sonido": 8,
+   "facilidad": 8,
+   "funciones": 8,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Quien quiere dar apps modernas a una tele con poco dinero.",
+  "cuerpo_editorial": [
+   "El Fire TV Stick 4K Max se enchufa al HDMI y da acceso a todas las apps de streaming habituales, con mando por voz Alexa.",
+   "Es la versión más completa de los sticks de Amazon, pensada para quien quiere 4K y algo más de rapidez que el modelo básico.",
+   "Su punto débil es la interfaz, muy orientada a promocionar contenido de Amazon."
+  ],
+  "pros": [
+   "Muy barato",
+   "4K con HDR y Dolby Atmos",
+   "Mando con Alexa"
+  ],
+  "contras": [
+   "Publicidad en la interfaz",
+   "Menos fluido que un Apple TV"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Quien odia la publicidad en la pantalla de inicio.",
+  "para_que": "Convertir tu tele en una Smart TV con todas las apps"
+ },
+ {
+  "id": "apple-tv-4k-128gb",
+  "categoria": "cine",
+  "nombre": "Apple TV 4K (128 GB, Wi-Fi + Ethernet)",
+  "marca": "Apple",
+  "variante": "3.ª generación (2022), 128 GB, Wi-Fi + Ethernet",
+  "asin": "B0BJN4KSMN",
+  "affiliate_url": "https://www.amazon.es/dp/B0BJN4KSMN?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Apple TV 4K negro con el mando Siri Remote",
+  "resumen": "El reproductor multimedia más pulido: rápido, sin anuncios y con todo el ecosistema Apple. Para quien quiere lo mejor y tiene iPhone.",
+  "destacado_editorial": "El streamer más completo",
+  "specs": {
+   "tipo": "Reproductor multimedia",
+   "resolucion": "Hasta 4K (2160p) a 60 fps",
+   "brillo": null,
+   "hdr": "Dolby Vision, HDR10+, HDR10 y HLG",
+   "sonido": "Dolby Atmos, Dolby Digital 5.1 y Dolby Digital Plus 7.1",
+   "sistema": null,
+   "conexiones": "HDMI 2.1, Ethernet Gigabit, Wi-Fi 6, Bluetooth 5.0, Thread, receptor IR",
+   "peso_g": 214
+  },
+  "specs_extra": {
+   "Almacenamiento": "128 GB"
+  },
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "sonido": 9,
+   "facilidad": 9,
+   "funciones": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Usuarios de iPhone que quieren una experiencia rápida y sin publicidad.",
+  "cuerpo_editorial": [
+   "El Apple TV 4K es rápido, tiene una interfaz limpia y se integra con iPhone, AirPlay y Apple Fitness+.",
+   "Esta versión añade puerto Ethernet y más almacenamiento, útil si instalas juegos o usas el hogar inteligente.",
+   "Cuesta bastante más que un stick, pero a cambio es más fluido y no muestra anuncios."
+  ],
+  "pros": [
+   "Interfaz rápida y sin anuncios",
+   "Ethernet incluido",
+   "Integración con Apple"
+  ],
+  "contras": [
+   "Precio alto",
+   "Saca menos partido sin otros aparatos Apple"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Apple · especificaciones técnicas",
+    "url": "https://support.apple.com/en-us/111839"
+   }
+  ],
+  "no_ideal_para": "Quien busca gastar lo mínimo.",
+  "para_que": "Ver series y pelis en la tele con la mejor fluidez, ideal con iPhone"
+ },
+ {
+  "id": "sonos-beam-gen-2",
+  "categoria": "cine",
+  "nombre": "Sonos Beam (Gen 2)",
+  "marca": "Sonos",
+  "variante": "Barra de sonido, blanca",
+  "asin": "B09B14LPN3",
+  "affiliate_url": "https://www.amazon.es/dp/B09B14LPN3?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Barra de sonido Sonos Beam Gen 2 bajo un televisor",
+  "resumen": "Barra de sonido compacta con Dolby Atmos y conexión HDMI eARC. Para mejorar mucho el sonido de la tele sin ocupar demasiado.",
+  "destacado_editorial": "La mejor barra compacta para la tele",
+  "specs": {
+   "tipo": "Barra de sonido",
+   "resolucion": null,
+   "brillo": null,
+   "hdr": null,
+   "sonido": "Dolby Atmos; 5 amplificadores clase D, tweeter central, 4 medios-graves elípticos y 3 radiadores pasivos",
+   "sistema": "App Sonos; compatible con Amazon Alexa y Google Assistant",
+   "conexiones": "HDMI eARC (adaptador óptico incluido), Wi-Fi 2,4 GHz, Ethernet 10/100, AirPlay 2",
+   "peso_g": 2880
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "sonido": 9,
+   "facilidad": 8,
+   "funciones": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Salones medianos donde se quiere sonido envolvente sin cables extra.",
+  "cuerpo_editorial": [
+   "La Beam Gen 2 se conecta por HDMI eARC, así que se controla con el mando de la tele y admite Dolby Atmos.",
+   "Además es un altavoz Sonos completo: música por Wi-Fi, AirPlay 2 y posibilidad de crecer con un subwoofer o altavoces traseros.",
+   "Su tamaño contenido limita los graves; es un gran paso frente a los altavoces de la tele, no un cine completo."
+  ],
+  "pros": [
+   "HDMI eARC y Dolby Atmos",
+   "Ampliable con más altavoces Sonos",
+   "Compacta"
+  ],
+  "contras": [
+   "Graves limitados sin sub",
+   "Precio alto para su tamaño"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sonos · página oficial",
+    "url": "https://www.sonos.com/en/shop/beam"
+   }
+  ],
+  "no_ideal_para": "Quien quiere graves contundentes sin añadir subwoofer.",
+  "para_que": "Que la tele suene como un cine"
+ },
+ {
+  "id": "sonos-ray",
+  "categoria": "cine",
+  "nombre": "Sonos Ray",
+  "marca": "Sonos",
+  "variante": "Barra de sonido, negra",
+  "asin": "B0B134S15X",
+  "affiliate_url": "https://www.amazon.es/dp/B0B134S15X?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Barra de sonido compacta Sonos Ray en negro",
+  "resumen": "La barra de sonido más pequeña y barata de Sonos. Para teles pequeñas o dormitorios donde solo se quiere más claridad en los diálogos.",
+  "destacado_editorial": "La forma más barata de entrar en Sonos",
+  "specs": {
+   "tipo": "Barra de sonido compacta",
+   "resolucion": null,
+   "brillo": null,
+   "hdr": null,
+   "sonido": "Estéreo PCM, Dolby Digital y DTS; 4 amplificadores clase D, 2 tweeters y 2 medios-graves",
+   "sistema": "App Sonos; sin micrófonos (control por voz mediante otro altavoz compatible)",
+   "conexiones": "Óptica (cable incluido), Ethernet 10/100, Wi-Fi 2,4 GHz, AirPlay 2, receptor IR",
+   "peso_g": 1900
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 6,
+   "sonido": 7,
+   "facilidad": 9,
+   "funciones": 6,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Dormitorios o teles pequeñas donde se busca mejorar los diálogos.",
+  "cuerpo_editorial": [
+   "La Ray es muy compacta y se conecta a la tele por cable óptico, lo que la hace sencilla pero menos integrada que una barra con HDMI.",
+   "Mejora claramente la voz frente a los altavoces de la tele y suma las ventajas de Sonos para música.",
+   "No tiene Dolby Atmos ni micrófonos para asistentes de voz: es la opción básica de la marca."
+  ],
+  "pros": [
+   "Pequeña y fácil de colocar",
+   "Buena claridad de voz",
+   "Ecosistema Sonos para música"
+  ],
+  "contras": [
+   "Sin HDMI ni Dolby Atmos",
+   "Sonido poco envolvente"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sonos · página oficial",
+    "url": "https://www.sonos.com/en-us/shop/ray"
+   }
+  ],
+  "no_ideal_para": "Quien quiere Dolby Atmos o conectar por HDMI.",
+  "para_que": "Mejorar el sonido de la tele en un espacio pequeño"
+ },
+ {
+  "id": "apple-watch-series-11",
+  "categoria": "relojes",
+  "nombre": "Apple Watch Series 11",
+  "marca": "Apple",
+  "variante": "GPS, caja de aluminio gris espacial de 42 mm, correa deportiva negra talla S/M",
+  "asin": "B0FQFBVBZ7",
+  "affiliate_url": "https://www.amazon.es/dp/B0FQFBVBZ7?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Apple Watch Series 11 de aluminio gris espacial con correa deportiva negra",
+  "resumen": "El reloj inteligente más completo de Apple en aluminio. Pensado para quien tiene iPhone y quiere salud, deporte y notificaciones en un solo dispositivo.",
+  "destacado_editorial": "El mejor reloj para usuarios de iPhone",
+  "specs": {
+   "tipo": "reloj inteligente",
+   "pantalla": "OLED LTPO siempre activa, hasta 2000 nits (374 x 446 px en 42 mm)",
+   "bateria_dias": 1,
+   "gps": "GPS L1 (GLONASS, Galileo, QZSS y BeiDou)",
+   "salud": "ECG, oxígeno en sangre, temperatura, avisos de hipertensión, frecuencia cardiaca",
+   "compatibilidad": "iPhone (iPhone 11 o posterior con iOS 26 o posterior)",
+   "resistencia": "50 m (ISO 22810:2010), IP6X",
+   "peso_g": 30.3
+  },
+  "specs_extra": {
+   "Modo de bajo consumo": "Hasta 38 horas",
+   "Peso versión 46 mm": "37,8 g"
+  },
+  "puntuaciones_editor": {
+   "salud": 9,
+   "deporte": 8,
+   "funciones": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Usuarios de iPhone que quieren el reloj más equilibrado en salud, deporte y apps.",
+  "cuerpo_editorial": [
+   "El Series 11 es el reloj de referencia si tienes iPhone: pantalla muy brillante, buen catálogo de apps e integración total con el teléfono.",
+   "En salud reúne ECG, oxígeno en sangre, temperatura nocturna y avisos de hipertensión, además de resistencia al agua de 50 m y al polvo IP6X.",
+   "Su punto débil sigue siendo la batería: Apple anuncia hasta 24 horas de uso normal, así que toca cargarlo casi cada día."
+  ],
+  "pros": [
+   "Pantalla siempre activa de hasta 2000 nits",
+   "Sensores de salud muy completos",
+   "Integración perfecta con iPhone",
+   "Resistente al polvo IP6X"
+  ],
+  "contras": [
+   "Autonomía de alrededor de un día",
+   "Solo funciona con iPhone"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Apple · especificaciones oficiales Apple Watch Series 11",
+    "url": "https://support.apple.com/en-us/125093"
+   }
+  ],
+  "no_ideal_para": "Quien usa Android o quiere cargar el reloj solo una vez a la semana.",
+  "para_que": "El reloj más completo si tienes iPhone: salud, deporte y avisos"
+ },
+ {
+  "id": "apple-watch-se-3",
+  "categoria": "relojes",
+  "nombre": "Apple Watch SE 3",
+  "marca": "Apple",
+  "variante": "GPS, caja de aluminio blanco estrella de 40 mm con correa deportiva blanco estrella",
+  "asin": "B0FQG1VG1C",
+  "affiliate_url": "https://www.amazon.es/dp/B0FQG1VG1C?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Apple Watch SE 3 de aluminio blanco estrella con correa deportiva blanca",
+  "resumen": "La puerta de entrada al Apple Watch: más barato que el Series 11 y con lo esencial. Para quien tiene iPhone y quiere su primer reloj inteligente.",
+  "destacado_editorial": "El Apple Watch con mejor relación calidad-precio",
+  "specs": {
+   "tipo": "reloj inteligente",
+   "pantalla": "OLED LTPO siempre activa, hasta 1000 nits, 324 x 394 px",
+   "bateria_dias": 0.75,
+   "gps": "GPS L1 (GLONASS, Galileo, QZSS y BeiDou)",
+   "salud": "Frecuencia cardiaca, temperatura, avisos de ritmo irregular y de apnea del sueño",
+   "compatibilidad": "iPhone (iPhone 11 o posterior con iOS 27 o posterior)",
+   "resistencia": "50 m (ISO 22810:2010)",
+   "peso_g": 26.3
+  },
+  "specs_extra": {
+   "Modo de bajo consumo": "Hasta 32 horas",
+   "Autonomía normal": "Hasta 18 horas"
+  },
+  "puntuaciones_editor": {
+   "salud": 6,
+   "deporte": 6,
+   "funciones": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien tiene iPhone y busca un primer reloj inteligente ligero y asequible.",
+  "cuerpo_editorial": [
+   "El SE 3 ofrece la experiencia Apple Watch a menor precio y ya incluye pantalla siempre activa.",
+   "Mide pulso y temperatura, avisa de ritmos irregulares y de posible apnea del sueño, pero su ficha oficial no incluye ECG ni oxígeno en sangre.",
+   "La autonomía es corta, hasta 18 horas de uso normal, así que hay que cargarlo a diario."
+  ],
+  "pros": [
+   "Precio más contenido que el Series 11",
+   "Muy ligero (26,3 g)",
+   "Pantalla siempre activa",
+   "Mismas apps y funciones básicas de Apple"
+  ],
+  "contras": [
+   "Sin ECG ni oxígeno en sangre",
+   "Autonomía inferior a un día",
+   "Solo para iPhone"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Apple · especificaciones oficiales Apple Watch SE 3",
+    "url": "https://www.apple.com/apple-watch-se-3/specs/"
+   }
+  ],
+  "no_ideal_para": "Quien necesita ECG u oxígeno en sangre, que no aparecen en su ficha.",
+  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio"
+ },
+ {
+  "id": "samsung-galaxy-watch8",
+  "categoria": "relojes",
+  "nombre": "Samsung Galaxy Watch8",
+  "marca": "Samsung",
+  "variante": "40 mm, Bluetooth, gris oscuro (versión española)",
+  "asin": "B0FCG5Z4S9",
+  "affiliate_url": "https://www.amazon.es/dp/B0FCG5Z4S9?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Samsung Galaxy Watch8 de 40 mm en gris oscuro",
+  "resumen": "El reloj inteligente de Samsung con Wear OS, pantalla muy brillante y medición de composición corporal. Para usuarios de Android, sobre todo de móviles Galaxy.",
+  "destacado_editorial": "El más completo para Android",
+  "specs": {
+   "tipo": "reloj inteligente",
+   "pantalla": "Super AMOLED de 1,3\" (438 x 438 px), hasta 3000 nits",
+   "bateria_dias": 1.7,
+   "gps": "Doble frecuencia L1+L5 (GPS, Glonass, Beidou, Galileo)",
+   "salud": "ECG, composición corporal (BIA), temperatura por infrarrojos, frecuencia cardiaca",
+   "compatibilidad": "Android (12 o superior); no compatible con iPhone",
+   "resistencia": "5 ATM, IP68, MIL-STD-810H",
+   "peso_g": 30
+  },
+  "specs_extra": {
+   "Batería": "325 mAh",
+   "Almacenamiento": "32 GB",
+   "Autonomía con AOD": "Hasta 30 horas"
+  },
+  "puntuaciones_editor": {
+   "salud": 9,
+   "deporte": 7,
+   "funciones": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Usuarios de Android que quieren un reloj completo con buena pantalla y sensores avanzados.",
+  "cuerpo_editorial": [
+   "El Galaxy Watch8 es la alternativa natural al Apple Watch en Android: pantalla Super AMOLED de hasta 3000 nits y Wear OS con apps de Google.",
+   "Su sensor de impedancia (BIA) estima la composición corporal, algo poco habitual, y suma ECG y temperatura. El GPS de doble frecuencia mejora la precisión al correr.",
+   "La batería anunciada llega a 40 horas con la pantalla siempre activa desactivada, así que conviene cargarlo cada día o dos."
+  ],
+  "pros": [
+   "Pantalla muy brillante",
+   "Composición corporal y ECG",
+   "GPS de doble frecuencia",
+   "Resistencia 5 ATM, IP68 y MIL-STD-810H"
+  ],
+  "contras": [
+   "No funciona con iPhone",
+   "Autonomía de uno o dos días"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Samsung · especificaciones oficiales Galaxy Watch8 (Bluetooth, 40 mm)",
+    "url": "https://www.samsung.com/mx/watches/galaxy-watch/galaxy-watch8-40mm-silver-bluetooth-sm-l320nzsamxo/"
+   }
+  ],
+  "no_ideal_para": "Quien tiene iPhone o busca varios días de autonomía.",
+  "para_que": "El reloj más completo si tienes un móvil Android"
+ },
+ {
+  "id": "google-pixel-watch-4",
+  "categoria": "relojes",
+  "nombre": "Google Pixel Watch 4",
+  "marca": "Google",
+  "variante": "41 mm Wi-Fi, aluminio negro mate con correa deportiva obsidiana",
+  "asin": "B0FJFWRVWJ",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJFWRVWJ?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Google Pixel Watch 4 de 41 mm en negro mate con correa negra",
+  "resumen": "El reloj de Google con Gemini y el seguimiento de salud de Fitbit. Para usuarios de Android que valoran el diseño y el software de Google.",
+  "destacado_editorial": "El mejor para salud con software de Google",
+  "specs": {
+   "tipo": "reloj inteligente",
+   "pantalla": "AMOLED LTPO Actua 360, hasta 3000 nits, 320 ppp",
+   "bateria_dias": 1.25,
+   "gps": "Doble frecuencia (GPS, Galileo, GLONASS)",
+   "salud": "ECG, oxígeno en sangre, temperatura de la piel, frecuencia cardiaca, actividad electrodérmica (cEDA)",
+   "compatibilidad": "Android (11 o superior)",
+   "resistencia": "5 ATM, IP68",
+   "peso_g": 31
+  },
+  "specs_extra": {
+   "Modo ahorro de batería": "Hasta 48 horas",
+   "Cristal": "Gorilla Glass 5 3D"
+  },
+  "puntuaciones_editor": {
+   "salud": 9,
+   "deporte": 7,
+   "funciones": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Usuarios de Android, sobre todo de Pixel, que quieren salud avanzada y asistente Gemini.",
+  "cuerpo_editorial": [
+   "El Pixel Watch 4 combina un diseño redondo muy cuidado con la experiencia de salud de Fitbit y el asistente Gemini.",
+   "Incluye ECG, oxígeno en sangre, temperatura de la piel y sensor de estrés (cEDA), además de GPS de doble frecuencia y resistencia 5 ATM e IP68.",
+   "Google anuncia hasta 30 horas con la pantalla siempre activa y 48 horas en modo ahorro: mejor que antes, pero aún de carga casi diaria."
+  ],
+  "pros": [
+   "Sensores de salud muy completos",
+   "GPS de doble frecuencia",
+   "Pantalla de hasta 3000 nits",
+   "Integración con Gemini"
+  ],
+  "contras": [
+   "Solo Android",
+   "Autonomía de algo más de un día"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Google Store · especificaciones oficiales Pixel Watch 4",
+    "url": "https://store.google.com/gb/product/pixel_watch_4_specs?hl=en-GB"
+   }
+  ],
+  "no_ideal_para": "Quien tiene iPhone o quiere un reloj que aguante varios días.",
+  "para_que": "Reloj elegante con Google y seguimiento de salud de Fitbit"
+ },
+ {
+  "id": "garmin-forerunner-265",
+  "categoria": "relojes",
+  "nombre": "Garmin Forerunner 265",
+  "marca": "Garmin",
+  "variante": "Forerunner 265 (46 mm), negro",
+  "asin": "B0BS1T9J4Y",
+  "affiliate_url": "https://www.amazon.es/dp/B0BS1T9J4Y?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Reloj deportivo Garmin Forerunner 265 en negro",
+  "resumen": "Reloj para correr con pantalla AMOLED, planes de entrenamiento y métricas de recuperación. Para corredores que quieren dar un salto en su preparación.",
+  "destacado_editorial": "El mejor reloj para corredores",
+  "specs": {
+   "tipo": "reloj deportivo",
+   "pantalla": "AMOLED táctil",
+   "bateria_dias": 13,
+   "gps": null,
+   "salud": null,
+   "compatibilidad": null,
+   "resistencia": "5 ATM",
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Almacenamiento de música": "Hasta 8 GB"
+  },
+  "puntuaciones_editor": {
+   "salud": 7,
+   "deporte": 10,
+   "funciones": 7,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Corredores que entrenan con objetivos y quieren métricas de carga y recuperación.",
+  "cuerpo_editorial": [
+   "El Forerunner 265 está hecho para correr: pantalla AMOLED táctil y un enfoque claro en el entrenamiento y la recuperación.",
+   "Garmin anuncia hasta 13 días de autonomía en modo reloj inteligente, muy por encima de los relojes de Apple, Samsung o Google.",
+   "Permite llevar música en el reloj (hasta 8 GB), pero sus funciones inteligentes son más básicas que las de un Wear OS o un Apple Watch."
+  ],
+  "pros": [
+   "Hasta 13 días de batería",
+   "Pantalla AMOLED",
+   "Muy centrado en el entrenamiento",
+   "Música en el reloj"
+  ],
+  "contras": [
+   "Funciones inteligentes limitadas",
+   "Varios datos técnicos por confirmar en la web oficial"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Garmin · Forerunner 265 (página oficial)",
+    "url": "https://www.garmin.com/en-US/p/886785/"
+   },
+   {
+    "titulo": "Garmin · manual del Forerunner 265, especificaciones",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-F41EAFB3-6CC9-42DE-9C6C-9E358DBB0671/EN-US/GUID-4DC43516-617D-462D-A436-D840D5A9D5A6.html"
+   }
+  ],
+  "no_ideal_para": "Quien busca un reloj inteligente con apps y llamadas.",
+  "para_que": "Entrenar para correr mejor, con batería para casi dos semanas"
+ },
+ {
+  "id": "garmin-venu-3",
+  "categoria": "relojes",
+  "nombre": "Garmin Venu 3",
+  "marca": "Garmin",
+  "variante": "Venu 3 (45 mm), negro",
+  "asin": "B0CDC6H66Y",
+  "affiliate_url": "https://www.amazon.es/dp/B0CDC6H66Y?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Reloj Garmin Venu 3 en negro con correa de silicona",
+  "resumen": "Reloj inteligente de Garmin centrado en salud y bienestar, con llamadas desde la muñeca y batería de casi dos semanas.",
+  "destacado_editorial": "El mejor equilibrio entre salud y autonomía",
+  "specs": {
+   "tipo": "reloj inteligente",
+   "pantalla": null,
+   "bateria_dias": 14,
+   "gps": "Integrado",
+   "salud": null,
+   "compatibilidad": null,
+   "resistencia": "5 ATM",
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "salud": 8,
+   "deporte": 8,
+   "funciones": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere un reloj de salud y deporte que no haya que cargar cada día.",
+  "cuerpo_editorial": [
+   "El Venu 3 es la apuesta de Garmin por el reloj inteligente para el día a día, con GPS y llamadas desde la muñeca.",
+   "Su gran baza es la autonomía: hasta 14 días en modo reloj inteligente según el manual oficial.",
+   "Funciona como buen término medio entre un reloj deportivo y uno inteligente, aunque su tienda de apps es más pequeña que la de Apple o Wear OS."
+  ],
+  "pros": [
+   "Hasta 14 días de batería",
+   "GPS integrado",
+   "Llamadas desde la muñeca",
+   "Enfoque en salud y bienestar"
+  ],
+  "contras": [
+   "Menos apps que Apple Watch o Wear OS",
+   "Varios datos técnicos por confirmar"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Garmin · Venu 3 (página oficial)",
+    "url": "https://www.garmin.com/en-US/p/873008/"
+   },
+   {
+    "titulo": "Garmin · manual del Venu 3, especificaciones",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-9CC4A873-E034-4A06-B2E0-636DCFE760EE/EN-US/GUID-4EB9191A-8179-4827-B6E9-674AC5533000.html"
+   }
+  ],
+  "no_ideal_para": "Quien busca muchas apps de terceros o un reloj para competir.",
+  "para_que": "Cuidar tu salud y hacer deporte sin cargar cada día"
+ },
+ {
+  "id": "garmin-instinct-3-amoled-45",
+  "categoria": "relojes",
+  "nombre": "Garmin Instinct 3 AMOLED 45 mm",
+  "marca": "Garmin",
+  "variante": "Instinct 3 AMOLED 45 mm, azul",
+  "asin": "B0FRG1TMWR",
+  "affiliate_url": "https://www.amazon.es/dp/B0FRG1TMWR?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Reloj Garmin Instinct 3 AMOLED de 45 mm en azul",
+  "resumen": "Reloj resistente para montaña y aventura, con pantalla AMOLED y linterna integrada. Para quien sale al aire libre y no quiere preocuparse por golpes ni agua.",
+  "destacado_editorial": "El más resistente para la montaña",
+  "specs": {
+   "tipo": "reloj deportivo",
+   "pantalla": "AMOLED",
+   "bateria_dias": null,
+   "gps": null,
+   "salud": null,
+   "compatibilidad": null,
+   "resistencia": "10 ATM",
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Linterna": "Integrada"
+  },
+  "puntuaciones_editor": {
+   "salud": 7,
+   "deporte": 9,
+   "funciones": 6,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Senderistas y aficionados al aire libre que quieren un reloj robusto.",
+  "cuerpo_editorial": [
+   "El Instinct 3 AMOLED lleva el diseño robusto de la familia Instinct a una pantalla AMOLED a color.",
+   "Su manual oficial indica resistencia de 10 ATM (100 m), el doble que la mayoría de esta lista, e incluye linterna integrada.",
+   "Es un reloj de aventura antes que un reloj inteligente: notificaciones sí, pero sin la riqueza de apps de Apple o Wear OS."
+  ],
+  "pros": [
+   "Resistencia al agua de 10 ATM",
+   "Pantalla AMOLED",
+   "Linterna integrada",
+   "Diseño robusto"
+  ],
+  "contras": [
+   "Funciones inteligentes básicas",
+   "Varios datos técnicos por confirmar"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Garmin · Instinct 3 – 45 mm, AMOLED (página oficial)",
+    "url": "https://www.garmin.com/en-US/p/1316397/"
+   },
+   {
+    "titulo": "Garmin · manual del Instinct 3 AMOLED, especificaciones",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-2DA54DF8-8084-40ED-954F-EDA09C13B47F/EN-US/GUID-A9BDE6AE-2BA9-42A2-B54D-85450F404DCF.html"
+   }
+  ],
+  "no_ideal_para": "Quien busca un reloj elegante para la oficina o muchas apps.",
+  "para_que": "Montaña y aventura con un reloj casi irrompible"
+ },
+ {
+  "id": "xiaomi-smart-band-10",
+  "categoria": "relojes",
+  "nombre": "Xiaomi Smart Band 10",
+  "marca": "Xiaomi",
+  "variante": "Versión estándar (aluminio), negra",
+  "asin": "B0DYF82545",
+  "affiliate_url": "https://www.amazon.es/dp/B0DYF82545?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Pulsera de actividad Xiaomi Smart Band 10 en negro",
+  "resumen": "Pulsera de actividad barata con pantalla AMOLED grande y hasta 21 días de batería. Para quien quiere contar pasos, sueño y pulso sin gastar mucho.",
+  "destacado_editorial": "La mejor pulsera barata",
+  "specs": {
+   "tipo": "pulsera",
+   "pantalla": "AMOLED de 1,72\" (212 x 520 px), hasta 1500 nits",
+   "bateria_dias": 21,
+   "gps": null,
+   "salud": "Frecuencia cardiaca, oxígeno en sangre",
+   "compatibilidad": "iPhone y Android (iOS 14.0 / Android 8.0 o superior)",
+   "resistencia": "5 ATM",
+   "peso_g": 15.95
+  },
+  "specs_extra": {
+   "Modos deportivos": "Más de 150",
+   "Carga": "Aprox. 1 hora"
+  },
+  "puntuaciones_editor": {
+   "salud": 5,
+   "deporte": 4,
+   "funciones": 5,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Quien quiere una primera pulsera de actividad barata y de batería larga.",
+  "cuerpo_editorial": [
+   "La Smart Band 10 sigue siendo la opción sensata para empezar: pantalla AMOLED de 1,72 pulgadas, muy ligera y con hasta 21 días de batería en uso típico.",
+   "Mide pulso y oxígeno en sangre, sigue el sueño y el estrés y ofrece más de 150 modos deportivos.",
+   "Su ficha oficial no menciona GPS integrado, así que para registrar rutas dependerás del móvil."
+  ],
+  "pros": [
+   "Hasta 21 días de batería",
+   "Muy ligera (15,95 g)",
+   "Funciona con iPhone y Android",
+   "Precio muy contenido"
+  ],
+  "contras": [
+   "Sin GPS integrado en la ficha oficial",
+   "Sin ECG ni temperatura"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Xiaomi · especificaciones oficiales Smart Band 10",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-band-10/specs/"
+   },
+   {
+    "titulo": "Xiaomi · página oficial Smart Band 10",
+    "url": "https://www.mi.com/global/product/xiaomi-smart-band-10/"
+   }
+  ],
+  "no_ideal_para": "Quien corre con el reloj y necesita GPS propio o métricas avanzadas.",
+  "para_que": "Contar pasos, sueño y avisos gastando muy poco"
+ },
+ {
+  "id": "fitbit-charge-6",
+  "categoria": "relojes",
+  "nombre": "Fitbit Charge 6",
+  "marca": "Google",
+  "variante": "Obsidiana / aluminio negro (con suscripción Premium de prueba incluida)",
+  "asin": "B0CHN3W617",
+  "affiliate_url": "https://www.amazon.es/dp/B0CHN3W617?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Pulsera Fitbit Charge 6 en negro obsidiana",
+  "resumen": "Pulsera de actividad con GPS integrado, ECG y apps de Google. Para quien quiere salud completa en formato discreto, con iPhone o Android.",
+  "destacado_editorial": "La pulsera más completa en salud",
+  "specs": {
+   "tipo": "pulsera",
+   "pantalla": "AMOLED a color (Gorilla Glass 3)",
+   "bateria_dias": 7,
+   "gps": "Integrado (GPS + GLONASS)",
+   "salud": "ECG, oxígeno en sangre, temperatura, EDA, frecuencia cardiaca",
+   "compatibilidad": "iPhone y Android (iOS 16.4 / Android 11 o superior)",
+   "resistencia": "5 ATM (50 m)",
+   "peso_g": 30
+  },
+  "specs_extra": {
+   "Apps de Google": "Wallet y Maps"
+  },
+  "puntuaciones_editor": {
+   "salud": 7,
+   "deporte": 6,
+   "funciones": 5,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere una pulsera discreta con GPS y sensores de salud avanzados.",
+  "cuerpo_editorial": [
+   "La Charge 6 mete en una pulsera lo que suelen tener los relojes: GPS integrado, ECG, oxígeno en sangre y sensor de estrés (EDA).",
+   "Funciona con iPhone y Android y suma Google Wallet y Google Maps. La autonomía llega a 7 días, menos si activas la pantalla siempre encendida.",
+   "Algunas funciones avanzadas dependen de la suscripción Premium; la ficha elegida incluye un periodo de prueba."
+  ],
+  "pros": [
+   "GPS integrado en formato pulsera",
+   "ECG y EDA",
+   "Compatible con iPhone y Android",
+   "Hasta 7 días de batería"
+  ],
+  "contras": [
+   "Pantalla pequeña",
+   "Parte del análisis requiere suscripción"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Google Store · especificaciones oficiales Fitbit Charge 6",
+    "url": "https://store.google.com/product/fitbit_charge_6_specs?hl=en-US"
+   }
+  ],
+  "no_ideal_para": "Quien prefiere una pantalla grande o un reloj con apps.",
+  "para_que": "Seguir tu actividad y tu sueño con una pulsera discreta"
+ },
+ {
+  "id": "dji-mic-3",
+  "categoria": "creadores",
+  "nombre": "DJI Mic 3 (pack 2 TX + 1 RX + estuche)",
+  "marca": "DJI",
+  "variante": "2 transmisores + 1 receptor + estuche de carga",
+  "asin": "B0F995J8FR",
+  "affiliate_url": "https://www.amazon.es/dp/B0F995J8FR?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Dos transmisores y receptor DJI Mic 3 dentro de su estuche de carga negro",
+  "resumen": "Sistema de micrófonos inalámbricos de solapa para dos personas, pensado para vídeos, entrevistas y vlogs con móvil o cámara.",
+  "destacado_editorial": "El micro inalámbrico más completo para dos voces",
+  "specs": {
+   "tipo": "Micrófono inalámbrico de solapa (2 transmisores + receptor)",
+   "destacado": "Grabación interna en 32 bits flotantes y alcance de 400 m",
+   "conexion": "Receptor con salida USB-C y jack de 3,5 mm para cámara; Bluetooth 5.4",
+   "bateria_h": 8,
+   "alcance_m": 400,
+   "grabacion_interna": "Sí, hasta 57,3 h (24 bits, archivo único)",
+   "peso_g": 16
+  },
+  "specs_extra": {
+   "Receptor": "25,1 g",
+   "Autonomía receptor": "10 h",
+   "Recargas del estuche": "≈2,4 cargas completas del kit",
+   "Código de tiempo": "Salida por USB-C y 3,5 mm"
+  },
+  "puntuaciones_editor": {
+   "calidad": 9,
+   "facilidad": 8,
+   "portabilidad": 9,
+   "versatilidad": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Creadores que graban entrevistas o vídeos a dos voces y quieren una copia de seguridad dentro del micro.",
+  "cuerpo_editorial": [
+   "El DJI Mic 3 es la opción «lo tiene todo» de esta lista: dos transmisores muy ligeros (16 g con imán), un receptor con pantalla y un estuche que los carga a la vez.",
+   "Lo más útil es que cada transmisor graba también por dentro, en 24 bits o en 32 bits flotantes, así que si falla la señal o la voz satura todavía tienes el audio. DJI anuncia hasta 400 m de alcance en campo abierto, aunque en interiores con interferencias la cifra baja mucho.",
+   "La autonomía oficial es de 8 h por transmisor y 10 h el receptor, y el estuche da unas 2,4 recargas completas. Es caro, pero cubre casi cualquier uso de creador."
+  ],
+  "pros": [
+   "Grabación interna de respaldo, también en 32 bits flotantes",
+   "Transmisores muy pequeños y ligeros",
+   "Gran alcance oficial",
+   "Salida de código de tiempo para edición multicámara"
+  ],
+  "contras": [
+   "Más caro que el Mic Mini",
+   "Muchas funciones que el usuario casual no aprovechará",
+   "Alcance real mucho menor con interferencias (80 m según DJI)"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales DJI Mic 3",
+    "url": "https://www.dji.com/mic-3/specs"
+   }
+  ],
+  "no_ideal_para": "Quien solo necesita un micro sencillo para el móvil y quiere gastar poco.",
+  "para_que": "Grabar voz limpia en vídeos y entrevistas sin cables"
+ },
+ {
+  "id": "dji-mic-mini",
+  "categoria": "creadores",
+  "nombre": "DJI Mic Mini (2 TX + 1 RX + estuche)",
+  "marca": "DJI",
+  "variante": "2 transmisores + 1 receptor + estuche de carga",
+  "asin": "B0DDL8WGH5",
+  "affiliate_url": "https://www.amazon.es/dp/B0DDL8WGH5?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Kit DJI Mic Mini con dos transmisores pequeños, receptor y estuche de carga",
+  "resumen": "Micrófonos inalámbricos diminutos para dos personas, pensados para vlogs y redes sociales con móvil o cámara.",
+  "destacado_editorial": "El micro inalámbrico más ligero y fácil de llevar",
+  "specs": {
+   "tipo": "Micrófono inalámbrico de solapa (2 transmisores + receptor)",
+   "destacado": "Transmisor ultraligero de unos 10 g",
+   "conexion": "Receptor a cámara con cable de 3,5 mm; Bluetooth 5.3 con productos DJI OsmoAudio",
+   "bateria_h": 11.5,
+   "alcance_m": 400,
+   "grabacion_interna": null,
+   "peso_g": 10
+  },
+  "specs_extra": {
+   "Receptor": "≈17,8 g",
+   "Autonomía receptor": "≈10,5 h",
+   "Recargas del estuche": "≈3,6 cargas completas del kit"
+  },
+  "puntuaciones_editor": {
+   "calidad": 7,
+   "facilidad": 9,
+   "portabilidad": 10,
+   "versatilidad": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien graba vlogs o vídeos para redes y quiere algo pequeño, ligero y sencillo.",
+  "cuerpo_editorial": [
+   "El Mic Mini es la versión ligera y asequible de los micros de DJI. Cada transmisor pesa unos 10 g sin el imán, casi no se nota en la ropa.",
+   "DJI anuncia unas 11,5 h de autonomía por transmisor y 400 m de alcance en campo abierto, y el estuche da unas 3,6 recargas completas. Se conecta directamente a otros productos DJI como el Osmo Mobile 7P sin receptor.",
+   "A cambio, renuncia a funciones avanzadas del Mic 3. Para la mayoría de creadores que empiezan es la compra con más sentido."
+  ],
+  "pros": [
+   "Muy ligero y discreto",
+   "Buena autonomía oficial",
+   "Fácil de usar",
+   "Se integra con otros productos DJI"
+  ],
+  "contras": [
+   "Sin grabación interna confirmada en la ficha oficial",
+   "Menos opciones de ajuste que el Mic 3"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales DJI Mic Mini",
+    "url": "https://www.dji.com/mic-mini/specs"
+   }
+  ],
+  "no_ideal_para": "Quien necesita grabación de seguridad dentro del micro o funciones profesionales.",
+  "para_que": "Micrófonos sin cables, pequeños y baratos para tus vídeos"
+ },
+ {
+  "id": "rode-wireless-go-iii",
+  "categoria": "creadores",
+  "nombre": "RØDE Wireless GO III",
+  "marca": "RØDE",
+  "variante": "Kit 2 transmisores + 1 receptor, negro",
+  "asin": "B0DN1PGH94",
+  "affiliate_url": "https://www.amazon.es/dp/B0DN1PGH94?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Transmisores y receptor RØDE Wireless GO III en negro",
+  "resumen": "Sistema inalámbrico compacto de dos canales con grabación interna, para móviles, cámaras y ordenadores.",
+  "destacado_editorial": "El inalámbrico con mejor respaldo de grabación",
+  "specs": {
+   "tipo": "Micrófono inalámbrico compacto (2 transmisores + receptor)",
+   "destacado": "Grabación interna en 32 bits flotantes",
+   "conexion": "USB-C digital (móvil y ordenador) y salida de 3,5 mm a cámara; conexión directa a iPhone por Bluetooth",
+   "bateria_h": 7,
+   "alcance_m": 260,
+   "grabacion_interna": "32 GB por transmisor, más de 40 h",
+   "peso_g": 35
+  },
+  "specs_extra": {
+   "Receptor": "36 g",
+   "Entrada de transmisor": "Jack de 3,5 mm con rosca para micro de solapa",
+   "Ajuste automático": "Intelligent GainAssist",
+   "Canal de seguridad": "Sí"
+  },
+  "puntuaciones_editor": {
+   "calidad": 8,
+   "facilidad": 7,
+   "portabilidad": 8,
+   "versatilidad": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Creadores que quieren grabar a la vez en cámara y dentro del micro, con opción de micro de solapa externo.",
+  "cuerpo_editorial": [
+   "El Wireless GO III es un clásico renovado: cada transmisor lleva 32 GB de memoria, suficiente para más de 40 horas de grabación de seguridad, en 32 bits flotantes.",
+   "Funciona con cámaras, móviles y ordenadores (como micro USB) y permite conectar un micro de solapa a cada transmisor. El ajuste automático de nivel y el canal de seguridad ayudan a no estropear tomas.",
+   "Pesa más que los DJI (35 g el transmisor) y la autonomía oficial es de hasta 7 h, algo por debajo de la competencia."
+  ],
+  "pros": [
+   "32 GB de grabación interna por transmisor",
+   "Grabación en 32 bits flotantes",
+   "Admite micro de solapa externo",
+   "Muy versátil: cámara, móvil y ordenador"
+  ],
+  "contras": [
+   "Transmisores más grandes que los de DJI",
+   "Autonomía oficial menor (7 h)",
+   "Alcance oficial inferior (260 m)"
+  ],
+  "fuentes": [
+   {
+    "titulo": "RØDE · Wireless GO (Gen 3)",
+    "url": "https://rode.com/en-us/products/wireless-go-gen-3"
+   },
+   {
+    "titulo": "RØDE · ficha técnica Wireless GO III (PDF)",
+    "url": "https://edge.rode.com/pdf/products/1485/Wireless%20GO%20III_Datasheet_08_FA.pdf"
+   }
+  ],
+  "no_ideal_para": "Quien busca el micro más pequeño o la máxima autonomía.",
+  "para_que": "Sonido de calidad para entrevistas y vídeos, con grabación de respaldo"
+ },
+ {
+  "id": "dji-osmo-mobile-7p",
+  "categoria": "creadores",
+  "nombre": "DJI Osmo Mobile 7P",
+  "marca": "DJI",
+  "variante": "Estabilizador con módulo multifunción",
+  "asin": "B07FTG84SW",
+  "affiliate_url": "https://www.amazon.es/dp/B07FTG84SW?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Estabilizador DJI Osmo Mobile 7P gris con móvil y módulo multifunción",
+  "resumen": "Estabilizador de 3 ejes para móvil con trípode y brazo extensible integrados, y un módulo con seguimiento y luz de relleno.",
+  "destacado_editorial": "El estabilizador de móvil más completo de DJI",
+  "specs": {
+   "tipo": "Estabilizador de 3 ejes para móvil",
+   "destacado": "Módulo multifunción con seguimiento inteligente y luz de relleno",
+   "conexion": "Pinza magnética y Bluetooth 5.3 con el móvil",
+   "bateria_h": 10,
+   "alcance_m": null,
+   "grabacion_interna": "No aplica",
+   "peso_g": 368
+  },
+  "specs_extra": {
+   "Brazo extensible": "215 mm",
+   "Peso de móvil compatible": "170–300 g",
+   "Luz de relleno": "40 lux a 0,6 m, 2500–6000 K",
+   "Carga del móvil": "Sí"
+  },
+  "puntuaciones_editor": {
+   "calidad": 8,
+   "facilidad": 9,
+   "portabilidad": 6,
+   "versatilidad": 7,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien graba vídeo con el móvil en movimiento y quiere que la cámara le siga sola.",
+  "cuerpo_editorial": [
+   "El Osmo Mobile 7P es un estabilizador para móvil de DJI con brazo extensible de 215 mm y trípode integrados, así que sirve también de palo selfi.",
+   "Su punto fuerte es el módulo multifunción: activa el seguimiento inteligente y una pequeña luz de relleno con temperatura de color ajustable. Según DJI, la batería dura unas 10 h en reposo, unas 5 h con seguimiento y unas 4 h con la luz al máximo.",
+   "Con 368 g es más voluminoso que llevar solo el móvil, pero el resultado en vídeo es mucho más estable."
+  ],
+  "pros": [
+   "Seguimiento inteligente con el módulo incluido",
+   "Brazo y trípode integrados",
+   "Puede cargar el móvil",
+   "Buena autonomía en uso normal"
+  ],
+  "contras": [
+   "La autonomía baja bastante con seguimiento y luz",
+   "Pesa casi 370 g con todo"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales Osmo Mobile 7 Series",
+    "url": "https://www.dji.com/osmo-mobile-7-series/specs"
+   }
+  ],
+  "no_ideal_para": "Quien graba siempre fijo en una mesa y no necesita estabilización.",
+  "para_que": "Grabar con el móvil sin que tiemble y que te siga solo"
+ },
+ {
+  "id": "insta360-flow-2-pro",
+  "categoria": "creadores",
+  "nombre": "Insta360 Flow 2 Pro",
+  "marca": "Insta360",
+  "variante": "Solo estabilizador, gris",
+  "asin": "B0DPKV8LP7",
+  "affiliate_url": "https://www.amazon.es/dp/B0DPKV8LP7?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Estabilizador Insta360 Flow 2 Pro gris con trípode desplegado",
+  "resumen": "Estabilizador plegable para móvil con seguimiento por IA, palo selfi y trípode integrados.",
+  "destacado_editorial": "El estabilizador con mejor seguimiento para grabarte solo",
+  "specs": {
+   "tipo": "Estabilizador de 3 ejes para móvil",
+   "destacado": "Giro horizontal continuo de 360° con anillo de luz de seguimiento",
+   "conexion": "Pinza magnética y Bluetooth 5.0 con el móvil",
+   "bateria_h": 10,
+   "alcance_m": null,
+   "grabacion_interna": "No aplica",
+   "peso_g": 357
+  },
+  "specs_extra": {
+   "Palo selfi integrado": "210 mm",
+   "Peso de móvil compatible": "130–300 g",
+   "Carga": "2 h (5 V/2 A)",
+   "Batería": "1100 mAh"
+  },
+  "puntuaciones_editor": {
+   "calidad": 8,
+   "facilidad": 8,
+   "portabilidad": 6,
+   "versatilidad": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien se graba solo y quiere que el móvil le siga, también en apps de terceros con iPhone.",
+  "cuerpo_editorial": [
+   "El Flow 2 Pro de Insta360 es un estabilizador plegable con palo selfi de 210 mm y trípode integrados. Su base gira 360° sin tope, algo útil para seguir a alguien que da vueltas a tu alrededor.",
+   "Insta360 lo presenta como compatible con Apple DockKit, lo que permite el seguimiento en muchas apps del iPhone, no solo en la suya. La autonomía oficial es de 10 h con la luz apagada.",
+   "Pesa 357 g sin la pinza, parecido al DJI. La elección entre ambos depende más del ecosistema que prefieras."
+  ],
+  "pros": [
+   "Rotación horizontal continua de 360°",
+   "Trípode y palo selfi integrados",
+   "Seguimiento en apps de terceros con iPhone (DockKit)",
+   "Carga rápida"
+  ],
+  "contras": [
+   "Bluetooth 5.0, algo más antiguo",
+   "Pesa más de 350 g"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Insta360 · especificaciones oficiales Flow 2 Pro",
+    "url": "https://www.insta360.com/specs/flow2-pro"
+   }
+  ],
+  "no_ideal_para": "Quien busca el estabilizador más barato o más ligero.",
+  "para_que": "Estabilizar el móvil y que te siga la cámara automáticamente"
+ },
+ {
+  "id": "elgato-stream-deck-mk2",
+  "categoria": "creadores",
+  "nombre": "Elgato Stream Deck MK.2",
+  "marca": "Elgato",
+  "variante": "Negro, 15 teclas",
+  "asin": "B09738CV2G",
+  "affiliate_url": "https://www.amazon.es/dp/B09738CV2G?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Controlador Elgato Stream Deck MK.2 negro con 15 teclas iluminadas",
+  "resumen": "Panel de 15 teclas con pantalla para lanzar acciones en directos, edición o el día a día en el ordenador.",
+  "destacado_editorial": "El atajo de teclado definitivo para streamers",
+  "specs": {
+   "tipo": "Controlador de 15 teclas LCD",
+   "destacado": "15 teclas LCD personalizables",
+   "conexion": "USB 2.0 al ordenador (cable USB-C)",
+   "bateria_h": null,
+   "alcance_m": null,
+   "grabacion_interna": "No aplica",
+   "peso_g": 145
+  },
+  "specs_extra": {
+   "Medidas": "118 × 84 × 25 mm",
+   "Peso con soporte": "270 g",
+   "Sistemas": "Windows 10 o superior, macOS 10.15 o superior"
+  },
+  "puntuaciones_editor": {
+   "calidad": 8,
+   "facilidad": 8,
+   "portabilidad": 5,
+   "versatilidad": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Streamers y creadores que cambian de escena, lanzan sonidos o automatizan tareas en el ordenador.",
+  "cuerpo_editorial": [
+   "El Stream Deck MK.2 tiene 15 teclas con pantalla propia, así que cada botón muestra un icono de lo que hace: cambiar de escena en OBS, silenciar el micro, abrir una app o lanzar una macro.",
+   "Se conecta por USB y funciona en Windows y Mac. Es fácil de configurar y hay muchísimos complementos, por lo que sirve tanto para directos como para editar o trabajar.",
+   "No graba ni capta nada por sí mismo: es un mando para el ordenador. Si ya pasas horas delante del PC, ahorra mucho tiempo."
+  ],
+  "pros": [
+   "Teclas con pantalla, muy visuales",
+   "Fácil de configurar",
+   "Enorme catálogo de complementos",
+   "Soporte incluido"
+  ],
+  "contras": [
+   "Solo útil con ordenador",
+   "15 teclas pueden quedarse cortas para usos avanzados"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Elgato · especificaciones técnicas Stream Deck MK.2",
+    "url": "https://help.elgato.com/hc/en-us/articles/18208816152333-Elgato-Stream-Deck-MK-2-Technical-Specifications"
+   }
+  ],
+  "no_ideal_para": "Quien graba solo con el móvil o no usa programas de escritorio.",
+  "para_que": "Controlar tus directos y atajos del ordenador con botones"
+ },
+ {
+  "id": "elgato-key-light-air",
+  "categoria": "creadores",
+  "nombre": "Elgato Key Light Air",
+  "marca": "Elgato",
+  "variante": "Panel LED individual (primera generación)",
+  "asin": "B082QHRZFW",
+  "affiliate_url": "https://www.amazon.es/dp/B082QHRZFW?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Panel de luz Elgato Key Light Air en su soporte de mesa",
+  "resumen": "Panel LED de escritorio controlado por wifi para iluminar la cara en directos, vídeos y videollamadas.",
+  "destacado_editorial": "La luz de escritorio más cómoda para streaming",
+  "specs": {
+   "tipo": "Panel LED de escritorio",
+   "destacado": "1400 lúmenes y temperatura de color de 2900 a 7000 K",
+   "conexion": "Wi-Fi 2,4 GHz; control desde app en ordenador o móvil",
+   "bateria_h": null,
+   "alcance_m": null,
+   "grabacion_interna": "No aplica",
+   "peso_g": 550
+  },
+  "specs_extra": {
+   "LED": "80 LED OSRAM, CRI > 94",
+   "Consumo": "Hasta 25 W",
+   "Medidas": "205 × 205 × 35 mm"
+  },
+  "puntuaciones_editor": {
+   "calidad": 8,
+   "facilidad": 7,
+   "portabilidad": 3,
+   "versatilidad": 5,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien hace directos o videollamadas desde el escritorio y quiere buena luz controlada desde el ordenador.",
+  "cuerpo_editorial": [
+   "La Key Light Air es un panel de 1400 lúmenes que se coloca sobre la mesa y se maneja por wifi desde el ordenador o el móvil. Puedes ajustar brillo y temperatura de color entre 2900 y 7000 K.",
+   "Sus 80 LED tienen un índice de reproducción cromática por encima de 94, lo que se traduce en tonos de piel naturales en cámara.",
+   "No tiene batería y necesita enchufe, así que es para un puesto fijo. Ojo: Elgato ya vende una versión MK.2; esta ficha corresponde al modelo original."
+  ],
+  "pros": [
+   "Luz suave y de buen color",
+   "Control cómodo desde app",
+   "Temperatura de color ajustable"
+  ],
+  "contras": [
+   "Sin batería, solo para puesto fijo",
+   "Wifi solo en 2,4 GHz",
+   "Ya existe una versión MK.2 más nueva"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Elgato · especificaciones técnicas Key Light Air",
+    "url": "https://help.elgato.com/hc/en-us/articles/360038093012-Key-Light-Air-Technical-Specifications"
+   }
+  ],
+  "no_ideal_para": "Quien graba fuera de casa o necesita una luz con batería.",
+  "para_que": "Buena luz en la cara para videollamadas y directos"
+ },
+ {
+  "id": "rode-podmic-usb",
+  "categoria": "creadores",
+  "nombre": "RØDE PodMic USB",
+  "marca": "RØDE",
+  "variante": "Negro",
+  "asin": "B0BQM4TKF7",
+  "affiliate_url": "https://www.amazon.es/dp/B0BQM4TKF7?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Micrófono dinámico RØDE PodMic USB negro en su soporte",
+  "resumen": "Micrófono dinámico de estudio para pódcast y streaming que se conecta por USB-C al ordenador o por XLR a una mesa.",
+  "destacado_editorial": "El micro de pódcast que crece contigo",
+  "specs": {
+   "tipo": "Micrófono dinámico de estudio",
+   "destacado": "Doble salida XLR y USB-C con procesado APHEX integrado",
+   "conexion": "USB-C al ordenador y XLR a interfaz o mesa de mezclas",
+   "bateria_h": null,
+   "alcance_m": null,
+   "grabacion_interna": "No aplica",
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Preamplificador": "RØDE Revolution Preamp",
+   "Procesado": "Puerta de ruido, compresor, filtro de graves (APHEX)",
+   "Auriculares": "Salida sin latencia con control de volumen"
+  },
+  "puntuaciones_editor": {
+   "calidad": 9,
+   "facilidad": 7,
+   "portabilidad": 4,
+   "versatilidad": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien empieza un pódcast o hace directos y quiere un micro que sirva hoy por USB y mañana con una mesa XLR.",
+  "cuerpo_editorial": [
+   "El PodMic USB es un micro dinámico de estilo radio. Al ser dinámico capta sobre todo lo que tiene delante y menos el ruido de la habitación, algo muy útil en casa.",
+   "Tiene dos salidas: USB-C para conectarlo directo al ordenador y XLR para usarlo con una interfaz o mesa. Incluye procesado APHEX (compresor, puerta de ruido, filtro) configurable desde la app de RØDE y salida de auriculares sin retardo.",
+   "Es grande y pesado para llevarlo de viaje, pero en un escritorio es de lo más completo en su rango."
+  ],
+  "pros": [
+   "USB-C y XLR en el mismo micro",
+   "Procesado de voz integrado",
+   "Salida de auriculares sin latencia",
+   "Sonido de radio con poco ruido de sala"
+  ],
+  "contras": [
+   "Voluminoso y poco portátil",
+   "Necesita brazo o soporte para colocarlo bien"
+  ],
+  "fuentes": [
+   {
+    "titulo": "RØDE · PodMic USB",
+    "url": "https://rode.com/en-us/products/podmic-usb"
+   }
+  ],
+  "no_ideal_para": "Quien graba fuera de casa o necesita algo ligero y portátil.",
+  "para_que": "Grabar pódcast o hacer directos con voz de radio"
+ },
+ {
+  "id": "irobot-roomba-combo-j9-plus",
+  "categoria": "hogar",
+  "nombre": "iRobot Roomba Combo j9+",
+  "marca": "iRobot",
+  "variante": "Robot + base Clean Base (modelo C9758)",
+  "asin": "B0CH7GCBNY",
+  "affiliate_url": "https://www.amazon.es/dp/B0CH7GCBNY?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Robot aspirador iRobot Roomba Combo j9+ junto a su base de vaciado",
+  "resumen": "Robot que aspira y friega, con base que vacía la suciedad y rellena el líquido de fregado. Pensado para casas con mascotas y alfombras.",
+  "destacado_editorial": "El que no moja tus alfombras",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con base de vaciado",
+   "protocolo": null,
+   "asistentes": "Alexa, Siri y Asistente de Google",
+   "necesita_hub": "No (se controla con la app iRobot Home)",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión": "3 niveles y Carpet Boost (la web no da cifra en Pa)",
+   "Vaciado automático": "Sí, hasta 60 días",
+   "Mopa": "Se eleva sobre alfombras; la web no indica lavado ni secado de mopa",
+   "Relleno de líquido": "Automático, hasta 30 días"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 7,
+   "calidad_precio": 5
+  },
+  "ideal_para": "Casas con alfombras y mascotas que quieren aspirar y fregar sin mojar la alfombra.",
+  "cuerpo_editorial": [
+   "El Roomba Combo j9+ combina aspirado y fregado con una mopa que se levanta por encima del robot al llegar a una alfombra, así no la moja.",
+   "Su base vacía el polvo durante semanas y rellena el líquido de fregado, pero, según la web oficial, no lava ni seca la mopa como hacen los rivales chinos.",
+   "Destaca en navegación: reconoce obstáculos como excrementos de mascotas. La app de iRobot es de las más sencillas del mercado."
+  ],
+  "pros": [
+   "Mopa que se retira encima del robot",
+   "Base que vacía y rellena líquido",
+   "Esquiva excrementos de mascotas",
+   "App muy sencilla"
+  ],
+  "contras": [
+   "La web no menciona lavado ni secado de mopa",
+   "Sin cifra de succión publicada",
+   "Rivales con más funciones en la base"
+  ],
+  "fuentes": [
+   {
+    "titulo": "iRobot · Roomba Combo j9+ (página oficial)",
+    "url": "https://www.irobot.es/es/roomba-combo-j9plus/C975840.html"
+   }
+  ],
+  "no_ideal_para": "Quien busque una base que lave y seque las mopas sola.",
+  "para_que": "Aspirar y fregar sin tocar el depósito durante semanas"
+ },
+ {
+  "id": "dreame-l40-ultra",
+  "categoria": "hogar",
+  "nombre": "Dreame L40 Ultra",
+  "marca": "Dreame",
+  "variante": "Robot + estación todo en uno (11.000 Pa)",
+  "asin": "B0DCW1WZJ4",
+  "affiliate_url": "https://www.amazon.es/dp/B0DCW1WZJ4?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Robot aspirador Dreame L40 Ultra en blanco con su estación base",
+  "resumen": "Robot aspirador y friegasuelos con estación que vacía el polvo y lava y seca las mopas. Para quien quiere olvidarse casi del todo de limpiar el suelo.",
+  "destacado_editorial": "El más completo para desentenderse",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con estación todo en uno",
+   "protocolo": null,
+   "asistentes": "Alexa, Siri (requiere la app Dreamehome) y Asistente de Google",
+   "necesita_hub": "No",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 11000,
+   "Vaciado automático": "Sí, hasta 75 días (bolsa de 3,2 l)",
+   "Mopas": "Lavado con agua a 65 °C y secado con aire caliente",
+   "Cámara": "Cámara para obstáculos y vigilancia por vídeo desde la app"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 8,
+   "privacidad": 6,
+   "funciones": 10,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien quiere un robot que haga casi todo solo, incluido lavar y secar las mopas.",
+  "cuerpo_editorial": [
+   "El L40 Ultra es un todo en uno: aspira con 11.000 Pa, friega y vuelve a una estación que vacía el polvo y lava las mopas con agua caliente.",
+   "Su cepillo lateral extensible llega mejor a esquinas y rodapiés, y las mopas se secan con aire caliente para evitar malos olores.",
+   "Lleva cámara para esquivar obstáculos y permite ver la casa por vídeo desde la app, algo útil con mascotas pero a valorar si te preocupa la privacidad."
+  ],
+  "pros": [
+   "Lavado de mopas a 65 °C y secado con aire caliente",
+   "11.000 Pa de succión",
+   "Vaciado automático hasta 75 días",
+   "Compatible con Alexa, Siri y Google"
+  ],
+  "contras": [
+   "Estación grande",
+   "Cámara a bordo: revisa la privacidad",
+   "Hay versiones parecidas (Ae, Gen 2) que confunden"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Dreame · L40 Ultra (página oficial)",
+    "url": "https://ca.dreametech.com/products/l40ultra-robot-vacuum"
+   }
+  ],
+  "no_ideal_para": "Quien no quiera una cámara moviéndose por casa.",
+  "para_que": "Limpieza a fondo de suelos con una base que lo hace casi todo"
+ },
+ {
+  "id": "ecovacs-deebot-t30-omni",
+  "categoria": "hogar",
+  "nombre": "Ecovacs Deebot T30 Omni",
+  "marca": "Ecovacs",
+  "variante": "Robot + Mini estación Omni",
+  "asin": "B0CTSV7PJL",
+  "affiliate_url": "https://www.amazon.es/dp/B0CTSV7PJL?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Robot aspirador Ecovacs Deebot T30 Omni con su mini estación",
+  "resumen": "Robot aspirador y friegasuelos con una estación compacta que vacía el polvo y lava las mopas. Buena opción para pisos con poco espacio.",
+  "destacado_editorial": "Todo en uno para casas pequeñas",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con mini estación",
+   "protocolo": null,
+   "asistentes": "Asistente de voz YIKO integrado",
+   "necesita_hub": "No",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 11000,
+   "Vaciado automático": "Sí",
+   "Mopas": "Se lavan en la estación (la web no indica temperatura)",
+   "Relleno y desagüe": "Solo con el módulo de agua opcional"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 7,
+   "compatibilidad": 6,
+   "privacidad": 6,
+   "funciones": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Pisos donde una estación grande no cabe bien.",
+  "cuerpo_editorial": [
+   "El T30 Omni mete en una estación más pequeña de lo habitual el vaciado del polvo y el lavado de mopas, con 11.000 Pa de succión.",
+   "Incluye YIKO, el asistente de voz propio de Ecovacs, que entiende órdenes en lenguaje natural.",
+   "La web oficial española no detalla temperaturas de lavado ni compatibilidad con otros asistentes, así que no lo damos por hecho."
+  ],
+  "pros": [
+   "Estación compacta",
+   "11.000 Pa de succión",
+   "Vaciado y lavado de mopas",
+   "Asistente de voz propio"
+  ],
+  "contras": [
+   "La web no detalla temperaturas de lavado ni secado",
+   "Relleno automático solo con módulo opcional",
+   "Asistentes externos no confirmados en la web oficial"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Ecovacs · Deebot T30 Omni (página oficial)",
+    "url": "https://www.ecovacs.com/es/deebot-robotic-vacuum-cleaner/deebot-t30-omni-white"
+   }
+  ],
+  "no_ideal_para": "Quien quiera control por Alexa o Google confirmado por la marca.",
+  "para_que": "Aspirar y fregar con una base compacta que cabe en cualquier rincón"
+ },
+ {
+  "id": "roborock-qrevo-curv",
+  "categoria": "hogar",
+  "nombre": "Roborock Qrevo Curv",
+  "marca": "Roborock",
+  "variante": "Robot + base multifunción, blanco",
+  "asin": "B0D9446R32",
+  "affiliate_url": "https://www.amazon.es/dp/B0D9446R32?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Robot aspirador Roborock Qrevo Curv blanco con su base curvada",
+  "resumen": "Robot aspirador y friegasuelos de gama alta con mucha succión y lavado de mopas con agua muy caliente. Para casas grandes y con alfombras.",
+  "destacado_editorial": "El de mayor succión de la lista",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con base multifunción",
+   "protocolo": null,
+   "asistentes": null,
+   "necesita_hub": "No",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 18500,
+   "Mopas": "Lavado con agua a 75 °C",
+   "Vaciado automático": "No confirmado en la página oficial consultada"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 7,
+   "privacidad": 6,
+   "funciones": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Casas grandes con alfombras que piden mucha potencia.",
+  "cuerpo_editorial": [
+   "El Qrevo Curv apuesta por la potencia: 18.500 Pa de succión, la cifra más alta de esta lista.",
+   "Su base lava las mopas con agua de hasta 75 °C, más caliente que la de muchos rivales, lo que ayuda con la grasa y la higiene.",
+   "La página oficial que consultamos mezcla varios modelos de la serie, así que solo damos por confirmados la succión y el lavado a 75 °C."
+  ],
+  "pros": [
+   "18.500 Pa de succión",
+   "Lavado de mopas a 75 °C",
+   "Diseño de base cuidado"
+  ],
+  "contras": [
+   "Datos de asistentes y conectividad no confirmados para este modelo",
+   "Muchas variantes parecidas en Amazon (Curv 2, CurvX, S5X)"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Roborock · Qrevo Curv series (página oficial)",
+    "url": "https://global.roborock.com/pages/roborock-qrevo-curv-series"
+   }
+  ],
+  "no_ideal_para": "Quien busque el robot más barato con base.",
+  "para_que": "Aspirar y fregar alfombras y esquinas con mopas que se lavan solas"
+ },
+ {
+  "id": "ring-video-doorbell-2-gen",
+  "categoria": "hogar",
+  "nombre": "Ring Video Doorbell (2.ª generación)",
+  "marca": "Ring",
+  "variante": "Videotimbre solo, sin Chime",
+  "asin": "B0931VRJT5",
+  "affiliate_url": "https://www.amazon.es/dp/B0931VRJT5?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Videotimbre Ring Video Doorbell de 2.ª generación instalado junto a una puerta",
+  "resumen": "Videotimbre sencillo con vídeo 1080p que funciona con batería o conectado al timbre de siempre. Para vigilar la puerta desde el móvil.",
+  "destacado_editorial": "El videotimbre más fácil de poner",
+  "specs": {
+   "tipo": "Videotimbre con batería o cableado",
+   "protocolo": "Wi-Fi 2,4 GHz (802.11 b/g/n)",
+   "asistentes": "Alexa",
+   "necesita_hub": null,
+   "suscripcion": "Necesaria para detección de personas y paquetes; la web no detalla el resto",
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Vídeo": "1080p HD",
+   "Campo de visión": "155° horizontal x 90° vertical",
+   "Visión nocturna": "Sí",
+   "Zonas": "Zonas de movimiento y de privacidad personalizables"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 5,
+   "privacidad": 4,
+   "funciones": 5,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere ver quién llama sin obras y ya usa Alexa.",
+  "cuerpo_editorial": [
+   "Es el videotimbre de entrada de Ring: graba en 1080p, tiene visión nocturna y se instala con batería o aprovechando el cableado del timbre.",
+   "Solo funciona en Wi-Fi de 2,4 GHz y se integra con Alexa. Permite marcar zonas de movimiento y de privacidad.",
+   "Funciones como la detección de personas y paquetes requieren suscripción a Ring, algo a tener en cuenta en el coste total."
+  ],
+  "pros": [
+   "Instalación sencilla con batería o cable",
+   "Vídeo 1080p con visión nocturna",
+   "Zonas de privacidad configurables"
+  ],
+  "contras": [
+   "Funciones inteligentes de pago",
+   "Solo Wi-Fi 2,4 GHz",
+   "Pensado sobre todo para Alexa"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Ring · Video Doorbell (2nd Gen) información oficial",
+    "url": "https://ring.com/gb/en/support/articles/043lt/Ring-Video-Doorbell-2nd-Generation-Information"
+   }
+  ],
+  "no_ideal_para": "Quien no quiera pagar cuota ni depender de la nube.",
+  "para_que": "Ver y hablar con quien llama a tu puerta desde el móvil"
+ },
+ {
+  "id": "amazon-echo-show-8-3-gen",
+  "categoria": "hogar",
+  "nombre": "Amazon Echo Show 8 (3.ª generación)",
+  "marca": "Amazon",
+  "variante": "Solo pantalla, color antracita",
+  "asin": "B0BLS3B3QL",
+  "affiliate_url": "https://www.amazon.es/dp/B0BLS3B3QL?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Pantalla inteligente Amazon Echo Show 8 de 3.ª generación en antracita",
+  "resumen": "Pantalla inteligente con Alexa que además hace de centralita del hogar. Para controlar la casa, hacer videollamadas y ver recetas en la cocina.",
+  "destacado_editorial": "La mejor centralita para casas con Alexa",
+  "specs": {
+   "tipo": "Pantalla inteligente",
+   "protocolo": "Controlador de hogar con Zigbee, Bluetooth, Matter y Thread",
+   "asistentes": "Alexa",
+   "necesita_hub": "No; hace de centralita (controlador Zigbee, Matter y Thread)",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Cámara": "13 MP con tapa incorporada",
+   "Micrófonos": "Botón para desactivarlos"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 9,
+   "privacidad": 6,
+   "funciones": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Hogares con Alexa que quieren una pantalla y una centralita en un solo aparato.",
+  "cuerpo_editorial": [
+   "El Echo Show 8 de 3.ª generación es una pantalla con Alexa que incluye un controlador de hogar digital compatible con Zigbee, Matter y Thread, así que puede conectar bombillas y sensores sin otro puente.",
+   "Su cámara de 13 MP sirve para videollamadas y tiene tapa física; los micrófonos se pueden desactivar con un botón.",
+   "Es una buena puerta de entrada al hogar conectado si ya usas Alexa."
+  ],
+  "pros": [
+   "Centralita Zigbee, Matter y Thread integrada",
+   "Cámara de 13 MP con tapa",
+   "Botón para apagar micrófonos"
+  ],
+  "contras": [
+   "Muy ligado a Alexa y a Amazon",
+   "Ya existe un modelo más nuevo (2025)"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Quien prefiera el ecosistema de Google o Apple.",
+  "para_que": "Videollamadas, recetas y control de la casa con pantalla"
+ },
+ {
+  "id": "google-nest-hub-2-gen",
+  "categoria": "hogar",
+  "nombre": "Google Nest Hub (2.ª generación)",
+  "marca": "Google",
+  "variante": "Color Tiza (Chalk)",
+  "asin": "B0CLBN88HN",
+  "affiliate_url": "https://www.amazon.es/dp/B0CLBN88HN?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Pantalla inteligente Google Nest Hub de 2.ª generación en color tiza",
+  "resumen": "Pantalla pequeña sin cámara para controlar el hogar con Google. Encaja bien en el dormitorio o la cocina.",
+  "destacado_editorial": "La pantalla más respetuosa con la privacidad",
+  "specs": {
+   "tipo": "Pantalla inteligente de 7 pulgadas",
+   "protocolo": "Wi-Fi (2,4 y 5 GHz), Bluetooth 5.0, Thread; compatible con Matter",
+   "asistentes": "Gemini for Home (Google)",
+   "necesita_hub": "No; hace de hub de Google Home y router de borde Thread",
+   "suscripcion": "No necesaria",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Pantalla": "7 pulgadas, 1024 x 600",
+   "Sensores": "Soli (Motion Sense), ultrasonidos, luz y temperatura",
+   "Micrófonos": "3 de campo lejano con interruptor"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 8,
+   "privacidad": 9,
+   "funciones": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Dormitorios y casas con Google Home que no quieren cámara.",
+  "cuerpo_editorial": [
+   "El Nest Hub de 2.ª generación es una pantalla de 7 pulgadas que controla el hogar con el asistente de Google, ahora Gemini for Home.",
+   "Incluye Thread y es compatible con Matter, y funciona como hub de Google Home, por lo que no necesitas otra centralita.",
+   "La web oficial no menciona cámara, y su sensor Soli permite controlarlo con gestos, algo práctico en la mesilla."
+  ],
+  "pros": [
+   "Sin cámara: ideal para el dormitorio",
+   "Thread y Matter integrados",
+   "Hace de hub de Google Home"
+  ],
+  "contras": [
+   "Pantalla pequeña",
+   "Sonido justo para música"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Google Store · Nest Hub (2.ª gen) especificaciones",
+    "url": "https://store.google.com/gb/product/nest_hub_2nd_gen_specs?hl=en-gb"
+   }
+  ],
+  "no_ideal_para": "Quien quiera hacer videollamadas.",
+  "para_que": "Ver el tiempo, fotos y controlar la casa con Google"
+ },
+ {
+  "id": "tado-termostato-inteligente-x-kit-inicio",
+  "categoria": "hogar",
+  "nombre": "tado° Termostato inteligente X (kit de inicio)",
+  "marca": "tado°",
+  "variante": "Kit de inicio con termostato cableado X y Bridge X",
+  "asin": "B0CWPHCWK6",
+  "affiliate_url": "https://www.amazon.es/dp/B0CWPHCWK6?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Termostato inteligente tado° X blanco en la pared con su Bridge X",
+  "resumen": "Termostato inteligente para calderas y bombas de calor que se controla desde el móvil o la voz. Para ahorrar en calefacción sin complicarse.",
+  "destacado_editorial": "El termostato más abierto a Matter",
+  "specs": {
+   "tipo": "Termostato inteligente cableado con puente",
+   "protocolo": "Thread y Matter (el Bridge X conecta por Wi-Fi)",
+   "asistentes": "Alexa, Asistente de Google y Apple Home",
+   "necesita_hub": "Sí, Bridge X (incluido); no hace falta si ya tienes un router de borde Thread compatible",
+   "suscripcion": "Opcional: AI Assist, 3,99 €/mes",
+   "guardado_local": "Los horarios se guardan en el termostato y funcionan sin internet"
+  },
+  "specs_extra": {
+   "Alimentación": "3 pilas AAA",
+   "Pantalla": "LCD de 49 x 30 mm",
+   "Compatibilidad": "Calderas y bombas de calor por relé u OpenTherm, y suelo radiante"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 7,
+   "compatibilidad": 9,
+   "privacidad": 8,
+   "funciones": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere controlar la caldera desde el móvil y usar Matter.",
+  "cuerpo_editorial": [
+   "El kit trae el termostato cableado X y el Bridge X, que hace de puente Thread. Si ya tienes un router de borde Thread, el puente no es imprescindible.",
+   "Funciona con Alexa, Google y Apple Home gracias a Matter, y los horarios se guardan en el propio termostato, así que siguen funcionando si se cae internet.",
+   "La app es gratuita; funciones como la geolocalización o los informes de energía van en AI Assist, de pago."
+  ],
+  "pros": [
+   "Thread y Matter",
+   "Funciona con Alexa, Google y Apple Home",
+   "Horarios sin internet",
+   "App gratuita"
+  ],
+  "contras": [
+   "Funciones avanzadas de pago",
+   "El puente antiguo V3+ no sirve",
+   "Ya existe una 2.ª generación del X"
+  ],
+  "fuentes": [
+   {
+    "titulo": "tado° · Smart Thermostat X Starter Kit (tienda oficial)",
+    "url": "https://shop.tado.com/en/products/smart-thermostat-x-starter-kit"
+   }
+  ],
+  "no_ideal_para": "Quien no quiera ni oír hablar de cuotas para funciones avanzadas.",
+  "para_que": "Ahorrar en calefacción controlándola desde el móvil"
+ },
+ {
+  "id": "philips-hue-play-barra-luz",
+  "categoria": "hogar",
+  "nombre": "Philips Hue Play (barra de luz)",
+  "marca": "Philips Hue",
+  "variante": "Pack de 1, negro, con fuente de alimentación",
+  "asin": "B07FXRS4ZW",
+  "affiliate_url": "https://www.amazon.es/dp/B07FXRS4ZW?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Barra de luz Philips Hue Play negra iluminando la pared detrás de un televisor",
+  "resumen": "Barra de luz de colores para poner detrás de la tele o el monitor. Para crear ambiente y sincronizar luces con lo que ves.",
+  "destacado_editorial": "La mejor luz ambiental para la tele",
+  "specs": {
+   "tipo": "Barra de luz LED de colores",
+   "protocolo": "Zigbee y Bluetooth",
+   "asistentes": "Alexa, Google Home y Apple HomeKit; compatible con Matter",
+   "necesita_hub": "Sí, Hue Bridge (según la web oficial)",
+   "suscripcion": null,
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Luminosidad (lm)": 500,
+   "Temperatura de color": "2000–6500 K",
+   "Fuente": "Incluida; alimenta hasta 3 barras",
+   "Sincronizar con la tele": "Requiere Hue Sync Box o la app Sync TV"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 6,
+   "compatibilidad": 9,
+   "privacidad": 8,
+   "funciones": 7,
+   "calidad_precio": 5
+  },
+  "ideal_para": "Quien ya tiene Hue y quiere luz ambiental detrás de la tele.",
+  "cuerpo_editorial": [
+   "La Hue Play es una barra de 500 lúmenes que da luz blanca y de colores, pensada para colocarla detrás del televisor o en una estantería.",
+   "Este pack de 1 incluye la fuente, que admite hasta tres barras. La web oficial indica que necesita el Hue Bridge.",
+   "Para que las luces sigan lo que pasa en pantalla hace falta además una Sync Box o la app Sync TV, lo que encarece el conjunto."
+  ],
+  "pros": [
+   "Ecosistema Hue muy compatible",
+   "Fuente para hasta 3 barras",
+   "Luz blanca y de colores"
+  ],
+  "contras": [
+   "Necesita Hue Bridge",
+   "Sincronizar con la tele cuesta más",
+   "Cara para una sola barra"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Philips Hue · Hue Play pack de 1 (página oficial)",
+    "url": "https://www.philips-hue.com/en-gb/p/hue-white-and-colour-ambience-play-light-bar-single-pack/7820131P7"
+   }
+  ],
+  "no_ideal_para": "Quien busque luz de colores sin comprar un puente.",
+  "para_que": "Luz de colores detrás de la tele o el escritorio"
+ },
+ {
+  "id": "nanoleaf-shapes-hexagonos-kit-inicio",
+  "categoria": "hogar",
+  "nombre": "Nanoleaf Shapes Hexágonos (kit de inicio)",
+  "marca": "Nanoleaf",
+  "variante": "Kit de inicio de 9 paneles",
+  "asin": "B08BYBP6LX",
+  "affiliate_url": "https://www.amazon.es/dp/B08BYBP6LX?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Paneles de luz hexagonales Nanoleaf Shapes encendidos en varios colores en una pared",
+  "resumen": "Paneles hexagonales de luz para decorar la pared, táctiles y con efectos de música. Para habitaciones gamer o rincones con personalidad.",
+  "destacado_editorial": "La luz decorativa más vistosa",
+  "specs": {
+   "tipo": "Paneles de luz LED modulares",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Asistente de Google, Apple HomeKit y SmartThings",
+   "necesita_hub": "No (incluye controlador)",
+   "suscripcion": null,
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Paneles": 9,
+   "Luminosidad por panel (lm)": 100,
+   "Táctil": "Sí, con gestos",
+   "Ritmo con la música": "Sí"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 7,
+   "compatibilidad": 8,
+   "privacidad": 8,
+   "funciones": 8,
+   "calidad_precio": 5
+  },
+  "ideal_para": "Habitaciones gamer y quien quiere una pared que llame la atención.",
+  "cuerpo_editorial": [
+   "Los Shapes Hexágonos son paneles de luz que se unen como un puzle en la pared. El kit trae 9 paneles y un controlador, sin necesidad de puente aparte.",
+   "Son táctiles, siguen el ritmo de la música y se conectan por Wi-Fi de 2,4 GHz, con soporte para Alexa, Google y HomeKit.",
+   "Son sobre todo decorativos: cada panel da 100 lúmenes, suficiente para ambiente pero no para iluminar una habitación."
+  ],
+  "pros": [
+   "Diseño modular muy llamativo",
+   "Táctiles y con ritmo musical",
+   "No necesitan puente",
+   "Compatibles con Alexa, Google y HomeKit"
+  ],
+  "contras": [
+   "Caros para lo que iluminan",
+   "Solo Wi-Fi 2,4 GHz",
+   "Decorativos más que funcionales"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Nanoleaf · Shapes Hexagons ficha técnica oficial (PDF)",
+    "url": "https://cdn.shopify.com/s/files/1/0573/3207/2636/files/Nanoleaf_Shapes_-_Hexagons_-_SKUs_spec_sheet_EN.pdf"
+   }
+  ],
+  "no_ideal_para": "Quien busque luz para iluminar una estancia.",
+  "para_que": "Decorar la pared con paneles de luz que cambian de color"
+ },
+ {
+  "id": "kindle-paperwhite-2024-16gb",
+  "categoria": "estudio",
+  "nombre": "Kindle Paperwhite (2024)",
+  "marca": "Amazon",
+  "variante": "16 GB, con publicidad",
+  "asin": "B0CTM3WQX2",
+  "affiliate_url": "https://www.amazon.es/dp/B0CTM3WQX2?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Lector de libros electrónicos Kindle Paperwhite en negro con un libro en pantalla",
+  "resumen": "El lector de libros electrónicos más equilibrado de Amazon: pantalla sin reflejos, resistente al agua y pensado para quien lee a diario.",
+  "destacado_editorial": "El lector más recomendable para la mayoría",
+  "specs": {
+   "tipo": "Lector de libros electrónicos",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": 16,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": null,
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 8,
+   "autonomia": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Lectores habituales que quieren leer cómodamente en cualquier sitio, también en la playa o la bañera.",
+  "cuerpo_editorial": [
+   "El Paperwhite es el Kindle que más sentido tiene para casi todo el mundo: su pantalla de tinta electrónica cansa poco la vista y la batería dura semanas.",
+   "La versión con publicidad muestra ofertas en la pantalla de bloqueo, algo que no molesta al leer y que abarata el precio. Con 16 GB caben miles de libros.",
+   "Si solo vas a leer novelas y ensayos, no necesitas más; si quieres escribir o subrayar a mano, mira el Kindle Scribe."
+  ],
+  "pros": [
+   "Pantalla cómoda para leer muchas horas",
+   "Batería de semanas",
+   "Integración total con la tienda Kindle",
+   "Buena relación calidad-precio"
+  ],
+  "contras": [
+   "Publicidad en la pantalla de bloqueo",
+   "Sin escritura a mano ni color",
+   "Atado al ecosistema de Amazon"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Quien quiera tomar notas a mano o leer cómics y revistas en color.",
+  "para_que": "Leer libros durante semanas sin cargar y sin cansar la vista"
+ },
+ {
+  "id": "kindle-scribe-2025-32gb",
+  "categoria": "estudio",
+  "nombre": "Kindle Scribe (2025)",
+  "marca": "Amazon",
+  "variante": "32 GB, modelo 2025 con luz frontal, bolígrafo premium incluido, color tungsteno",
+  "asin": "B0FPBCBBLY",
+  "affiliate_url": "https://www.amazon.es/dp/B0FPBCBBLY?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Kindle Scribe con bolígrafo sobre la pantalla mostrando notas manuscritas",
+  "resumen": "Kindle de gran formato para leer y escribir a mano: sirve como lector y como cuaderno digital.",
+  "destacado_editorial": "Lector y cuaderno en un solo aparato",
+  "specs": {
+   "tipo": "Lector de libros electrónicos con escritura",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": "Bolígrafo premium incluido",
+   "almacenamiento_gb": 32,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": null,
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 9,
+   "autonomia": 8,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Estudiantes y profesionales que leen PDF y quieren anotar a mano sin papel.",
+  "cuerpo_editorial": [
+   "El Scribe de 2025 es el modelo más reciente de la gama: pantalla grande, bordes más uniformes y la posibilidad de escribir directamente sobre libros y documentos.",
+   "Combina lo mejor de un Kindle (tienda, sincronización, batería) con un cuaderno digital. Elegimos la versión de 32 GB, suficiente para libros y muchos cuadernos.",
+   "Su precio lo sitúa cerca de las tabletas de escritura dedicadas, así que compensa sobre todo si ya usas mucho el ecosistema Kindle."
+  ],
+  "pros": [
+   "Pantalla grande para PDF y documentos",
+   "Bolígrafo incluido",
+   "Escritura directa en libros",
+   "Batería duradera"
+  ],
+  "contras": [
+   "Precio elevado",
+   "Ecosistema cerrado de Amazon",
+   "Sin color en esta versión"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Quien solo lee novelas: un Paperwhite cuesta mucho menos.",
+  "para_que": "Leer y escribir a mano como en un cuaderno de papel"
+ },
+ {
+  "id": "remarkable-paper-pro",
+  "categoria": "estudio",
+  "nombre": "reMarkable Paper Pro",
+  "marca": "reMarkable",
+  "variante": "Essential Pack (pack oficial de reMarkable)",
+  "asin": "B0DG9ZXWMK",
+  "affiliate_url": "https://www.amazon.es/dp/B0DG9ZXWMK?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Tableta de papel reMarkable Paper Pro con lápiz Marker y notas en color",
+  "resumen": "Tableta de papel en color para escribir, esbozar y leer documentos, centrada en concentrarse sin distracciones.",
+  "destacado_editorial": "La mejor experiencia de escritura sobre pantalla",
+  "specs": {
+   "tipo": "Tableta de papel digital",
+   "pantalla": "11,8\" Canvas Color (E Ink Gallery 3), 2160×1620 (229 ppp), luz de lectura regulable",
+   "procesador": "Cortex-A53 de cuatro núcleos a 1,8 GHz",
+   "lapiz": "Marker o Marker Plus (9 herramientas y 9 colores)",
+   "almacenamiento_gb": 64,
+   "capacidad_mah": 5030,
+   "potencia_w": null,
+   "autonomia": "Hasta 14 días de uso normal",
+   "conexion": "Wi-Fi 2,4 y 5 GHz, USB-C, puerto de accesorios",
+   "peso_g": 525
+  },
+  "specs_extra": {
+   "RAM": "2 GB",
+   "Grosor": "5,1 mm",
+   "Puntas de repuesto": "6 incluidas"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 9,
+   "autonomia": 7,
+   "calidad_precio": 5
+  },
+  "ideal_para": "Quien toma muchas notas a mano, dibuja esquemas o revisa PDF y quiere una sensación muy parecida al papel.",
+  "cuerpo_editorial": [
+   "La Paper Pro es la tableta más ambiciosa de reMarkable: pantalla de 11,8 pulgadas con color de tinta electrónica y luz de lectura, algo que faltaba en modelos anteriores.",
+   "La escritura es su punto fuerte, con 64 GB y unas dos semanas de batería. En Amazon se vende en packs oficiales; el Essential es el más básico.",
+   "No es un lector de libros al uso: brilla como cuaderno y para anotar documentos. Algunas funciones de sincronización requieren suscripción."
+  ],
+  "pros": [
+   "Escritura muy natural",
+   "Pantalla grande en color con luz",
+   "Muy fina (5,1 mm)",
+   "Sin distracciones"
+  ],
+  "contras": [
+   "Precio alto",
+   "Color apagado frente a una tableta LCD",
+   "Funciones en la nube con suscripción"
+  ],
+  "fuentes": [
+   {
+    "titulo": "reMarkable · especificaciones oficiales",
+    "url": "https://remarkable.com/products/remarkable-paper/pro/details/features"
+   }
+  ],
+  "no_ideal_para": "Quien busca sobre todo comprar y leer libros electrónicos de tiendas.",
+  "para_que": "Tomar notas a mano en una libreta digital sin distracciones"
+ },
+ {
+  "id": "logitech-mx-master-3s-grafito",
+  "categoria": "estudio",
+  "nombre": "Logitech MX Master 3S",
+  "marca": "Logitech",
+  "variante": "Grafito",
+  "asin": "B09HM94VDS",
+  "affiliate_url": "https://www.amazon.es/dp/B09HM94VDS?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Ratón ergonómico Logitech MX Master 3S en color grafito",
+  "resumen": "Ratón ergonómico de productividad con rueda ultrarrápida y clics silenciosos, para quien trabaja muchas horas con el ordenador.",
+  "destacado_editorial": "El ratón de productividad de referencia",
+  "specs": {
+   "tipo": "Ratón inalámbrico ergonómico",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": null,
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Sensor": "8.000 DPI, funciona sobre cristal (mín. 4 mm)",
+   "Rueda": "MagSpeed electromagnética, hasta 1.000 líneas/s",
+   "Clics": "Silenciosos (Quiet Clicks)"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 9,
+   "calidad": 9,
+   "autonomia": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Oficina, programación, diseño y hojas de cálculo largas.",
+  "cuerpo_editorial": [
+   "El MX Master 3S es el ratón que recomendamos para trabajar: forma cómoda para la mano derecha, rueda que recorre documentos enteros en un segundo y botones configurables.",
+   "Su sensor de 8.000 DPI funciona incluso sobre cristal y los clics son silenciosos, algo que se agradece en oficinas compartidas.",
+   "Es grande y pesado para jugar, pero para productividad pocas alternativas lo igualan."
+  ],
+  "pros": [
+   "Muy cómodo en jornadas largas",
+   "Rueda MagSpeed rapidísima",
+   "Clics silenciosos",
+   "Funciona sobre cristal"
+  ],
+  "contras": [
+   "Solo para diestros",
+   "Grande y algo pesado",
+   "Saca partido con software Logi Options+"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech · página oficial del producto",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-master-3s"
+   }
+  ],
+  "no_ideal_para": "Zurdos o jugadores que buscan un ratón ligero.",
+  "para_que": "Trabajar muchas horas con un ratón cómodo y preciso"
+ },
+ {
+  "id": "logitech-g-pro-x-superlight-2-negro",
+  "categoria": "estudio",
+  "nombre": "Logitech G Pro X Superlight 2",
+  "marca": "Logitech G",
+  "variante": "Negro",
+  "asin": "B09NBWL8J5",
+  "affiliate_url": "https://www.amazon.es/dp/B09NBWL8J5?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Ratón gaming Logitech G Pro X Superlight 2 en negro",
+  "resumen": "Ratón gaming inalámbrico ultraligero para shooters competitivos, con sensor de alta precisión.",
+  "destacado_editorial": "El ratón ligero de los profesionales",
+  "specs": {
+   "tipo": "Ratón gaming inalámbrico",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": "Hasta 95 horas",
+   "conexion": "Inalámbrico LIGHTSPEED; carga USB-C",
+   "peso_g": 60
+  },
+  "specs_extra": {
+   "Sensor": "HERO 2, hasta 44.000 DPI",
+   "Frecuencia de sondeo": "Hasta 8 kHz",
+   "Interruptores": "LIGHTFORCE híbridos, 70 M de clics"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 7,
+   "calidad": 9,
+   "autonomia": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Jugadores de shooters competitivos que buscan ligereza y precisión.",
+  "cuerpo_editorial": [
+   "Con solo 60 gramos, el Superlight 2 apenas se nota en la mano, lo que facilita movimientos rápidos y precisos.",
+   "El sensor HERO 2 llega a 44.000 DPI y la conexión LIGHTSPEED admite hasta 8 kHz. La batería, de hasta 95 horas, da para semanas de partidas.",
+   "Su diseño minimalista sacrifica botones extra: es una herramienta para jugar, no para la oficina."
+  ],
+  "pros": [
+   "Muy ligero",
+   "Sensor y conexión de nivel profesional",
+   "Gran autonomía",
+   "Carga USB-C"
+  ],
+  "contras": [
+   "Pocos botones",
+   "Precio alto para un ratón",
+   "Forma simétrica sin apoyo para el pulgar"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech G · página oficial del producto",
+    "url": "https://www.logitechg.com/en-us/shop/p/pro-x2-superlight-wireless-mouse"
+   }
+  ],
+  "no_ideal_para": "Quien quiere muchos botones o un ratón ergonómico para trabajar.",
+  "para_que": "Jugar con un ratón ligerísimo y muy rápido"
+ },
+ {
+  "id": "samsung-odyssey-g5-g50d-27",
+  "categoria": "estudio",
+  "nombre": "Samsung Odyssey G5 G50D 27\"",
+  "marca": "Samsung",
+  "variante": "LS27DG502EUXEN (S27DG502), 27\" QHD 180 Hz",
+  "asin": "B0CW9HZKYW",
+  "affiliate_url": "https://www.amazon.es/dp/B0CW9HZKYW?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Monitor gaming Samsung Odyssey G5 de 27 pulgadas en negro sobre su peana",
+  "resumen": "Monitor gaming de 27 pulgadas con resolución QHD y 180 Hz, una opción equilibrada para jugar y trabajar.",
+  "destacado_editorial": "QHD a 180 Hz sin arruinarte",
+  "specs": {
+   "tipo": "Monitor gaming",
+   "pantalla": "27\" IPS plano, QHD 2560×1440, 180 Hz, 1 ms (GtG), HDR400",
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": null,
+   "potencia_w": 26,
+   "autonomia": null,
+   "conexion": "1× HDMI 2.0, 1× DisplayPort 1.2, salida de auriculares",
+   "peso_g": 6400
+  },
+  "specs_extra": {
+   "Consumo máximo": "48 W",
+   "Peana": "Altura 120 mm, inclinación, giro y pivote",
+   "Brillo": "350 cd/m²",
+   "sRGB": "99%"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 7,
+   "autonomia": 0,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Jugadores de PC que quieren dar el salto a QHD y alta frecuencia con presupuesto ajustado.",
+  "cuerpo_editorial": [
+   "El Odyssey G5 G50D ofrece lo que más se nota al jugar: resolución QHD nítida en 27 pulgadas y 180 Hz de refresco con panel IPS rápido.",
+   "La peana es completa (altura, giro y pivote), algo poco habitual en este rango. Las conexiones son justas: un HDMI 2.0 y un DisplayPort 1.2.",
+   "El HDR400 es más una etiqueta que una mejora real. Autonomía no aplica a un monitor (puntuación 0)."
+  ],
+  "pros": [
+   "QHD a 180 Hz",
+   "Panel IPS con buenos ángulos",
+   "Peana totalmente ajustable",
+   "Buen precio"
+  ],
+  "contras": [
+   "Solo dos entradas de vídeo",
+   "HDR limitado",
+   "Sin USB-C ni altavoces"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Samsung · especificaciones oficiales LS27DG502EUXEN",
+    "url": "https://www.samsung.com/be/monitors/gaming/odyssey-g5-g50d-27-inch-180hz-ips-qhd-ls27dg502euxen/"
+   }
+  ],
+  "no_ideal_para": "Quien busca HDR de verdad o colores de nivel profesional.",
+  "para_que": "Jugar y trabajar en una pantalla grande y fluida"
+ },
+ {
+  "id": "sony-wf-1000xm5",
+  "categoria": "audio",
+  "nombre": "Sony WF-1000XM5",
+  "marca": "Sony",
+  "variante": "Plata",
+  "asin": "B0C4TJXPNJ",
+  "affiliate_url": "https://www.amazon.es/dp/B0C4TJXPNJ?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Auriculares Sony WF-1000XM5 en plata junto a su estuche de carga",
+  "resumen": "Auriculares de botón con cancelación de ruido de gama alta, pensados para quien busca sonido y silencio en un formato compacto.",
+  "destacado_editorial": "Sonido de referencia en un formato mínimo",
+  "specs": {
+   "tipo": "Auriculares de botón inalámbricos",
+   "cancelacion": null,
+   "bateria_h": null,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": null,
+   "resistencia": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "sonido": 9,
+   "cancelacion": 9,
+   "comodidad": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Viajeros y melómanos que quieren cancelación potente en unos auriculares pequeños.",
+  "cuerpo_editorial": [
+   "Los WF-1000XM5 son unos de los auriculares de botón más completos de Sony: muy buen sonido, cancelación de ruido eficaz y un tamaño contenido.",
+   "La batería, con el estuche, da para un día entero de escucha, y aguantan salpicaduras y sudor.",
+   "Ya tienen tiempo en el mercado, lo que suele traducirse en mejores precios."
+  ],
+  "pros": [
+   "Sonido muy detallado",
+   "Cancelación de ruido eficaz",
+   "Formato compacto",
+   "Carga rápida"
+  ],
+  "contras": [
+   "Ajuste delicado para algunas orejas",
+   "Precio alto de salida",
+   "Puntas de espuma que se desgastan"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Quien tiene orejas pequeñas y nota molestias con puntas de espuma.",
+  "para_que": "Silencio total en el metro o el avión con auriculares pequeños"
+ },
+ {
+  "id": "bose-quietcomfort-ultra-earbuds-2-gen",
+  "categoria": "audio",
+  "nombre": "Bose QuietComfort Ultra Earbuds (2.ª generación)",
+  "marca": "Bose",
+  "variante": "2.ª generación, negro",
+  "asin": "B0F7M3HPBD",
+  "affiliate_url": "https://www.amazon.es/dp/B0F7M3HPBD?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Auriculares Bose QuietComfort Ultra Earbuds de segunda generación en negro con su estuche",
+  "resumen": "La segunda generación de los auriculares de botón de Bose, centrados en una cancelación de ruido líder y un ajuste cómodo.",
+  "destacado_editorial": "La cancelación de ruido más potente en botón",
+  "specs": {
+   "tipo": "Auriculares de botón inalámbricos",
+   "cancelacion": null,
+   "bateria_h": null,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": null,
+   "resistencia": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "sonido": 8,
+   "cancelacion": 10,
+   "comodidad": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien viaja en avión o tren a menudo y prioriza el silencio.",
+  "cuerpo_editorial": [
+   "Bose sigue siendo la referencia en cancelación de ruido, y esta segunda generación mantiene esa fortaleza con un ajuste estable gracias a sus aletas.",
+   "El modo de audio inmersivo da sensación de amplitud, aunque gasta más batería. La autonomía por carga, unas 6 horas, es correcta sin más.",
+   "Es la generación más reciente a la venta en Amazon.es."
+  ],
+  "pros": [
+   "Cancelación de ruido excelente",
+   "Ajuste cómodo y estable",
+   "Audio inmersivo",
+   "Graves contundentes"
+  ],
+  "contras": [
+   "Autonomía justa con audio inmersivo",
+   "Estuche voluminoso",
+   "Precio alto"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Quien busca máxima autonomía por carga.",
+  "para_que": "La mejor cancelación de ruido en formato de botón"
+ },
+ {
+  "id": "jbl-flip-7",
+  "categoria": "audio",
+  "nombre": "JBL Flip 7",
+  "marca": "JBL",
+  "variante": "Negro",
+  "asin": "B0DXKMXPXW",
+  "affiliate_url": "https://www.amazon.es/dp/B0DXKMXPXW?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Altavoz portátil JBL Flip 7 en negro",
+  "resumen": "Altavoz Bluetooth portátil resistente al agua, al polvo y a caídas, con sonido potente para su tamaño.",
+  "destacado_editorial": "El todoterreno para la playa y la piscina",
+  "specs": {
+   "tipo": "Altavoz Bluetooth portátil",
+   "cancelacion": "No aplica",
+   "bateria_h": 16,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": 560,
+   "resistencia": "IP68 (agua y polvo), resistente a caídas de 1 m"
+  },
+  "specs_extra": {
+   "Potencia": "25 W woofer + 10 W tweeter (RMS)",
+   "Bluetooth": "5.4, compatible con Auracast",
+   "Audio por USB-C": "Sí, sin pérdidas"
+  },
+  "puntuaciones_editor": {
+   "sonido": 7,
+   "cancelacion": 0,
+   "comodidad": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Exteriores, piscina y excursiones donde el altavoz puede mojarse o caerse.",
+  "cuerpo_editorial": [
+   "El Flip 7 mantiene la fórmula de siempre: formato cilíndrico fácil de llevar y sonido potente. Ahora es IP68 y aguanta caídas desde un metro.",
+   "Da hasta 16 horas con Playtime Boost (14 sin él), y permite emparejar varios altavoces con Auracast o escuchar por USB-C.",
+   "Para el día a día al aire libre es de las compras más seguras."
+  ],
+  "pros": [
+   "IP68 y resistente a caídas",
+   "Sonido potente para su tamaño",
+   "Auracast y audio por USB-C",
+   "Portátil"
+  ],
+  "contras": [
+   "16 h solo con Playtime Boost",
+   "Cable USB no incluido",
+   "Graves limitados frente a modelos mayores"
+  ],
+  "fuentes": [
+   {
+    "titulo": "JBL · hoja de especificaciones oficial Flip 7",
+    "url": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwb2e7e692/pdfs/JBL_FLIP_7_Specsheet_EN.pdf"
+   }
+  ],
+  "no_ideal_para": "Quien busca sonido estéreo de un solo altavoz o batería muy larga.",
+  "para_que": "Música potente en la playa, la piscina o el parque"
+ },
+ {
+  "id": "marshall-emberton-iii",
+  "categoria": "audio",
+  "nombre": "Marshall Emberton III",
+  "marca": "Marshall",
+  "variante": "Black and Brass",
+  "asin": "B0DDCJMDJC",
+  "affiliate_url": "https://www.amazon.es/dp/B0DDCJMDJC?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Altavoz portátil Marshall Emberton III en negro y latón",
+  "resumen": "Altavoz portátil con estética de amplificador clásico, sonido de 360 grados y más de 32 horas de batería.",
+  "destacado_editorial": "Estilo Marshall y batería para todo el fin de semana",
+  "specs": {
+   "tipo": "Altavoz Bluetooth portátil",
+   "cancelacion": "No aplica",
+   "bateria_h": 32,
+   "codecs": null,
+   "multipunto": "Sí",
+   "peso_g": 670,
+   "resistencia": "IP67 (sumergible 1 m durante 30 min)"
+  },
+  "specs_extra": {
+   "Bluetooth": "5.3 LE (preparado para Auracast)",
+   "Carga rápida": "20 min ≈ 6 h",
+   "Micrófono": "Sí, para llamadas"
+  },
+  "puntuaciones_editor": {
+   "sonido": 8,
+   "cancelacion": 0,
+   "comodidad": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere un altavoz bonito, con mucha batería, para casa y escapadas.",
+  "cuerpo_editorial": [
+   "El Emberton III conserva el diseño inconfundible de Marshall y mejora en autonomía: más de 32 horas por carga.",
+   "Es IP67, admite conexión multipunto y tiene micrófono para llamadas. Está preparado para Auracast, aunque la función depende de futuras actualizaciones.",
+   "Su volumen máximo es moderado, pero el sonido está bien equilibrado para su tamaño."
+  ],
+  "pros": [
+   "Batería de más de 32 h",
+   "Diseño muy cuidado",
+   "IP67",
+   "Multipunto y micrófono"
+  ],
+  "contras": [
+   "Volumen máximo contenido",
+   "Auracast aún no activo",
+   "Algo más pesado que rivales"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Marshall · especificaciones oficiales",
+    "url": "https://www.marshall.com/us/en/product/emberton-iii?pid=1006884"
+   }
+  ],
+  "no_ideal_para": "Quien necesita mucho volumen para fiestas grandes.",
+  "para_que": "Un altavoz con estilo clásico para llevar a todas partes"
+ },
+ {
+  "id": "xreal-one",
+  "categoria": "gafas",
+  "nombre": "XREAL One",
+  "marca": "XREAL",
+  "variante": "Estándar",
+  "asin": "B0DP4M8D8B",
+  "affiliate_url": "https://www.amazon.es/dp/B0DP4M8D8B?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas XREAL One de pantalla en negro",
+  "resumen": "Gafas con pantalla que proyectan una gran pantalla virtual desde el móvil, el portátil o la consola, con anclaje de imagen integrado.",
+  "destacado_editorial": "Una pantalla gigante que cabe en el bolsillo",
+  "specs": {
+   "tipo": "Gafas con pantalla (se conectan por cable)",
+   "camara_mp": null,
+   "pantalla": "Sí: imagen OLED Full HD muy fluida (120 Hz)",
+   "asistente": null,
+   "bateria_h": null,
+   "peso_g": 84,
+   "graduables": "Sí, con lentes graduadas oficiales vendidas aparte",
+   "audio": "Altavoces Sound by Bose"
+  },
+  "specs_extra": {
+   "Chip": "XREAL X1 (3DoF nativo)",
+   "Atenuación": "Electrocrómica en 3 niveles",
+   "Cámara": "Opcional con accesorio XREAL Eye",
+   "Pantalla (dato técnico)": "Micro-OLED Sony 0,68\", 1080p, 120 Hz, 50° de campo de visión, 600 nits"
+  },
+  "puntuaciones_editor": {
+   "ver": 8,
+   "grabar": 0,
+   "comodidad": 7,
+   "estilo": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Viajeros y jugadores que quieren una pantalla grande con consola portátil, portátil o móvil.",
+  "cuerpo_editorial": [
+   "Las XREAL One se conectan por USB-C y muestran una pantalla virtual enorme. Su chip X1 permite fijar la imagen en el espacio sin depender del dispositivo.",
+   "Pesan 84 gramos, tienen atenuación electrocrómica y sonido firmado por Bose. Si llevas gafas, puedes encargar lentes graduadas aparte.",
+   "Dependen de un dispositivo con salida de vídeo por USB-C; no tienen batería propia."
+  ],
+  "pros": [
+   "Imagen anclada con chip propio",
+   "Pantalla Micro-OLED nítida a 120 Hz",
+   "Diseño de gafas de sol",
+   "Sonido Bose"
+  ],
+  "contras": [
+   "Necesitan cable y fuente de vídeo",
+   "Lentes graduadas aparte",
+   "Cámara solo como accesorio"
+  ],
+  "fuentes": [
+   {
+    "titulo": "XREAL · página oficial del producto",
+    "url": "https://eu.shop.xreal.com/en-de/products/xreal-one"
+   }
+  ],
+  "no_ideal_para": "Quien busca realidad mixta completa o gafas sin cables.",
+  "para_que": "Ver pelis y trabajar con una pantalla gigante que llevas en el bolsillo"
+ },
+ {
+  "id": "rayneo-air-3s",
+  "categoria": "gafas",
+  "nombre": "RayNeo Air 3s",
+  "marca": "RayNeo",
+  "variante": "Estándar (no Pro)",
+  "asin": "B0FHPMYZK2",
+  "affiliate_url": "https://www.amazon.es/dp/B0FHPMYZK2?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas de vídeo RayNeo Air 3s en negro",
+  "resumen": "Gafas de vídeo asequibles que crean una pantalla virtual de 201 pulgadas para ver series o jugar.",
+  "destacado_editorial": "Cine portátil a buen precio",
+  "specs": {
+   "tipo": "Gafas con pantalla (se conectan por cable)",
+   "camara_mp": null,
+   "pantalla": "Sí: como una tele de 201\" delante de ti",
+   "asistente": null,
+   "bateria_h": null,
+   "peso_g": 76,
+   "graduables": null,
+   "audio": "Cuatro altavoces con Whisper Mode 2.0"
+  },
+  "specs_extra": {
+   "Color": "98% DCI-P3",
+   "Conexión": "USB-C DisplayPort; HDMI con adaptador",
+   "Protección ocular": "Atenuación híbrida 3840 Hz",
+   "Pantalla (dato técnico)": "Micro-OLED HueView, 1080p, 120 Hz (modo juego), 46° de campo de visión, 650 nits, pantalla virtual de 201\""
+  },
+  "puntuaciones_editor": {
+   "ver": 7,
+   "grabar": 0,
+   "comodidad": 7,
+   "estilo": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien quiere ver películas o jugar en una pantalla grande en viajes, gastando poco.",
+  "cuerpo_editorial": [
+   "Las Air 3s son una puerta de entrada económica a las gafas de vídeo: pantalla Micro-OLED de buena calidad, 120 Hz y solo 76 gramos.",
+   "Sus cuatro altavoces suenan bien y limitan lo que oye quien está al lado. Se conectan por USB-C a móviles, portátiles y consolas.",
+   "Son gafas para consumir contenido, no para realidad aumentada con interacción."
+  ],
+  "pros": [
+   "Muy ligeras",
+   "Pantalla brillante y con buen color",
+   "Buen sonido",
+   "Precio contenido"
+  ],
+  "contras": [
+   "Campo de visión algo menor que rivales",
+   "Necesitan cable",
+   "Funciones limitadas"
+  ],
+  "fuentes": [
+   {
+    "titulo": "RayNeo · página oficial del producto",
+    "url": "https://www.rayneo.com/products/rayneo-air-3s-xr-glasses"
+   }
+  ],
+  "no_ideal_para": "Quien busca anclaje de imagen avanzado o funciones de realidad aumentada.",
+  "para_que": "Ver series y jugar en una pantalla enorme por poco dinero"
+ },
+ {
+  "id": "meta-quest-3s-128gb",
+  "categoria": "gafas",
+  "nombre": "Meta Quest 3S",
+  "marca": "Meta",
+  "variante": "128 GB (versión base)",
+  "asin": "B09MJRPRR4",
+  "affiliate_url": "https://www.amazon.es/dp/B09MJRPRR4?tag=minijowi-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Visor de realidad mixta Meta Quest 3S en blanco con sus mandos",
+  "resumen": "Visor autónomo de realidad virtual y mixta, la forma más asequible de entrar en el ecosistema Quest.",
+  "destacado_editorial": "La realidad virtual más asequible",
+  "specs": {
+   "tipo": "Visor de realidad virtual (sin cables)",
+   "camara_mp": null,
+   "pantalla": "Sí, dentro del visor (realidad virtual)",
+   "asistente": null,
+   "bateria_h": null,
+   "peso_g": null,
+   "graduables": null,
+   "audio": null
+  },
+  "specs_extra": {
+   "Almacenamiento": "128 GB"
+  },
+  "puntuaciones_editor": {
+   "ver": 9,
+   "grabar": 0,
+   "comodidad": 5,
+   "estilo": 3,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien quiere probar juegos y experiencias de realidad virtual sin un PC potente.",
+  "cuerpo_editorial": [
+   "El Quest 3S ofrece el mismo catálogo de juegos y aplicaciones que el Quest 3 a un precio bastante menor, con realidad mixta incluida.",
+   "La versión de 128 GB es la base; puede quedarse corta si instalas muchos juegos grandes.",
+   "Es un visor para usar en casa: aparatoso para el exterior, pero con muchas más funciones que unas gafas de pantalla."
+  ],
+  "pros": [
+   "Gran catálogo de juegos",
+   "Autónomo, sin PC",
+   "Realidad mixta",
+   "Precio de entrada bajo"
+  ],
+  "contras": [
+   "128 GB pueden quedarse cortos",
+   "Voluminoso",
+   "Lentes de menor calidad que el Quest 3"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Meta · página oficial del producto",
+    "url": "https://www.meta.com/quest/quest-3s/"
+   }
+  ],
+  "no_ideal_para": "Quien busca unas gafas ligeras para usar en la calle.",
+  "para_que": "Jugar y hacer ejercicio dentro de la realidad virtual"
  }
 ]

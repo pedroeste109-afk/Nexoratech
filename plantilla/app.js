@@ -225,27 +225,38 @@
           if (validos.every(function (v) { return v === obj; })) obj = null;
         }
         var f = "<tr><th scope=\"row\">" + esc(etiqueta) + "</th>";
-        vals.forEach(function (v) { f += '<td class="' + (obj !== null && v === obj ? "mejor" : "") + '">' + esc(fmt(v)) + "</td>"; });
+        vals.forEach(function (v) { f += '<td class="' + (obj !== null && v === obj ? "mejor" : (v == null ? "sin-dato" : "")) + '"' + (v == null ? ' title="La marca no publica este dato"' : "") + '>' + esc(fmt(v)) + "</td>"; });
         return f + "</tr>";
       }
 
-      h += '<tr class="grupo"><th colspan="' + (prods.length + 1) + '">Valoración del editor</th></tr>';
-      h += filaNum("Nota media", prods.map(function (p) { return p.nota; }), "max", num);
-      c.ejes.forEach(function (ej) {
-        h += filaNum(ej.etiqueta, prods.map(function (p) { return p.punt[ej.id]; }), "max", num);
-      });
+      function vacio(v) { return v == null || v === ""; }
+      function grupo(t) { return '<tr class="grupo"><th colspan="' + (prods.length + 1) + '">' + esc(t) + "</th></tr>"; }
+      if (prods.some(function (p) { return p.para_que; })) {
+        h += '<tr class="fila-paraque"><th scope="row">¿Para qué sirve?</th>';
+        prods.forEach(function (p) { h += "<td>" + esc(p.para_que || "—") + "</td>"; });
+        h += "</tr>";
+      }
       h += filaNum("Precio orientativo", prods.map(function (p) { return p.precio; }), "min", euros);
       c.grupos.forEach(function (g) {
-        h += '<tr class="grupo"><th colspan="' + (prods.length + 1) + '">' + esc(g.nombre) + "</th></tr>";
+        var filas = "";
         g.campos.forEach(function (campo) {
           var vals = prods.map(function (p) { return p.specs[campo.id]; });
-          if (campo.tipo === "numero") h += filaNum(campo.etiqueta, vals, campo.mejor, function (v) { return valorTexto(campo, v); });
+          if (vals.every(vacio)) return; // fila sin ningún dato: no se muestra
+          if (campo.tipo === "numero") filas += filaNum(campo.etiqueta, vals, campo.mejor, function (v) { return valorTexto(campo, v); });
           else {
-            h += '<tr><th scope="row">' + esc(campo.etiqueta) + "</th>";
-            vals.forEach(function (v) { h += "<td>" + esc(valorTexto(campo, v)) + "</td>"; });
-            h += "</tr>";
+            filas += '<tr><th scope="row">' + esc(campo.etiqueta) + "</th>";
+            vals.forEach(function (v) { filas += vacio(v) ? '<td class="sin-dato" title="La marca no publica este dato">—</td>' : "<td>" + esc(valorTexto(campo, v)) + "</td>"; });
+            filas += "</tr>";
           }
         });
+        if (filas) h += grupo(g.nombre) + filas;
+      });
+      h += grupo("Nuestra valoración (0 a 10)");
+      h += filaNum("Nota media", prods.map(function (p) { return p.nota; }), "max", num);
+      c.ejes.forEach(function (ej) {
+        var vals = prods.map(function (p) { return p.punt[ej.id]; });
+        if (vals.every(vacio)) return;
+        h += filaNum(ej.etiqueta, vals, "max", function (v) { return v === 0 ? "No lo hace" : num(v); });
       });
       h += "</tbody></table></div>";
       res.innerHTML = h;

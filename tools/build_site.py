@@ -336,6 +336,7 @@ def tarjeta(p, cat, extra=None):
   <div class="tarjeta-cuerpo">
     <p class="tarjeta-meta"><span>{e(p.get('marca',''))}</span>{chapa_ej}{nota_html}</p>
     <h3 class="tarjeta-titulo"><a href="producto-{e(p['id'])}.html">{e(p['nombre'])}</a></h3>
+    {f'<p class="tarjeta-paraque">{e(p["para_que"])}</p>' if p.get('para_que') else ''}
     <p class="tarjeta-resumen">{e(p.get('resumen',''))}</p>
     {bloque_precio(p)}
     <div class="tarjeta-acciones">
@@ -402,6 +403,7 @@ def pag_producto(p, cat, sitio, cats, similares):
       <h1>{e(p['nombre'])}</h1>
       {aviso_ej}
       <p class="ficha-destacado">{e(p.get('destacado_editorial',''))}</p>
+      {f'<p class="ficha-paraque"><strong>Para qué sirve:</strong> {e(p["para_que"])}</p>' if p.get('para_que') else ''}
       <div class="ficha-nota"><span class="nota nota-grande">{num(nota) if nota is not None else '—'}</span><span>Nota del editor<br><small>sobre 10</small></span></div>
       {bloque_precio(p, grande=True)}
       <div class="ficha-acciones">
@@ -562,7 +564,7 @@ def pag_comparador(sitio, cats):
   <div class="comparador-res" data-comparador-res>
     <p class="vacia">Marca al menos dos productos para ver la comparación.</p>
   </div>
-  <p class="nota-pie">El mejor valor de cada fila se marca en verde. Las puntuaciones son del editor (0-10). <button type="button" class="enlace" data-copiar>Copiar enlace de esta comparación</button></p>
+  <p class="nota-pie">El mejor valor de cada fila sale en verde. «—» significa que la marca no publica ese dato. Las notas son nuestra opinión, de 0 a 10. <button type="button" class="enlace" data-copiar>Copiar enlace de esta comparación</button></p>
 </section>
 <noscript><p class="envoltura">El comparador necesita JavaScript. Puedes ver cada ficha por separado desde las categorías.</p></noscript>"""
     return pagina(f"Comparador de tecnología lado a lado | {sitio['nombre']}",
@@ -727,7 +729,7 @@ def main():
             "id": p["id"], "categoria": p["categoria"], "nombre": p["nombre"], "marca": p.get("marca", ""),
             "img": p["_imgs"][0], "url": p.get("affiliate_url") or "", "precio": p.get("precio"),
             "precio_antes": p.get("precio_antes"), "precio_fecha": p.get("precio_fecha"), "specs": p.get("specs") or {},
-            "punt": p["_punt"], "nota": media(p["_punt"]), "resumen": p.get("resumen", ""), "ejemplo": bool(p.get("ejemplo")),
+            "punt": p["_punt"], "nota": media(p["_punt"]), "resumen": p.get("resumen", ""), "para_que": p.get("para_que", ""), "ejemplo": bool(p.get("ejemplo")),
         } for p in productos],
     }
     (SALIDA / "assets" / "db.js").write_text(
