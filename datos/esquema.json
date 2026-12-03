@@ -1,0 +1,489 @@
+{
+  "_que_es": "Contrato de datos de la web. Cada categoría define sus datos técnicos (specs) y los ejes del gráfico radar (puntuaciones 0-10). Las páginas se generan a partir de esto; no se escribe HTML a mano por producto.",
+  "sitio": {
+    "nombre": "Nexora Tech",
+    "lema": "Comparativas de tecnología claras, sin humo",
+    "url_base": "https://pedroeste109-afk.github.io/Nexoratech",
+    "etiqueta_afiliado": "minijowi-21",
+    "mercado": "Amazon.es",
+    "moneda": "EUR",
+    "titular": {
+      "nombre": "",
+      "nif": "",
+      "domicilio": "",
+      "email": ""
+    }
+  },
+  "categorias": [
+    {
+      "id": "camaras",
+      "nombre": "Cámaras y creación de contenido",
+      "corto": "Cámaras",
+      "intro": "Cámaras de bolsillo, de acción, 360° y sin espejo para grabar vídeo, vlogs y viajes. Compara sensor, estabilización, autonomía y peso.",
+      "grupos": [
+        {
+          "nombre": "Imagen",
+          "campos": [
+            {
+              "id": "sensor",
+              "etiqueta": "Sensor",
+              "tipo": "texto"
+            },
+            {
+              "id": "foto_mp",
+              "etiqueta": "Foto",
+              "tipo": "numero",
+              "unidad": "MP",
+              "mejor": "max"
+            },
+            {
+              "id": "video_max",
+              "etiqueta": "Vídeo máximo",
+              "tipo": "texto"
+            },
+            {
+              "id": "video_4k_fps_max",
+              "etiqueta": "4K, fps máximos (incluye cámara lenta)",
+              "tipo": "numero",
+              "unidad": "fps",
+              "mejor": "max"
+            },
+            {
+              "id": "color_log",
+              "etiqueta": "Perfil de color para editar",
+              "tipo": "texto"
+            }
+          ]
+        },
+        {
+          "nombre": "Estabilidad y resistencia",
+          "campos": [
+            {
+              "id": "estabilizacion",
+              "etiqueta": "Estabilización",
+              "tipo": "texto"
+            },
+            {
+              "id": "sumergible_m",
+              "etiqueta": "Sumergible sin carcasa",
+              "tipo": "numero",
+              "unidad": "m",
+              "mejor": "max"
+            }
+          ]
+        },
+        {
+          "nombre": "Uso diario",
+          "campos": [
+            {
+              "id": "bateria_min",
+              "etiqueta": "Autonomía grabando",
+              "tipo": "numero",
+              "unidad": "min",
+              "mejor": "max"
+            },
+            {
+              "id": "peso_g",
+              "etiqueta": "Peso",
+              "tipo": "numero",
+              "unidad": "g",
+              "mejor": "min"
+            },
+            {
+              "id": "pantalla",
+              "etiqueta": "Pantalla",
+              "tipo": "texto"
+            },
+            {
+              "id": "almacenamiento",
+              "etiqueta": "Almacenamiento",
+              "tipo": "texto"
+            },
+            {
+              "id": "conexiones",
+              "etiqueta": "Conexiones",
+              "tipo": "texto"
+            }
+          ]
+        }
+      ],
+      "ejes": [
+        {
+          "id": "imagen",
+          "etiqueta": "Imagen",
+          "tipo": "editor"
+        },
+        {
+          "id": "estabilidad",
+          "etiqueta": "Estabilidad",
+          "tipo": "editor"
+        },
+        {
+          "id": "autonomia",
+          "etiqueta": "Autonomía",
+          "tipo": "dato",
+          "campo": "bateria_min",
+          "min": 60,
+          "max": 200
+        },
+        {
+          "id": "portabilidad",
+          "etiqueta": "Portabilidad",
+          "tipo": "dato",
+          "campo": "peso_g",
+          "min": 100,
+          "max": 700,
+          "invertir": true
+        },
+        {
+          "id": "versatilidad",
+          "etiqueta": "Versatilidad",
+          "tipo": "editor"
+        },
+        {
+          "id": "calidad_precio",
+          "etiqueta": "Calidad-precio",
+          "tipo": "editor"
+        }
+      ]
+    },
+    {
+      "id": "gafas",
+      "nombre": "Gafas inteligentes y pantallas personales",
+      "corto": "Gafas",
+      "intro": "Gafas con cámara y asistente, o con pantalla delante de los ojos. Compara cámara, autonomía, peso y funciones disponibles en España.",
+      "grupos": [
+        {
+          "nombre": "Principal",
+          "campos": [
+            {
+              "id": "camara_mp",
+              "etiqueta": "Cámara",
+              "tipo": "numero",
+              "unidad": "MP",
+              "mejor": "max"
+            },
+            {
+              "id": "pantalla",
+              "etiqueta": "Pantalla",
+              "tipo": "texto"
+            },
+            {
+              "id": "asistente",
+              "etiqueta": "Asistente",
+              "tipo": "texto"
+            },
+            {
+              "id": "bateria_h",
+              "etiqueta": "Autonomía",
+              "tipo": "numero",
+              "unidad": "h",
+              "mejor": "max"
+            },
+            {
+              "id": "peso_g",
+              "etiqueta": "Peso",
+              "tipo": "numero",
+              "unidad": "g",
+              "mejor": "min"
+            },
+            {
+              "id": "graduables",
+              "etiqueta": "Admite graduación",
+              "tipo": "texto"
+            }
+          ]
+        }
+      ],
+      "ejes": [
+        {
+          "id": "funciones",
+          "etiqueta": "Funciones",
+          "tipo": "editor"
+        },
+        {
+          "id": "autonomia",
+          "etiqueta": "Autonomía",
+          "tipo": "dato",
+          "campo": "bateria_h",
+          "min": 2,
+          "max": 10
+        },
+        {
+          "id": "comodidad",
+          "etiqueta": "Comodidad",
+          "tipo": "dato",
+          "campo": "peso_g",
+          "min": 45,
+          "max": 90,
+          "invertir": true
+        },
+        {
+          "id": "estilo",
+          "etiqueta": "Estilo",
+          "tipo": "editor"
+        },
+        {
+          "id": "calidad_precio",
+          "etiqueta": "Calidad-precio",
+          "tipo": "editor"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "nombre": "Audio y concentración",
+      "corto": "Audio",
+      "intro": "Auriculares con cancelación de ruido y altavoces para casa. Compara autonomía, cancelación, comodidad y conexión.",
+      "grupos": [
+        {
+          "nombre": "Principal",
+          "campos": [
+            {
+              "id": "tipo",
+              "etiqueta": "Tipo",
+              "tipo": "texto"
+            },
+            {
+              "id": "cancelacion",
+              "etiqueta": "Cancelación de ruido",
+              "tipo": "texto"
+            },
+            {
+              "id": "bateria_h",
+              "etiqueta": "Autonomía",
+              "tipo": "numero",
+              "unidad": "h",
+              "mejor": "max"
+            },
+            {
+              "id": "codecs",
+              "etiqueta": "Códecs",
+              "tipo": "texto"
+            },
+            {
+              "id": "multipunto",
+              "etiqueta": "Multipunto",
+              "tipo": "texto"
+            },
+            {
+              "id": "peso_g",
+              "etiqueta": "Peso",
+              "tipo": "numero",
+              "unidad": "g",
+              "mejor": "min"
+            }
+          ]
+        }
+      ],
+      "ejes": [
+        {
+          "id": "sonido",
+          "etiqueta": "Sonido",
+          "tipo": "editor"
+        },
+        {
+          "id": "cancelacion",
+          "etiqueta": "Cancelación",
+          "tipo": "editor"
+        },
+        {
+          "id": "autonomia",
+          "etiqueta": "Autonomía",
+          "tipo": "dato",
+          "campo": "bateria_h",
+          "min": 6,
+          "max": 60
+        },
+        {
+          "id": "comodidad",
+          "etiqueta": "Comodidad",
+          "tipo": "editor"
+        },
+        {
+          "id": "calidad_precio",
+          "etiqueta": "Calidad-precio",
+          "tipo": "editor"
+        }
+      ]
+    },
+    {
+      "id": "estudio",
+      "nombre": "Tecnología para estudiar",
+      "corto": "Estudio",
+      "intro": "Tabletas, lectores con lápiz, teclados y baterías para tomar apuntes y estudiar con comodidad.",
+      "grupos": [
+        {
+          "nombre": "Principal",
+          "campos": [
+            {
+              "id": "pantalla_pulg",
+              "etiqueta": "Pantalla",
+              "tipo": "numero",
+              "unidad": "\"",
+              "mejor": null
+            },
+            {
+              "id": "tipo_pantalla",
+              "etiqueta": "Tipo de pantalla",
+              "tipo": "texto"
+            },
+            {
+              "id": "lapiz",
+              "etiqueta": "Lápiz",
+              "tipo": "texto"
+            },
+            {
+              "id": "almacenamiento_gb",
+              "etiqueta": "Almacenamiento",
+              "tipo": "numero",
+              "unidad": "GB",
+              "mejor": "max"
+            },
+            {
+              "id": "bateria_h",
+              "etiqueta": "Autonomía",
+              "tipo": "numero",
+              "unidad": "h",
+              "mejor": "max"
+            },
+            {
+              "id": "peso_g",
+              "etiqueta": "Peso",
+              "tipo": "numero",
+              "unidad": "g",
+              "mejor": "min"
+            }
+          ]
+        }
+      ],
+      "ejes": [
+        {
+          "id": "pantalla",
+          "etiqueta": "Pantalla",
+          "tipo": "editor"
+        },
+        {
+          "id": "escritura",
+          "etiqueta": "Escritura",
+          "tipo": "editor"
+        },
+        {
+          "id": "autonomia",
+          "etiqueta": "Autonomía",
+          "tipo": "dato",
+          "campo": "bateria_h",
+          "min": 5,
+          "max": 30
+        },
+        {
+          "id": "portabilidad",
+          "etiqueta": "Portabilidad",
+          "tipo": "dato",
+          "campo": "peso_g",
+          "min": 200,
+          "max": 700,
+          "invertir": true
+        },
+        {
+          "id": "calidad_precio",
+          "etiqueta": "Calidad-precio",
+          "tipo": "editor"
+        }
+      ]
+    },
+    {
+      "id": "hogar",
+      "nombre": "Hogar inteligente",
+      "corto": "Hogar",
+      "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Compara compatibilidad, privacidad y si necesita suscripción.",
+      "grupos": [
+        {
+          "nombre": "Principal",
+          "campos": [
+            {
+              "id": "tipo",
+              "etiqueta": "Tipo",
+              "tipo": "texto"
+            },
+            {
+              "id": "protocolo",
+              "etiqueta": "Conexión",
+              "tipo": "texto"
+            },
+            {
+              "id": "asistentes",
+              "etiqueta": "Asistentes compatibles",
+              "tipo": "texto"
+            },
+            {
+              "id": "necesita_hub",
+              "etiqueta": "Necesita centralita",
+              "tipo": "texto"
+            },
+            {
+              "id": "suscripcion",
+              "etiqueta": "Suscripción",
+              "tipo": "texto"
+            },
+            {
+              "id": "guardado_local",
+              "etiqueta": "Guardado local",
+              "tipo": "texto"
+            }
+          ]
+        }
+      ],
+      "ejes": [
+        {
+          "id": "facilidad",
+          "etiqueta": "Facilidad",
+          "tipo": "editor"
+        },
+        {
+          "id": "compatibilidad",
+          "etiqueta": "Compatibilidad",
+          "tipo": "editor"
+        },
+        {
+          "id": "privacidad",
+          "etiqueta": "Privacidad",
+          "tipo": "editor"
+        },
+        {
+          "id": "funciones",
+          "etiqueta": "Funciones",
+          "tipo": "editor"
+        },
+        {
+          "id": "calidad_precio",
+          "etiqueta": "Calidad-precio",
+          "tipo": "editor"
+        }
+      ]
+    }
+  ],
+  "guias": [
+    {
+      "slug": "mejor-camara-para-vlogs-2026",
+      "titulo": "Mejor cámara para vlogs y viajes en 2026",
+      "categoria": "camaras",
+      "intro": "Grabar vlogs no exige la cámara más cara, sino la que llevas encima y graba estable sin pelearte con ella. Aquí comparamos las cámaras de bolsillo, de acción, 360° y sin espejo que mejor encajan para vlogs y viajes.",
+      "orden": "puntuacion_media",
+      "faq": [
+        {
+          "p": "¿Cámara de bolsillo o cámara sin espejo para empezar?",
+          "r": "Si grabas caminando y quieres llevarla siempre encima, una de bolsillo con estabilizador mecánico es más cómoda. Si grabas sobre todo en casa o quieres cambiar de objetivo, una sin espejo da más margen."
+        },
+        {
+          "p": "¿Necesito una cámara 360°?",
+          "r": "Solo si quieres decidir el encuadre después de grabar o grabar deporte en primera persona. Para hablar a cámara, una de bolsillo es más sencilla."
+        },
+        {
+          "p": "¿Qué es un perfil Log y lo necesito?",
+          "r": "Es una forma de grabar con colores planos para corregirlos al editar. Es útil si editas el color; si subes el vídeo tal cual, no lo necesitas."
+        }
+      ]
+    }
+  ]
+}

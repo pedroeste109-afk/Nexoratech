@@ -1,0 +1,253 @@
+[
+  {
+    "id": "dji-osmo-pocket-4",
+    "categoria": "camaras",
+    "nombre": "DJI Osmo Pocket 4",
+    "marca": "DJI",
+    "variante": "Pack para Creadores",
+    "asin": "B0FKT9K6CB",
+    "affiliate_url": "https://www.amazon.es/dp/B0FKT9K6CB?tag=minijowi-21",
+    "precio": 618,
+    "precio_fecha": "2026-11-30",
+    "destacado": true,
+    "alta": "2026-12-03",
+    "alt": "Cámara de bolsillo DJI Osmo Pocket 4 con estabilizador de tres ejes",
+    "resumen": "Cámara de bolsillo con sensor de 1 pulgada y estabilizador mecánico de 3 ejes. La más cómoda para vlogs y viajes.",
+    "destacado_editorial": "La mejor para vlogs caminando",
+    "specs": {
+      "sensor": "CMOS de 1 pulgada",
+      "foto_mp": 37,
+      "video_max": "4K a 240 fps (cámara lenta); 4K a 60 fps normal",
+      "video_4k_fps_max": 240,
+      "color_log": "D-Log de 10 bits",
+      "estabilizacion": "Estabilizador mecánico de 3 ejes",
+      "sumergible_m": null,
+      "bateria_min": 240,
+      "peso_g": 190.5,
+      "pantalla": "Táctil de 2 pulgadas, giratoria",
+      "almacenamiento": "107 GB integrados + microSD hasta 1 TB",
+      "conexiones": "Wi‑Fi 6, Bluetooth 5.4"
+    },
+    "specs_extra": {
+      "Autonomía medida por DJI": "240 min a 1080p/24 fps, con Wi‑Fi y pantalla apagados",
+      "Medidas": "144,2 × 44,4 × 33,5 mm",
+      "Seguimiento": "ActiveTrack 7.0"
+    },
+    "puntuaciones_editor": {"imagen": 9, "estabilidad": 10, "versatilidad": 7, "calidad_precio": 8},
+    "ideal_para": "Quien graba vlogs, viajes o vídeo caminando y quiere una imagen muy estable sin cargar con una cámara grande.",
+    "no_ideal_para": "Vas a grabar en el agua, en la bici o con golpes: el estabilizador es delicado.",
+    "cuerpo_editorial": [
+      "La Pocket 4 mantiene la fórmula que hizo famosa a la serie: un estabilizador mecánico de tres ejes que deja el vídeo suave aunque camines, con un sensor de 1 pulgada que se defiende bien cuando baja la luz.",
+      "Respecto a una cámara de acción, gana en calidad de imagen y en naturalidad al hablar a cámara; la pantalla giratoria y el seguimiento automático ayudan a grabarte tú solo. Los 107 GB integrados permiten salir sin tarjeta.",
+      "Su punto débil es el mismo que la hace buena: el estabilizador es una pieza móvil. No es para deporte duro ni para mojarla. Revisa qué incluye el Pack para Creadores antes de comprar."
+    ],
+    "pros": ["Estabilizador mecánico muy eficaz", "Sensor de 1 pulgada", "Muy pequeña y ligera", "Hasta 240 min de autonomía según DJI", "107 GB integrados"],
+    "contras": ["No es sumergible", "El estabilizador necesita cuidado", "El pack sube el precio"],
+    "resenas_resumen": "Los análisis la sitúan como la referencia para vlogging en 2026: destacan la estabilización, el salto en rango dinámico frente a la Pocket 3 y los 4K a 240 fps para cámara lenta.",
+    "fuentes": [
+      {"titulo": "DJI · especificaciones oficiales", "url": "https://www.dji.com/uk/osmo-pocket-4/specs?set_region=GB"},
+      {"titulo": "Amateur Photographer · mejores cámaras para vlogging", "url": "https://amateurphotographer.com/buying-advice/best-vlogging-camera/"},
+      {"titulo": "Tom's Guide · análisis", "url": "https://www.tomsguide.com/cameras-photography/dji-osmo-pocket-4-review"}
+    ]
+  },
+  {
+    "id": "dji-osmo-action-6",
+    "categoria": "camaras",
+    "nombre": "DJI Osmo Action 6",
+    "marca": "DJI",
+    "variante": "Pack Estándar",
+    "asin": "B0FM3X3DW5",
+    "affiliate_url": "https://www.amazon.es/dp/B0FM3X3DW5?tag=minijowi-21",
+    "precio": 422.99,
+    "precio_fecha": "2026-11-30",
+    "destacado": true,
+    "alta": "2026-12-03",
+    "alt": "Cámara de acción DJI Osmo Action 6 con doble pantalla",
+    "resumen": "Cámara de acción sumergible a 20 m, con doble pantalla y vídeo hasta 8K. Para deporte, bici y exteriores.",
+    "destacado_editorial": "La más resistente para deporte",
+    "specs": {
+      "sensor": "CMOS de 1/1,1 pulgadas",
+      "foto_mp": 38,
+      "video_max": "8K a 30 fps; 4K a 120 fps",
+      "video_4k_fps_max": 120,
+      "color_log": "D-Log M",
+      "estabilizacion": "Electrónica (RockSteady 3.0 y HorizonSteady)",
+      "sumergible_m": 20,
+      "bateria_min": 240,
+      "peso_g": 149,
+      "pantalla": "Doble: frontal de 1,46\" y trasera de 2,5\"",
+      "almacenamiento": "64 GB integrados + microSD hasta 1 TB",
+      "conexiones": "Wi‑Fi 6, Bluetooth 5.1, USB‑C"
+    },
+    "specs_extra": {
+      "Autonomía medida por DJI": "240 min a 1080p/24 fps, RockSteady activado, Wi‑Fi y pantallas apagados",
+      "Con carcasa": "Sumergible hasta 60 m",
+      "Medidas": "72,8 × 47,2 × 33,1 mm"
+    },
+    "puntuaciones_editor": {"imagen": 8, "estabilidad": 8, "versatilidad": 9, "calidad_precio": 9},
+    "ideal_para": "Quien graba deporte, bici, moto, playa o montaña y necesita una cámara que aguante agua y golpes.",
+    "no_ideal_para": "Buscas el mejor resultado hablando a cámara en interiores: ahí una Pocket o una sin espejo rinden más.",
+    "cuerpo_editorial": [
+      "La Action 6 es la opción todoterreno del grupo: se sumerge hasta 20 metros sin carcasa, es la más ligera y su doble pantalla permite encuadrarte por delante o por detrás.",
+      "Con un sensor de 1/1,1 pulgadas y vídeo hasta 8K, la calidad está muy por encima de lo que se esperaba hace pocos años de una cámara de acción. La estabilización electrónica funciona muy bien en movimiento, aunque no iguala a un estabilizador mecánico al caminar.",
+      "Es la que mejor relación calidad-precio ofrece de la selección. Antes de meterla en el agua, comprueba que las tapas estén bien cerradas."
+    ],
+    "pros": ["Sumergible a 20 m sin carcasa", "La más ligera (149 g)", "Doble pantalla para grabarte", "Vídeo hasta 8K y 4K a 120 fps", "Precio contenido"],
+    "contras": ["Estabilización electrónica, no mecánica", "Angular: no ideal para retratos", "Accesorios aparte según el pack"],
+    "resenas_resumen": "Las comparativas de cámaras de acción probadas la colocan entre las recomendaciones actuales por su resistencia, la estabilización y la mejora del sensor.",
+    "fuentes": [
+      {"titulo": "DJI · especificaciones oficiales", "url": "https://www.dji.com/uk/osmo-action-6/specs"},
+      {"titulo": "Tom's Guide · mejores cámaras de acción", "url": "https://www.tomsguide.com/us/best-action-cameras%2Creview-3046.html"}
+    ]
+  },
+  {
+    "id": "insta360-x6",
+    "categoria": "camaras",
+    "nombre": "Insta360 X6",
+    "marca": "Insta360",
+    "variante": "",
+    "asin": "B0H5CR9LZF",
+    "affiliate_url": "https://www.amazon.es/dp/B0H5CR9LZF?tag=minijowi-21",
+    "precio": 629,
+    "precio_fecha": "2026-11-30",
+    "destacado": true,
+    "alta": "2026-12-03",
+    "alt": "Cámara 360 grados Insta360 X6",
+    "resumen": "Cámara 360° con vídeo 8K: graba todo alrededor y eliges el encuadre después. Sumergible a 20 m.",
+    "destacado_editorial": "La más creativa: encuadras después",
+    "specs": {
+      "sensor": "Dos sensores de 1/1,1 pulgadas",
+      "foto_mp": 42,
+      "video_max": "8K a 50 fps en 360°; 5K a 60 fps en modo plano",
+      "video_4k_fps_max": 120,
+      "color_log": "I-Log",
+      "estabilizacion": null,
+      "sumergible_m": 20,
+      "bateria_min": 140,
+      "peso_g": 196,
+      "pantalla": "OLED de 2,32 pulgadas",
+      "almacenamiento": "64 GB integrados + microSD",
+      "conexiones": "Wi‑Fi 6, Bluetooth 5.3, USB‑C 3.1"
+    },
+    "specs_extra": {
+      "Autonomía medida por Insta360": "140 min en modo resistencia a 8K/30 fps",
+      "Foto en 360°": "120 MP",
+      "Medidas": "50 × 100 × 40 mm con lente"
+    },
+    "puntuaciones_editor": {"imagen": 8, "estabilidad": 9, "versatilidad": 10, "calidad_precio": 7},
+    "ideal_para": "Quien quiere vídeos llamativos en primera persona, viajes o deporte, y prefiere decidir el encuadre al editar.",
+    "no_ideal_para": "Solo quieres hablar a cámara con la mejor imagen posible: el 8K es de la esfera completa, no de cada encuadre.",
+    "cuerpo_editorial": [
+      "La X6 graba todo lo que la rodea a la vez. Después, en el móvil, eliges hacia dónde mira el vídeo final, con efectos como el palo de selfi invisible que tanto se ve en redes.",
+      "Ojo con la cifra de 8K: corresponde a la esfera completa. Al recortar un encuadre normal, la resolución final es menor, aunque sus sensores de 1/1,1 pulgadas mejoran mucho frente a generaciones anteriores. Insta360 no detalla el tipo de estabilización en su ficha, pero el giroscopio de 6 ejes permite nivelar el horizonte al editar.",
+      "Es la más cara de las cámaras pequeñas y sus lentes quedan expuestas, así que conviene protegerlas. A cambio, ninguna otra da tanto juego creativo."
+    ],
+    "pros": ["Encuadre libre después de grabar", "Vídeo 8K en 360°", "Sumergible a 20 m", "Pantalla OLED grande", "Muchos efectos para redes"],
+    "contras": ["Menos autonomía que las DJI", "Lentes expuestas a rayones", "Requiere editar en la app", "Precio alto"],
+    "resenas_resumen": "Los análisis la consideran una de las mejores cámaras 360 del momento por la mejora de sensor y autonomía, con el precio como principal pega.",
+    "fuentes": [
+      {"titulo": "Insta360 · especificaciones oficiales", "url": "https://www.insta360.com/us/specs/x6"},
+      {"titulo": "Tom's Guide · mejores cámaras 360", "url": "https://www.tomsguide.com/us/best-360-cameras%2Creview-3737.html"}
+    ]
+  },
+  {
+    "id": "sony-zv-e10-ii",
+    "categoria": "camaras",
+    "nombre": "Sony ZV-E10 II",
+    "marca": "Sony",
+    "variante": "Kit con objetivo 16–50 mm",
+    "asin": "B0D92VDW76",
+    "affiliate_url": "https://www.amazon.es/dp/B0D92VDW76?tag=minijowi-21",
+    "precio": 1066.36,
+    "precio_fecha": "2026-11-30",
+    "alta": "2026-12-03",
+    "alt": "Cámara sin espejo Sony ZV-E10 II con objetivo 16-50 mm",
+    "resumen": "Cámara sin espejo APS-C de 26 MP pensada para creadores. Objetivos intercambiables y 4K hasta 60p.",
+    "destacado_editorial": "Para crecer con objetivos intercambiables",
+    "specs": {
+      "sensor": "APS-C de 26 MP",
+      "foto_mp": 26,
+      "video_max": "4K a 60p (recorte 1,1×); 4K a 30p sin recorte",
+      "video_4k_fps_max": 60,
+      "color_log": "S-Log3, 10 bits",
+      "estabilizacion": "Digital en el cuerpo; óptica en el objetivo del kit",
+      "sumergible_m": null,
+      "bateria_min": 195,
+      "peso_g": 377,
+      "pantalla": "Totalmente abatible",
+      "almacenamiento": "1 ranura SD UHS-II",
+      "conexiones": "USB‑C 3.2, entrada de micrófono y auriculares"
+    },
+    "specs_extra": {
+      "Autonomía": "195 min grabando de forma continua (norma CIPA); unos 130 min en uso real según DPReview",
+      "Peso": "377 g sin objetivo; el objetivo 16–50 mm suma peso",
+      "Fuente de datos": "Análisis de DPReview (la ficha oficial de Sony no cargó al consultarla)"
+    },
+    "ajustes": {"portabilidad": -1},
+    "puntuaciones_editor": {"imagen": 9, "estabilidad": 6, "versatilidad": 8, "calidad_precio": 6},
+    "ideal_para": "Quien graba sobre todo en casa o en un set (YouTube, tutoriales, producto) y quiere poder cambiar de objetivo con el tiempo.",
+    "no_ideal_para": "Grabas mucho caminando: sin estabilización en el sensor, te hará falta un estabilizador o un objetivo estabilizado.",
+    "cuerpo_editorial": [
+      "La ZV-E10 II es una cámara de verdad con objetivos intercambiables, pensada para vídeo: pantalla totalmente abatible para verte, entradas de micrófono y auriculares y grabación en 10 bits con S-Log3 para corregir el color.",
+      "Su sensor APS-C da un desenfoque de fondo y una calidad en interiores que las cámaras de bolsillo no alcanzan, y la montura E de Sony tiene muchísimos objetivos.",
+      "A cambio, pesa más, ocupa más y su estabilización en el cuerpo es solo digital. El 4K a 60p tiene un ligero recorte. Es la más cara de la selección con el kit incluido."
+    ],
+    "pros": ["Sensor APS-C con gran calidad en interiores", "Objetivos intercambiables", "S-Log3 y 10 bits", "Entradas de micrófono y auriculares", "Pantalla abatible"],
+    "contras": ["Sin estabilización mecánica en el cuerpo", "Más grande y pesada", "4K/60p con recorte", "La más cara de la selección"],
+    "resenas_resumen": "Los análisis la describen como la evolución lógica de la cámara de vlogging de Sony: mejor sensor y 10 bits, con la falta de estabilización en el cuerpo como pega habitual.",
+    "fuentes": [
+      {"titulo": "DPReview · análisis y especificaciones", "url": "https://www.dpreview.com/reviews/8510905811/2"},
+      {"titulo": "Sony · página oficial", "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2w"}
+    ]
+  },
+  {
+    "id": "canon-eos-r50-v",
+    "categoria": "camaras",
+    "nombre": "Canon EOS R50 V",
+    "marca": "Canon",
+    "variante": "Kit con objetivo RF-S 14–30 mm",
+    "asin": "B0F2LK6WH7",
+    "affiliate_url": "https://www.amazon.es/dp/B0F2LK6WH7?tag=minijowi-21",
+    "precio": 649,
+    "precio_fecha": "2026-11-30",
+    "alta": "2026-12-03",
+    "alt": "Cámara sin espejo Canon EOS R50 V con objetivo 14-30 mm",
+    "resumen": "Cámara sin espejo APS-C orientada a vídeo, con Canon Log 3 y objetivo angular motorizado en el kit.",
+    "destacado_editorial": "La sin espejo más equilibrada en precio",
+    "specs": {
+      "sensor": "APS-C (22,3 × 14,9 mm)",
+      "foto_mp": 24.2,
+      "video_max": "4K a 60p (con recorte); Full HD a 120p",
+      "video_4k_fps_max": 60,
+      "color_log": "Canon Log 3, 10 bits",
+      "estabilizacion": "En el objetivo y digital (sin estabilización en el sensor)",
+      "sumergible_m": null,
+      "bateria_min": null,
+      "peso_g": 370,
+      "pantalla": "Táctil de 3 pulgadas",
+      "almacenamiento": "Tarjeta SD (UHS-II)",
+      "conexiones": "Wi‑Fi, Bluetooth 5.1, USB‑C 3.2"
+    },
+    "specs_extra": {
+      "Batería": "Canon indica unas 480 fotos por carga; no publica minutos de vídeo",
+      "Peso": "370 g con tarjeta y batería, sin objetivo",
+      "Medidas": "119,3 × 73,7 × 45,2 mm"
+    },
+    "ajustes": {"portabilidad": -1},
+    "puntuaciones_editor": {"imagen": 8, "estabilidad": 6, "versatilidad": 8, "calidad_precio": 8},
+    "ideal_para": "Quien quiere dar el salto a una cámara con objetivos intercambiables para vídeo sin gastar lo que cuesta la Sony con kit.",
+    "no_ideal_para": "Necesitas 4K a 60 fps sin recorte o grabar caminando sin estabilizador.",
+    "cuerpo_editorial": [
+      "La R50 V es la apuesta de Canon para creadores: controles pensados para vídeo, Canon Log 3 en 10 bits y un objetivo angular 14–30 mm con zoom motorizado en el kit, muy práctico para grabarte con el brazo extendido.",
+      "Comparte con la Sony la principal ventaja de su tipo, un sensor APS-C con buena calidad en interiores y fondo desenfocado, y la principal pega: no estabiliza el sensor, así que depende del objetivo y del recorte digital.",
+      "Con el precio que vimos en Amazon, sale bastante más barata que la Sony con kit, lo que la hace una entrada muy razonable al mundo de los objetivos intercambiables."
+    ],
+    "pros": ["Canon Log 3 en 10 bits", "Objetivo angular motorizado en el kit", "Precio contenido para una APS-C", "Wi‑Fi, Bluetooth y USB‑C 3.2"],
+    "contras": ["Sin estabilización en el sensor", "4K/60p con recorte", "Canon no publica autonomía en vídeo"],
+    "resenas_resumen": "Los análisis la valoran por su relación calidad-precio y su enfoque en vídeo, y señalan como pegas el recorte a 4K/60p y la ausencia de estabilización en el sensor.",
+    "fuentes": [
+      {"titulo": "Canon Europa · especificaciones oficiales", "url": "https://www.canon-europe.com/cameras/eos-r50v/specifications/"},
+      {"titulo": "DPReview · análisis", "url": "https://www.dpreview.com/?p=182978"}
+    ]
+  }
+]
