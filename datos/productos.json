@@ -1,253 +1,2743 @@
 [
-  {
-    "id": "dji-osmo-pocket-4",
-    "categoria": "camaras",
-    "nombre": "DJI Osmo Pocket 4",
-    "marca": "DJI",
-    "variante": "Pack para Creadores",
-    "asin": "B0FKT9K6CB",
-    "affiliate_url": "https://www.amazon.es/dp/B0FKT9K6CB?tag=minijowi-21",
-    "precio": 618,
-    "precio_fecha": "2026-11-30",
-    "destacado": true,
-    "alta": "2026-12-03",
-    "alt": "Cámara de bolsillo DJI Osmo Pocket 4 con estabilizador de tres ejes",
-    "resumen": "Cámara de bolsillo con sensor de 1 pulgada y estabilizador mecánico de 3 ejes. La más cómoda para vlogs y viajes.",
-    "destacado_editorial": "La mejor para vlogs caminando",
-    "specs": {
-      "sensor": "CMOS de 1 pulgada",
-      "foto_mp": 37,
-      "video_max": "4K a 240 fps (cámara lenta); 4K a 60 fps normal",
-      "video_4k_fps_max": 240,
-      "color_log": "D-Log de 10 bits",
-      "estabilizacion": "Estabilizador mecánico de 3 ejes",
-      "sumergible_m": null,
-      "bateria_min": 240,
-      "peso_g": 190.5,
-      "pantalla": "Táctil de 2 pulgadas, giratoria",
-      "almacenamiento": "107 GB integrados + microSD hasta 1 TB",
-      "conexiones": "Wi‑Fi 6, Bluetooth 5.4"
-    },
-    "specs_extra": {
-      "Autonomía medida por DJI": "240 min a 1080p/24 fps, con Wi‑Fi y pantalla apagados",
-      "Medidas": "144,2 × 44,4 × 33,5 mm",
-      "Seguimiento": "ActiveTrack 7.0"
-    },
-    "puntuaciones_editor": {"imagen": 9, "estabilidad": 10, "versatilidad": 7, "calidad_precio": 8},
-    "ideal_para": "Quien graba vlogs, viajes o vídeo caminando y quiere una imagen muy estable sin cargar con una cámara grande.",
-    "no_ideal_para": "Vas a grabar en el agua, en la bici o con golpes: el estabilizador es delicado.",
-    "cuerpo_editorial": [
-      "La Pocket 4 mantiene la fórmula que hizo famosa a la serie: un estabilizador mecánico de tres ejes que deja el vídeo suave aunque camines, con un sensor de 1 pulgada que se defiende bien cuando baja la luz.",
-      "Respecto a una cámara de acción, gana en calidad de imagen y en naturalidad al hablar a cámara; la pantalla giratoria y el seguimiento automático ayudan a grabarte tú solo. Los 107 GB integrados permiten salir sin tarjeta.",
-      "Su punto débil es el mismo que la hace buena: el estabilizador es una pieza móvil. No es para deporte duro ni para mojarla. Revisa qué incluye el Pack para Creadores antes de comprar."
-    ],
-    "pros": ["Estabilizador mecánico muy eficaz", "Sensor de 1 pulgada", "Muy pequeña y ligera", "Hasta 240 min de autonomía según DJI", "107 GB integrados"],
-    "contras": ["No es sumergible", "El estabilizador necesita cuidado", "El pack sube el precio"],
-    "resenas_resumen": "Los análisis la sitúan como la referencia para vlogging en 2026: destacan la estabilización, el salto en rango dinámico frente a la Pocket 3 y los 4K a 240 fps para cámara lenta.",
-    "fuentes": [
-      {"titulo": "DJI · especificaciones oficiales", "url": "https://www.dji.com/uk/osmo-pocket-4/specs?set_region=GB"},
-      {"titulo": "Amateur Photographer · mejores cámaras para vlogging", "url": "https://amateurphotographer.com/buying-advice/best-vlogging-camera/"},
-      {"titulo": "Tom's Guide · análisis", "url": "https://www.tomsguide.com/cameras-photography/dji-osmo-pocket-4-review"}
-    ]
+ {
+  "id": "dji-osmo-pocket-4",
+  "categoria": "camaras",
+  "nombre": "DJI Osmo Pocket 4",
+  "marca": "DJI",
+  "variante": "Pack para Creadores",
+  "asin": "B0FKT9K6CB",
+  "affiliate_url": "https://www.amazon.es/dp/B0FKT9K6CB?tag=minijowi-21",
+  "precio": 618,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Cámara de bolsillo DJI Osmo Pocket 4 con estabilizador de tres ejes",
+  "resumen": "Cámara de bolsillo con sensor de 1 pulgada y estabilizador mecánico de 3 ejes. La más cómoda para vlogs y viajes.",
+  "destacado_editorial": "La mejor para vlogs caminando",
+  "specs": {
+   "sensor": "CMOS de 1 pulgada",
+   "foto_mp": 37,
+   "video_max": "4K a 240 fps (cámara lenta); 4K a 60 fps normal",
+   "video_4k_fps_max": 240,
+   "color_log": "D-Log de 10 bits",
+   "estabilizacion": "Estabilizador mecánico de 3 ejes",
+   "sumergible_m": null,
+   "bateria_min": 240,
+   "peso_g": 190.5,
+   "pantalla": "Táctil de 2 pulgadas, giratoria",
+   "almacenamiento": "107 GB integrados + microSD hasta 1 TB",
+   "conexiones": "Wi‑Fi 6, Bluetooth 5.4"
   },
-  {
-    "id": "dji-osmo-action-6",
-    "categoria": "camaras",
-    "nombre": "DJI Osmo Action 6",
-    "marca": "DJI",
-    "variante": "Pack Estándar",
-    "asin": "B0FM3X3DW5",
-    "affiliate_url": "https://www.amazon.es/dp/B0FM3X3DW5?tag=minijowi-21",
-    "precio": 422.99,
-    "precio_fecha": "2026-11-30",
-    "destacado": true,
-    "alta": "2026-12-03",
-    "alt": "Cámara de acción DJI Osmo Action 6 con doble pantalla",
-    "resumen": "Cámara de acción sumergible a 20 m, con doble pantalla y vídeo hasta 8K. Para deporte, bici y exteriores.",
-    "destacado_editorial": "La más resistente para deporte",
-    "specs": {
-      "sensor": "CMOS de 1/1,1 pulgadas",
-      "foto_mp": 38,
-      "video_max": "8K a 30 fps; 4K a 120 fps",
-      "video_4k_fps_max": 120,
-      "color_log": "D-Log M",
-      "estabilizacion": "Electrónica (RockSteady 3.0 y HorizonSteady)",
-      "sumergible_m": 20,
-      "bateria_min": 240,
-      "peso_g": 149,
-      "pantalla": "Doble: frontal de 1,46\" y trasera de 2,5\"",
-      "almacenamiento": "64 GB integrados + microSD hasta 1 TB",
-      "conexiones": "Wi‑Fi 6, Bluetooth 5.1, USB‑C"
-    },
-    "specs_extra": {
-      "Autonomía medida por DJI": "240 min a 1080p/24 fps, RockSteady activado, Wi‑Fi y pantallas apagados",
-      "Con carcasa": "Sumergible hasta 60 m",
-      "Medidas": "72,8 × 47,2 × 33,1 mm"
-    },
-    "puntuaciones_editor": {"imagen": 8, "estabilidad": 8, "versatilidad": 9, "calidad_precio": 9},
-    "ideal_para": "Quien graba deporte, bici, moto, playa o montaña y necesita una cámara que aguante agua y golpes.",
-    "no_ideal_para": "Buscas el mejor resultado hablando a cámara en interiores: ahí una Pocket o una sin espejo rinden más.",
-    "cuerpo_editorial": [
-      "La Action 6 es la opción todoterreno del grupo: se sumerge hasta 20 metros sin carcasa, es la más ligera y su doble pantalla permite encuadrarte por delante o por detrás.",
-      "Con un sensor de 1/1,1 pulgadas y vídeo hasta 8K, la calidad está muy por encima de lo que se esperaba hace pocos años de una cámara de acción. La estabilización electrónica funciona muy bien en movimiento, aunque no iguala a un estabilizador mecánico al caminar.",
-      "Es la que mejor relación calidad-precio ofrece de la selección. Antes de meterla en el agua, comprueba que las tapas estén bien cerradas."
-    ],
-    "pros": ["Sumergible a 20 m sin carcasa", "La más ligera (149 g)", "Doble pantalla para grabarte", "Vídeo hasta 8K y 4K a 120 fps", "Precio contenido"],
-    "contras": ["Estabilización electrónica, no mecánica", "Angular: no ideal para retratos", "Accesorios aparte según el pack"],
-    "resenas_resumen": "Las comparativas de cámaras de acción probadas la colocan entre las recomendaciones actuales por su resistencia, la estabilización y la mejora del sensor.",
-    "fuentes": [
-      {"titulo": "DJI · especificaciones oficiales", "url": "https://www.dji.com/uk/osmo-action-6/specs"},
-      {"titulo": "Tom's Guide · mejores cámaras de acción", "url": "https://www.tomsguide.com/us/best-action-cameras%2Creview-3046.html"}
-    ]
+  "specs_extra": {
+   "Autonomía medida por DJI": "240 min a 1080p/24 fps, con Wi‑Fi y pantalla apagados",
+   "Medidas": "144,2 × 44,4 × 33,5 mm",
+   "Seguimiento": "ActiveTrack 7.0"
   },
-  {
-    "id": "insta360-x6",
-    "categoria": "camaras",
-    "nombre": "Insta360 X6",
-    "marca": "Insta360",
-    "variante": "",
-    "asin": "B0H5CR9LZF",
-    "affiliate_url": "https://www.amazon.es/dp/B0H5CR9LZF?tag=minijowi-21",
-    "precio": 629,
-    "precio_fecha": "2026-11-30",
-    "destacado": true,
-    "alta": "2026-12-03",
-    "alt": "Cámara 360 grados Insta360 X6",
-    "resumen": "Cámara 360° con vídeo 8K: graba todo alrededor y eliges el encuadre después. Sumergible a 20 m.",
-    "destacado_editorial": "La más creativa: encuadras después",
-    "specs": {
-      "sensor": "Dos sensores de 1/1,1 pulgadas",
-      "foto_mp": 42,
-      "video_max": "8K a 50 fps en 360°; 5K a 60 fps en modo plano",
-      "video_4k_fps_max": 120,
-      "color_log": "I-Log",
-      "estabilizacion": null,
-      "sumergible_m": 20,
-      "bateria_min": 140,
-      "peso_g": 196,
-      "pantalla": "OLED de 2,32 pulgadas",
-      "almacenamiento": "64 GB integrados + microSD",
-      "conexiones": "Wi‑Fi 6, Bluetooth 5.3, USB‑C 3.1"
-    },
-    "specs_extra": {
-      "Autonomía medida por Insta360": "140 min en modo resistencia a 8K/30 fps",
-      "Foto en 360°": "120 MP",
-      "Medidas": "50 × 100 × 40 mm con lente"
-    },
-    "puntuaciones_editor": {"imagen": 8, "estabilidad": 9, "versatilidad": 10, "calidad_precio": 7},
-    "ideal_para": "Quien quiere vídeos llamativos en primera persona, viajes o deporte, y prefiere decidir el encuadre al editar.",
-    "no_ideal_para": "Solo quieres hablar a cámara con la mejor imagen posible: el 8K es de la esfera completa, no de cada encuadre.",
-    "cuerpo_editorial": [
-      "La X6 graba todo lo que la rodea a la vez. Después, en el móvil, eliges hacia dónde mira el vídeo final, con efectos como el palo de selfi invisible que tanto se ve en redes.",
-      "Ojo con la cifra de 8K: corresponde a la esfera completa. Al recortar un encuadre normal, la resolución final es menor, aunque sus sensores de 1/1,1 pulgadas mejoran mucho frente a generaciones anteriores. Insta360 no detalla el tipo de estabilización en su ficha, pero el giroscopio de 6 ejes permite nivelar el horizonte al editar.",
-      "Es la más cara de las cámaras pequeñas y sus lentes quedan expuestas, así que conviene protegerlas. A cambio, ninguna otra da tanto juego creativo."
-    ],
-    "pros": ["Encuadre libre después de grabar", "Vídeo 8K en 360°", "Sumergible a 20 m", "Pantalla OLED grande", "Muchos efectos para redes"],
-    "contras": ["Menos autonomía que las DJI", "Lentes expuestas a rayones", "Requiere editar en la app", "Precio alto"],
-    "resenas_resumen": "Los análisis la consideran una de las mejores cámaras 360 del momento por la mejora de sensor y autonomía, con el precio como principal pega.",
-    "fuentes": [
-      {"titulo": "Insta360 · especificaciones oficiales", "url": "https://www.insta360.com/us/specs/x6"},
-      {"titulo": "Tom's Guide · mejores cámaras 360", "url": "https://www.tomsguide.com/us/best-360-cameras%2Creview-3737.html"}
-    ]
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "estabilidad": 10,
+   "versatilidad": 7,
+   "calidad_precio": 8
   },
-  {
-    "id": "sony-zv-e10-ii",
-    "categoria": "camaras",
-    "nombre": "Sony ZV-E10 II",
-    "marca": "Sony",
-    "variante": "Kit con objetivo 16–50 mm",
-    "asin": "B0D92VDW76",
-    "affiliate_url": "https://www.amazon.es/dp/B0D92VDW76?tag=minijowi-21",
-    "precio": 1066.36,
-    "precio_fecha": "2026-11-30",
-    "alta": "2026-12-03",
-    "alt": "Cámara sin espejo Sony ZV-E10 II con objetivo 16-50 mm",
-    "resumen": "Cámara sin espejo APS-C de 26 MP pensada para creadores. Objetivos intercambiables y 4K hasta 60p.",
-    "destacado_editorial": "Para crecer con objetivos intercambiables",
-    "specs": {
-      "sensor": "APS-C de 26 MP",
-      "foto_mp": 26,
-      "video_max": "4K a 60p (recorte 1,1×); 4K a 30p sin recorte",
-      "video_4k_fps_max": 60,
-      "color_log": "S-Log3, 10 bits",
-      "estabilizacion": "Digital en el cuerpo; óptica en el objetivo del kit",
-      "sumergible_m": null,
-      "bateria_min": 195,
-      "peso_g": 377,
-      "pantalla": "Totalmente abatible",
-      "almacenamiento": "1 ranura SD UHS-II",
-      "conexiones": "USB‑C 3.2, entrada de micrófono y auriculares"
-    },
-    "specs_extra": {
-      "Autonomía": "195 min grabando de forma continua (norma CIPA); unos 130 min en uso real según DPReview",
-      "Peso": "377 g sin objetivo; el objetivo 16–50 mm suma peso",
-      "Fuente de datos": "Análisis de DPReview (la ficha oficial de Sony no cargó al consultarla)"
-    },
-    "ajustes": {"portabilidad": -1},
-    "puntuaciones_editor": {"imagen": 9, "estabilidad": 6, "versatilidad": 8, "calidad_precio": 6},
-    "ideal_para": "Quien graba sobre todo en casa o en un set (YouTube, tutoriales, producto) y quiere poder cambiar de objetivo con el tiempo.",
-    "no_ideal_para": "Grabas mucho caminando: sin estabilización en el sensor, te hará falta un estabilizador o un objetivo estabilizado.",
-    "cuerpo_editorial": [
-      "La ZV-E10 II es una cámara de verdad con objetivos intercambiables, pensada para vídeo: pantalla totalmente abatible para verte, entradas de micrófono y auriculares y grabación en 10 bits con S-Log3 para corregir el color.",
-      "Su sensor APS-C da un desenfoque de fondo y una calidad en interiores que las cámaras de bolsillo no alcanzan, y la montura E de Sony tiene muchísimos objetivos.",
-      "A cambio, pesa más, ocupa más y su estabilización en el cuerpo es solo digital. El 4K a 60p tiene un ligero recorte. Es la más cara de la selección con el kit incluido."
-    ],
-    "pros": ["Sensor APS-C con gran calidad en interiores", "Objetivos intercambiables", "S-Log3 y 10 bits", "Entradas de micrófono y auriculares", "Pantalla abatible"],
-    "contras": ["Sin estabilización mecánica en el cuerpo", "Más grande y pesada", "4K/60p con recorte", "La más cara de la selección"],
-    "resenas_resumen": "Los análisis la describen como la evolución lógica de la cámara de vlogging de Sony: mejor sensor y 10 bits, con la falta de estabilización en el cuerpo como pega habitual.",
-    "fuentes": [
-      {"titulo": "DPReview · análisis y especificaciones", "url": "https://www.dpreview.com/reviews/8510905811/2"},
-      {"titulo": "Sony · página oficial", "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2w"}
-    ]
+  "ideal_para": "Quien graba vlogs, viajes o vídeo caminando y quiere una imagen muy estable sin cargar con una cámara grande.",
+  "no_ideal_para": "Vas a grabar en el agua, en la bici o con golpes: el estabilizador es delicado.",
+  "cuerpo_editorial": [
+   "La Pocket 4 mantiene la fórmula que hizo famosa a la serie: un estabilizador mecánico de tres ejes que deja el vídeo suave aunque camines, con un sensor de 1 pulgada que se defiende bien cuando baja la luz.",
+   "Respecto a una cámara de acción, gana en calidad de imagen y en naturalidad al hablar a cámara; la pantalla giratoria y el seguimiento automático ayudan a grabarte tú solo. Los 107 GB integrados permiten salir sin tarjeta.",
+   "Su punto débil es el mismo que la hace buena: el estabilizador es una pieza móvil. No es para deporte duro ni para mojarla. Revisa qué incluye el Pack para Creadores antes de comprar."
+  ],
+  "pros": [
+   "Estabilizador mecánico muy eficaz",
+   "Sensor de 1 pulgada",
+   "Muy pequeña y ligera",
+   "Hasta 240 min de autonomía según DJI",
+   "107 GB integrados"
+  ],
+  "contras": [
+   "No es sumergible",
+   "El estabilizador necesita cuidado",
+   "El pack sube el precio"
+  ],
+  "resenas_resumen": "Los análisis la sitúan como la referencia para vlogging en 2026: destacan la estabilización, el salto en rango dinámico frente a la Pocket 3 y los 4K a 240 fps para cámara lenta.",
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/uk/osmo-pocket-4/specs?set_region=GB"
+   },
+   {
+    "titulo": "Amateur Photographer · mejores cámaras para vlogging",
+    "url": "https://amateurphotographer.com/buying-advice/best-vlogging-camera/"
+   },
+   {
+    "titulo": "Tom's Guide · análisis",
+    "url": "https://www.tomsguide.com/cameras-photography/dji-osmo-pocket-4-review"
+   }
+  ]
+ },
+ {
+  "id": "dji-osmo-action-6",
+  "categoria": "camaras",
+  "nombre": "DJI Osmo Action 6",
+  "marca": "DJI",
+  "variante": "Pack Estándar",
+  "asin": "B0FM3X3DW5",
+  "affiliate_url": "https://www.amazon.es/dp/B0FM3X3DW5?tag=minijowi-21",
+  "precio": 422.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Cámara de acción DJI Osmo Action 6 con doble pantalla",
+  "resumen": "Cámara de acción sumergible a 20 m, con doble pantalla y vídeo hasta 8K. Para deporte, bici y exteriores.",
+  "destacado_editorial": "La más resistente para deporte",
+  "specs": {
+   "sensor": "CMOS de 1/1,1 pulgadas",
+   "foto_mp": 38,
+   "video_max": "8K a 30 fps; 4K a 120 fps",
+   "video_4k_fps_max": 120,
+   "color_log": "D-Log M",
+   "estabilizacion": "Electrónica (RockSteady 3.0 y HorizonSteady)",
+   "sumergible_m": 20,
+   "bateria_min": 240,
+   "peso_g": 149,
+   "pantalla": "Doble: frontal de 1,46\" y trasera de 2,5\"",
+   "almacenamiento": "64 GB integrados + microSD hasta 1 TB",
+   "conexiones": "Wi‑Fi 6, Bluetooth 5.1, USB‑C"
   },
-  {
-    "id": "canon-eos-r50-v",
-    "categoria": "camaras",
-    "nombre": "Canon EOS R50 V",
-    "marca": "Canon",
-    "variante": "Kit con objetivo RF-S 14–30 mm",
-    "asin": "B0F2LK6WH7",
-    "affiliate_url": "https://www.amazon.es/dp/B0F2LK6WH7?tag=minijowi-21",
-    "precio": 649,
-    "precio_fecha": "2026-11-30",
-    "alta": "2026-12-03",
-    "alt": "Cámara sin espejo Canon EOS R50 V con objetivo 14-30 mm",
-    "resumen": "Cámara sin espejo APS-C orientada a vídeo, con Canon Log 3 y objetivo angular motorizado en el kit.",
-    "destacado_editorial": "La sin espejo más equilibrada en precio",
-    "specs": {
-      "sensor": "APS-C (22,3 × 14,9 mm)",
-      "foto_mp": 24.2,
-      "video_max": "4K a 60p (con recorte); Full HD a 120p",
-      "video_4k_fps_max": 60,
-      "color_log": "Canon Log 3, 10 bits",
-      "estabilizacion": "En el objetivo y digital (sin estabilización en el sensor)",
-      "sumergible_m": null,
-      "bateria_min": null,
-      "peso_g": 370,
-      "pantalla": "Táctil de 3 pulgadas",
-      "almacenamiento": "Tarjeta SD (UHS-II)",
-      "conexiones": "Wi‑Fi, Bluetooth 5.1, USB‑C 3.2"
-    },
-    "specs_extra": {
-      "Batería": "Canon indica unas 480 fotos por carga; no publica minutos de vídeo",
-      "Peso": "370 g con tarjeta y batería, sin objetivo",
-      "Medidas": "119,3 × 73,7 × 45,2 mm"
-    },
-    "ajustes": {"portabilidad": -1},
-    "puntuaciones_editor": {"imagen": 8, "estabilidad": 6, "versatilidad": 8, "calidad_precio": 8},
-    "ideal_para": "Quien quiere dar el salto a una cámara con objetivos intercambiables para vídeo sin gastar lo que cuesta la Sony con kit.",
-    "no_ideal_para": "Necesitas 4K a 60 fps sin recorte o grabar caminando sin estabilizador.",
-    "cuerpo_editorial": [
-      "La R50 V es la apuesta de Canon para creadores: controles pensados para vídeo, Canon Log 3 en 10 bits y un objetivo angular 14–30 mm con zoom motorizado en el kit, muy práctico para grabarte con el brazo extendido.",
-      "Comparte con la Sony la principal ventaja de su tipo, un sensor APS-C con buena calidad en interiores y fondo desenfocado, y la principal pega: no estabiliza el sensor, así que depende del objetivo y del recorte digital.",
-      "Con el precio que vimos en Amazon, sale bastante más barata que la Sony con kit, lo que la hace una entrada muy razonable al mundo de los objetivos intercambiables."
-    ],
-    "pros": ["Canon Log 3 en 10 bits", "Objetivo angular motorizado en el kit", "Precio contenido para una APS-C", "Wi‑Fi, Bluetooth y USB‑C 3.2"],
-    "contras": ["Sin estabilización en el sensor", "4K/60p con recorte", "Canon no publica autonomía en vídeo"],
-    "resenas_resumen": "Los análisis la valoran por su relación calidad-precio y su enfoque en vídeo, y señalan como pegas el recorte a 4K/60p y la ausencia de estabilización en el sensor.",
-    "fuentes": [
-      {"titulo": "Canon Europa · especificaciones oficiales", "url": "https://www.canon-europe.com/cameras/eos-r50v/specifications/"},
-      {"titulo": "DPReview · análisis", "url": "https://www.dpreview.com/?p=182978"}
-    ]
-  }
+  "specs_extra": {
+   "Autonomía medida por DJI": "240 min a 1080p/24 fps, RockSteady activado, Wi‑Fi y pantallas apagados",
+   "Con carcasa": "Sumergible hasta 60 m",
+   "Medidas": "72,8 × 47,2 × 33,1 mm"
+  },
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "estabilidad": 8,
+   "versatilidad": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien graba deporte, bici, moto, playa o montaña y necesita una cámara que aguante agua y golpes.",
+  "no_ideal_para": "Buscas el mejor resultado hablando a cámara en interiores: ahí una Pocket o una sin espejo rinden más.",
+  "cuerpo_editorial": [
+   "La Action 6 es la opción todoterreno del grupo: se sumerge hasta 20 metros sin carcasa, es la más ligera y su doble pantalla permite encuadrarte por delante o por detrás.",
+   "Con un sensor de 1/1,1 pulgadas y vídeo hasta 8K, la calidad está muy por encima de lo que se esperaba hace pocos años de una cámara de acción. La estabilización electrónica funciona muy bien en movimiento, aunque no iguala a un estabilizador mecánico al caminar.",
+   "Es la que mejor relación calidad-precio ofrece de la selección. Antes de meterla en el agua, comprueba que las tapas estén bien cerradas."
+  ],
+  "pros": [
+   "Sumergible a 20 m sin carcasa",
+   "La más ligera (149 g)",
+   "Doble pantalla para grabarte",
+   "Vídeo hasta 8K y 4K a 120 fps",
+   "Precio contenido"
+  ],
+  "contras": [
+   "Estabilización electrónica, no mecánica",
+   "Angular: no ideal para retratos",
+   "Accesorios aparte según el pack"
+  ],
+  "resenas_resumen": "Las comparativas de cámaras de acción probadas la colocan entre las recomendaciones actuales por su resistencia, la estabilización y la mejora del sensor.",
+  "fuentes": [
+   {
+    "titulo": "DJI · especificaciones oficiales",
+    "url": "https://www.dji.com/uk/osmo-action-6/specs"
+   },
+   {
+    "titulo": "Tom's Guide · mejores cámaras de acción",
+    "url": "https://www.tomsguide.com/us/best-action-cameras%2Creview-3046.html"
+   }
+  ]
+ },
+ {
+  "id": "insta360-x6",
+  "categoria": "camaras",
+  "nombre": "Insta360 X6",
+  "marca": "Insta360",
+  "variante": "",
+  "asin": "B0H5CR9LZF",
+  "affiliate_url": "https://www.amazon.es/dp/B0H5CR9LZF?tag=minijowi-21",
+  "precio": 629,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Cámara 360 grados Insta360 X6",
+  "resumen": "Cámara 360° con vídeo 8K: graba todo alrededor y eliges el encuadre después. Sumergible a 20 m.",
+  "destacado_editorial": "La más creativa: encuadras después",
+  "specs": {
+   "sensor": "Dos sensores de 1/1,1 pulgadas",
+   "foto_mp": 42,
+   "video_max": "8K a 50 fps en 360°; 5K a 60 fps en modo plano",
+   "video_4k_fps_max": 120,
+   "color_log": "I-Log",
+   "estabilizacion": null,
+   "sumergible_m": 20,
+   "bateria_min": 140,
+   "peso_g": 196,
+   "pantalla": "OLED de 2,32 pulgadas",
+   "almacenamiento": "64 GB integrados + microSD",
+   "conexiones": "Wi‑Fi 6, Bluetooth 5.3, USB‑C 3.1"
+  },
+  "specs_extra": {
+   "Autonomía medida por Insta360": "140 min en modo resistencia a 8K/30 fps",
+   "Foto en 360°": "120 MP",
+   "Medidas": "50 × 100 × 40 mm con lente"
+  },
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "estabilidad": 9,
+   "versatilidad": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Quien quiere vídeos llamativos en primera persona, viajes o deporte, y prefiere decidir el encuadre al editar.",
+  "no_ideal_para": "Solo quieres hablar a cámara con la mejor imagen posible: el 8K es de la esfera completa, no de cada encuadre.",
+  "cuerpo_editorial": [
+   "La X6 graba todo lo que la rodea a la vez. Después, en el móvil, eliges hacia dónde mira el vídeo final, con efectos como el palo de selfi invisible que tanto se ve en redes.",
+   "Ojo con la cifra de 8K: corresponde a la esfera completa. Al recortar un encuadre normal, la resolución final es menor, aunque sus sensores de 1/1,1 pulgadas mejoran mucho frente a generaciones anteriores. Insta360 no detalla el tipo de estabilización en su ficha, pero el giroscopio de 6 ejes permite nivelar el horizonte al editar.",
+   "Es la más cara de las cámaras pequeñas y sus lentes quedan expuestas, así que conviene protegerlas. A cambio, ninguna otra da tanto juego creativo."
+  ],
+  "pros": [
+   "Encuadre libre después de grabar",
+   "Vídeo 8K en 360°",
+   "Sumergible a 20 m",
+   "Pantalla OLED grande",
+   "Muchos efectos para redes"
+  ],
+  "contras": [
+   "Menos autonomía que las DJI",
+   "Lentes expuestas a rayones",
+   "Requiere editar en la app",
+   "Precio alto"
+  ],
+  "resenas_resumen": "Los análisis la consideran una de las mejores cámaras 360 del momento por la mejora de sensor y autonomía, con el precio como principal pega.",
+  "fuentes": [
+   {
+    "titulo": "Insta360 · especificaciones oficiales",
+    "url": "https://www.insta360.com/us/specs/x6"
+   },
+   {
+    "titulo": "Tom's Guide · mejores cámaras 360",
+    "url": "https://www.tomsguide.com/us/best-360-cameras%2Creview-3737.html"
+   }
+  ]
+ },
+ {
+  "id": "sony-zv-e10-ii",
+  "categoria": "camaras",
+  "nombre": "Sony ZV-E10 II",
+  "marca": "Sony",
+  "variante": "Kit con objetivo 16–50 mm",
+  "asin": "B0D92VDW76",
+  "affiliate_url": "https://www.amazon.es/dp/B0D92VDW76?tag=minijowi-21",
+  "precio": 1066.36,
+  "precio_fecha": "2026-11-30",
+  "alta": "2026-12-03",
+  "alt": "Cámara sin espejo Sony ZV-E10 II con objetivo 16-50 mm",
+  "resumen": "Cámara sin espejo APS-C de 26 MP pensada para creadores. Objetivos intercambiables y 4K hasta 60p.",
+  "destacado_editorial": "Para crecer con objetivos intercambiables",
+  "specs": {
+   "sensor": "APS-C de 26 MP",
+   "foto_mp": 26,
+   "video_max": "4K a 60p (recorte 1,1×); 4K a 30p sin recorte",
+   "video_4k_fps_max": 60,
+   "color_log": "S-Log3, 10 bits",
+   "estabilizacion": "Digital en el cuerpo; óptica en el objetivo del kit",
+   "sumergible_m": null,
+   "bateria_min": 195,
+   "peso_g": 377,
+   "pantalla": "Totalmente abatible",
+   "almacenamiento": "1 ranura SD UHS-II",
+   "conexiones": "USB‑C 3.2, entrada de micrófono y auriculares"
+  },
+  "specs_extra": {
+   "Autonomía": "195 min grabando de forma continua (norma CIPA); unos 130 min en uso real según DPReview",
+   "Peso": "377 g sin objetivo; el objetivo 16–50 mm suma peso",
+   "Fuente de datos": "Análisis de DPReview (la ficha oficial de Sony no cargó al consultarla)"
+  },
+  "ajustes": {
+   "portabilidad": -1
+  },
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "estabilidad": 6,
+   "versatilidad": 8,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Quien graba sobre todo en casa o en un set (YouTube, tutoriales, producto) y quiere poder cambiar de objetivo con el tiempo.",
+  "no_ideal_para": "Grabas mucho caminando: sin estabilización en el sensor, te hará falta un estabilizador o un objetivo estabilizado.",
+  "cuerpo_editorial": [
+   "La ZV-E10 II es una cámara de verdad con objetivos intercambiables, pensada para vídeo: pantalla totalmente abatible para verte, entradas de micrófono y auriculares y grabación en 10 bits con S-Log3 para corregir el color.",
+   "Su sensor APS-C da un desenfoque de fondo y una calidad en interiores que las cámaras de bolsillo no alcanzan, y la montura E de Sony tiene muchísimos objetivos.",
+   "A cambio, pesa más, ocupa más y su estabilización en el cuerpo es solo digital. El 4K a 60p tiene un ligero recorte. Es la más cara de la selección con el kit incluido."
+  ],
+  "pros": [
+   "Sensor APS-C con gran calidad en interiores",
+   "Objetivos intercambiables",
+   "S-Log3 y 10 bits",
+   "Entradas de micrófono y auriculares",
+   "Pantalla abatible"
+  ],
+  "contras": [
+   "Sin estabilización mecánica en el cuerpo",
+   "Más grande y pesada",
+   "4K/60p con recorte",
+   "La más cara de la selección"
+  ],
+  "resenas_resumen": "Los análisis la describen como la evolución lógica de la cámara de vlogging de Sony: mejor sensor y 10 bits, con la falta de estabilización en el cuerpo como pega habitual.",
+  "fuentes": [
+   {
+    "titulo": "DPReview · análisis y especificaciones",
+    "url": "https://www.dpreview.com/reviews/8510905811/2"
+   },
+   {
+    "titulo": "Sony · página oficial",
+    "url": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/zve10m2w"
+   }
+  ]
+ },
+ {
+  "id": "canon-eos-r50-v",
+  "categoria": "camaras",
+  "nombre": "Canon EOS R50 V",
+  "marca": "Canon",
+  "variante": "Kit con objetivo RF-S 14–30 mm",
+  "asin": "B0F2LK6WH7",
+  "affiliate_url": "https://www.amazon.es/dp/B0F2LK6WH7?tag=minijowi-21",
+  "precio": 649,
+  "precio_fecha": "2026-11-30",
+  "alta": "2026-12-03",
+  "alt": "Cámara sin espejo Canon EOS R50 V con objetivo 14-30 mm",
+  "resumen": "Cámara sin espejo APS-C orientada a vídeo, con Canon Log 3 y objetivo angular motorizado en el kit.",
+  "destacado_editorial": "La sin espejo más equilibrada en precio",
+  "specs": {
+   "sensor": "APS-C (22,3 × 14,9 mm)",
+   "foto_mp": 24.2,
+   "video_max": "4K a 60p (con recorte); Full HD a 120p",
+   "video_4k_fps_max": 60,
+   "color_log": "Canon Log 3, 10 bits",
+   "estabilizacion": "En el objetivo y digital (sin estabilización en el sensor)",
+   "sumergible_m": null,
+   "bateria_min": null,
+   "peso_g": 370,
+   "pantalla": "Táctil de 3 pulgadas",
+   "almacenamiento": "Tarjeta SD (UHS-II)",
+   "conexiones": "Wi‑Fi, Bluetooth 5.1, USB‑C 3.2"
+  },
+  "specs_extra": {
+   "Batería": "Canon indica unas 480 fotos por carga; no publica minutos de vídeo",
+   "Peso": "370 g con tarjeta y batería, sin objetivo",
+   "Medidas": "119,3 × 73,7 × 45,2 mm"
+  },
+  "ajustes": {
+   "portabilidad": -1
+  },
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "estabilidad": 6,
+   "versatilidad": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien quiere dar el salto a una cámara con objetivos intercambiables para vídeo sin gastar lo que cuesta la Sony con kit.",
+  "no_ideal_para": "Necesitas 4K a 60 fps sin recorte o grabar caminando sin estabilizador.",
+  "cuerpo_editorial": [
+   "La R50 V es la apuesta de Canon para creadores: controles pensados para vídeo, Canon Log 3 en 10 bits y un objetivo angular 14–30 mm con zoom motorizado en el kit, muy práctico para grabarte con el brazo extendido.",
+   "Comparte con la Sony la principal ventaja de su tipo, un sensor APS-C con buena calidad en interiores y fondo desenfocado, y la principal pega: no estabiliza el sensor, así que depende del objetivo y del recorte digital.",
+   "Con el precio que vimos en Amazon, sale bastante más barata que la Sony con kit, lo que la hace una entrada muy razonable al mundo de los objetivos intercambiables."
+  ],
+  "pros": [
+   "Canon Log 3 en 10 bits",
+   "Objetivo angular motorizado en el kit",
+   "Precio contenido para una APS-C",
+   "Wi‑Fi, Bluetooth y USB‑C 3.2"
+  ],
+  "contras": [
+   "Sin estabilización en el sensor",
+   "4K/60p con recorte",
+   "Canon no publica autonomía en vídeo"
+  ],
+  "resenas_resumen": "Los análisis la valoran por su relación calidad-precio y su enfoque en vídeo, y señalan como pegas el recorte a 4K/60p y la ausencia de estabilización en el sensor.",
+  "fuentes": [
+   {
+    "titulo": "Canon Europa · especificaciones oficiales",
+    "url": "https://www.canon-europe.com/cameras/eos-r50v/specifications/"
+   },
+   {
+    "titulo": "DPReview · análisis",
+    "url": "https://www.dpreview.com/?p=182978"
+   }
+  ]
+ },
+ {
+  "id": "ray-ban-meta-gen-2",
+  "categoria": "gafas",
+  "nombre": "Ray-Ban Meta Gen 2 Wayfarer",
+  "marca": "Ray-Ban",
+  "variante": "Wayfarer, negro mate",
+  "asin": "B0FLYDJHB4",
+  "affiliate_url": "https://www.amazon.es/dp/B0FLYDJHB4?tag=minijowi-21",
+  "precio": 313.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Gafas inteligentes Ray-Ban Meta Gen 2 Wayfarer en negro mate",
+  "resumen": "Gafas con cámara, audio abierto y asistente Meta AI. La entrada más sencilla al mundo de las gafas inteligentes.",
+  "destacado_editorial": "La más fácil para empezar con gafas inteligentes",
+  "specs": {
+   "tipo": "Gafas con cámara y asistente",
+   "camara_mp": null,
+   "pantalla": "Sin pantalla",
+   "asistente": "Meta AI",
+   "bateria_h": null,
+   "peso_g": null,
+   "graduables": null,
+   "audio": "Altavoces abiertos"
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "funciones": 8,
+   "estilo": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Fotos, vídeo y consultas por voz durante el día.",
+  "cuerpo_editorial": [
+   "Combina cámara y audio abierto con Meta AI. Encaja como puerta de entrada a las gafas con asistente.",
+   "Asistente Meta AI. Sus funciones dependen del país, idioma y móvil.",
+   "No proyecta una pantalla delante de los ojos. Revisar talla, tipo de lente y funciones disponibles en España."
+  ],
+  "pros": [
+   "Parecen unas gafas normales",
+   "Fotos y vídeo sin sacar el móvil",
+   "Asistente por voz"
+  ],
+  "contras": [
+   "No tienen pantalla",
+   "Funciones de IA según país e idioma",
+   "Revisar talla y lentes"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Ray-Ban · página oficial",
+    "url": "https://www.ray-ban.com/spain/ray-ban-meta-ai-glasses-gen-2?ruleContexts=GEN2"
+   },
+   {
+    "titulo": "Tom's Guide · análisis",
+    "url": "https://www.tomsguide.com/computing/vr-ar/best-smart-glasses"
+   }
+  ],
+  "no_ideal_para": "No proyecta una pantalla delante de los ojos. Revisar talla, tipo de lente y funciones disponibles en España.",
+  "resenas_resumen": "La selección basada en pruebas de Tom’s Guide mantiene Gen 2 como opción para IA de uso cotidiano."
+ },
+ {
+  "id": "oakley-meta-vanguard",
+  "categoria": "gafas",
+  "nombre": "Oakley Meta Vanguard",
+  "marca": "Oakley",
+  "variante": "Negro",
+  "asin": "B0FQFJT9YW",
+  "affiliate_url": "https://www.amazon.es/dp/B0FQFJT9YW?tag=minijowi-21",
+  "precio": 439.2,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas deportivas Oakley Meta Vanguard en negro",
+  "resumen": "Gafas deportivas con cámara central de 12 MP, vídeo 3K, protección IP67 y Meta AI. Pensadas para grabar mientras entrenas.",
+  "destacado_editorial": "Las mejores para grabar deporte",
+  "specs": {
+   "tipo": "Gafas deportivas con cámara",
+   "camara_mp": 12,
+   "pantalla": "Sin pantalla",
+   "asistente": "Meta AI",
+   "bateria_h": 5,
+   "peso_g": null,
+   "graduables": null,
+   "audio": "Altavoces abiertos"
+  },
+  "specs_extra": {
+   "Vídeo": "Hasta 3K",
+   "Resistencia": "IP67 (polvo y agua)",
+   "Autonomía": "Hasta 5 h escuchando música, según Oakley"
+  },
+  "puntuaciones_editor": {
+   "funciones": 8,
+   "estilo": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Grabar deporte desde el punto de vista de quien lo practica.",
+  "cuerpo_editorial": [
+   "La cámara central y la montura deportiva cubren un uso distinto al de las Ray-Ban.",
+   "Meta AI y funciones deportivas con servicios compatibles.",
+   "Confirmar integración con el reloj o aplicación del comprador. Es una montura deportiva, sin pantalla visual."
+  ],
+  "pros": [
+   "Cámara centrada para grabar deporte",
+   "Resistentes al agua y al polvo (IP67)",
+   "Vídeo 3K"
+  ],
+  "contras": [
+   "Montura muy deportiva",
+   "Sin pantalla",
+   "Precio alto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Oakley · página oficial",
+    "url": "https://www.oakley.com/en-us/l/oakley-meta"
+   },
+   {
+    "titulo": "Tom's Guide · análisis",
+    "url": "https://www.tomsguide.com/computing/vr-ar/best-smart-glasses"
+   }
+  ],
+  "no_ideal_para": "Confirmar integración con el reloj o aplicación del comprador. Es una montura deportiva, sin pantalla visual.",
+  "resenas_resumen": "Tom’s Guide la incluye entre sus opciones para deporte tras probar la gama."
+ },
+ {
+  "id": "xreal-one-pro",
+  "categoria": "gafas",
+  "nombre": "XREAL One Pro",
+  "marca": "XREAL",
+  "variante": "Talla M (distancia entre pupilas 57–66 mm)",
+  "asin": "B0FF9KCRCW",
+  "affiliate_url": "https://www.amazon.es/dp/B0FF9KCRCW?tag=minijowi-21",
+  "precio": 509,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Gafas de realidad aumentada XREAL One Pro",
+  "resumen": "Gafas con pantalla Micro-OLED de 1080p a 120 Hz y 57° de campo de visión. Una pantalla grande para el portátil, la consola o películas.",
+  "destacado_editorial": "La mejor pantalla personal",
+  "specs": {
+   "tipo": "Gafas con pantalla",
+   "camara_mp": null,
+   "pantalla": "Micro-OLED Sony 0,55\", 1920 × 1080, 120 Hz, 57°",
+   "asistente": null,
+   "bateria_h": null,
+   "peso_g": 87,
+   "graduables": null,
+   "audio": "Sonido ajustado por Bose"
+  },
+  "specs_extra": {
+   "Brillo": "700 nits",
+   "Latencia": "3 ms",
+   "Conexión": "USB-C con vídeo"
+  },
+  "puntuaciones_editor": {
+   "funciones": 8,
+   "estilo": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Pantalla personal para portátil, videojuegos y películas.",
+  "cuerpo_editorial": [
+   "Micro-OLED, hasta 120 Hz y posicionamiento 3DoF procesado por las gafas: una propuesta centrada en pantalla.",
+   "No se selecciona por un asistente de IA. Su valor principal es la pantalla.",
+   "Requiere una fuente compatible con vídeo por USB-C o adaptador adecuado. Elegir la talla según distancia entre pupilas."
+  ],
+  "pros": [
+   "Imagen Micro-OLED a 120 Hz",
+   "Campo de visión amplio (57°)",
+   "Ligeras para su tipo"
+  ],
+  "contras": [
+   "Necesitan un USB-C con salida de vídeo",
+   "Elegir bien la talla",
+   "Sin cámara ni asistente"
+  ],
+  "fuentes": [
+   {
+    "titulo": "XREAL · especificaciones oficiales",
+    "url": "https://tutorials.xreal.com/es/docs/glasses/one-series/spec/"
+   }
+  ],
+  "no_ideal_para": "Requiere una fuente compatible con vídeo por USB-C o adaptador adecuado. Elegir la talla según distancia entre pupilas."
+ },
+ {
+  "id": "viture-beast",
+  "categoria": "gafas",
+  "nombre": "VITURE Beast",
+  "marca": "VITURE",
+  "variante": "Modelo estándar",
+  "asin": "B0FG81WF3N",
+  "affiliate_url": "https://www.amazon.es/dp/B0FG81WF3N?tag=minijowi-21",
+  "precio": 519,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas de pantalla VITURE Beast",
+  "resumen": "Gafas con pantalla Micro-OLED de Sony, 58° de campo de visión y oscurecimiento electrocrómico de 9 niveles. Gama alta para cine y juegos.",
+  "destacado_editorial": "La pantalla más amplia",
+  "specs": {
+   "tipo": "Gafas con pantalla",
+   "camara_mp": null,
+   "pantalla": "Micro-OLED Sony, 58° (equivale a 174\" a 4 m)",
+   "asistente": null,
+   "bateria_h": null,
+   "peso_g": null,
+   "graduables": "No; puede necesitar insertos graduados",
+   "audio": null
+  },
+  "specs_extra": {
+   "Oscurecimiento": "Electrocrómico de 9 niveles"
+  },
+  "puntuaciones_editor": {
+   "funciones": 8,
+   "estilo": 7,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Cine personal y juegos con una pantalla amplia.",
+  "cuerpo_editorial": [
+   "Paneles de 1920 × 1200 por ojo, hasta 120 Hz y seguimiento 3DoF integrado. Candidata de gama alta.",
+   "No necesita venderse como asistente de IA; destaca por imagen y seguimiento.",
+   "No tiene ajuste de miopía mediante ruedas. Puede necesitar insertos graduados; comprobar talla, conexión y firmware."
+  ],
+  "pros": [
+   "Pantalla virtual muy grande",
+   "Oscurecimiento por niveles",
+   "Buena imagen según los análisis"
+  ],
+  "contras": [
+   "No tiene ajuste de miopía",
+   "Precio alto",
+   "Comprobar conexión y firmware"
+  ],
+  "fuentes": [
+   {
+    "titulo": "VITURE · página oficial",
+    "url": "https://www.viture.com/zh/academy/xr-glasses/the-beast"
+   },
+   {
+    "titulo": "Tom's Guide · análisis",
+    "url": "https://www.tomsguide.com/computing/smart-glasses/viture-beast-review"
+   }
+  ],
+  "no_ideal_para": "No tiene ajuste de miopía mediante ruedas. Puede necesitar insertos graduados; comprobar talla, conexión y firmware.",
+  "resenas_resumen": "Tom's Guide (abril de 2026) valora la imagen y la construcción, después de actualizaciones que resolvieron problemas iniciales."
+ },
+ {
+  "id": "viture-luma-pro",
+  "categoria": "gafas",
+  "nombre": "VITURE Luma Pro",
+  "marca": "VITURE",
+  "variante": "Talla Regular",
+  "asin": "B0FD8NP2DC",
+  "affiliate_url": "https://www.amazon.es/dp/B0FD8NP2DC?tag=minijowi-21",
+  "precio": 343.43,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas de pantalla VITURE Luma Pro",
+  "resumen": "Gafas con pantalla de 1200p y 1000 nits, equivalente a 152 pulgadas, con ajuste de miopía integrado hasta −4 dioptrías.",
+  "destacado_editorial": "La mejor si tienes miopía",
+  "specs": {
+   "tipo": "Gafas con pantalla",
+   "camara_mp": null,
+   "pantalla": "1200p, 52°, 1000 nits (equivale a 152\")",
+   "asistente": null,
+   "bateria_h": null,
+   "peso_g": null,
+   "graduables": "Ajuste de miopía hasta −4,0 dioptrías",
+   "audio": "Sonido HARMAN"
+  },
+  "specs_extra": {
+   "Tallas": "Regular (IPD 64 ± 6 mm) y Large (IPD 68 ± 6 mm)"
+  },
+  "puntuaciones_editor": {
+   "funciones": 7,
+   "estilo": 7,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Pantalla personal con ajuste de miopía integrado.",
+  "cuerpo_editorial": [
+   "Aporta una alternativa a Beast para quien valora el ajuste de miopía y la elección entre dos tamaños.",
+   "Funciones adicionales mediante software; la compra se justifica por la pantalla.",
+   "El ajuste llega hasta −4 dioptrías según VITURE; no corrige cualquier problema visual. Verificar compatibilidad y adaptadores."
+  ],
+  "pros": [
+   "Ajuste de miopía sin lentes extra",
+   "Pantalla brillante",
+   "Más barata que Beast"
+  ],
+  "contras": [
+   "El ajuste llega solo hasta −4",
+   "Revisar compatibilidad y adaptadores",
+   "La talla grande es otro producto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "VITURE · página oficial",
+    "url": "https://www.viture.com/faq"
+   }
+  ],
+  "no_ideal_para": "El ajuste llega hasta −4 dioptrías según VITURE; no corrige cualquier problema visual. Verificar compatibilidad y adaptadores."
+ },
+ {
+  "id": "razer-anzu",
+  "categoria": "gafas",
+  "nombre": "Razer Anzu",
+  "marca": "Razer",
+  "variante": "Redondas, talla grande, negro",
+  "asin": "B08TY481V6",
+  "affiliate_url": "https://www.amazon.es/dp/B08TY481V6?tag=minijowi-21",
+  "precio": 73.43,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas con audio Razer Anzu en negro",
+  "resumen": "Gafas con altavoces y micrófono para escuchar música y atender llamadas, con filtro de luz azul. Sin cámara ni pantalla.",
+  "destacado_editorial": "Gafas con audio a buen precio",
+  "specs": {
+   "tipo": "Gafas con audio",
+   "camara_mp": null,
+   "pantalla": "Sin pantalla",
+   "asistente": "El del móvil",
+   "bateria_h": 5,
+   "peso_g": null,
+   "graduables": null,
+   "audio": "Altavoces y micrófono"
+  },
+  "specs_extra": {
+   "Resistencia": "IPX4 (salpicaduras)",
+   "Bluetooth": "5.1",
+   "Lentes": "Filtro de luz azul"
+  },
+  "puntuaciones_editor": {
+   "funciones": 4,
+   "estilo": 6,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Gafas con altavoces y micrófono para escuchar audio y atender llamadas.",
+  "cuerpo_editorial": [
+   "Gafas con altavoces y micrófono para escuchar música y atender llamadas, con filtro de luz azul. Sin cámara ni pantalla.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio contenido",
+   "Música y llamadas sin auriculares"
+  ],
+  "contras": [
+   "Sin cámara ni pantalla",
+   "Modelo antiguo"
+  ],
+  "fuentes": [
+   {
+    "titulo": "LaptopMag · análisis",
+    "url": "https://www.laptopmag.com/reviews/razer-anzu-smart-glasses"
+   }
+  ],
+  "resenas_resumen": "LaptopMag confirma más de 5 horas de batería y buenos micrófonos, pero critica un sonido algo metálico y que molestan tras un par de horas."
+ },
+ {
+  "id": "energy-sistem-rayflex-music",
+  "categoria": "gafas",
+  "nombre": "Energy Sistem RayFlex Music",
+  "marca": "Energy Sistem",
+  "variante": "RayFlex Music",
+  "asin": "B0FFTJ5BBX",
+  "affiliate_url": "https://www.amazon.es/dp/B0FFTJ5BBX?tag=minijowi-21",
+  "precio": 59.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Gafas de sol con audio Energy Sistem RayFlex Music",
+  "resumen": "Gafas de sol con audio Bluetooth y micrófono para llamadas. La opción más barata para escuchar música sin auriculares.",
+  "destacado_editorial": "Las más baratas con audio",
+  "specs": {
+   "tipo": "Gafas de sol con audio",
+   "camara_mp": null,
+   "pantalla": "Sin pantalla",
+   "asistente": "El del móvil",
+   "bateria_h": null,
+   "peso_g": null,
+   "graduables": null,
+   "audio": "Altavoces Bluetooth y micrófono"
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "funciones": 3,
+   "estilo": 6,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Gafas de sol con audio Bluetooth y micrófono para llamadas.",
+  "cuerpo_editorial": [
+   "Gafas de sol con audio Bluetooth y micrófono para llamadas. La opción más barata para escuchar música sin auriculares.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio muy bajo",
+   "Música y llamadas"
+  ],
+  "contras": [
+   "Sin cámara ni pantalla",
+   "Pocos datos técnicos publicados"
+  ],
+  "fuentes": []
+ },
+ {
+  "id": "logitech-c270",
+  "categoria": "camaras",
+  "nombre": "Logitech C270",
+  "marca": "Logitech",
+  "variante": "Webcam USB",
+  "asin": "B01BGBJ8Y0",
+  "affiliate_url": "https://www.amazon.es/dp/B01BGBJ8Y0?tag=minijowi-21",
+  "precio": 14.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara Logitech C270",
+  "resumen": "Webcam USB de 720p, sencilla y barata, con micrófono con reducción de ruido. Para clases online y videollamadas.",
+  "destacado_editorial": "La webcam más barata que funciona bien",
+  "specs": {
+   "sensor": null,
+   "foto_mp": null,
+   "video_max": "720p a 30 fps",
+   "video_4k_fps_max": null,
+   "color_log": null,
+   "estabilizacion": null,
+   "sumergible_m": null,
+   "bateria_min": null,
+   "peso_g": null,
+   "pantalla": null,
+   "almacenamiento": null,
+   "conexiones": "USB"
+  },
+  "specs_extra": {
+   "Campo de visión": "55°",
+   "Micrófono": "Con reducción de ruido, hasta 1,5 m",
+   "Luz": "Corrección automática RightLight 2"
+  },
+  "puntuaciones_editor": {
+   "imagen": 4,
+   "estabilidad": 5,
+   "versatilidad": 3,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Webcam de 720p para clases y videollamadas desde el ordenador.",
+  "cuerpo_editorial": [
+   "Webcam USB de 720p, sencilla y barata. Se conecta al ordenador y sirve para clases online y videollamadas sin complicaciones.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio muy bajo",
+   "Enchufar y usar",
+   "Micrófono integrado"
+  ],
+  "contras": [
+   "Solo 720p",
+   "Campo de visión estrecho"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech · ficha técnica (PDF)",
+    "url": "https://secure.logitech.com/assets/64996/2/hd-webcam-c270.pdf"
+   }
+  ]
+ },
+ {
+  "id": "logitech-c920-hd-pro",
+  "categoria": "camaras",
+  "nombre": "Logitech C920 HD Pro",
+  "marca": "Logitech",
+  "variante": "C920, 1080p",
+  "asin": "B006A2Q81M",
+  "affiliate_url": "https://www.amazon.es/dp/B006A2Q81M?tag=minijowi-21",
+  "precio": 49.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara Logitech C920 HD Pro",
+  "resumen": "Webcam Full HD 1080p, un clásico de los escritorios. Para videollamadas, clases y grabaciones sencillas.",
+  "destacado_editorial": "La webcam Full HD de referencia",
+  "specs": {
+   "sensor": null,
+   "foto_mp": null,
+   "video_max": "1080p",
+   "video_4k_fps_max": null,
+   "color_log": null,
+   "estabilizacion": null,
+   "sumergible_m": null,
+   "bateria_min": null,
+   "peso_g": null,
+   "pantalla": null,
+   "almacenamiento": null,
+   "conexiones": "USB"
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 6,
+   "estabilidad": 5,
+   "versatilidad": 4,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Webcam Full HD para videollamadas y grabaciones en el escritorio.",
+  "cuerpo_editorial": [
+   "Webcam Full HD 1080p, un clásico de los escritorios. Sirve para videollamadas, clases y grabaciones sencillas desde el ordenador.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Full HD",
+   "Muy probada durante años"
+  ],
+  "contras": [
+   "Modelo antiguo",
+   "Sin tapa de privacidad"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech · página oficial",
+    "url": "https://news.logitech.com/press-releases/news-details/2012/Logitech-Unveils-Full-HD-Webcam-for-1080p-Video-Calling/default.aspx"
+   }
+  ]
+ },
+ {
+  "id": "ankerwork-c200",
+  "categoria": "camaras",
+  "nombre": "AnkerWork PowerConf C200",
+  "marca": "AnkerWork",
+  "variante": "Webcam USB, modelo C200",
+  "asin": "B09MFMTMPD",
+  "affiliate_url": "https://www.amazon.es/dp/B09MFMTMPD?tag=minijowi-21",
+  "precio": 46.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara AnkerWork PowerConf C200",
+  "resumen": "Webcam 2K con tapa de privacidad, para reuniones y clases con más nitidez que una webcam básica.",
+  "destacado_editorial": "La webcam 2K con tapa de privacidad",
+  "specs": {
+   "sensor": null,
+   "foto_mp": null,
+   "video_max": "2K",
+   "video_4k_fps_max": null,
+   "color_log": null,
+   "estabilizacion": null,
+   "sumergible_m": null,
+   "bateria_min": null,
+   "peso_g": null,
+   "pantalla": null,
+   "almacenamiento": null,
+   "conexiones": "USB"
+  },
+  "specs_extra": {
+   "Privacidad": "Tapa que cubre la lente",
+   "Campo de visión": "Ajustable: 65°, 78° o 95°",
+   "Micrófono": "Doble"
+  },
+  "puntuaciones_editor": {
+   "imagen": 7,
+   "estabilidad": 5,
+   "versatilidad": 4,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Webcam 2K con tapa de privacidad para reuniones y clases.",
+  "cuerpo_editorial": [
+   "Webcam 2K con tapa de privacidad, para reuniones y clases con más nitidez que una webcam básica. Cuando no la usas, la tapa cubre la lente.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Resolución 2K",
+   "Tapa de privacidad"
+  ],
+  "contras": [
+   "Pocos datos oficiales en español"
+  ],
+  "fuentes": [
+   {
+    "titulo": "AnkerWork · página oficial",
+    "url": "https://uk.ankerwork.com/products/a3369"
+   }
+  ]
+ },
+ {
+  "id": "akaso-brave-4",
+  "categoria": "camaras",
+  "nombre": "AKASO Brave 4",
+  "marca": "AKASO",
+  "variante": "Brave 4 (bajo el agua necesita su carcasa)",
+  "asin": "B07B2R998Y",
+  "affiliate_url": "https://www.amazon.es/dp/B07B2R998Y?tag=minijowi-21",
+  "precio": 72.19,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara AKASO Brave 4",
+  "resumen": "Cámara de acción económica para empezar a grabar rutas, viajes y actividades. Bajo el agua necesita su carcasa.",
+  "destacado_editorial": "La cámara de acción más barata",
+  "specs": {
+   "sensor": null,
+   "foto_mp": null,
+   "video_max": null,
+   "video_4k_fps_max": null,
+   "color_log": null,
+   "estabilizacion": null,
+   "sumergible_m": null,
+   "bateria_min": null,
+   "peso_g": null,
+   "pantalla": null,
+   "almacenamiento": "microSD",
+   "conexiones": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "imagen": 5,
+   "estabilidad": 5,
+   "versatilidad": 6,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Cámara de acción para empezar a grabar rutas y actividades.",
+  "cuerpo_editorial": [
+   "Cámara de acción económica para empezar a grabar rutas, viajes y actividades. Para usarla bajo el agua necesita su carcasa.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio muy bajo",
+   "Buena para empezar"
+  ],
+  "contras": [
+   "Necesita carcasa para el agua",
+   "Imagen lejos de DJI o GoPro"
+  ],
+  "fuentes": [
+   {
+    "titulo": "AKASO · página oficial",
+    "url": "https://www.akasotech.com/product/brave-4/"
+   }
+  ]
+ },
+ {
+  "id": "kodak-pixpro-fz55",
+  "categoria": "camaras",
+  "nombre": "Kodak Pixpro FZ55",
+  "marca": "Kodak",
+  "variante": "Azul",
+  "asin": "B0B15LMWVN",
+  "affiliate_url": "https://www.amazon.es/dp/B0B15LMWVN?tag=minijowi-21",
+  "precio": 144.5,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara Kodak Pixpro FZ55",
+  "resumen": "Cámara compacta de 16 MP con zoom óptico 5×. Fácil de usar para fotos de viajes y del día a día.",
+  "destacado_editorial": "La compacta más sencilla con zoom",
+  "specs": {
+   "sensor": "CMOS de 1/2,3\"",
+   "foto_mp": 16.35,
+   "video_max": "1080p a 30 fps",
+   "video_4k_fps_max": null,
+   "color_log": null,
+   "estabilizacion": "Digital",
+   "sumergible_m": null,
+   "bateria_min": 90,
+   "peso_g": 106,
+   "pantalla": "LCD de 2,7\"",
+   "almacenamiento": "SD hasta 512 GB",
+   "conexiones": "Micro-USB 2.0"
+  },
+  "specs_extra": {
+   "Zoom": "Óptico 5×, desde 28 mm",
+   "Peso": "106 g solo el cuerpo"
+  },
+  "puntuaciones_editor": {
+   "imagen": 5,
+   "estabilidad": 4,
+   "versatilidad": 5,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Cámara compacta de 16 MP con zoom óptico 5× para fotos cotidianas.",
+  "cuerpo_editorial": [
+   "Cámara compacta de 16 MP con zoom óptico 5×. Es fácil de usar para fotos de viajes y del día a día sin depender del móvil.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Zoom óptico 5×",
+   "Muy ligera",
+   "Muy fácil de usar"
+  ],
+  "contras": [
+   "Sin 4K",
+   "Puerto micro-USB antiguo"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Kodak Pixpro · ficha oficial",
+    "url": "https://kodakpixpro.com/cameras/friendly-zoom/fz55/"
+   }
+  ]
+ },
+ {
+  "id": "ipad-air-11-m4",
+  "categoria": "estudio",
+  "nombre": "Apple iPad Air 11\" (M4, 256 GB)",
+  "marca": "Apple",
+  "variante": "11 pulgadas, M4, 256 GB, Wi-Fi, gris espacial",
+  "asin": "B0GQVH49MW",
+  "affiliate_url": "https://www.amazon.es/dp/B0GQVH49MW?tag=minijowi-21",
+  "precio": 799,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Tablet Apple iPad Air de 11 pulgadas en gris espacial",
+  "resumen": "Tableta con chip M4, pantalla Liquid Retina de 11 pulgadas y compatibilidad con Apple Pencil Pro. La más versátil para estudiar.",
+  "destacado_editorial": "La mejor tableta para estudiar",
+  "specs": {
+   "tipo": "Tableta",
+   "pantalla": "Liquid Retina 11\", 2360 × 1640",
+   "procesador": "Apple M4 (CPU 8 núcleos, GPU 9 núcleos), 12 GB",
+   "lapiz": "Apple Pencil Pro (se vende aparte)",
+   "almacenamiento_gb": 256,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": "Hasta 10 h",
+   "conexion": "Wi-Fi 7, Bluetooth 6, USB-C",
+   "peso_g": 464
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 9,
+   "calidad": 9,
+   "autonomia": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Apuntes, documentos, estudio y trabajo creativo.",
+  "cuerpo_editorial": [
+   "Chip M4 y compatibilidad con Apple Pencil Pro. Es la prioridad para quien busca una tableta versátil.",
+   "Compatible con Apple Intelligence; funciones sujetas a idioma, región y versión del sistema.",
+   "El Apple Pencil y el teclado se compran aparte. Confirmar que las aplicaciones de los estudios funcionan en iPadOS."
+  ],
+  "pros": [
+   "Chip M4 muy potente",
+   "Compatible con Apple Pencil Pro",
+   "Wi-Fi 7"
+  ],
+  "contras": [
+   "Lápiz y teclado aparte",
+   "Precio alto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Apple · especificaciones oficiales",
+    "url": "https://support.apple.com/en-us/126471"
+   }
+  ],
+  "no_ideal_para": "El Apple Pencil y el teclado se compran aparte. Confirmar que las aplicaciones de los estudios funcionan en iPadOS."
+ },
+ {
+  "id": "galaxy-tab-s11",
+  "categoria": "estudio",
+  "nombre": "Samsung Galaxy Tab S11 (256 GB, 5G)",
+  "marca": "Samsung",
+  "variante": "256 GB, 5G, 12 GB, gris",
+  "asin": "B0FQWBJTX4",
+  "affiliate_url": "https://www.amazon.es/dp/B0FQWBJTX4?tag=minijowi-21",
+  "precio": 999,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Tablet Samsung Galaxy Tab S11 en gris",
+  "resumen": "Tableta Android con pantalla Dynamic AMOLED 2X de 11 pulgadas, S Pen incluido y resistencia IP68. Ideal para apuntes a mano.",
+  "destacado_editorial": "La mejor tableta Android, con lápiz incluido",
+  "specs": {
+   "tipo": "Tableta",
+   "pantalla": "Dynamic AMOLED 2X de 11\"",
+   "procesador": "MediaTek de 3 nm, 12 GB",
+   "lapiz": "S Pen incluido",
+   "almacenamiento_gb": 256,
+   "capacidad_mah": 8400,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": null,
+   "peso_g": 467
+  },
+  "specs_extra": {
+   "Resistencia": "IP68"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 9,
+   "calidad": 9,
+   "autonomia": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Apuntes a mano y multitarea en Android.",
+  "cuerpo_editorial": [
+   "Incluye S Pen y ofrece Samsung DeX. Es una alternativa para estudiantes que prefieren Android.",
+   "Galaxy AI; comprobar las funciones, condiciones y disponibilidad actuales.",
+   "El teclado es adicional. Confirmar que el anuncio es la versión española y qué incluye la caja."
+  ],
+  "pros": [
+   "S Pen incluido",
+   "Pantalla AMOLED",
+   "Resistente al agua (IP68)"
+  ],
+  "contras": [
+   "El teclado es aparte",
+   "Precio alto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Samsung · página oficial",
+    "url": "https://www.samsung.com/us/tablets/galaxy-tab-s11/"
+   }
+  ],
+  "no_ideal_para": "El teclado es adicional. Confirmar que el anuncio es la versión española y qué incluye la caja."
+ },
+ {
+  "id": "kobo-elipsa-2e",
+  "categoria": "estudio",
+  "nombre": "Kobo Elipsa 2E",
+  "marca": "Kobo",
+  "variante": "32 GB con Kobo Stylus 2",
+  "asin": "B0C15G7J3V",
+  "affiliate_url": "https://www.amazon.es/dp/B0C15G7J3V?tag=minijowi-21",
+  "precio": 399,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Lector de libros electrónicos Kobo Elipsa 2E con su lápiz Kobo Stylus 2",
+  "resumen": "Lector de tinta electrónica de 10,3 pulgadas con lápiz para leer, subrayar documentos y tomar notas sin distracciones.",
+  "destacado_editorial": "El mejor para leer y anotar sin distracciones",
+  "specs": {
+   "tipo": "Lector con lápiz",
+   "pantalla": "E Ink Carta de 10,3\", 1404 × 1872 (227 ppp)",
+   "procesador": "2 GHz",
+   "lapiz": "Kobo Stylus 2",
+   "almacenamiento_gb": 32,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": "Semanas",
+   "conexion": "Wi-Fi, Bluetooth, USB-C",
+   "peso_g": 390
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 7,
+   "calidad": 7,
+   "autonomia": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Lectura, anotación de documentos y cuadernos digitales.",
+  "cuerpo_editorial": [
+   "Pantalla de tinta electrónica de 10,3 pulgadas y Kobo Stylus 2 incluido. Prioriza lectura y escritura.",
+   "No se selecciona por IA. Sus herramientas de escritura son el valor principal.",
+   "No sustituye una tableta para vídeos o aplicaciones. La prueba externa considera mejorable la sensación de escritura."
+  ],
+  "pros": [
+   "Pantalla grande de tinta",
+   "Batería de semanas",
+   "Sin distracciones"
+  ],
+  "contras": [
+   "No sirve para vídeo ni apps",
+   "Escritura algo peor que Kindle Scribe"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Kobo · página oficial",
+    "url": "https://ereader.kobo.com/es-es/products/kobo-elipsa-2e"
+   },
+   {
+    "titulo": "TechRadar · análisis",
+    "url": "https://www.techradar.com/reviews/kobo-elipsa-2e"
+   }
+  ],
+  "no_ideal_para": "No sustituye una tableta para vídeos o aplicaciones. La prueba externa considera mejorable la sensación de escritura.",
+  "resenas_resumen": "TechRadar destaca las herramientas para notas y los formatos que admite; señala que la sensación al escribir no alcanza la de Kindle Scribe."
+ },
+ {
+  "id": "logitech-mx-keys-mini",
+  "categoria": "estudio",
+  "nombre": "Logitech MX Keys Mini",
+  "marca": "Logitech",
+  "variante": "QWERTY español, gris oscuro",
+  "asin": "B07W5JKWTF",
+  "affiliate_url": "https://www.amazon.es/dp/B07W5JKWTF?tag=minijowi-21",
+  "precio": 70.93,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Teclado Logitech MX Keys Mini en gris oscuro con distribución española",
+  "resumen": "Teclado inalámbrico compacto con teclas retroiluminadas y distribución española. Muy cómodo para escribir trabajos.",
+  "destacado_editorial": "El mejor teclado compacto",
+  "specs": {
+   "tipo": "Teclado",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": "Bluetooth",
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Iluminación": "Teclas retroiluminadas"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 9,
+   "autonomia": 7,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Escribir trabajos y apuntes con portátil o tableta.",
+  "cuerpo_editorial": [
+   "Formato compacto, iluminación y conexión inalámbrica. Candidato práctico para un escritorio de estudio.",
+   "Sin IA necesaria para escribir.",
+   "No tiene teclado numérico. Confirmar distribución española y compatibilidad; revisar si hace falta receptor aparte."
+  ],
+  "pros": [
+   "Teclas iluminadas",
+   "Distribución española con Ñ",
+   "Compacto"
+  ],
+  "contras": [
+   "Sin teclado numérico"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech · página oficial",
+    "url": "https://www.logitech.com/es-es/shop/p/mx-keys-mini.920-010813"
+   }
+  ],
+  "no_ideal_para": "No tiene teclado numérico. Confirmar distribución española y compatibilidad; revisar si hace falta receptor aparte."
+ },
+ {
+  "id": "anker-prime-27650-250w",
+  "categoria": "estudio",
+  "nombre": "Anker Prime 27.650 mAh 250 W",
+  "marca": "Anker",
+  "variante": "27.650 mAh, 250 W",
+  "asin": "B0BYP2F3SG",
+  "affiliate_url": "https://www.amazon.es/dp/B0BYP2F3SG?tag=minijowi-21",
+  "precio": 139.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Batería externa Anker Prime de 27.650 mAh",
+  "resumen": "Batería externa de 27.650 mAh con 250 W en total y hasta 140 W por un solo puerto. Carga un portátil USB-C.",
+  "destacado_editorial": "La batería que carga hasta el portátil",
+  "specs": {
+   "tipo": "Batería externa",
+   "pantalla": "Pantalla de estado",
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": 27650,
+   "potencia_w": 250,
+   "autonomia": null,
+   "conexion": "2 × USB-C + 1 × USB-A",
+   "peso_g": 665
+  },
+  "specs_extra": {
+   "Un solo puerto": "Hasta 140 W",
+   "Recarga completa": "Menos de 43 min, según Anker"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 9,
+   "autonomia": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Recargar portátil y móvil cuando no hay enchufe cerca.",
+  "cuerpo_editorial": [
+   "Tres puertos y potencia suficiente para equipos USB-C compatibles. Se valora por utilidad y capacidad.",
+   "Sin IA necesaria; permite consultar datos mediante aplicación.",
+   "250 W es la potencia conjunta, no la de un único puerto. Confirmar carga USB-C del portátil y cable adecuado."
+  ],
+  "pros": [
+   "Carga portátiles USB-C",
+   "Mucha capacidad",
+   "Se recarga rápido"
+  ],
+  "contras": [
+   "Pesa 665 g",
+   "250 W es el total, no por puerto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Anker · página oficial",
+    "url": "https://www.anker.com/products/a1340-250w-power-bank?variant=42691851190422"
+   }
+  ],
+  "no_ideal_para": "250 W es la potencia conjunta, no la de un único puerto. Confirmar carga USB-C del portátil y cable adecuado."
+ },
+ {
+  "id": "logitech-pebble-keys-2-k380s",
+  "categoria": "estudio",
+  "nombre": "Logitech Pebble Keys 2 K380s",
+  "marca": "Logitech",
+  "variante": "Grafito, QWERTY español",
+  "asin": "B07W5JK8TV",
+  "affiliate_url": "https://www.amazon.es/dp/B07W5JK8TV?tag=minijowi-21",
+  "precio": 26.9,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Accesorio Logitech Pebble Keys 2 K380s",
+  "resumen": "Teclado Bluetooth compacto para escribir en el portátil, la tableta o el móvil, y cambiar entre tres aparatos con un botón.",
+  "destacado_editorial": "El teclado barato para llevar",
+  "specs": {
+   "tipo": "Teclado",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": "Hasta 3 años (pilas)",
+   "conexion": "Bluetooth, hasta 3 aparatos",
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 7,
+   "autonomia": 10,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Teclado Bluetooth compacto para apuntes y trabajos.",
+  "cuerpo_editorial": [
+   "Teclado Bluetooth compacto y ligero, pensado para escribir apuntes y trabajos en casa o en clase. Esta variante tiene distribución española QWERTY, así que tienes la Ñ en su sitio.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio bajo",
+   "Cambia entre 3 aparatos",
+   "Pilas para años"
+  ],
+  "contras": [
+   "Sin iluminación"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech · página oficial",
+    "url": "https://www.logitech.com/en-us/shop/p/pebble-keys-2.920-011775?gclsrc=aw.ds"
+   }
+  ]
+ },
+ {
+  "id": "logitech-pebble-mouse-2-m350s",
+  "categoria": "estudio",
+  "nombre": "Logitech Pebble Mouse 2 M350s",
+  "marca": "Logitech",
+  "variante": "Grafito",
+  "asin": "B07W7LHVBN",
+  "affiliate_url": "https://www.amazon.es/dp/B07W7LHVBN?tag=minijowi-21",
+  "precio": 17.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Accesorio Logitech Pebble Mouse 2 M350s",
+  "resumen": "Ratón Bluetooth pequeño y silencioso que cabe en cualquier funda de portátil.",
+  "destacado_editorial": "El ratón pequeño para el portátil",
+  "specs": {
+   "tipo": "Ratón",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": "Hasta 24 meses (pila)",
+   "conexion": "Bluetooth, hasta 3 aparatos",
+   "peso_g": 76
+  },
+  "specs_extra": {
+   "Sensibilidad": "400–4000 DPI",
+   "Clic": "Silencioso"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 7,
+   "calidad": 7,
+   "autonomia": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Ratón Bluetooth pequeño para llevar con el portátil.",
+  "cuerpo_editorial": [
+   "Ratón Bluetooth pequeño y discreto. Cabe en cualquier funda de portátil, así que es fácil llevarlo a clase, a la biblioteca o de viaje.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Muy pequeño",
+   "Precio bajo"
+  ],
+  "contras": [
+   "Poco cómodo para muchas horas"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TechRadar · análisis",
+    "url": "https://www.techradar.com/computing/peripherals-accessories/logitech-pebble-mouse-2-review"
+   }
+  ]
+ },
+ {
+  "id": "anker-nano-10000-cable",
+  "categoria": "estudio",
+  "nombre": "Anker Nano Power Bank 10.000 mAh",
+  "marca": "Anker",
+  "variante": "Modelo A1259, cable USB-C integrado",
+  "asin": "B0C9CJKCH3",
+  "affiliate_url": "https://www.amazon.es/dp/B0C9CJKCH3?tag=minijowi-21",
+  "precio": 28.49,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Accesorio Anker Nano Power Bank 10.000 mAh",
+  "resumen": "Batería portátil de 10.000 mAh y 30 W con el cable USB-C integrado: no tienes que acordarte de llevar cable.",
+  "destacado_editorial": "La batería pequeña con cable incluido",
+  "specs": {
+   "tipo": "Batería externa",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": null,
+   "capacidad_mah": 10000,
+   "potencia_w": 30,
+   "autonomia": null,
+   "conexion": "Cable USB-C integrado, 1 × USB-C y 1 × USB-A",
+   "peso_g": 215
+  },
+  "specs_extra": {
+   "Potencia": "30 W por un puerto; 24 W en total usando varios"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 8,
+   "autonomia": 7,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Batería portátil de 30 W con cable USB-C integrado.",
+  "cuerpo_editorial": [
+   "Batería portátil de 10.000 mAh con 30 W de potencia y el cable USB-C integrado. No tienes que acordarte de llevar un cable aparte para cargar el móvil.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Cable integrado",
+   "Pequeña"
+  ],
+  "contras": [
+   "No carga portátiles grandes"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Anker · página oficial",
+    "url": "https://www.anker.com/products/a1259-built-in-cable-power-bank-10000mah"
+   }
+  ]
+ },
+ {
+  "id": "kingston-exodia-128gb",
+  "categoria": "estudio",
+  "nombre": "Kingston DataTraveler Exodia 128 GB",
+  "marca": "Kingston",
+  "variante": "128 GB, USB-A",
+  "asin": "B08JD4TBM3",
+  "affiliate_url": "https://www.amazon.es/dp/B08JD4TBM3?tag=minijowi-21",
+  "precio": 14.36,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Accesorio Kingston DataTraveler Exodia 128 GB",
+  "resumen": "Memoria USB de 128 GB para llevar apuntes, documentos y copias de seguridad de un ordenador a otro.",
+  "destacado_editorial": "La memoria USB barata",
+  "specs": {
+   "tipo": "Memoria USB",
+   "pantalla": null,
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": 128,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": "USB-A (USB 3.2 Gen 1)",
+   "peso_g": 11
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 6,
+   "calidad": 6,
+   "autonomia": 10,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Memoria USB para transportar apuntes, documentos y copias.",
+  "cuerpo_editorial": [
+   "Memoria USB de 128 GB con conector USB-A. Sirve para llevar apuntes, documentos y copias de seguridad de un ordenador a otro.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Muy barata",
+   "128 GB"
+  ],
+  "contras": [
+   "Conector USB-A: algunos portátiles necesitan adaptador"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Kingston · página oficial",
+    "url": "https://www.kingston.com/datasheets/dtx_en.pdf"
+   }
+  ]
+ },
+ {
+  "id": "amazon-alexa-tablet-8",
+  "categoria": "estudio",
+  "nombre": "Amazon Alexa Tablet 8",
+  "marca": "Amazon",
+  "variante": "8,7\", 4 GB RAM, 64 GB, grafito, con anuncios",
+  "asin": "B0FL9QBGYJ",
+  "affiliate_url": "https://www.amazon.es/dp/B0FL9QBGYJ?tag=minijowi-21",
+  "precio": 114,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Accesorio Amazon Alexa Tablet 8",
+  "resumen": "Tableta de 8,7 pulgadas con 64 GB y Alexa incluida, para leer, repasar apuntes y usar aplicaciones de Google Play.",
+  "destacado_editorial": "La tableta más barata",
+  "specs": {
+   "tipo": "Tableta",
+   "pantalla": "8,7\"",
+   "procesador": "4 GB de RAM",
+   "lapiz": null,
+   "almacenamiento_gb": 64,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": null,
+   "conexion": null,
+   "peso_g": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "utilidad": 6,
+   "calidad": 5,
+   "autonomia": 7,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Tablet para leer, consultar apuntes y usar aplicaciones de Google Play.",
+  "cuerpo_editorial": [
+   "Tablet de 8,7 pulgadas con 4 GB de RAM y 64 GB de almacenamiento. Sirve para leer, repasar apuntes y usar aplicaciones de Google Play, con Alexa incluida. Esta versión muestra anuncios.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio bajo",
+   "Aplicaciones de Google Play"
+  ],
+  "contras": [
+   "Muestra anuncios",
+   "Potencia justa"
+  ],
+  "fuentes": []
+ },
+ {
+  "id": "sony-wh-1000xm6",
+  "categoria": "audio",
+  "nombre": "Sony WH-1000XM6",
+  "marca": "Sony",
+  "variante": "Diadema, negro",
+  "asin": "B0F2TT8Q7M",
+  "affiliate_url": "https://www.amazon.es/dp/B0F2TT8Q7M?tag=minijowi-21",
+  "precio": 257.47,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Auriculares de diadema Sony WH-1000XM6",
+  "resumen": "Auriculares de diadema con una de las mejores cancelaciones de ruido, LDAC, multipunto y 30 h de batería con cancelación.",
+  "destacado_editorial": "La mejor cancelación de ruido",
+  "specs": {
+   "tipo": "Diadema inalámbricos",
+   "cancelacion": "Sí, adaptativa",
+   "bateria_h": 30,
+   "codecs": "SBC, AAC, LDAC, LC3",
+   "multipunto": "Sí",
+   "peso_g": 254,
+   "resistencia": null
+  },
+  "specs_extra": {
+   "Sin cancelación": "Hasta 40 h",
+   "Bluetooth": "5.3"
+  },
+  "puntuaciones_editor": {
+   "sonido": 9,
+   "cancelacion": 10,
+   "comodidad": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Concentrarse, viajar y escuchar música con menos ruido.",
+  "cuerpo_editorial": [
+   "Cancelación de ruido respaldada por pruebas independientes y diseño plegable. Prioridad en audio.",
+   "Procesamiento de audio; su atractivo principal es la cancelación de ruido.",
+   "El ajuste puede cambiar el aislamiento, especialmente con gafas. No elegirlos como auriculares deportivos."
+  ],
+  "pros": [
+   "Cancelación de ruido líder",
+   "LDAC y multipunto",
+   "Plegables"
+  ],
+  "contras": [
+   "No son para deporte",
+   "El ajuste cambia con gafas"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sony · especificaciones oficiales",
+    "url": "https://www.sony.es/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm6/specifications"
+   },
+   {
+    "titulo": "RTINGS · análisis",
+    "url": "https://www.rtings.com/headphones/reviews/sony/wh-1000xm6"
+   }
+  ],
+  "no_ideal_para": "El ajuste puede cambiar el aislamiento, especialmente con gafas. No elegirlos como auriculares deportivos.",
+  "resenas_resumen": "RTINGS los ha medido y los recomienda para cancelación de ruido; conviene valorar el ajuste personal."
+ },
+ {
+  "id": "bose-quietcomfort-ultra-2",
+  "categoria": "audio",
+  "nombre": "Bose QuietComfort Ultra Headphones (2.ª gen.)",
+  "marca": "Bose",
+  "variante": "Diadema, negro",
+  "asin": "B0FDKR293G",
+  "affiliate_url": "https://www.amazon.es/dp/B0FDKR293G?tag=minijowi-21",
+  "precio": 299.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Auriculares Bose QuietComfort Ultra de segunda generación en negro",
+  "resumen": "Auriculares de diadema muy cómodos con cancelación de ruido, 30 h de batería y escucha por USB-C.",
+  "destacado_editorial": "Los más cómodos para horas",
+  "specs": {
+   "tipo": "Diadema inalámbricos",
+   "cancelacion": "Sí",
+   "bateria_h": 30,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": 264,
+   "resistencia": "No"
+  },
+  "specs_extra": {
+   "Bluetooth": "5.4",
+   "Extra": "Audio por cable USB-C"
+  },
+  "puntuaciones_editor": {
+   "sonido": 9,
+   "cancelacion": 9,
+   "comodidad": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Escuchas largas, viajes y comodidad.",
+  "cuerpo_editorial": [
+   "Una alternativa a Sony para quien da mucha importancia al ajuste y la comodidad. Añade escucha por USB-C.",
+   "Procesamiento adaptativo de audio; no necesita un asistente de IA para aportar valor.",
+   "Confirmar que son los Headphones de segunda generación, no los Earbuds ni la primera generación."
+  ],
+  "pros": [
+   "Muy cómodos",
+   "Gran cancelación",
+   "Audio por USB-C"
+  ],
+  "contras": [
+   "Precio alto",
+   "No resisten el agua"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Bose · página oficial",
+    "url": "https://www.bose.com/pressroom/bose-unveils-the-next-generation-of-the-quietcomfort-ultra-headphones"
+   },
+   {
+    "titulo": "RTINGS · análisis",
+    "url": "https://www.rtings.com/headphones/reviews/bose/quietcomfort-ultra-headphones-2nd-gen"
+   }
+  ],
+  "no_ideal_para": "Confirmar que son los Headphones de segunda generación, no los Earbuds ni la primera generación.",
+  "resenas_resumen": "La prueba independiente de RTINGS valora la comodidad; no los considera adecuados para ejercicio intenso."
+ },
+ {
+  "id": "sennheiser-momentum-4",
+  "categoria": "audio",
+  "nombre": "Sennheiser MOMENTUM 4 Wireless",
+  "marca": "Sennheiser",
+  "variante": "Diadema, negro",
+  "asin": "B0B6GHW1SX",
+  "affiliate_url": "https://www.amazon.es/dp/B0B6GHW1SX?tag=minijowi-21",
+  "precio": 169,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Auriculares Sennheiser MOMENTUM 4 Wireless en negro",
+  "resumen": "Auriculares de diadema con hasta 60 horas de batería, cancelación adaptativa y sonido ajustable.",
+  "destacado_editorial": "La mayor autonomía",
+  "specs": {
+   "tipo": "Diadema inalámbricos",
+   "cancelacion": "Sí, adaptativa",
+   "bateria_h": 60,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": null,
+   "resistencia": null
+  },
+  "specs_extra": {},
+  "puntuaciones_editor": {
+   "sonido": 9,
+   "cancelacion": 8,
+   "comodidad": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Música y jornadas largas entre recargas.",
+  "cuerpo_editorial": [
+   "Autonomía oficial de hasta 60 horas bajo condiciones de prueba y sonido ajustable. Alternativa con recorrido.",
+   "Cancelación adaptativa y procesamiento; no es un producto de IA generativa.",
+   "Es una generación anterior: ya existe MOMENTUM 5. No tiene protección para sudor indicada para entrenamiento."
+  ],
+  "pros": [
+   "Hasta 60 h de batería",
+   "Sonido ajustable",
+   "Precio rebajado"
+  ],
+  "contras": [
+   "Generación anterior (ya hay MOMENTUM 5)",
+   "No son para deporte"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sennheiser · página oficial",
+    "url": "https://support.sennheiser-hearing.com/hc/en-es/articles/37791406604189-MOMENTUM-4-Wireless-Specifications"
+   },
+   {
+    "titulo": "RTINGS · análisis",
+    "url": "https://www.rtings.com/headphones/reviews/sennheiser/momentum-4-wireless"
+   }
+  ],
+  "no_ideal_para": "Es una generación anterior: ya existe MOMENTUM 5. No tiene protección para sudor indicada para entrenamiento.",
+  "resenas_resumen": "RTINGS confirma la buena autonomía y comodidad, y señala sus límites para deporte."
+ },
+ {
+  "id": "airpods-pro-3",
+  "categoria": "audio",
+  "nombre": "Apple AirPods Pro 3",
+  "marca": "Apple",
+  "variante": "Carga USB-C",
+  "asin": "B0FQF32239",
+  "affiliate_url": "https://www.amazon.es/dp/B0FQF32239?tag=minijowi-21",
+  "precio": 198,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Auriculares Apple AirPods Pro 3 con su estuche",
+  "resumen": "Auriculares de botón con cancelación de ruido, modo ambiente y resistencia IP57. Encajan especialmente con iPhone.",
+  "destacado_editorial": "Los mejores para iPhone",
+  "specs": {
+   "tipo": "Botón inalámbricos (true wireless)",
+   "cancelacion": "Sí, adaptativa",
+   "bateria_h": 24,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": 5.55,
+   "resistencia": "IP57"
+  },
+  "specs_extra": {
+   "Autonomía": "8 h los auriculares; 24 h con el estuche",
+   "Chip": "Apple H2",
+   "Peso": "5,55 g cada auricular"
+  },
+  "puntuaciones_editor": {
+   "sonido": 8,
+   "cancelacion": 9,
+   "comodidad": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Audio portátil, llamadas y uso diario con iPhone.",
+  "cuerpo_editorial": [
+   "Cancelación de ruido, modo ambiente y audio adaptativo en formato pequeño. Encaje claro para usuarios de Apple.",
+   "Funciones adaptativas y Siri con dispositivos compatibles; no prometer traducción universal.",
+   "Varias funciones dependen del dispositivo Apple y su software. Confirmar ajuste de las almohadillas."
+  ],
+  "pros": [
+   "Muy pequeños",
+   "Resistentes al agua (IP57)",
+   "Modo ambiente natural"
+  ],
+  "contras": [
+   "Muchas funciones requieren iPhone"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Apple · especificaciones oficiales",
+    "url": "https://www.apple.com/es/airpods-pro/specs/"
+   }
+  ],
+  "no_ideal_para": "Varias funciones dependen del dispositivo Apple y su software. Confirmar ajuste de las almohadillas."
+ },
+ {
+  "id": "sonos-era-100",
+  "categoria": "audio",
+  "nombre": "Sonos Era 100",
+  "marca": "Sonos",
+  "variante": "Blanco",
+  "asin": "B0BXLJN2QC",
+  "affiliate_url": "https://www.amazon.es/dp/B0BXLJN2QC?tag=minijowi-21",
+  "precio": 189,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Altavoz Sonos Era 100 en blanco",
+  "resumen": "Altavoz Wi-Fi y Bluetooth con sonido estéreo, ideal para una habitación o para empezar un sistema Sonos.",
+  "destacado_editorial": "El mejor altavoz para casa",
+  "specs": {
+   "tipo": "Altavoz Wi-Fi",
+   "cancelacion": "No aplica",
+   "bateria_h": null,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": 2020,
+   "resistencia": null
+  },
+  "specs_extra": {
+   "Conexión": "Wi-Fi 6 y Bluetooth 5.3",
+   "Alimentación": "Necesita enchufe"
+  },
+  "puntuaciones_editor": {
+   "sonido": 8,
+   "cancelacion": 0,
+   "comodidad": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Música en una habitación o un sistema Sonos de varias habitaciones.",
+  "cuerpo_editorial": [
+   "Wi-Fi, Bluetooth y sonido estéreo en un altavoz compacto. Diferencia la categoría frente a los auriculares.",
+   "Control por voz opcional con servicios compatibles; no se anuncia IA generativa.",
+   "Necesita alimentación de corriente. La entrada de línea requiere adaptador y no reproduce Dolby Atmos."
+  ],
+  "pros": [
+   "Sonido equilibrado",
+   "Wi-Fi y Bluetooth",
+   "Se amplía con más Sonos"
+  ],
+  "contras": [
+   "Necesita enchufe",
+   "Graves limitados"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sonos · página oficial",
+    "url": "https://www.sonos.com/es-es/shop/era-100"
+   },
+   {
+    "titulo": "RTINGS · análisis",
+    "url": "https://www.rtings.com/speaker/reviews/sonos/era-100"
+   }
+  ],
+  "no_ideal_para": "Necesita alimentación de corriente. La entrada de línea requiere adaptador y no reproduce Dolby Atmos.",
+  "resenas_resumen": "RTINGS valora su sonido equilibrado y funciones domésticas; señala graves profundos limitados."
+ },
+ {
+  "id": "soundcore-p20i",
+  "categoria": "audio",
+  "nombre": "Soundcore P20i",
+  "marca": "Soundcore",
+  "variante": "Negro",
+  "asin": "B0BTYCRJSS",
+  "affiliate_url": "https://www.amazon.es/dp/B0BTYCRJSS?tag=minijowi-21",
+  "precio": 17.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Audio Soundcore P20i",
+  "resumen": "Auriculares inalámbricos pequeños con estuche de carga, para música, vídeos y llamadas a un precio muy bajo.",
+  "destacado_editorial": "Los auriculares inalámbricos más baratos",
+  "specs": {
+   "tipo": "Botón inalámbricos (true wireless)",
+   "cancelacion": "No",
+   "bateria_h": 30,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": null,
+   "resistencia": "IPX5"
+  },
+  "specs_extra": {
+   "Autonomía": "10 h por carga; 30 h con el estuche",
+   "Bluetooth": "5.3"
+  },
+  "puntuaciones_editor": {
+   "sonido": 6,
+   "cancelacion": 1,
+   "comodidad": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Auriculares inalámbricos pequeños para música, vídeos y llamadas.",
+  "cuerpo_editorial": [
+   "Auriculares inalámbricos pequeños con estuche de carga. Sirven para música, vídeos y llamadas, a un precio muy contenido.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio muy bajo",
+   "Estuche de carga"
+  ],
+  "contras": [
+   "Sin cancelación de ruido"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Soundcore · página oficial",
+    "url": "https://www.soundcore.com/products/p20i"
+   }
+  ]
+ },
+ {
+  "id": "soundcore-q20i",
+  "categoria": "audio",
+  "nombre": "Soundcore Q20i",
+  "marca": "Soundcore",
+  "variante": "Bluetooth",
+  "asin": "B0C3HCD34R",
+  "affiliate_url": "https://www.amazon.es/dp/B0C3HCD34R?tag=minijowi-21",
+  "precio": 29.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Audio Soundcore Q20i",
+  "resumen": "Auriculares de diadema con cancelación activa de ruido a precio económico, para estudiar o viajar.",
+  "destacado_editorial": "Cancelación de ruido por poco dinero",
+  "specs": {
+   "tipo": "Diadema inalámbricos",
+   "cancelacion": "Sí, híbrida",
+   "bateria_h": 40,
+   "codecs": null,
+   "multipunto": "Sí",
+   "peso_g": null,
+   "resistencia": null
+  },
+  "specs_extra": {
+   "Sin cancelación": "Hasta 60 h",
+   "Conexión": "Bluetooth 5 y cable AUX"
+  },
+  "puntuaciones_editor": {
+   "sonido": 6,
+   "cancelacion": 6,
+   "comodidad": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Auriculares de diadema con cancelación activa de ruido.",
+  "cuerpo_editorial": [
+   "Auriculares de diadema con cancelación activa de ruido a precio económico. Van bien para estudiar, viajar o concentrarte.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Cancelación de ruido barata",
+   "Mucha batería"
+  ],
+  "contras": [
+   "Sonido y cancelación lejos de Sony o Bose"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Soundcore · página oficial",
+    "url": "https://www.soundcore.com/eu/products/q20i-a3004g11"
+   }
+  ]
+ },
+ {
+  "id": "sony-wh-ch520",
+  "categoria": "audio",
+  "nombre": "Sony WH-CH520",
+  "marca": "Sony",
+  "variante": "Beige",
+  "asin": "B0BTJ9WHL9",
+  "affiliate_url": "https://www.amazon.es/dp/B0BTJ9WHL9?tag=minijowi-21",
+  "precio": 29.9,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Audio Sony WH-CH520",
+  "resumen": "Auriculares Bluetooth de diadema, ligeros y cómodos, para estudiar y escuchar música durante horas.",
+  "destacado_editorial": "Los ligeros para estudiar",
+  "specs": {
+   "tipo": "Diadema inalámbricos",
+   "cancelacion": "No",
+   "bateria_h": null,
+   "codecs": "SBC, AAC",
+   "multipunto": "Sí",
+   "peso_g": 147,
+   "resistencia": null
+  },
+  "specs_extra": {
+   "Autonomía": "Sony indica hasta 50 h en la página del producto y 40 h en la ficha técnica"
+  },
+  "puntuaciones_editor": {
+   "sonido": 6,
+   "cancelacion": 1,
+   "comodidad": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Auriculares Bluetooth ligeros para estudiar y escuchar música.",
+  "cuerpo_editorial": [
+   "Auriculares Bluetooth de diadema, ligeros y cómodos, para estudiar y escuchar música durante horas.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Muy ligeros",
+   "Precio bajo"
+  ],
+  "contras": [
+   "Sin cancelación de ruido",
+   "Apoyan sobre la oreja"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sony · especificaciones",
+    "url": "https://www.sony.es/headphones/products/wh-ch520/spec"
+   },
+   {
+    "titulo": "Sony · página oficial",
+    "url": "https://www.sony.es/headphones/products/wh-ch520"
+   }
+  ]
+ },
+ {
+  "id": "jbl-go-4",
+  "categoria": "audio",
+  "nombre": "JBL Go 4",
+  "marca": "JBL",
+  "variante": "Blanco",
+  "asin": "B0CZDT744M",
+  "affiliate_url": "https://www.amazon.es/dp/B0CZDT744M?tag=minijowi-21",
+  "precio": 39,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Audio JBL Go 4",
+  "resumen": "Altavoz Bluetooth pequeño y resistente (IP67) para llevar música en la mochila.",
+  "destacado_editorial": "El altavoz de bolsillo",
+  "specs": {
+   "tipo": "Altavoz portátil",
+   "cancelacion": "No aplica",
+   "bateria_h": 7,
+   "codecs": null,
+   "multipunto": null,
+   "peso_g": 190,
+   "resistencia": "IP67"
+  },
+  "specs_extra": {
+   "Autonomía": "7 h + 2 h con Playtime Boost",
+   "Bluetooth": "5.3"
+  },
+  "puntuaciones_editor": {
+   "sonido": 5,
+   "cancelacion": 0,
+   "comodidad": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Altavoz Bluetooth compacto para llevar música contigo.",
+  "cuerpo_editorial": [
+   "Altavoz Bluetooth compacto que puedes llevar contigo en la mochila para poner música en cualquier sitio.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Muy pequeño",
+   "Resistente al agua y al polvo"
+  ],
+  "contras": [
+   "Pocos graves",
+   "Autonomía corta"
+  ],
+  "fuentes": [
+   {
+    "titulo": "JBL · página oficial",
+    "url": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7291eb1a/pdfs/JBL%20Go%204_%20Specsheet_PT-BR.pdf"
+   }
+  ]
+ },
+ {
+  "id": "sony-mdr-zx110",
+  "categoria": "audio",
+  "nombre": "Sony MDR-ZX110",
+  "marca": "Sony",
+  "variante": "Blanco, cable de 3,5 mm",
+  "asin": "B00NBR7962",
+  "affiliate_url": "https://www.amazon.es/dp/B00NBR7962?tag=minijowi-21",
+  "precio": 9.2,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Audio Sony MDR-ZX110",
+  "resumen": "Auriculares de diadema con cable de 3,5 mm. Nunca hay que cargarlos: se enchufan y funcionan.",
+  "destacado_editorial": "Los más baratos, con cable",
+  "specs": {
+   "tipo": "Diadema con cable",
+   "cancelacion": "No",
+   "bateria_h": null,
+   "codecs": "No aplica (cable)",
+   "multipunto": "No",
+   "peso_g": 120,
+   "resistencia": null
+  },
+  "specs_extra": {
+   "Cable": "1,2 m",
+   "Altavoz": "30 mm",
+   "Conector": "Jack de 3,5 mm en forma de L"
+  },
+  "puntuaciones_editor": {
+   "sonido": 5,
+   "cancelacion": 0,
+   "comodidad": 6,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Auriculares de diadema con cable para escuchar sin recargar batería.",
+  "cuerpo_editorial": [
+   "Auriculares de diadema con cable de 3,5 mm. Nunca tienes que cargarlos: se enchufan y funcionan.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Precio mínimo",
+   "Sin batería que cargar"
+  ],
+  "contras": [
+   "Necesitan conector de 3,5 mm",
+   "Sin micrófono"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Sony · especificaciones",
+    "url": "https://www.sony.es/electronics/support/wired-headphones-headband/mdr-zx110/specifications"
+   }
+  ]
+ },
+ {
+  "id": "roborock-saros-10r",
+  "categoria": "hogar",
+  "nombre": "Roborock Saros 10R",
+  "marca": "Roborock",
+  "variante": "Negro, con base",
+  "asin": "B0DJ3284BS",
+  "affiliate_url": "https://www.amazon.es/dp/B0DJ3284BS?tag=minijowi-21",
+  "precio": 549,
+  "precio_fecha": "2026-11-30",
+  "destacado": true,
+  "alta": "2026-12-03",
+  "alt": "Robot aspirador Roborock Saros 10R con su base",
+  "resumen": "Robot que aspira y friega, de solo 7,98 cm de alto, con base que vacía y limpia las mopas y reconoce 108 tipos de objetos.",
+  "destacado_editorial": "El mejor robot aspirador y friegasuelos",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos",
+   "protocolo": "Wi-Fi, Matter",
+   "asistentes": "Asistente propio «Hello Rocky»",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Base": "Dock 4.0 10 en 1, hasta 70 días sin vaciar",
+   "Altura": "7,98 cm",
+   "Obstáculos": "Reconoce 108 tipos de objetos"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 8,
+   "privacidad": 6,
+   "funciones": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Aspirar y fregar con menos intervención diaria.",
+  "cuerpo_editorial": [
+   "Cuerpo bajo, reconocimiento de obstáculos y base que mantiene las mopas. Prioridad para hogar.",
+   "Reconocimiento de obstáculos y navegación automatizada.",
+   "Necesita mantenimiento, consumibles y espacio para la base. El resultado depende del suelo y los obstáculos."
+  ],
+  "pros": [
+   "Muy bajo: entra bajo muebles",
+   "Base que hace casi todo",
+   "Compatible con Matter"
+  ],
+  "contras": [
+   "Necesita espacio para la base",
+   "Consumibles"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Roborock · página oficial",
+    "url": "https://global.roborock.com/pages/roborock-saros-10r"
+   },
+   {
+    "titulo": "RTINGS · análisis",
+    "url": "https://www.rtings.com/robot-vacuum/reviews/roborock/saros-10r"
+   }
+  ],
+  "no_ideal_para": "Necesita mantenimiento, consumibles y espacio para la base. El resultado depende del suelo y los obstáculos.",
+  "resenas_resumen": "RTINGS lo ha probado y lo incluye entre sus recomendaciones de robots, sobre todo para suelos duros."
+ },
+ {
+  "id": "tapo-c225",
+  "categoria": "hogar",
+  "nombre": "TP-Link Tapo C225",
+  "marca": "TP-Link",
+  "variante": "C225",
+  "asin": "B0BN4BQ1DM",
+  "affiliate_url": "https://www.amazon.es/dp/B0BN4BQ1DM?tag=minijowi-21",
+  "precio": 81.07,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara de interior orientable TP-Link Tapo C225",
+  "resumen": "Cámara de interior 2K orientable 360°, con detección de personas y mascotas, botón de privacidad y guardado en microSD.",
+  "destacado_editorial": "La cámara de interior más completa",
+  "specs": {
+   "tipo": "Cámara de interior",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Google, Alexa, Apple Home",
+   "necesita_hub": "No",
+   "suscripcion": "Opcional (Tapo Care)",
+   "guardado_local": "microSD hasta 512 GB"
+  },
+  "specs_extra": {
+   "Imagen": "2K, 4 MP",
+   "Giro": "360° horizontal, 149° vertical"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 9,
+   "privacidad": 8,
+   "funciones": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Supervisar el interior de casa y recibir avisos.",
+  "cuerpo_editorial": [
+   "Cámara orientable, detección de personas y mascotas, botón de privacidad y almacenamiento local por microSD.",
+   "Detección y clasificación de eventos, según versión y configuración.",
+   "Es para interior y necesita corriente. La tarjeta se compra aparte; comprobar versión del hardware y servicio de nube."
+  ],
+  "pros": [
+   "Compatible con Apple Home",
+   "Botón de privacidad",
+   "Sin cuota obligatoria"
+  ],
+  "contras": [
+   "Solo interior",
+   "Tarjeta microSD aparte"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Tapo · página oficial",
+    "url": "https://www.tapo.com/en/product/smart-camera/tapo-c225/"
+   }
+  ],
+  "no_ideal_para": "Es para interior y necesita corriente. La tarjeta se compra aparte; comprobar versión del hardware y servicio de nube."
+ },
+ {
+  "id": "eufy-solocam-s340",
+  "categoria": "hogar",
+  "nombre": "eufy SoloCam S340",
+  "marca": "eufy",
+  "variante": "Solar de doble cámara",
+  "asin": "B0CF8R2P24",
+  "affiliate_url": "https://www.amazon.es/dp/B0CF8R2P24?tag=minijowi-21",
+  "precio": 109.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Cámara de exterior solar eufy SoloCam S340",
+  "resumen": "Cámara de exterior con panel solar, doble lente 3K + 2K con zoom 8× y almacenamiento interno sin cuota mensual.",
+  "destacado_editorial": "La mejor cámara de exterior sin cables",
+  "specs": {
+   "tipo": "Cámara de exterior solar",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Google",
+   "necesita_hub": "No (HomeBase 3 opcional)",
+   "suscripcion": "No",
+   "guardado_local": "8 GB internos"
+  },
+  "specs_extra": {
+   "Imagen": "3K + teleobjetivo 2K, zoom 8×",
+   "Panel solar": "2,2 W"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 7,
+   "privacidad": 8,
+   "funciones": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Cámara de exterior en zonas donde cuesta llevar cable de corriente.",
+  "cuerpo_editorial": [
+   "Doble cámara, panel solar y almacenamiento local. Cubre un uso distinto a la cámara de interior.",
+   "Seguimiento y detección de eventos; confirmar funciones según la configuración.",
+   "El panel necesita exposición solar suficiente. No prometer grabación continua ni autonomía ilimitada."
+  ],
+  "pros": [
+   "Sin cuota mensual",
+   "Panel solar",
+   "Doble cámara con zoom"
+  ],
+  "contras": [
+   "Necesita sol suficiente",
+   "Wi-Fi 2,4 GHz debe llegar fuera"
+  ],
+  "fuentes": [
+   {
+    "titulo": "eufy · página oficial",
+    "url": "https://www.eufy.com/products/T81701W1"
+   }
+  ],
+  "no_ideal_para": "El panel necesita exposición solar suficiente. No prometer grabación continua ni autonomía ilimitada."
+ },
+ {
+  "id": "aqara-fp2",
+  "categoria": "hogar",
+  "nombre": "Aqara Presence Sensor FP2",
+  "marca": "Aqara",
+  "variante": "FP2",
+  "asin": "B0BXWZMQJ3",
+  "affiliate_url": "https://www.amazon.es/dp/B0BXWZMQJ3?tag=minijowi-21",
+  "precio": 58.09,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Sensor de presencia Aqara FP2",
+  "resumen": "Sensor de presencia por radar que detecta personas por zonas de una habitación, sin cámara. Para encender luces y rutinas.",
+  "destacado_editorial": "El mejor sensor de presencia",
+  "specs": {
+   "tipo": "Sensor de presencia por radar",
+   "protocolo": "Wi-Fi 2,4 GHz y Bluetooth 4.2",
+   "asistentes": null,
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Radar": "60–64 GHz",
+   "Resistencia": "IPX5",
+   "Alimentación": "USB-C 5 V 1 A"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 6,
+   "compatibilidad": 8,
+   "privacidad": 9,
+   "funciones": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Encender luces o activar rutinas según presencia en zonas de una habitación.",
+  "cuerpo_editorial": [
+   "Radar de presencia y zonas configurables sin instalar una cámara. Útil para automatizaciones concretas.",
+   "Detección por radar y automatización; no equivale a un asistente conversacional.",
+   "Requiere alimentación USB y configurar bien las zonas. No venderlo como dispositivo médico o garantía contra caídas."
+  ],
+  "pros": [
+   "Detecta presencia aunque estés quieto",
+   "Zonas configurables",
+   "Sin cámara"
+  ],
+  "contras": [
+   "Necesita enchufe USB",
+   "Hay que configurar bien las zonas"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Aqara · manual (PDF)",
+    "url": "https://www.aqara.com/wp-content/uploads/2023/06/Presence-Sensor-FP2_User-Manual.pdf"
+   }
+  ],
+  "no_ideal_para": "Requiere alimentación USB y configurar bien las zonas. No venderlo como dispositivo médico o garantía contra caídas."
+ },
+ {
+  "id": "philips-hue-essential-kit-e27",
+  "categoria": "hogar",
+  "nombre": "Philips Hue Essential · 4 bombillas E27 + Bridge",
+  "marca": "Philips Hue",
+  "variante": "4 E27 de color, 806 lm, con Bridge",
+  "asin": "B0FJXZJ9N7",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJXZJ9N7?tag=minijowi-21",
+  "precio": 101.31,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Kit Philips Hue Essential con cuatro bombillas de color y Bridge",
+  "resumen": "Kit de cuatro bombillas de color E27 con el Bridge incluido, compatible con Alexa, Google, Apple Home y SmartThings.",
+  "destacado_editorial": "El mejor kit para empezar con luces",
+  "specs": {
+   "tipo": "Iluminación",
+   "protocolo": "Bluetooth y Zigbee (Matter con el Bridge)",
+   "asistentes": "Alexa, Apple Home, Google, SmartThings",
+   "necesita_hub": "Incluido (Bridge)",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Luz": "806 lm, 2200–6500 K"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 10,
+   "privacidad": 8,
+   "funciones": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Iluminación de color y rutinas para varias lámparas.",
+  "cuerpo_editorial": [
+   "Kit con cuatro bombillas y el Bridge para empezar con un mismo sistema. Contenido del pack comprobado.",
+   "Automatización y control por voz compatible; sin IA necesaria para iluminar.",
+   "Revisar casquillo E27 y luminosidad. El paquete observado es Essential con Bridge, no Bridge Pro."
+  ],
+  "pros": [
+   "Bridge incluido",
+   "Compatible con todo",
+   "4 bombillas"
+  ],
+  "contras": [
+   "Más caro que bombillas Wi-Fi"
+  ],
+  "fuentes": [],
+  "no_ideal_para": "Revisar casquillo E27 y luminosidad. El paquete observado es Essential con Bridge, no Bridge Pro."
+ },
+ {
+  "id": "tapo-c230",
+  "categoria": "hogar",
+  "nombre": "Tapo C230",
+  "marca": "TP-Link",
+  "variante": "Una cámara",
+  "asin": "B0DSW6SF34",
+  "affiliate_url": "https://www.amazon.es/dp/B0DSW6SF34?tag=minijowi-21",
+  "precio": 32.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Hogar Tapo C230",
+  "resumen": "Cámara de interior orientable 3K con visión nocturna de 12 m, sirena y detección inteligente de eventos.",
+  "destacado_editorial": "La cámara de interior barata con 3K",
+  "specs": {
+   "tipo": "Cámara de interior",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Google, Alexa",
+   "necesita_hub": "No",
+   "suscripcion": "Opcional (Tapo Care)",
+   "guardado_local": "microSD hasta 512 GB"
+  },
+  "specs_extra": {
+   "Imagen": "3K, 5 MP",
+   "Visión nocturna": "12 m",
+   "Sirena": "99 dB"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 8,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Cámara interior orientable 3K con detección inteligente de eventos.",
+  "cuerpo_editorial": [
+   "Cámara de interior orientable con resolución 3K y detección inteligente de eventos. La controlas desde el móvil. Necesita Wi-Fi de 2,4 GHz.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "3K por muy poco",
+   "Sirena integrada"
+  ],
+  "contras": [
+   "Sin Apple Home",
+   "Tarjeta aparte"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link · página oficial",
+    "url": "https://www.tapo.com/en/product/smart-camera/tapo-c230/"
+   }
+  ]
+ },
+ {
+  "id": "tapo-p110",
+  "categoria": "hogar",
+  "nombre": "Tapo P110",
+  "marca": "TP-Link",
+  "variante": "Una unidad",
+  "asin": "B09BFT7NZJ",
+  "affiliate_url": "https://www.amazon.es/dp/B09BFT7NZJ?tag=minijowi-21",
+  "precio": 8.9,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Hogar Tapo P110",
+  "resumen": "Enchufe inteligente de 16 A para programar aparatos y ver cuánto consumen desde el móvil.",
+  "destacado_editorial": "El enchufe que mide el consumo",
+  "specs": {
+   "tipo": "Enchufe inteligente",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Google, SmartThings",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Carga máxima": "16 A, 3680 W",
+   "Consumo": "Mide la energía"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 8,
+   "privacidad": 7,
+   "funciones": 7,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Enchufe inteligente para programar aparatos y consultar su consumo.",
+  "cuerpo_editorial": [
+   "Enchufe inteligente para programar horarios de tus aparatos y ver cuánto consumen desde el móvil. Enchufe europeo; necesita Wi-Fi de 2,4 GHz.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Mide el consumo",
+   "Muy barato"
+  ],
+  "contras": [
+   "Solo Wi-Fi 2,4 GHz"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link · página oficial",
+    "url": "https://www.tapo.com/es/product/smart-plug/tapo-p110/v1/"
+   }
+  ]
+ },
+ {
+  "id": "tapo-l530e",
+  "categoria": "hogar",
+  "nombre": "Tapo L530E",
+  "marca": "TP-Link",
+  "variante": "Una unidad, E27",
+  "asin": "B08GDC99PX",
+  "affiliate_url": "https://www.amazon.es/dp/B08GDC99PX?tag=minijowi-21",
+  "precio": 9.49,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Hogar Tapo L530E",
+  "resumen": "Bombilla inteligente de colores E27 de 806 lúmenes que se controla desde el móvil, sin centralita.",
+  "destacado_editorial": "La bombilla de colores más barata",
+  "specs": {
+   "tipo": "Iluminación",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": null,
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Luz": "806 lm, 2500–6500 K",
+   "Consumo": "8,7 W"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 6,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Bombilla inteligente de colores para regular la iluminación desde el móvil.",
+  "cuerpo_editorial": [
+   "Bombilla inteligente de colores con casquillo E27. Puedes cambiar el color y la intensidad de la luz desde el móvil.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Sin centralita",
+   "Muy barata"
+  ],
+  "contras": [
+   "Depende del Wi-Fi"
+  ],
+  "fuentes": []
+ },
+ {
+  "id": "switchbot-meter-plus",
+  "categoria": "hogar",
+  "nombre": "SwitchBot Meter Plus",
+  "marca": "SwitchBot",
+  "variante": "Una unidad",
+  "asin": "B09QBR7XJD",
+  "affiliate_url": "https://www.amazon.es/dp/B09QBR7XJD?tag=minijowi-21",
+  "precio": 12.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Hogar SwitchBot Meter Plus",
+  "resumen": "Termómetro e higrómetro con pantalla de 3 pulgadas que también se consulta por Bluetooth desde el móvil.",
+  "destacado_editorial": "El termómetro inteligente",
+  "specs": {
+   "tipo": "Sensor de temperatura y humedad",
+   "protocolo": "Bluetooth",
+   "asistentes": "Con Hub Mini (aparte)",
+   "necesita_hub": "Opcional, para verlo fuera de casa",
+   "suscripcion": "No",
+   "guardado_local": "Historial en la app"
+  },
+  "specs_extra": {
+   "Rango": "−20 a 80 °C, 0–99 % de humedad",
+   "Pilas": "2 × AAA, alrededor de 1 año",
+   "Pantalla": "LCD de 3\""
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 6,
+   "privacidad": 9,
+   "funciones": 6,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Termómetro e higrómetro con pantalla y consulta por Bluetooth.",
+  "cuerpo_editorial": [
+   "Termómetro e higrómetro con pantalla que también se consulta por Bluetooth desde el móvil. Para verlo desde fuera de casa necesitas un Hub, que se vende aparte.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Pantalla grande",
+   "Pilas para un año"
+  ],
+  "contras": [
+   "Fuera de casa necesita Hub"
+  ],
+  "fuentes": [
+   {
+    "titulo": "SwitchBot · página oficial",
+    "url": "https://eu.switch-bot.com/products/switchbot-meter-plus"
+   }
+  ]
+ },
+ {
+  "id": "echo-dot-5",
+  "categoria": "hogar",
+  "nombre": "Amazon Echo Dot (5.ª gen.)",
+  "marca": "Amazon",
+  "variante": "Antracita, modelo 2022",
+  "asin": "B09B8X9RGM",
+  "affiliate_url": "https://www.amazon.es/dp/B09B8X9RGM?tag=minijowi-21",
+  "precio": 34.99,
+  "precio_fecha": "2026-11-30",
+  "destacado": false,
+  "alta": "2026-12-03",
+  "alt": "Hogar Amazon Echo Dot (5.ª gen.)",
+  "resumen": "Altavoz con Alexa para música, temporizadores y controlar dispositivos de casa con la voz. Incluye sensor de temperatura.",
+  "destacado_editorial": "El altavoz inteligente más barato",
+  "specs": {
+   "tipo": "Altavoz inteligente",
+   "protocolo": "Wi-Fi, Bluetooth",
+   "asistentes": "Alexa",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Sensor": "Temperatura",
+   "Altavoz": "1,73\""
+  },
+  "puntuaciones_editor": {
+   "facilidad": 10,
+   "compatibilidad": 8,
+   "privacidad": 6,
+   "funciones": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Altavoz con Alexa para música, temporizadores y control de dispositivos compatibles.",
+  "cuerpo_editorial": [
+   "Altavoz con Alexa para poner música, crear temporizadores y controlar dispositivos compatibles de casa con la voz.",
+   "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
+  ],
+  "pros": [
+   "Muy barato",
+   "Controla toda la casa con la voz"
+  ],
+  "contras": [
+   "Sonido básico",
+   "Solo Alexa"
+  ],
+  "fuentes": []
+ }
 ]

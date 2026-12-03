@@ -19,7 +19,7 @@
       "id": "camaras",
       "nombre": "Cámaras y creación de contenido",
       "corto": "Cámaras",
-      "intro": "Cámaras de bolsillo, de acción, 360° y sin espejo para grabar vídeo, vlogs y viajes. Compara sensor, estabilización, autonomía y peso.",
+      "intro": "Cámaras de bolsillo, de acción, 360°, sin espejo, compactas y webcams para grabar vídeo, vlogs, viajes y clases.",
       "grupos": [
         {
           "nombre": "Imagen",
@@ -157,6 +157,11 @@
           "nombre": "Principal",
           "campos": [
             {
+              "id": "tipo",
+              "etiqueta": "Tipo",
+              "tipo": "texto"
+            },
+            {
               "id": "camara_mp",
               "etiqueta": "Cámara",
               "tipo": "numero",
@@ -190,6 +195,11 @@
             {
               "id": "graduables",
               "etiqueta": "Admite graduación",
+              "tipo": "texto"
+            },
+            {
+              "id": "audio",
+              "etiqueta": "Audio",
               "tipo": "texto"
             }
           ]
@@ -272,6 +282,11 @@
               "tipo": "numero",
               "unidad": "g",
               "mejor": "min"
+            },
+            {
+              "id": "resistencia",
+              "etiqueta": "Resistencia al agua",
+              "tipo": "texto"
             }
           ]
         }
@@ -311,21 +326,24 @@
       "id": "estudio",
       "nombre": "Tecnología para estudiar",
       "corto": "Estudio",
-      "intro": "Tabletas, lectores con lápiz, teclados y baterías para tomar apuntes y estudiar con comodidad.",
+      "intro": "Tabletas, lectores con lápiz, teclados, ratones, baterías y memorias para estudiar y trabajar con comodidad.",
       "grupos": [
         {
           "nombre": "Principal",
           "campos": [
             {
-              "id": "pantalla_pulg",
-              "etiqueta": "Pantalla",
-              "tipo": "numero",
-              "unidad": "\"",
-              "mejor": null
+              "id": "tipo",
+              "etiqueta": "Tipo",
+              "tipo": "texto"
             },
             {
-              "id": "tipo_pantalla",
-              "etiqueta": "Tipo de pantalla",
+              "id": "pantalla",
+              "etiqueta": "Pantalla",
+              "tipo": "texto"
+            },
+            {
+              "id": "procesador",
+              "etiqueta": "Procesador",
               "tipo": "texto"
             },
             {
@@ -341,11 +359,28 @@
               "mejor": "max"
             },
             {
-              "id": "bateria_h",
-              "etiqueta": "Autonomía",
+              "id": "capacidad_mah",
+              "etiqueta": "Capacidad de batería",
               "tipo": "numero",
-              "unidad": "h",
+              "unidad": "mAh",
               "mejor": "max"
+            },
+            {
+              "id": "potencia_w",
+              "etiqueta": "Potencia de carga",
+              "tipo": "numero",
+              "unidad": "W",
+              "mejor": "max"
+            },
+            {
+              "id": "autonomia",
+              "etiqueta": "Autonomía",
+              "tipo": "texto"
+            },
+            {
+              "id": "conexion",
+              "etiqueta": "Conexión",
+              "tipo": "texto"
             },
             {
               "id": "peso_g",
@@ -359,29 +394,26 @@
       ],
       "ejes": [
         {
-          "id": "pantalla",
-          "etiqueta": "Pantalla",
+          "id": "utilidad",
+          "etiqueta": "Utilidad",
           "tipo": "editor"
         },
         {
-          "id": "escritura",
-          "etiqueta": "Escritura",
+          "id": "calidad",
+          "etiqueta": "Calidad",
           "tipo": "editor"
         },
         {
           "id": "autonomia",
           "etiqueta": "Autonomía",
-          "tipo": "dato",
-          "campo": "bateria_h",
-          "min": 5,
-          "max": 30
+          "tipo": "editor"
         },
         {
           "id": "portabilidad",
           "etiqueta": "Portabilidad",
           "tipo": "dato",
           "campo": "peso_g",
-          "min": 200,
+          "min": 20,
           "max": 700,
           "invertir": true
         },
