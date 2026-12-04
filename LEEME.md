@@ -44,6 +44,8 @@ Opción A del diseño `03-guia/diseno-portada-2026-12-04.md`. La monta `pag_inic
 7. **Marcas:** las 12 con más productos; abren `index.html?q=<marca>` y el buscador sale ya hecho.
 8. **Pie de cifras:** productos, marcas, apartados, precios con fecha y comisión.
 
+Color (4/12/2026, hecho con Craft Anything a petición del propietario): parte de arriba en azul muy claro, nota en pastilla verde, «Mejor nota» en dos columnas sobre gris con el recuadro verde de la nota (fichas apiladas), «Lo mejor de cada sección» en paneles compactos con un tinte por sección y comparativas con las dos fotos, nota y precio de cada uno. Al pasar el ratón por las barritas del precio, dice cuántos hay en ese tramo. Reglas en `DESIGN.md > Tintes de la portada`.
+
 Pruebas (desde la raíz): `python -I -m unittest discover -s 01-web/tools/pruebas` (9 pruebas; generan la web en una carpeta temporal).
 
 ## Rebajas

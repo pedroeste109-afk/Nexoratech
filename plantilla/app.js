@@ -469,6 +469,30 @@
     var dobles = $$("[data-doble]", panel);                     // dos tiradores: datos con número
     var abrir = $("[data-filtros-abrir]", raiz);
     var copiar = $("[data-filtros-copiar]", raiz);
+    var barritasPrecio = $("[data-precio-barritas]", panel);
+
+    // Marca: buscador y «Ver más» (las de más productos salen primero)
+    function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    var cajaMarcas = $("[data-marcas]", panel);
+    if (cajaMarcas) {
+      var buscaM = $("[data-marca-buscar]", cajaMarcas), masM = $("[data-marca-mas]", cajaMarcas), listaM = $(".opciones-chips", cajaMarcas);
+      if (masM) {
+        masM.setAttribute("data-texto", masM.textContent);
+        masM.addEventListener("click", function () {
+          var todas = listaM.classList.toggle("todas");
+          masM.setAttribute("aria-expanded", todas ? "true" : "false");
+          masM.textContent = todas ? "Ver menos" : masM.getAttribute("data-texto");
+        });
+      }
+      if (buscaM) buscaM.addEventListener("input", function () {
+        var q = sinAcentos(buscaM.value.trim());
+        listaM.classList.toggle("buscando", !!q);
+        if (masM) masM.hidden = !!q;
+        $$("li", listaM).forEach(function (li) {
+          li.classList.toggle("no-coincide", !!q && sinAcentos(li.textContent).indexOf(q) === -1);
+        });
+      });
+    }
 
     function numES(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
     function conUnidad(v, u) { return numES(v) + (u ? (u === '"' ? u : " " + u) : ""); }
@@ -516,7 +540,7 @@
       for (var k in st.grupos) {
         if (k === saltar) continue;
         var v = valorDe(d, k);
-        if (v == null && k !== "marca" && k !== "ap") { if (!st.sinDato) return false; continue; }
+        if (v == null && k !== "marca" && k !== "ap" && k !== "modelo") { if (!st.sinDato) return false; continue; }
         if (st.grupos[k].indexOf(v) === -1) return false;
       }
       for (var i = 0; i < st.dobles.length; i++) {
@@ -548,7 +572,7 @@
         if (dobleActivo(dv)) out.push({ texto: dv.getAttribute("data-etiqueta") + ": " + textoDoble(dv).toLowerCase(), quitar: function () { var x = extremos(dv); x.lo.value = 0; x.hi.value = x.hi.max; } });
       });
       rangos.forEach(function (r) {
-        if (rangoActivo(r)) out.push({ texto: "Nota en " + r.getAttribute("data-etiqueta").toLowerCase() + ": " + textoRango(r).toLowerCase(), quitar: function () { r.value = inicio(r); } });
+        if (rangoActivo(r)) out.push({ texto: (r.getAttribute("data-f") === "c:_nota" ? "Nota Nexora" : "Nota en " + r.getAttribute("data-etiqueta").toLowerCase()) + ": " + textoRango(r).toLowerCase(), quitar: function () { r.value = inicio(r); } });
       });
       if (precio(pmin) != null) out.push({ texto: "Desde " + numES(precio(pmin)) + " €", quitar: function () { pmin.value = ""; } });
       if (precio(pmax) != null) out.push({ texto: "Hasta " + numES(precio(pmax)) + " €", quitar: function () { pmax.value = ""; } });
@@ -557,9 +581,15 @@
     }
     function ordenar() {
       var modo = orden ? orden.value : "nota";
-      var info = function (t) { var d = D[t.dataset.producto] || {}; return { p: d.precio, n: d.nota == null ? -1 : d.nota, f: d.nuevo || "", r: d.desc || 0 }; };
+      var crit = modo.indexOf("crit-") === 0 ? "c:" + modo.slice(5) : null;
+      var info = function (t) {
+        var d = D[t.dataset.producto] || {}, c = crit && d.f ? d.f[crit] : null;
+        return { p: d.precio, n: d.nota == null ? -1 : d.nota, f: d.nuevo || "", r: d.desc || 0, l: d.lanz || "", c: c == null ? -1 : c };
+      };
       tarjetas.slice().sort(function (a, b) {
         var x = info(a), y = info(b);
+        if (crit && x.c !== y.c) return y.c - x.c;
+        if (modo === "lanzamiento" && x.l !== y.l) return x.l < y.l ? 1 : -1;
         if (modo === "descuento" && x.r !== y.r) return y.r - x.r;
         if (modo === "nuevo" && x.f !== y.f) return x.f < y.f ? 1 : -1;
         if (modo === "precio-asc" || modo === "precio-desc") {
@@ -626,6 +656,12 @@
         if (cuenta) cuenta.textContent = n;
         op.classList.toggle("opcion-vacia", n === 0 && !c.checked);
       });
+      // Un bloque de casillas sin ninguna opción con productos: fuera entero
+      $$("fieldset.filtro", panel).forEach(function (f) {
+        var ops = $$(".opcion", f);
+        if (!ops.length || $("[data-doble], input[type=range]", f)) return;
+        f.classList.toggle("filtro-sin-opciones", ops.every(function (o) { return o.classList.contains("opcion-vacia"); }));
+      });
       rangos.forEach(function (r) {
         var out = r.parentNode.querySelector("output");
         if (out) out.textContent = textoRango(r);
@@ -639,9 +675,17 @@
         dv.classList.toggle("activo", dobleActivo(dv));
       });
       if (precioDoble) precioDesdeCajas();
-      // Grupos por tema: cuántas casillas marcadas lleva cada uno
+      // Barritas del precio: las de los tramos que entran, en color
+      if (barritasPrecio) {
+        var bLo = precio(pmin), bHi = precio(pmax);
+        $$("i", barritasPrecio).forEach(function (b) {
+          var de = +b.getAttribute("data-de"), a = +b.getAttribute("data-a");
+          b.classList.toggle("dentro", (bLo == null || a >= bLo) && (bHi == null || de <= bHi));
+        });
+      }
+      // Grupos por tema: cuántos filtros puestos lleva cada uno (casillas, barras y notas)
       $$("[data-grupo-filtro]", panel).forEach(function (g) {
-        var n = $$("input:checked", g).length, b = $("[data-grupo-n]", g);
+        var n = $$("input:checked", g).length + $$("[data-doble].activo", g).length + $$('input[type="range"][data-f].activo', g).length, b = $("[data-grupo-n]", g);
         if (b) { b.hidden = !n; b.textContent = n; }
       });
       var lista = activos();
@@ -748,7 +792,7 @@
         var i = par.indexOf("=");
         if (i > 0) { try { q[decodeURIComponent(par.slice(0, i))] = par.slice(i + 1); } catch (e) { /* trozo roto */ } }
       });
-      if (orden) orden.value = q.orden && $('option[value="' + q.orden.replace(/[^a-z-]/g, "") + '"]', orden) ? q.orden : ordenInicial;
+      if (orden) orden.value = q.orden && $('option[value="' + q.orden.replace(/[^a-z0-9_-]/g, "") + '"]', orden) ? q.orden : ordenInicial;
       if (pmin) pmin.value = q.desde && !isNaN(+q.desde) ? q.desde : "";
       if (pmax) pmax.value = q.hasta && !isNaN(+q.hasta) ? q.hasta : "";
       if (sinDato) sinDato.checked = q.sindato !== "0";
@@ -764,7 +808,10 @@
       });
       rangos.forEach(function (r) { r.value = cercano(valores(r), parseFloat(q[r.getAttribute("data-f")]), inicio(r)); });
       // Abre los grupos que llevan algo marcado
-      $$("[data-grupo-filtro]", panel).forEach(function (g) { if ($$("input:checked", g).length) g.open = true; });
+      $$("[data-grupo-filtro]", panel).forEach(function (g) {
+        var puesto = $$("input:checked", g).length || $$("[data-doble]", g).some(dobleActivo) || $$('input[type="range"][data-f]', g).some(rangoActivo);
+        if (puesto) g.open = true;
+      });
       return true;
     }
     window.addEventListener("hashchange", function () { if (leerURL()) aplicar(); });
@@ -903,7 +950,12 @@
         precios.forEach(function (v) { cuentas[ancho ? Math.min(N_BARRAS - 1, Math.floor((v - min) / ancho)) : 0]++; });
       }
       var mayor = Math.max.apply(null, cuentas) || 1;
-      barritas.innerHTML = cuentas.map(function (c) { return '<i style="height:' + Math.round(100 * c / mayor) + '%"></i>'; }).join("");
+      var desde = precios[0], tramo = precios.length ? (precios[precios.length - 1] - desde) / N_BARRAS : 0;
+      barritas.innerHTML = cuentas.map(function (c, i) {
+        // Al pasar el ratón: cuántos hay en ese tramo de precio
+        var nota = c + (c === 1 ? " producto" : " productos") + " entre " + euros(Math.floor(desde + i * tramo)) + " y " + euros(Math.ceil(desde + (i + 1) * tramo));
+        return '<i style="height:' + Math.round(100 * c / mayor) + '%" title="' + esc(nota) + '"></i>';
+      }).join("");
       pintar();
     }
     botones.forEach(function (b) {

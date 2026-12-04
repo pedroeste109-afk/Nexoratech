@@ -244,6 +244,15 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 
 **La Excepción de Temporada.** Solo con `<body class="navidad">` (fechas en `esquema.json > sitio > temporada`): franja roja con raya verde y blanca, guirnalda y nieve suave en la portada, antetítulo rojo con estrella dorada y chapas de rebaja en rojo lleno. Todo vive en el bloque «Temporada» al final de `styles.css`; fuera de esas fechas la web vuelve a la Tinta Única. Lo que se pulsa sigue siendo azul, salvo el enlace «Rebajas» del menú y el de la franja.
 
+**Tintes de la portada (4/12/2026, petición del propietario: «un poco de color manteniendo lo minimalista»).** Solo en la portada y siempre planos, sin degradados ni sombras:
+- Parte de arriba («¿Cuánto quieres gastar?») sobre **Cielo** (#eef4fd; #dfeafa al pasar el ratón), con botones, barra de precio y buscador en blanco.
+- La **nota** va en pastilla Verde Mejor (verde-suave con texto verde) en la lista, las tarjetas y las comparativas.
+- «Mejor nota» va sobre banda gris a todo el ancho, en dos columnas (1-5 y 6-10), con la nota bajo el nombre y el primero en blanco. Al lado, el recuadro «¿Qué es la nota Nexora?», verde lleno con texto blanco y, asomando por arriba, tres fichas apiladas en verdes (las 3 primeras notas de verdad; la de delante con su nota y su forma de valoración en pequeño).
+- «Lo mejor de cada sección»: un panel por sección (3 por fila; 2 en tableta; deslizables en el móvil) con su tinte claro de fondo, un cuadradito de su tinta junto al título y sus 3 productos en filas cortas (foto, nombre, nota y precio) (`TINTES_SECCION` en `tools/build_site.py`): móviles #eef1fe/#3b4cca, gaming #f4eefc/#7b3fc4, imagen #edf4ff/#1f5fbf, audio #f3effe/#6b3fd4, salud #ebf7f0/#1a7f37, hogar #fff4e6/#b35c00, ocio #fdeef1/#c2185b, estudio #e9f7f8/#0b7285.
+- Los tintes no son colores de acción: lo que se pulsa sigue siendo azul (Tinta Única), incluido el círculo «vs» de las comparativas.
+
+**Escala de la nota en los filtros (4/12/2026).** Las barras de «Nota Nexora» y «Notas por criterio» van en cinco tramos de color plano, de 0 a 10: #e5534b, #f0883e, #e3b341, #8cc152, #2f9e57. La parte que queda por debajo del mínimo elegido se apaga con un velo blanco. Solo se usan en esas barras.
+
 **La Regla de los Colores de Datos.** Los colores de COLORES identifican productos en gráficos; nunca se usan en botones, fondos, titulares ni chapas.
 
 ## Typography

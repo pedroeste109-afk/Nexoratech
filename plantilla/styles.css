@@ -29,6 +29,8 @@
   --acento: #0066cc;         /* el único color: botones y enlaces */
   --acento-hover: #0055b3;
   --acento-suave: #e8f1fb;
+  --cielo: #eef4fd;          /* tinte azul muy claro de la parte de arriba de la portada */
+  --cielo-2: #dfeafa;        /* el mismo, al pasar el ratón */
   --verde: #1a7f37;  --verde-suave: #e9f6ec;
   --rojo: #b3261e;   --rojo-suave: #fcefee;
   --amarillo: #4d3b00; --amarillo-suave: #fff4c2;  /* avisos de «ejemplo» y resaltado */
@@ -233,7 +235,6 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .nota-explica h3 { margin: 12px 0 8px; font-size: 1.15rem; }
 .nota-explica p { margin: 0 0 14px; color: var(--texto-2); font-size: .9375rem; }
 /* Lo mejor de cada sección */
-.sec-mejores + .sec-mejores { margin-top: 40px; }
 .titulo-mini { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .titulo-mini h3 { margin: 0; font-size: 1.35rem; }
 .titulo-mini a { padding: 8px 0; }
@@ -251,9 +252,98 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .pie-cifras { padding: 22px 0; background: var(--banda); }
 .pie-cifras p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin: 0; color: var(--texto-3); font-size: .9375rem; }
 .pie-cifras b { color: var(--texto); }
+
+/* Color de la portada (4/12/2026): tintes planos y muy claros, sin degradados ni sombras.
+   Lo que se pulsa sigue siendo azul; los tintes solo dan aire y orden. Ver DESIGN.md > Tintes de la portada. */
+.presupuesto { background-color: var(--cielo); }
+.presupuesto .chips .chip { background: var(--fondo); }
+.presupuesto .chips .chip:hover { background: var(--cielo-2); }
+.presupuesto .chips .chip[aria-current] { background: var(--texto); }
+.presupuesto .buscador input { background: var(--fondo); }
+.presupuesto .barra-precio { padding: 18px 20px 16px; border-radius: var(--radio); background: var(--fondo); }
+.barritas i { cursor: help; }
+/* La nota, siempre en verde: el mismo color en la lista, las tarjetas y las comparativas */
+.mini .nota, .ranking .nota, .parejas .nota { display: inline-flex; align-items: baseline; align-self: flex-start; padding: 2px 9px; border-radius: var(--pastilla);
+  background: var(--verde-suave); color: var(--verde); font-variant-numeric: tabular-nums; }
+.mini .nota small, .ranking .nota small, .parejas .nota small { color: var(--verde); }
+.mini .nota.sin-dato, .ranking .nota.sin-dato, .parejas .nota.sin-dato { background: var(--banda); color: var(--texto-3); }
+/* Mejor nota: banda gris, dos columnas (1-5 y 6-10), nota bajo el nombre y el primero en blanco */
+.mejor-nota-banda { padding: 64px 0 60px; background: var(--banda); }
+.mejor-nota { grid-template-columns: minmax(0, 2.2fr) minmax(250px, 1fr); gap: 40px; align-items: center; }
+.ranking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 28px; }
+.ranking li { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; border-bottom-color: #e1e1e6; }
+.ranking li::before { color: var(--texto-2); font-size: .9375rem; }
+.ranking li:first-child { border-radius: var(--radio-peq); border-bottom-color: transparent; background: var(--fondo); }
+.ranking img { width: 40px; height: 40px; padding: 3px; background: var(--fondo); }
+.ranking li:first-child img { background: var(--banda); }
+.mn-nombre { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.mn-nombre > span:first-child { max-width: 100%; }
+.ranking .nota { padding: 0 7px; font-size: .8125rem; }
+.ranking .nota small { font-size: 11px; }
+.mejor-nota-banda .nota-pie { margin: 14px 0 0; }
+/* ¿Qué es la nota Nexora?: recuadro verde con las 3 primeras notas como fichas apiladas */
+.nota-explica { position: relative; margin-top: 56px; padding-top: 136px; background: var(--verde); color: #fff; }
+.nota-explica h3 { color: #fff; }
+.nota-explica p { color: rgba(255, 255, 255, .92); }
+.nota-explica .mas { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.nota-explica .mas::after { border-color: #fff; }
+.fichas-nota { position: absolute; top: -40px; left: 24px; right: 24px; height: 150px; }
+.nx-ficha { position: absolute; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; width: 68%; padding: 14px 14px 14px 16px; border-radius: 14px; color: #fff; }
+.nx-texto { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+.nx-ficha i { display: block; width: 78%; height: 5px; border-radius: 3px; background: currentColor; opacity: .75; }
+.nx-ficha i + i { width: 52%; }
+.nx-ficha b { margin-top: 6px; font-size: 2.1rem; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.nx-ficha small { font-size: .75rem; line-height: 1.3; opacity: .92; }
+.nx-forma { flex: none; width: 66px; height: 66px; }
+.nx-forma polygon { fill: currentColor; fill-opacity: .9; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.nx-forma .nx-malla { fill: none; stroke-opacity: .35; stroke-width: 1; }
+.nx-ficha-2 { top: 0; left: 0; background: #dcebb0; color: #3f6212; }
+.nx-ficha-1 { top: 14px; left: 32%; background: #86d19c; color: #14532d; }
+.nx-ficha-0 { top: 44px; left: 9%; background: #11602a; }
+.nx-ficha-1 b, .nx-ficha-1 small, .nx-ficha-2 b, .nx-ficha-2 small { visibility: hidden; } /* las de atrás, solo rayas y forma */
+.nx-ficha-2 .nx-forma { visibility: hidden; }
+/* Lo mejor de cada sección: cada sección con su tinte */
+.sec-paneles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sec-panel { padding: 18px 18px 8px; border-radius: var(--radio); background: var(--tinte, var(--banda)); }
+.sec-panel .titulo-mini { margin-bottom: 6px; }
+.sec-panel .titulo-mini h3 { font-size: 1.15rem; }
+.sec-panel .titulo-mini a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; }
+.sec-filas { margin: 0; padding: 0; list-style: none; }
+.sec-filas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 0;
+  border-top: 1px solid color-mix(in srgb, var(--tinta, #000) 14%, transparent); }
+.sec-filas a { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--texto); }
+.sec-filas a:hover { text-decoration: none; }
+.sec-filas a:hover .sp-nombre > span:first-child { text-decoration: underline; }
+.sec-filas img { flex: none; width: 44px; height: 44px; padding: 3px; border-radius: 10px; background: var(--fondo); object-fit: contain; }
+.sp-nombre { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.sp-nombre > span:first-child { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .9375rem; font-weight: 500; line-height: 1.25; }
+.sec-filas .nota { display: inline-flex; align-items: baseline; padding: 0 7px; border-radius: var(--pastilla); background: var(--fondo); color: var(--verde); font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sec-filas .nota small { color: var(--verde); font-size: 11px; }
+.sec-filas .nota.sin-dato { color: var(--texto-3); }
+.sp-precio { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sec-paneles + .nota-pie { margin: 14px 0 0; }
+.titulo-mini h3 { display: flex; align-items: center; gap: 10px; }
+.titulo-mini h3::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 4px; background: var(--tinta, var(--texto)); }
+/* Comparativas: dos fotos frente a frente, con nota y precio de cada uno */
+.parejas li { gap: 6px; }
+.parejas a { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; color: var(--texto); }
+.parejas a:hover { text-decoration: none; }
+.parejas a:hover b { text-decoration: underline; }
+.par-lado { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.par-lado b { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-weight: 600; line-height: 1.25; }
+.par-der { text-align: right; align-items: flex-end; }
+.par-datos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.par-der .par-datos { justify-content: flex-end; }
+.par-precio { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.par-fotos { display: flex; align-items: center; }
+.par-fotos img { width: 52px; height: 52px; padding: 4px; border-radius: var(--radio-peq); background: var(--banda); object-fit: contain; }
+.par-fotos img.foto-pendiente { opacity: .7; }
+.par-fotos .vs { position: relative; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; margin: 0 -8px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--fondo); background: var(--acento); color: #fff; font-size: .75rem; font-weight: 600; }
+.parejas a:hover .vs { background: var(--acento-hover); }
 @media (max-width: 900px) {
   .mejor-nota { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .minis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .minis, .sec-paneles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* 6. Tarjetas ------------------------------------------------------------- */
@@ -632,11 +722,15 @@ legend.filtro-titulo + * { clear: both; }
   .presupuesto .buscador { margin-top: 18px; }
   .minis { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .mini { grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 14px; padding: 16px; }
-  .sec-mejores .minis { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory;
+  .sec-paneles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
     margin-inline: -16px; padding: 0 16px 4px; scroll-padding-inline: 16px; scrollbar-width: none; }
-  .sec-mejores .minis::-webkit-scrollbar { display: none; }
-  .sec-mejores .mini { scroll-snap-align: start; }
-  .ranking li { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 10px; }
+  .sec-paneles::-webkit-scrollbar { display: none; }
+  .sec-panel { scroll-snap-align: start; }
+  .ranking { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .ranking li { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; padding-inline: 10px; }
+  .mejor-nota-banda { padding: 44px 0 40px; }
+  .par-fotos img { width: 44px; height: 44px; }
+  .parejas a { gap: 10px; }
   .ranking img { display: none; } /* en el móvil, el nombre entero vale más que la foto pequeña */
   .ranking span:not(.nota) { white-space: normal; }
   .parejas { grid-template-columns: minmax(0, 1fr); }
@@ -660,7 +754,7 @@ legend.filtro-titulo + * { clear: both; }
   .chip { min-height: 44px; }
   .pie-enlaces a { display: inline-block; padding: 10px 0; }
 }
-@media (max-width: 359px) {
+@media (max-width: 419px) { /* 4/12/2026: con 359 px, a 375 la palabra «Comparador» echaba «Menú» fuera de la pantalla */
   .comparar-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .comparar-movil { padding: 0 8px; }
 }
@@ -906,8 +1000,8 @@ body.filtros-abiertos .bandeja { display: none; }
 .subfiltro:first-child { margin-top: 4px; }
 .ico-opcion { width: 18px; height: 18px; color: var(--texto-2); }
 .opcion-vacia .ico-opcion { color: var(--texto-3); }
-.opcion-vacia { opacity: .55; }
-.opcion-vacia:has(input:checked) { opacity: 1; }
+.opcion-vacia { display: none !important; }
+.filtro-sin-opciones { display: none; }
 .rango-sin { font-size: .75rem; color: var(--texto-3); }
 
 /* Barra con dos tiradores (mínimo y máximo) */
@@ -946,6 +1040,46 @@ body.filtros-abiertos .bandeja { display: none; }
 .grupo-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--pastilla); background: var(--acento); color: #fff; font-size: .75rem; font-weight: 600; display: inline-grid; place-items: center; }
 .grupo-n[hidden] { display: none; }
 .grupo-cuerpo { padding: 0 0 10px; }
+
+/* Filtros con la idea de Kimovil (4/12/2026), en nuestro estilo: barritas en el precio, marcas en
+   pastillas con buscador, nota con barra de colores y los datos con número dentro de su tema. */
+.barritas-filtro { height: 40px; margin: 2px 11px -6px; padding: 0; gap: 2px; }
+.barritas-filtro i { min-height: 0; background: var(--acento); opacity: .18; cursor: help; }
+.barritas-filtro i.dentro { opacity: .7; }
+.marca-buscar { display: block; margin: 0 0 10px; }
+.marca-buscar input { width: 100%; min-height: 40px; padding: 8px 16px; border: 1px solid transparent; border-radius: var(--pastilla); background: var(--chip-fondo, var(--fondo)); font: inherit; font-size: .9375rem; color: var(--texto); }
+.marca-buscar input:focus { outline: none; background: var(--fondo); border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-suave); }
+.opciones-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.opciones-chips .opcion { position: relative; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: var(--pastilla); background: var(--chip-fondo, var(--fondo)); transition: background-color .2s; }
+.opciones-chips .opcion:hover { background: var(--banda-2); }
+.opciones-chips .opcion input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; }
+.opciones-chips .opcion:has(input:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+.opciones-chips .opcion:has(input:checked) { background: var(--texto); color: #fff; }
+.opciones-chips .opcion:has(input:checked) .cuenta { color: rgba(255, 255, 255, .75); }
+.opciones-chips .opcion.opcion-vacia { opacity: .45; }
+.opciones-chips .marca-extra { display: none; }
+.opciones-chips.todas .marca-extra, .opciones-chips.buscando .marca-extra { display: list-item; }
+.opciones-chips li.no-coincide { display: none !important; }
+.marca-mas { margin-top: 8px; min-height: 36px; }
+/* Nota: barra en cinco tramos de color plano (de 0 a 10); la parte que queda fuera, apagada */
+.filtro-nota input[type="range"] { -webkit-appearance: none; appearance: none; height: 28px; margin: 4px 0 0; background: none; cursor: pointer; --relleno: 100%; }
+.filtro-nota input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px;
+  background: linear-gradient(to right, rgba(255, 255, 255, .72) 0 calc(100% - var(--relleno)), transparent 0),
+              linear-gradient(to right, #e5534b 0 20%, #f0883e 20% 40%, #e3b341 40% 60%, #8cc152 60% 80%, #2f9e57 80%); }
+.filtro-nota input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px;
+  background: linear-gradient(to right, rgba(255, 255, 255, .72) 0 calc(100% - var(--relleno)), transparent 0),
+              linear-gradient(to right, #e5534b 0 20%, #f0883e 20% 40%, #e3b341 40% 60%, #8cc152 60% 80%, #2f9e57 80%); }
+.filtro-nota input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%; background: var(--fondo); border: 2px solid var(--texto); }
+.filtro-nota input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--fondo); border: 2px solid var(--texto); }
+.filtro-nota input[type="range"]:focus-visible { outline: none; }
+.filtro-nota input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--acento-suave); }
+.filtro-nota-general { margin-top: 0; }
+/* Dentro de un tema, cada barra de dato con número va sin filete propio */
+.grupo-cuerpo .filtro { padding: 6px 0 10px; border-top: 0; }
+.grupo-cuerpo .filtro-titulo { margin-bottom: 4px; font-size: .875rem; font-weight: 500; }
+.filtro-grupos .grupo-filtro summary .grupo-n:not([hidden]) { margin-right: 2px; }
+/* En el móvil el panel es blanco: las pastillas y el buscador de marcas, en gris */
+@media (max-width: 900px) { .filtros { --chip-fondo: var(--banda); } }
 
 /* Etiquetas de filtros puestos + «Borrar todo» */
 .filtros-activos { align-items: center; }
