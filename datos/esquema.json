@@ -41,10 +41,11 @@
    "id": "salud",
    "nombre": "Salud y deporte",
    "corto": "Salud y deporte",
-   "resumen": "Relojes, pulseras y anillos",
-   "intro": "Relojes, pulseras y anillos para medir tu salud y tu deporte. Compara sensores, GPS, batería y con qué móvil funcionan.",
+   "resumen": "Relojes, pulseras, anillos y básculas",
+   "intro": "Relojes, pulseras, anillos y básculas para medir tu salud y tu deporte. Compara sensores, GPS, batería y con qué móvil funcionan.",
    "categorias": [
-    "relojes"
+    "relojes",
+    "basculas"
    ]
   },
   {
@@ -388,6 +389,24 @@
      "intro": "Altavoces portátiles para llevar a cualquier parte y altavoces Wi-Fi para casa.",
      "gamas": [
       60,
+      150
+     ]
+    },
+    {
+     "id": "abiertos",
+     "nombre": "Auriculares abiertos y deportivos",
+     "intro": "Auriculares que dejan oír lo que pasa alrededor: de oreja abierta o de conducción ósea, para correr, ir en bici o trabajar.",
+     "gamas": [
+      50,
+      120
+     ]
+    },
+    {
+     "id": "gaming",
+     "nombre": "Auriculares para jugar",
+     "intro": "Cascos con micrófono para consola y ordenador. Mira la comodidad en partidas largas, el micrófono y si son inalámbricos.",
+     "gamas": [
+      50,
       150
      ]
     }
@@ -980,6 +999,116 @@
      "etiqueta": "Funciones",
      "tipo": "editor",
      "mide": "Pagos, notificaciones, apps y llamadas."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "basculas",
+   "nombre": "Básculas inteligentes",
+   "corto": "Básculas",
+   "intro": "Básculas que miden el peso y la composición del cuerpo (grasa, músculo, agua…) y lo guardan en el móvil. Compara qué miden, cómo se conectan y con qué apps funcionan.",
+   "subcategorias": [
+    {
+     "id": "basculas",
+     "nombre": "Básculas inteligentes",
+     "intro": "Básculas con app para seguir tu peso y tu composición corporal. Las de electrodos en las manos miden con más detalle.",
+     "gamas": [
+      30,
+      80
+     ]
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "tipo",
+       "etiqueta": "Tipo",
+       "tipo": "texto"
+      },
+      {
+       "id": "medidas",
+       "etiqueta": "Qué mide",
+       "tipo": "texto"
+      },
+      {
+       "id": "num_medidas",
+       "etiqueta": "Número de medidas",
+       "tipo": "numero",
+       "unidad": "medidas",
+       "mejor": "max"
+      },
+      {
+       "id": "electrodos",
+       "etiqueta": "Electrodos",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexion",
+       "etiqueta": "Conexión",
+       "tipo": "texto"
+      },
+      {
+       "id": "apps",
+       "etiqueta": "Funciona con",
+       "tipo": "texto"
+      },
+      {
+       "id": "usuarios",
+       "etiqueta": "Usuarios",
+       "tipo": "numero",
+       "unidad": "personas",
+       "mejor": "max"
+      },
+      {
+       "id": "peso_max_kg",
+       "etiqueta": "Peso máximo",
+       "tipo": "numero",
+       "unidad": "kg",
+       "mejor": "max"
+      },
+      {
+       "id": "alimentacion",
+       "etiqueta": "Alimentación",
+       "tipo": "texto"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "medidas",
+     "etiqueta": "Medidas",
+     "tipo": "editor",
+     "mide": "Cuántas cosas mide y con qué detalle: peso, grasa, músculo, agua, hueso…"
+    },
+    {
+     "id": "app",
+     "etiqueta": "App",
+     "tipo": "editor",
+     "mide": "Lo clara que es la app y con qué apps de salud comparte los datos."
+    },
+    {
+     "id": "facilidad",
+     "etiqueta": "Facilidad",
+     "tipo": "editor",
+     "mide": "Ponerla en marcha, que reconozca a cada persona y usarla cada día."
+    },
+    {
+     "id": "familia",
+     "etiqueta": "Para la familia",
+     "tipo": "dato",
+     "campo": "usuarios",
+     "min": 1,
+     "max": 16,
+     "mide": "Cuántas personas pueden usarla con su propio perfil."
     },
     {
      "id": "calidad_precio",
