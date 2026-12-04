@@ -242,6 +242,8 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 ### Named Rules
 **La Regla de la Tinta Única.** Todo lo que se pulsa es azul acento, y el azul acento solo se usa para lo que se pulsa (y para las barras de valoración). No hay un segundo color de acción.
 
+**La Excepción de Temporada.** Solo con `<body class="navidad">` (fechas en `esquema.json > sitio > temporada`): franja roja con raya verde y blanca, guirnalda y nieve suave en la portada, antetítulo rojo con estrella dorada y chapas de rebaja en rojo lleno. Todo vive en el bloque «Temporada» al final de `styles.css`; fuera de esas fechas la web vuelve a la Tinta Única. Lo que se pulsa sigue siendo azul, salvo el enlace «Rebajas» del menú y el de la franja.
+
 **La Regla de los Colores de Datos.** Los colores de COLORES identifican productos en gráficos; nunca se usan en botones, fondos, titulares ni chapas.
 
 ## Typography

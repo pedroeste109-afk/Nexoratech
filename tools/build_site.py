@@ -397,6 +397,61 @@ ICONO_EXT = ('<svg class="icono-ext" viewBox="0 0 12 12" aria-hidden="true" fill
 
 NOINDEX = '<meta name="robots" content="noindex">\n'
 
+# --------------------------------------------------------------------------- #
+# Rebajas y temporada (Navidad)
+# --------------------------------------------------------------------------- #
+HOY = _dt.date.today()
+DIAS_OFERTA = 7    # una rebaja solo se enseña si su precio se revisó hace 7 días o menos
+TEMPORADA = None   # la pone main() si hoy cae entre sitio.temporada.desde y .hasta
+RANGOS_REGALO = [  # (desde, hasta sin incluir, botón, título, ancla)
+    (0, 30, "Menos de 30 €", "Regalos de menos de 30 €", "regalos-30"),
+    (30, 50, "De 30 a 50 €", "Regalos de 30 a 50 €", "regalos-50"),
+    (50, 100, "De 50 a 100 €", "Regalos de 50 a 100 €", "regalos-100"),
+    (100, 200, "De 100 a 200 €", "Regalos de 100 a 200 €", "regalos-200"),
+]
+ICONO_REGALO = ('<svg class="icono-temporada" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+                'stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="9" width="18" height="4" rx="1"/>'
+                '<path d="M5 13v7h14v-7M12 9v11M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zm0 0c1.5-3 5-4 5-1.5S14 9 12 9z"/></svg>')
+ICONO_ESTRELLA = ('<svg class="icono-temporada" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+                  '<path d="M12 2.5l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.8 6.2 20.1l1.5-6.5-5-4.4 6.6-.6z"/></svg>')
+
+
+def en_oferta(p):
+    """Rebaja visible: precio de antes mayor que el de hoy y precio revisado hace poco."""
+    precio, antes = p.get("precio"), p.get("precio_antes")
+    if not precio or not antes or antes <= precio:
+        return False
+    try:
+        return (HOY - _dt.date.fromisoformat(p.get("precio_fecha") or "")).days <= DIAS_OFERTA
+    except ValueError:
+        return False
+
+
+def leer_temporada(sitio):
+    t = sitio.get("temporada")
+    if not t:
+        return None
+    try:
+        if _dt.date.fromisoformat(t["desde"]) <= HOY <= _dt.date.fromisoformat(t["hasta"]):
+            return t
+    except (KeyError, ValueError):
+        avisar("sitio.temporada: faltan o están mal las fechas 'desde' y 'hasta' (AAAA-MM-DD)")
+    return None
+
+
+def regalos(prods, lo, hi, n=6):
+    """Ideas de regalo en un rango de precio: los mejor valorados, uno por apartado si se puede."""
+    cand = sorted((p for p in prods if p.get("precio") and lo <= p["precio"] < hi),
+                  key=lambda p: (media(p["_punt"]) or 0, p["_punt"].get("calidad_precio") or 0), reverse=True)
+    elegidos, aps = [], set()
+    for p in cand:
+        if p["_ap"] not in aps:
+            elegidos.append(p)
+            aps.add(p["_ap"])
+        if len(elegidos) == n:
+            return elegidos
+    return (elegidos + [p for p in cand if p not in elegidos])[:n]
+
 
 def con_productos(cats):
     """Categorías que ya tienen al menos un producto (las vacías no salen en menús)."""
@@ -418,8 +473,17 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         f'<a href="categoria-{s["id"]}.html"{" aria-current=page" if activo == s["id"] else ""}>{e(s["corto"])}</a>'
         for s in secciones_con_productos()
     )
-    ofertas = (f'<a href="ofertas.html"{" aria-current=page" if activo == "ofertas" else ""}>Ofertas</a>'
-               if sitio.get("_hay_ofertas") else "")
+    actual = " aria-current=page" if activo == "ofertas" else ""
+    ofertas = (f'<a class="menu-temporada" href="ofertas.html"{actual}>{e(TEMPORADA.get("menu") or "Rebajas")}</a>' if TEMPORADA
+               else f'<a href="ofertas.html"{actual}>Ofertas</a>' if sitio.get("_hay_ofertas") else "")
+    cuerpo_attr, cinta = "", ""
+    if TEMPORADA:
+        cuerpo_attr = f' class="{e(TEMPORADA.get("estilo") or "navidad")}" data-temporada-hasta="{e(TEMPORADA["hasta"])}"'
+        n = sitio.get("_n_ofertas", 0)
+        txt = (f'<b>{e(TEMPORADA["titulo"])}</b> · {n} producto{"s" if n != 1 else ""} rebajado{"s" if n != 1 else ""} en Amazon'
+               if n else f'<b>{e(TEMPORADA["nombre"])}</b> · Ideas de regalo por precio, con datos comprobados')
+        cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura">{ICONO_REGALO}<p>{txt} '
+                 f'<a href="ofertas.html">{"Ver rebajas" if n else "Ver regalos"}&nbsp;<span aria-hidden="true">→</span></a></p></div></div>')
     ld = ""
     if jsonld:
         ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
@@ -440,7 +504,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 {extra_head}{ld}
 </head>
-<body>
+<body{cuerpo_attr}>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cabecera">
   <div class="envoltura cabecera-fila">
@@ -454,6 +518,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
     </nav>
   </div>
 </header>
+{cinta}
 <main id="contenido">
 {cuerpo}
 </main>
@@ -503,7 +568,7 @@ def bloque_precio(p, grande=False):
     precio, antes = p.get("precio"), p.get("precio_antes")
     if precio is None:
         return '<p class="precio precio-sin">Precio sin confirmar</p>'
-    oferta = antes and antes > precio
+    oferta = en_oferta(p)
     pct = f'<span class="chapa chapa-oferta">−{round(100 * (antes - precio) / antes)} %</span>' if oferta else ""
     tach = f'<s class="precio-antes">{euros(antes)}</s>' if oferta else ""
     nota = f'<span class="precio-nota">Orientativo · {fecha_es(p.get("precio_fecha"))}</span>'
@@ -898,10 +963,25 @@ def pag_inicio(prods, sitio, cats, guias):
     vitrina = uno_por_cat[:3]
     recientes = uno_por_cat[3:]
     bandas = "".join(escaparate(p, cats[p["categoria"]], alterna=i % 2 == 1) for i, p in enumerate(vitrina))
+    antetitulo, regalos_portada = "", ""
+    if TEMPORADA:
+        antetitulo = f'<p class="antetitulo" data-temporada>{ICONO_ESTRELLA} {e(TEMPORADA["nombre"])}</p>\n    '
+        rangos = []
+        for lo, hi, boton, _, ancla in RANGOS_REGALO:
+            lista = regalos(prods, lo, hi)
+            if lista:
+                ej = ", ".join(p["nombre"] for p in lista[:2])
+                rangos.append(f'<a class="cat-card" href="ofertas.html#{ancla}"><b>{e(boton)}</b><span>Por ejemplo: {e(ej)}</span>'
+                              f'<small>{len(lista)} ideas</small></a>')
+        if rangos:
+            regalos_portada = f"""<section class="envoltura regalos-portada" data-temporada>
+  <div class="titulo-seccion"><h2>{ICONO_REGALO} Ideas de regalo por precio</h2><a class="mas" href="ofertas.html">Ver todas</a></div>
+  <div class="cats">{"".join(rangos)}</div>
+</section>"""
     cuerpo = f"""
 <section class="intro">
   <div class="envoltura">
-    <h1>Elige tu próxima compra con datos, no con anuncios.</h1>
+    {antetitulo}<h1>Elige tu próxima compra con datos, no con anuncios.</h1>
     <p class="entradilla">Fichas técnicas con datos comprobados, gráficos de valoración y un comparador para enfrentar modelos lado a lado. Te decimos para quién es cada uno y para quién no.</p>
     <form class="buscador" role="search" hidden>
       <label class="sr" for="q">Buscar productos</label>
@@ -917,6 +997,7 @@ def pag_inicio(prods, sitio, cats, guias):
   <div class="cats">{''.join(cat_cards)}</div>
   {proximamente}
 </section>
+{regalos_portada}
 {bandas}
 <section class="envoltura">
   <div class="titulo-seccion"><h2>Destacados de cada categoría</h2></div>
@@ -1015,9 +1096,11 @@ def pag_guia(g, cat, prods, sitio, cats):
 
 
 def pag_ofertas(prods, sitio, cats):
-    of = [p for p in prods if p.get("precio") and p.get("precio_antes") and p["precio_antes"] > p["precio"]]
+    of = [p for p in prods if en_oferta(p)]
     of.sort(key=lambda p: (p["precio_antes"] - p["precio"]) / p["precio_antes"], reverse=True)
     tarjetas = "".join(tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]}) for p in of)
+    if TEMPORADA:
+        return pag_rebajas_temporada(of, tarjetas, prods, sitio, cats)
     cuerpo = f"""
 <section class="cabeza-pagina envoltura">
   <h1>Ofertas en tecnología</h1>
@@ -1026,6 +1109,36 @@ def pag_ofertas(prods, sitio, cats):
 <section class="envoltura"><div class="rejilla">{tarjetas or f'<div class="vacia"><p>Ahora mismo no hay ofertas registradas en los productos analizados. Vuelve pronto.</p>{mientras_tanto(cats)}</div>'}</div></section>"""
     return pagina(f"Ofertas en tecnología | {sitio['nombre']}", "Ofertas de tecnología en Amazon España en productos que hemos analizado.",
                   cuerpo, sitio, cats, canonical="ofertas.html", activo="ofertas", extra_head="" if of else NOINDEX)
+
+
+def pag_rebajas_temporada(of, tarjetas, prods, sitio, cats):
+    """Página de rebajas en temporada (Navidad): rebajados por % de descuento e ideas de regalo por precio."""
+    t = TEMPORADA
+    grupos = [(boton, titulo, ancla, regalos(prods, lo, hi)) for lo, hi, boton, titulo, ancla in RANGOS_REGALO]
+    chips = ([f'<a class="chip" href="#rebajados">Rebajados <span class="cuenta">{len(of)}</span></a>'] if of else []) + [
+        f'<a class="chip" href="#{ancla}">{e(boton)}</a>' for boton, _, ancla, lista in grupos if lista]
+    vacio = ('<div class="vacia"><p>Aún no hay rebajas registradas en los productos analizados. '
+             'Las añadimos en cuanto las vemos en Amazon. Mientras tanto, mira las ideas de regalo de abajo.</p></div>')
+    bloques = "".join(f"""
+<section class="envoltura" id="{ancla}">
+  <div class="titulo-seccion"><h2>{ICONO_REGALO} {e(titulo)}</h2></div>
+  <p class="regalos-nota">Los mejor valorados de la web en este precio, uno por apartado.</p>
+  <div class="rejilla rejilla-3">{"".join(tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]}) for p in lista)}</div>
+</section>""" for _, titulo, ancla, lista in grupos if lista)
+    cuerpo = f"""
+<section class="cabeza-pagina envoltura">
+  <p class="antetitulo">{ICONO_ESTRELLA} {e(t["nombre"])}</p>
+  <h1>{e(t["titulo"])}</h1>
+  <p class="entradilla">Productos analizados con el precio rebajado en Amazon la última vez que lo revisamos, e ideas de regalo por precio. Los precios cambian rápido: confírmalo siempre en Amazon antes de comprar.</p>
+  <nav class="apartados" aria-label="Ir a">{"".join(chips)}</nav>
+</section>
+<section class="envoltura" id="rebajados">
+  <div class="titulo-seccion"><h2>Rebajados ahora</h2></div>
+  <div class="rejilla">{tarjetas or vacio}</div>
+</section>{bloques}"""
+    return pagina(f"{t['titulo']}: rebajas e ideas de regalo de tecnología | {sitio['nombre']}",
+                  "Rebajas de tecnología en Amazon España e ideas de regalo por precio, en productos analizados con datos comprobados.",
+                  cuerpo, sitio, cats, canonical="ofertas.html", activo="ofertas")
 
 
 def pag_texto(slug, titulo, html_cuerpo, sitio, cats, desc):
@@ -1086,6 +1199,8 @@ def main():
     preparar_secciones(esquema, cats)
     GLOSARIO.update(esquema.get("glosario") or {})
     sitio = esquema["sitio"]
+    global TEMPORADA
+    TEMPORADA = leer_temporada(sitio)
     guias = esquema.get("guias", [])
 
     if SALIDA.exists():
@@ -1117,7 +1232,11 @@ def main():
         c["_n"] = sum(1 for p in productos if p["categoria"] == c["id"])
     for s in SECCIONES:
         s["_n"] = sum(cats[cid]["_n"] for cid in s["categorias"])
-    sitio["_hay_ofertas"] = any(p.get("precio") and p.get("precio_antes") and p["precio_antes"] > p["precio"] for p in productos)
+    sitio["_n_ofertas"] = sum(1 for p in productos if en_oferta(p))
+    sitio["_hay_ofertas"] = sitio["_n_ofertas"] > 0
+    caducadas = [p["id"] for p in productos if p.get("precio_antes") and not en_oferta(p)]
+    if caducadas:
+        avisar(f"Rebajas que no salen (precio de más de {DIAS_OFERTA} días o ya no más barato): {', '.join(caducadas)}")
 
     escribir = lambda nombre, txt: (SALIDA / nombre).write_text(txt, encoding="utf-8")
 

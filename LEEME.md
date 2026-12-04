@@ -20,6 +20,15 @@ y cada producto lleva `"subcategoria": "robots"`.
 - En la página de la categoría salen los apartados y, dentro de cada uno, la gama alta arriba y los económicos abajo. Sin precio confirmado: «Precio sin confirmar», al final.
 - En cada apartado, el económico con mejor nota de calidad-precio (8 o más) lleva la etiqueta «Barato que renta». Solo uno por apartado.
 
+## Rebajas
+- Cada producto puede llevar `"precio_antes"`: el precio anterior que enseña Amazon (en España, para anunciar una rebaja, el más bajo de los últimos 30 días). Se pone desde el panel (casilla «Antes»).
+- Sale tachado con «−X %» solo si es mayor que el precio de hoy **y** el precio se revisó hace 7 días o menos (`DIAS_OFERTA` en `tools/build_site.py`). Si no, no sale, y al generar avisa de las rebajas caducadas.
+- `ofertas.html` las ordena de más a menos descuento.
+
+## Temporada (Navidad)
+- `esquema.json > sitio > temporada` (estilo, nombre, titulo, menu, desde, hasta). Entre `desde` y `hasta` la web sale con franja roja, guirnalda y nieve en la portada, «Ideas de regalo por precio» y la página `ofertas.html` convertida en «Rebajas de Navidad» (rebajados + regalos de menos de 30 €, 30-50, 50-100 y 100-200 €: los mejor valorados, uno por apartado).
+- Pasado `hasta`, `app.js` lo quita solo aunque no se vuelva a publicar. Para otra campaña: cambia textos y fechas. Para quitarla ya: borra el bloque y publica.
+
 ## Cómo se actualiza
 Pídele a Claude «añade estos productos» con tus enlaces de afiliado. Al guardar los cambios en GitHub, la web se vuelve a publicar sola (GitHub Pages).
 

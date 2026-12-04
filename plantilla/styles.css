@@ -477,3 +477,42 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
   .comparar-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .comparar-movil { padding: 0 8px; }
 }
+
+/* ---------- Temporada (Navidad) ----------
+   Solo con <body class="navidad">, que pone build_site.py entre sitio.temporada.desde y .hasta.
+   app.js lo quita solo después de .hasta aunque la web no se vuelva a generar. */
+[data-temporada][hidden] { display: none !important; }
+.icono-temporada { width: 1.1em; height: 1.1em; vertical-align: -.18em; flex: none; }
+.cinta-temporada { background: var(--rojo); color: #fff; font-size: .875rem; }
+.cinta-temporada::after { content: ""; display: block; height: 4px; background: repeating-linear-gradient(135deg, #fff 0 8px, var(--verde) 8px 16px); }
+.cinta-temporada .envoltura { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; padding-block: 12px; text-align: center; }
+.cinta-temporada p { margin: 0; }
+.cinta-temporada a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.cinta-temporada a:hover { text-decoration-thickness: 2px; }
+.antetitulo { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; color: var(--rojo); font-weight: 600; font-size: .9375rem; }
+.antetitulo .icono-temporada { color: #c9a227; }
+.navidad .menu-temporada { color: var(--rojo); font-weight: 600; }
+.navidad .chapa-oferta { background: var(--rojo); color: #fff; }
+.titulo-seccion h2 .icono-temporada { color: var(--rojo); }
+.regalos-nota { margin: -16px 0 22px; color: var(--texto-3); font-size: .9375rem; }
+#rebajados, [id^="regalos-"] { scroll-margin-top: calc(var(--cab) + 16px); }
+/* Portada: guirnalda arriba y nieve suave detrás del titular */
+.navidad .intro { position: relative; overflow: hidden; isolation: isolate; }
+.navidad .intro::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='30'%3E%3Cpath d='M0 4Q45 20 90 4' fill='none' stroke='%231a7f37' stroke-width='2'/%3E%3Cpath d='M22.5 10v3M45 12v3M67.5 10v3' stroke='%23767676'/%3E%3Ccircle cx='22.5' cy='17' r='4' fill='%23b3261e'/%3E%3Ccircle cx='45' cy='20' r='5' fill='%23c9a227'/%3E%3Ccircle cx='67.5' cy='17' r='4' fill='%231a7f37'/%3E%3C/svg%3E") repeat-x 0 0 / 90px 30px; }
+.navidad .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M30 20v16M23 24l14 8M23 32l14-8M120 70v12M115 73l10 6M115 79l10-6M70 120v18M62 124.5l16 9M62 133.5l16-9' fill='none' stroke='%23a9c1dc' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23c3d4e8'%3E%3Ccircle cx='14' cy='18' r='2'/%3E%3Ccircle cx='62' cy='44' r='1.6'/%3E%3Ccircle cx='38' cy='80' r='2.2'/%3E%3Ccircle cx='84' cy='8' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px, 96px 96px; }
+@media (prefers-reduced-motion: no-preference) { .navidad .intro::before { animation: nieve 24s linear infinite; } }
+@keyframes nieve { to { background-position: 0 320px, 0 288px; } }
+.regalos-portada { margin-bottom: 88px; }
+@media (max-width: 700px) { .regalos-portada { margin-bottom: 56px; } }
+.cinta-temporada a { white-space: nowrap; margin-left: 4px; }
+.navidad .intro::before { opacity: .6; }
+@media (max-width: 700px) {
+  .cinta-temporada { font-size: .8125rem; }
+  .cinta-temporada .envoltura { padding-block: 10px; }
+  .cinta-temporada .icono-temporada { display: none; }
+}

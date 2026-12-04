@@ -5,6 +5,16 @@
 (function () {
   "use strict";
 
+  // Temporada (Navidad): pasada la fecha de fin se quita sola, aunque la web no se haya vuelto a generar.
+  (function () {
+    var hasta = document.body && document.body.getAttribute("data-temporada-hasta");
+    if (!hasta) return;
+    var d = new Date(), dos = function (n) { return (n < 10 ? "0" : "") + n; };
+    if (d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) <= hasta) return;
+    document.body.className = "";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-temporada]"), function (x) { x.hidden = true; });
+  })();
+
   var DB = window.__DB__ || { productos: [], categorias: [] };
   var CLAVE = "nexora-comparar";
   var COLORES = ["#0066cc", "#d9480f", "#2b8a3e", "#ae3ec9", "#0c8599", "#5c5f66"];

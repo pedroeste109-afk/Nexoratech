@@ -6787,7 +6787,8 @@
     "asin": "B0FQGYR7F5"
    }
   ],
-  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda.",
+  "oculto": true
  },
  {
   "id": "apple-watch-se-3",
@@ -6849,7 +6850,8 @@
    }
   ],
   "no_ideal_para": "Quien necesita ECG u oxígeno en sangre, que no aparecen en su ficha.",
-  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio"
+  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio",
+  "oculto": true
  },
  {
   "id": "samsung-galaxy-watch8",

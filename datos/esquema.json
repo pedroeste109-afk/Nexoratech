@@ -7,6 +7,15 @@
   "etiqueta_afiliado": "minijowi-21",
   "mercado": "Amazon.es",
   "moneda": "EUR",
+  "temporada": {
+   "_que_es": "Decoración y página de rebajas de temporada. Sale sola entre 'desde' y 'hasta' (ambos incluidos) y se quita sola después. Para otra campaña, cambia los textos y las fechas; para quitarla ya, borra este bloque.",
+   "estilo": "navidad",
+   "nombre": "Especial Navidad",
+   "titulo": "Rebajas de Navidad",
+   "menu": "Rebajas",
+   "desde": "2026-12-01",
+   "hasta": "2027-01-06"
+  },
   "titular": {
    "nombre": "Roberto Carlos dos Santos (Nexora Tech)",
    "nif": "Y4699130Z",
