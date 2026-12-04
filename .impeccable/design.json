@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T23:12:05.925Z",
+  "title": "Design System: Nexora Tech",
+  "extensions": {
+    "colorMeta": {
+      "acento": {
+        "role": "primary",
+        "displayName": "Azul Acción",
+        "canonical": "#0066cc",
+        "tonalRamp": [
+          "#0c2640",
+          "#0e4378",
+          "#0b61b7",
+          "#017efb",
+          "#409bf5",
+          "#7fb8f1",
+          "#b8d5f2",
+          "#ebf2fa"
+        ]
+      },
+      "acento-hover": {
+        "role": "primary",
+        "displayName": "Azul Acción Profundo",
+        "canonical": "#0055b3",
+        "tonalRamp": [
+          "#0c2540",
+          "#0e4178",
+          "#0b5cb7",
+          "#0177fb",
+          "#4096f5",
+          "#7fb5f1",
+          "#b8d4f2",
+          "#ebf2fa"
+        ]
+      },
+      "acento-suave": {
+        "role": "primary",
+        "displayName": "Azul Niebla",
+        "canonical": "#e8f1fb",
+        "tonalRamp": [
+          "#142539",
+          "#1e4169",
+          "#245d9d",
+          "#2679d6",
+          "#5b97db",
+          "#90b6e0",
+          "#c1d4ea",
+          "#edf2f8"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Blanco Escaparate",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "banda": {
+        "role": "neutral",
+        "displayName": "Gris Vitrina",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "#232329",
+          "#3d3d49",
+          "#57576a",
+          "#70708c",
+          "#9191a5",
+          "#b2b2be",
+          "#d2d2d8",
+          "#f1f1f3"
+        ]
+      },
+      "banda-2": {
+        "role": "neutral",
+        "displayName": "Gris Vitrina Pulsado",
+        "canonical": "#ececf0",
+        "tonalRamp": [
+          "#232329",
+          "#3d3d4a",
+          "#56566b",
+          "#6f6f8c",
+          "#9090a5",
+          "#b1b1bf",
+          "#d2d2d9",
+          "#f1f1f3"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Casi Negro",
+        "canonical": "#1d1d1f",
+        "tonalRamp": [
+          "#252527",
+          "#424245",
+          "#5e5e63",
+          "#7a7a82",
+          "#98989e",
+          "#b6b6ba",
+          "#d4d4d6",
+          "#f2f2f3"
+        ]
+      },
+      "texto-2": {
+        "role": "neutral",
+        "displayName": "Grafito",
+        "canonical": "#424245",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5f5f62",
+          "#7b7b80",
+          "#99999d",
+          "#b7b7b9",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "texto-3": {
+        "role": "neutral",
+        "displayName": "Gris Nota",
+        "canonical": "#6e6e73",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5f5f62",
+          "#7b7b80",
+          "#99999d",
+          "#b7b7b9",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#d2d2d7",
+        "tonalRamp": [
+          "#252528",
+          "#404047",
+          "#5b5b66",
+          "#767685",
+          "#9595a0",
+          "#b5b5bb",
+          "#d3d3d7",
+          "#f2f2f3"
+        ]
+      },
+      "linea-suave": {
+        "role": "neutral",
+        "displayName": "Línea Suave",
+        "canonical": "#e8e8ed",
+        "tonalRamp": [
+          "#232329",
+          "#3d3d4a",
+          "#56566b",
+          "#6e6e8d",
+          "#9090a6",
+          "#b1b1bf",
+          "#d2d2d9",
+          "#f1f1f3"
+        ]
+      },
+      "verde": {
+        "role": "semantic",
+        "displayName": "Verde Mejor",
+        "canonical": "#1a7f37",
+        "tonalRamp": [
+          "#15381f",
+          "#206634",
+          "#289948",
+          "#2bd05b",
+          "#5fd781",
+          "#92dea8",
+          "#c2e8cd",
+          "#edf7f0"
+        ]
+      },
+      "verde-suave": {
+        "role": "semantic",
+        "displayName": "Verde Mejor Suave",
+        "canonical": "#e9f6ec",
+        "tonalRamp": [
+          "#1b3120",
+          "#2d5a37",
+          "#3c854d",
+          "#49b261",
+          "#75c186",
+          "#a0d0ab",
+          "#c9e1cf",
+          "#eff5f1"
+        ]
+      },
+      "rojo": {
+        "role": "semantic",
+        "displayName": "Rojo Contra",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#391614",
+          "#69221e",
+          "#9e2a23",
+          "#d72e25",
+          "#db615a",
+          "#e1948f",
+          "#eac3c0",
+          "#f8eded"
+        ]
+      },
+      "rojo-suave": {
+        "role": "semantic",
+        "displayName": "Rojo Contra Suave",
+        "canonical": "#fcefee",
+        "tonalRamp": [
+          "#391714",
+          "#69241e",
+          "#9d2d24",
+          "#d53326",
+          "#da655b",
+          "#e09690",
+          "#eac4c1",
+          "#f8eeed"
+        ]
+      },
+      "aviso-fondo": {
+        "role": "semantic",
+        "displayName": "Amarillo Ejemplo",
+        "canonical": "#fff4c2",
+        "tonalRamp": [
+          "#40370c",
+          "#78650e",
+          "#b7980b",
+          "#fbce01",
+          "#f5d540",
+          "#f1dc7f",
+          "#f2e8b8",
+          "#faf7eb"
+        ]
+      },
+      "aviso-texto": {
+        "role": "semantic",
+        "displayName": "Tinta Ejemplo",
+        "canonical": "#4d3b00",
+        "tonalRamp": [
+          "#40340c",
+          "#78600e",
+          "#b78e0b",
+          "#fbc001",
+          "#f5cb40",
+          "#f1d67f",
+          "#f2e5b8",
+          "#faf6eb"
+        ]
+      },
+      "dibujo-pendiente": {
+        "role": "neutral",
+        "displayName": "Gris Dibujo Pendiente",
+        "canonical": "#aeaeb2",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5e5e63",
+          "#7b7b81",
+          "#99999d",
+          "#b7b7b9",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nombre del producto en cada banda del escaparate."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h1 de cada página."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "h2 de secciones."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres en tarjetas y h3."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Entradillas bajo el h1, máx. 60ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto general; 16px en móvil."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Fechas, notas al pie, meta de tarjeta, migas."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "Nota grande del editor en la ficha (X,X/10)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "aviso-flotante",
+        "value": "0 8px 24px rgba(0, 0, 0, .18)",
+        "purpose": "Solo el aviso oscuro flotante del comparador."
+      },
+      {
+        "name": "halo-foco-buscador",
+        "value": "0 0 0 3px #e8f1fb",
+        "purpose": "Anillo de foco del buscador; no es adorno."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cambio-tono",
+        "value": "background-color .2s ease",
+        "purpose": "Hover de botones, tarjetas y chips."
+      },
+      {
+        "name": "aviso-entrada",
+        "value": "opacity .2s ease-out, transform .3s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Entrada del aviso flotante (sube 12px). Se anula con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu",
+        "value": "1100px"
+      },
+      {
+        "name": "ficha",
+        "value": "900px"
+      },
+      {
+        "name": "movil",
+        "value": "760px"
+      },
+      {
+        "name": "estrecho",
+        "value": "430px"
+      }
+    ],
+    "chartSeries": [
+      "#0066cc",
+      "#d9480f",
+      "#2b8a3e",
+      "#ae3ec9",
+      "#0c8599",
+      "#5c5f66"
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal (Ver en Amazon)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Única acción de compra; pastilla azul con flecha externa dibujada.",
+      "html": "<a class=\"ds-btn-prim\" href=\"#\">Ver en Amazon<svg viewBox=\"0 0 12 12\" width=\"13\" height=\"13\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 2.5h5.5V8M9.5 2.5 2.5 9.5\"/></svg></a>",
+      "css": ".ds-btn-prim{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 22px;border-radius:980px;background:#0066cc;color:#fff;font:500 1rem/1.5 Geist,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.01em;text-decoration:none;transition:background-color .2s ease}.ds-btn-prim:hover{background:#0055b3}.ds-btn-prim:focus-visible{outline:2px solid #0066cc;outline-offset:3px}"
+    },
+    {
+      "name": "Botón secundario (Comparar)",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria en gris; casi negro cuando está activo.",
+      "html": "<button class=\"ds-btn-sec\">Comparar</button> <button class=\"ds-btn-sec ds-activo\">Comparar</button>",
+      "css": ".ds-btn-sec{min-height:44px;padding:10px 22px;border:0;border-radius:980px;background:#f5f5f7;color:#1d1d1f;font:500 1rem/1.5 Geist,-apple-system,'Segoe UI',sans-serif;cursor:pointer;transition:background-color .2s ease}.ds-btn-sec:hover{background:#ececf0}.ds-btn-sec.ds-activo{background:#1d1d1f;color:#fff}.ds-btn-sec:focus-visible{outline:2px solid #0066cc;outline-offset:3px}"
+    },
+    {
+      "name": "Enlace con flecha",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Enlace de texto azul con flecha fina hecha en CSS.",
+      "html": "<a class=\"ds-mas\" href=\"#\">Ver el análisis</a>",
+      "css": ".ds-mas{color:#0066cc;font:500 1.06rem Geist,-apple-system,'Segoe UI',sans-serif;text-decoration:none}.ds-mas::after{content:'';display:inline-block;width:.5em;height:.5em;margin-left:.3em;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg) scale(.85)}.ds-mas:hover{text-decoration:underline;text-underline-offset:3px}"
+    },
+    {
+      "name": "Buscador",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Campo en pastilla gris; blanco con borde y halo azul al enfocar.",
+      "html": "<input class=\"ds-buscador\" type=\"search\" placeholder=\"Busca una marca, un modelo o un uso…\">",
+      "css": ".ds-buscador{width:100%;max-width:560px;min-height:50px;padding:12px 22px;border-radius:980px;border:1px solid transparent;background:#f5f5f7;color:#1d1d1f;font:1.06rem Geist,-apple-system,'Segoe UI',sans-serif;transition:background-color .2s,border-color .2s}.ds-buscador::placeholder{color:#6e6e73}.ds-buscador:focus{outline:none;background:#fff;border-color:#0066cc;box-shadow:0 0 0 3px #e8f1fb}"
+    },
+    {
+      "name": "Chip de selección",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Elegir productos en el comparador.",
+      "html": "<label class=\"ds-chip\"><input type=\"checkbox\"> Sony ZV-E10 II</label> <label class=\"ds-chip\"><input type=\"checkbox\" checked> DJI Osmo Pocket 4</label>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:980px;background:#f5f5f7;color:#1d1d1f;font:.9375rem Geist,-apple-system,'Segoe UI',sans-serif;cursor:pointer}.ds-chip:hover{background:#ececf0}.ds-chip input{accent-color:#0066cc;margin:0}.ds-chip:has(input:checked){background:#e8f1fb;color:#0066cc;font-weight:500}"
+    },
+    {
+      "name": "Tarjeta de producto",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Sin borde ni sombra; separación por tono. Precio siempre orientativo y con fecha.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-img\"><svg viewBox=\"0 0 800 600\" aria-label=\"Foto pendiente\"><g fill=\"none\" stroke=\"#aeaeb2\" stroke-width=\"10\" stroke-linejoin=\"round\" transform=\"translate(290 190)\"><rect x=\"0\" y=\"40\" width=\"220\" height=\"156\" rx=\"28\"/><circle cx=\"110\" cy=\"118\" r=\"44\"/><path d=\"M66 40 l18 -30 h52 l18 30\"/></g></svg></div><div class=\"ds-card-body\"><h3>Sony ZV-E10 II</h3><p class=\"ds-meta\"><b>7,2</b><small>/10</small></p><p>Vídeos de YouTube con fondo desenfocado</p><p class=\"ds-precio\">1.066,36 €<span>Orientativo · 30/11/2026</span></p></div></article>",
+      "css": ".ds-card{max-width:300px;background:#f5f5f7;border-radius:18px;overflow:hidden;font:17px/1.5 Geist,-apple-system,'Segoe UI',sans-serif;color:#1d1d1f;transition:background-color .2s}.ds-card:hover{background:#ececf0}.ds-card-img svg{display:block;width:100%;aspect-ratio:4/3}.ds-card-body{padding:4px 20px 20px}.ds-card h3{margin:0;font-size:1.15rem;font-weight:600;letter-spacing:-.015em}.ds-meta{margin:6px 0;font-variant-numeric:tabular-nums}.ds-meta small{color:#6e6e73}.ds-card p{margin:0 0 6px;font-size:.9375rem}.ds-precio{font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}.ds-precio span{display:block;font-weight:400;font-size:.8125rem;color:#6e6e73}"
+    },
+    {
+      "name": "Cabecera",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Blanca, fija, con logo N dibujado y Comparador en azul con contador.",
+      "html": "<header class=\"ds-cab\"><a class=\"ds-logo\" href=\"#\"><svg viewBox=\"0 0 32 32\" width=\"22\" height=\"22\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#1d1d1f\"/><path d=\"M10 22.5V9.5l12 13V9.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Nexora Tech</a><nav><a href=\"#\" aria-current=\"page\">Cámaras</a><a href=\"#\">Audio</a><a class=\"ds-comp\" href=\"#\">Comparador <span>2</span></a></nav></header>",
+      "css": ".ds-cab{display:flex;align-items:center;gap:28px;min-height:52px;padding:0 20px;background:#fff;border-bottom:1px solid #e8e8ed;font-family:Geist,-apple-system,'Segoe UI',sans-serif}.ds-logo{display:flex;align-items:center;gap:8px;color:#1d1d1f;font-weight:600;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none}.ds-cab nav{display:flex;gap:2px;margin-left:auto}.ds-cab nav a{color:#424245;padding:8px 11px;font-size:.875rem;text-decoration:none;border-radius:8px}.ds-cab nav a:hover{color:#1d1d1f}.ds-cab nav a[aria-current]{color:#1d1d1f;font-weight:600}.ds-cab nav a.ds-comp{color:#0066cc;font-weight:500}.ds-comp span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 6px;border-radius:980px;background:#0066cc;color:#fff;font-size:.75rem;font-weight:600}"
+    },
+    {
+      "name": "Banda del escaparate",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Un producto a todo el ancho; sin foto propia, la caja de valoración por criterios.",
+      "html": "<section class=\"ds-esc\"><h2>DJI Osmo Pocket 4</h2><p class=\"ds-uso\">Grabar vlogs y viajes caminando</p><p class=\"ds-datos\"><b>8,7</b><small>/10</small> nota del editor · 618 € orientativo, 30/11/2026</p><div class=\"ds-val\"><div class=\"ds-fila\"><span>Autonomía</span><b>6</b><i style=\"--v:60%\"></i></div><div class=\"ds-fila\"><span>Portabilidad</span><b>8</b><i style=\"--v:80%\"></i></div><div class=\"ds-fila\"><span>Sonido</span><b>—</b><i style=\"--v:0%\"></i></div></div></section>",
+      "css": ".ds-esc{padding:56px 20px;text-align:center;background:#f5f5f7;color:#1d1d1f;font-family:Geist,-apple-system,'Segoe UI',sans-serif}.ds-esc h2{margin:0 0 10px;font-size:3rem;font-weight:600;line-height:1.08;letter-spacing:-.035em}.ds-uso{font-size:1.25rem;margin:0 0 14px}.ds-datos{color:#6e6e73;font-size:.9375rem;font-variant-numeric:tabular-nums}.ds-datos b{color:#1d1d1f}.ds-val{max-width:460px;margin:28px auto 0;padding:24px 28px;border-radius:18px;background:#fff;text-align:left;display:grid;gap:14px}.ds-fila{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.9375rem}.ds-fila b{font-variant-numeric:tabular-nums}.ds-fila i{grid-column:1/-1;height:4px;border-radius:980px;background:#e8e8ed;position:relative;overflow:hidden}.ds-fila i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:980px;background:#0066cc}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El escaparate honesto",
+    "overview": "Nexora Tech es una tienda de tecnología vista como un escaparate caro: cada producto aparece solo, grande y con mucho aire alrededor, y el único adorno es la honestidad de los datos. Fondo blanco que se alterna con bandas de gris muy claro, texto casi negro, una sola tinta azul para todo lo que se pulsa y la letra Geist en titulares grandes y apretados.\n\nLa densidad es baja en la portada (una banda por producto, centrada) y media en las fichas y el comparador, donde mandan las tablas con números alineados. No hay degradados, texturas, sombras de adorno ni marcos alrededor de las tarjetas: la profundidad se consigue cambiando el tono del gris.\n\nLos datos no confirmados se ven como «—» y los precios siempre llevan «orientativo» y fecha. Mientras no haya fotos propias, el hueco de la foto enseña la valoración por criterios o un dibujo de cámara sin texto.",
+    "keyCharacteristics": [
+      "Blanco y gris #f5f5f7 alternados por bandas a todo el ancho.",
+      "Un solo azul (acento) para botones y enlaces.",
+      "Titulares Geist 600 muy grandes con interletra negativa.",
+      "Botones, buscador y chips en forma de pastilla.",
+      "Tarjetas sin borde ni sombra: solo cambio de tono.",
+      "Números en cifras tabulares; «—» siempre visible."
+    ],
+    "rules": [
+      {
+        "name": "La Regla de la Tinta Única",
+        "body": "Todo lo que se pulsa es azul acento, y el azul acento solo se usa para lo que se pulsa (y para las barras de valoración). No hay un segundo color de acción.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de los Colores de Datos",
+        "body": "Los colores de COLORES identifican productos en gráficos; nunca se usan en botones, fondos, titulares ni chapas.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla de las Cifras Tabulares",
+        "body": "Precios, notas y celdas de tablas usan cifras tabulares para que los números queden alineados en columna.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Titular Apretado",
+        "body": "Titulares con peso 600, interlineado 1.08 e interletrado negativo (-0.028em, -0.035em en el escaparate), con equilibrado de líneas. Nada de mayúsculas forzadas.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Tono, no el Marco",
+        "body": "Una tarjeta o caja se separa del fondo cambiando de gris, nunca con borde ni sombra. La única sombra del sistema es la del aviso flotante.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar el azul acento (#0066cc) para cada botón de acción y cada enlace, y solo para eso (además de las barras de valoración).",
+      "**Do** separar zonas alternando blanco (fondo) y gris (banda), y marcar el hover con banda-2.",
+      "**Do** mostrar «—» cuando un dato no está confirmado, en tablas, leyendas y fichas.",
+      "**Do** acompañar cada precio de «orientativo» y la fecha de revisión («Orientativo · 30/11/2026»).",
+      "**Do** usar el contorno de cámara gris o la caja de valoración mientras no haya fotos propias en `fotos/<id>-1.jpg`.",
+      "**Do** dibujar los iconos como SVG en el código (ICONO_LOGO, ICONO_EXT, flechas CSS).",
+      "**Do** hacer los cambios de diseño en `plantilla/` (styles.css, app.js) o en `tools/build_site.py` y regenerar con `python tools/build_site.py`; la carpeta `sitio/` se genera sola.",
+      "**Do** mantener toda zona táctil en al menos 44px en móvil."
+    ],
+    "donts": [
+      "**Don't** añadir un segundo color de acción ni usar los colores de COLORES fuera de los gráficos.",
+      "**Don't** usar degradados, texturas ni sombras de adorno; la única sombra es la del aviso flotante.",
+      "**Don't** poner bordes ni sombras alrededor de tarjetas o cajas: cambia el tono.",
+      "**Don't** poner etiquetas pequeñas tipo «antetítulo» encima de los titulares.",
+      "**Don't** usar emojis ni símbolos de texto como iconos.",
+      "**Don't** usar fotos, textos ni reseñas copiados de Amazon.",
+      "**Don't** inventar precios, datos técnicos, notas ni valoraciones de clientes para rellenar un hueco.",
+      "**Don't** editar a mano los HTML de `sitio/`: se pierden al volver a generar la web."
+    ]
+  }
+}

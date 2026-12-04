@@ -1,0 +1,11 @@
+CÓMO PONER LAS FOTOS
+====================
+
+1. Abre la carpeta del producto (cada carpeta tiene el nombre del producto).
+2. Arrastra dentro sus fotos. El nombre de la foto da igual.
+   La primera por orden alfabético será la foto principal.
+3. Cuando termines, dile a Claude «ya están las fotos».
+   Claude las reduce de tamaño, las sube y la web se actualiza sola.
+
+Usa solo fotos tuyas o que tengas permiso para usar (no las de Amazon).
+Formatos válidos: JPG, PNG o WEBP.

@@ -54,7 +54,7 @@
    "107 GB integrados"
   ],
   "contras": [
-   "No es sumergible",
+   "Sin resistencia al agua confirmada: mejor lejos de la lluvia y del agua",
    "El estabilizador necesita cuidado",
    "El pack sube el precio"
   ],
@@ -429,7 +429,10 @@
   ],
   "no_ideal_para": "No proyecta una pantalla delante de los ojos. Revisar talla, tipo de lente y funciones disponibles en España.",
   "resenas_resumen": "La selección basada en pruebas de Tom’s Guide mantiene Gen 2 como opción para IA de uso cotidiano.",
-  "para_que": "Hacer fotos, grabar y escuchar música sin sacar el móvil"
+  "para_que": "Hacer fotos, grabar y escuchar música sin sacar el móvil",
+  "no_aplica": [
+   "ver"
+  ]
  },
  {
   "id": "oakley-meta-vanguard",
@@ -496,7 +499,10 @@
   ],
   "no_ideal_para": "Confirmar integración con el reloj o aplicación del comprador. Es una montura deportiva, sin pantalla visual.",
   "resenas_resumen": "Tom’s Guide la incluye entre sus opciones para deporte tras probar la gama.",
-  "para_que": "Grabar tus entrenos en primera persona mientras haces deporte"
+  "para_que": "Grabar tus entrenos en primera persona mientras haces deporte",
+  "no_aplica": [
+   "ver"
+  ]
  },
  {
   "id": "xreal-one-pro",
@@ -515,7 +521,7 @@
   "destacado_editorial": "La mejor pantalla personal",
   "specs": {
    "tipo": "Gafas con pantalla (se conectan por cable)",
-   "camara_mp": null,
+   "camara_mp": false,
    "pantalla": "Sí: imagen OLED Full HD muy fluida (120 Hz)",
    "asistente": null,
    "bateria_h": null,
@@ -559,7 +565,10 @@
    }
   ],
   "no_ideal_para": "Requiere una fuente compatible con vídeo por USB-C o adaptador adecuado. Elegir la talla según distancia entre pupilas.",
-  "para_que": "Ver pelis y jugar como en una pantalla gigante, en cualquier sitio"
+  "para_que": "Ver pelis y jugar como en una pantalla gigante, en cualquier sitio",
+  "no_aplica": [
+   "grabar"
+  ]
  },
  {
   "id": "viture-beast",
@@ -625,7 +634,10 @@
   ],
   "no_ideal_para": "No tiene ajuste de miopía mediante ruedas. Puede necesitar insertos graduados; comprobar talla, conexión y firmware.",
   "resenas_resumen": "Tom's Guide (abril de 2026) valora la imagen y la construcción, después de actualizaciones que resolvieron problemas iniciales.",
-  "para_que": "Cine en casa o de viaje con la pantalla virtual más grande"
+  "para_que": "Cine en casa o de viaje con la pantalla virtual más grande",
+  "no_aplica": [
+   "grabar"
+  ]
  },
  {
   "id": "viture-luma-pro",
@@ -686,7 +698,10 @@
    }
   ],
   "no_ideal_para": "El ajuste llega hasta −4 dioptrías según VITURE; no corrige cualquier problema visual. Verificar compatibilidad y adaptadores.",
-  "para_que": "Pantalla gigante para pelis aunque tengas miopía"
+  "para_que": "Pantalla gigante para pelis aunque tengas miopía",
+  "no_aplica": [
+   "grabar"
+  ]
  },
  {
   "id": "razer-anzu",
@@ -705,7 +720,7 @@
   "destacado_editorial": "Gafas con audio a buen precio",
   "specs": {
    "tipo": "Gafas con altavoces",
-   "camara_mp": null,
+   "camara_mp": false,
    "pantalla": "No",
    "asistente": "El del móvil",
    "bateria_h": 5,
@@ -745,7 +760,11 @@
    }
   ],
   "resenas_resumen": "LaptopMag confirma más de 5 horas de batería y buenos micrófonos, pero critica un sonido algo metálico y que molestan tras un par de horas.",
-  "para_que": "Escuchar música y hablar por teléfono sin auriculares"
+  "para_que": "Escuchar música y hablar por teléfono sin auriculares",
+  "no_aplica": [
+   "ver",
+   "grabar"
+  ]
  },
  {
   "id": "energy-sistem-rayflex-music",
@@ -764,7 +783,7 @@
   "destacado_editorial": "Las más baratas con audio",
   "specs": {
    "tipo": "Gafas de sol con altavoces",
-   "camara_mp": null,
+   "camara_mp": false,
    "pantalla": "No",
    "asistente": "El del móvil",
    "bateria_h": null,
@@ -794,7 +813,11 @@
    "Pocos datos técnicos publicados"
   ],
   "fuentes": [],
-  "para_que": "Gafas de sol que además ponen música y atienden llamadas"
+  "para_que": "Gafas de sol que además ponen música y atienden llamadas",
+  "no_aplica": [
+   "ver",
+   "grabar"
+  ]
  },
  {
   "id": "logitech-c270",
@@ -856,7 +879,11 @@
     "url": "https://secure.logitech.com/assets/64996/2/hd-webcam-c270.pdf"
    }
   ],
-  "para_que": "Clases online y videollamadas sin gastar casi nada"
+  "para_que": "Clases online y videollamadas sin gastar casi nada",
+  "no_aplica": [
+   "autonomia",
+   "estabilidad"
+  ]
  },
  {
   "id": "logitech-c920-hd-pro",
@@ -913,7 +940,11 @@
     "url": "https://news.logitech.com/press-releases/news-details/2012/Logitech-Unveils-Full-HD-Webcam-for-1080p-Video-Calling/default.aspx"
    }
   ],
-  "para_que": "Videollamadas y clases con imagen nítida en Full HD"
+  "para_que": "Videollamadas y clases con imagen nítida en Full HD",
+  "no_aplica": [
+   "autonomia",
+   "estabilidad"
+  ]
  },
  {
   "id": "ankerwork-c200",
@@ -973,7 +1004,11 @@
     "url": "https://uk.ankerwork.com/products/a3369"
    }
   ],
-  "para_que": "Reuniones con más nitidez y una tapa para tu privacidad"
+  "para_que": "Reuniones con más nitidez y una tapa para tu privacidad",
+  "no_aplica": [
+   "autonomia",
+   "estabilidad"
+  ]
  },
  {
   "id": "akaso-brave-4",
@@ -1971,7 +2006,10 @@
   ],
   "no_ideal_para": "Necesita alimentación de corriente. La entrada de línea requiere adaptador y no reproduce Dolby Atmos.",
   "resenas_resumen": "RTINGS valora su sonido equilibrado y funciones domésticas; señala graves profundos limitados.",
-  "para_que": "Llenar de música una habitación de casa"
+  "para_que": "Llenar de música una habitación de casa",
+  "no_aplica": [
+   "cancelacion"
+  ]
  },
  {
   "id": "soundcore-p20i",
@@ -2192,7 +2230,10 @@
     "url": "https://support.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw7291eb1a/pdfs/JBL%20Go%204_%20Specsheet_PT-BR.pdf"
    }
   ],
-  "para_que": "Llevar música en el bolsillo a cualquier sitio"
+  "para_que": "Llevar música en el bolsillo a cualquier sitio",
+  "no_aplica": [
+   "cancelacion"
+  ]
  },
  {
   "id": "sony-mdr-zx110",
@@ -4027,7 +4068,7 @@
    "tipo": "pulsera",
    "pantalla": "AMOLED de 1,72\" (212 x 520 px), hasta 1500 nits",
    "bateria_dias": 21,
-   "gps": null,
+   "gps": false,
    "salud": "Frecuencia cardiaca, oxígeno en sangre",
    "compatibilidad": "iPhone y Android (iOS 14.0 / Android 8.0 o superior)",
    "resistencia": "5 ATM",
@@ -4215,7 +4256,7 @@
    "conexion": "Receptor a cámara con cable de 3,5 mm; Bluetooth 5.3 con productos DJI OsmoAudio",
    "bateria_h": 11.5,
    "alcance_m": 400,
-   "grabacion_interna": null,
+   "grabacion_interna": false,
    "peso_g": 10
   },
   "specs_extra": {
@@ -5676,7 +5717,10 @@
    }
   ],
   "no_ideal_para": "Quien busca HDR de verdad o colores de nivel profesional.",
-  "para_que": "Jugar y trabajar en una pantalla grande y fluida"
+  "para_que": "Jugar y trabajar en una pantalla grande y fluida",
+  "no_aplica": [
+   "autonomia"
+  ]
  },
  {
   "id": "sony-wf-1000xm5",
@@ -5841,7 +5885,10 @@
    }
   ],
   "no_ideal_para": "Quien busca sonido estéreo de un solo altavoz o batería muy larga.",
-  "para_que": "Música potente en la playa, la piscina o el parque"
+  "para_que": "Música potente en la playa, la piscina o el parque",
+  "no_aplica": [
+   "cancelacion"
+  ]
  },
  {
   "id": "marshall-emberton-iii",
@@ -5902,7 +5949,10 @@
    }
   ],
   "no_ideal_para": "Quien necesita mucho volumen para fiestas grandes.",
-  "para_que": "Un altavoz con estilo clásico para llevar a todas partes"
+  "para_que": "Un altavoz con estilo clásico para llevar a todas partes",
+  "no_aplica": [
+   "cancelacion"
+  ]
  },
  {
   "id": "xreal-one",
@@ -5966,7 +6016,10 @@
    }
   ],
   "no_ideal_para": "Quien busca realidad mixta completa o gafas sin cables.",
-  "para_que": "Ver pelis y trabajar con una pantalla gigante que llevas en el bolsillo"
+  "para_que": "Ver pelis y trabajar con una pantalla gigante que llevas en el bolsillo",
+  "no_aplica": [
+   "grabar"
+  ]
  },
  {
   "id": "rayneo-air-3s",
@@ -6030,7 +6083,10 @@
    }
   ],
   "no_ideal_para": "Quien busca anclaje de imagen avanzado o funciones de realidad aumentada.",
-  "para_que": "Ver series y jugar en una pantalla enorme por poco dinero"
+  "para_que": "Ver series y jugar en una pantalla enorme por poco dinero",
+  "no_aplica": [
+   "grabar"
+  ]
  },
  {
   "id": "meta-quest-3s-128gb",
@@ -6091,6 +6147,9 @@
    }
   ],
   "no_ideal_para": "Quien busca unas gafas ligeras para usar en la calle.",
-  "para_que": "Jugar y hacer ejercicio dentro de la realidad virtual"
+  "para_que": "Jugar y hacer ejercicio dentro de la realidad virtual",
+  "no_aplica": [
+   "grabar"
+  ]
  }
 ]

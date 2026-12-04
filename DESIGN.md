@@ -1,0 +1,360 @@
+---
+name: Nexora Tech
+description: Escaparate premium de tecnología con datos comprobados y enlaces de afiliado a Amazon.
+colors:
+  acento: "#0066cc"
+  acento-hover: "#0055b3"
+  acento-suave: "#e8f1fb"
+  fondo: "#ffffff"
+  banda: "#f5f5f7"
+  banda-2: "#ececf0"
+  texto: "#1d1d1f"
+  texto-2: "#424245"
+  texto-3: "#6e6e73"
+  linea: "#d2d2d7"
+  linea-suave: "#e8e8ed"
+  verde: "#1a7f37"
+  verde-suave: "#e9f6ec"
+  rojo: "#b3261e"
+  rojo-suave: "#fcefee"
+  aviso-fondo: "#fff4c2"
+  aviso-texto: "#4d3b00"
+  dibujo-pendiente: "#aeaeb2"
+typography:
+  display:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(2.4rem, 5.6vw, 4.25rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(2.25rem, 4.6vw, 3.75rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.028em"
+  section:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(1.6rem, 3vw, 2.25rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.028em"
+  title:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-0.015em"
+  lead:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(1.1rem, 1.6vw, 1.3rem)"
+    fontWeight: 400
+    lineHeight: 1.45
+  body:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "-0.011em"
+  label:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  score:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "3.25rem"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+    fontFeature: "tnum"
+  headline-ficha:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(2.1rem, 4vw, 3.25rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+  section-bloque:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "clamp(1.5rem, 2.6vw, 2rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+  card-lg:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.35rem"
+    fontWeight: 600
+    lineHeight: 1.2
+  price:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    fontFeature: "tnum"
+  base:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  ui:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  small:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  badge:
+    fontFamily: "Geist, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 500
+    lineHeight: 1.3
+rounded:
+  mark: "4px"
+  foco: "8px"
+  radio-peq: "12px"
+  radio: "18px"
+  pastilla: "980px"
+spacing:
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "28px"
+  xl: "40px"
+  banda: "72px"
+  seccion: "88px"
+components:
+  button-primary:
+    backgroundColor: "{colors.acento}"
+    textColor: "{colors.fondo}"
+    rounded: "{rounded.pastilla}"
+    padding: "10px 22px"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.acento-hover}"
+  button-primary-grande:
+    backgroundColor: "{colors.acento}"
+    textColor: "{colors.fondo}"
+    rounded: "{rounded.pastilla}"
+    padding: "13px 28px"
+    height: "50px"
+  button-primary-peq:
+    backgroundColor: "{colors.acento}"
+    textColor: "{colors.fondo}"
+    rounded: "{rounded.pastilla}"
+    padding: "7px 16px"
+    height: "36px"
+  button-secondary:
+    backgroundColor: "{colors.banda}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.pastilla}"
+    padding: "10px 22px"
+    height: "44px"
+  button-secondary-hover:
+    backgroundColor: "{colors.banda-2}"
+  button-off:
+    backgroundColor: "{colors.banda}"
+    textColor: "{colors.texto-3}"
+    rounded: "{rounded.pastilla}"
+  button-selected:
+    backgroundColor: "{colors.texto}"
+    textColor: "{colors.fondo}"
+    rounded: "{rounded.pastilla}"
+  search-input:
+    backgroundColor: "{colors.banda}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.pastilla}"
+    padding: "12px 22px"
+    height: "50px"
+  chip:
+    backgroundColor: "{colors.banda}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.pastilla}"
+    padding: "8px 16px"
+    height: "40px"
+  chip-checked:
+    backgroundColor: "{colors.texto}"
+    textColor: "#ffffff"
+  card:
+    backgroundColor: "{colors.banda}"
+    textColor: "{colors.texto}"
+    rounded: "{rounded.radio}"
+    padding: "4px 20px 20px"
+  card-hover:
+    backgroundColor: "{colors.banda-2}"
+  badge:
+    backgroundColor: "{colors.fondo}"
+    textColor: "{colors.texto-2}"
+    rounded: "{rounded.pastilla}"
+    padding: "2px 9px"
+  badge-oferta:
+    backgroundColor: "{colors.rojo-suave}"
+    textColor: "{colors.rojo}"
+  badge-ejemplo:
+    backgroundColor: "{colors.aviso-fondo}"
+    textColor: "{colors.aviso-texto}"
+---
+
+# Design System: Nexora Tech
+
+## Overview
+
+**Creative North Star: "El escaparate honesto"**
+
+Nexora Tech es una tienda de tecnología vista como un escaparate caro: cada producto aparece solo, grande y con mucho aire alrededor, y el único adorno es la honestidad de los datos. Fondo blanco que se alterna con bandas de gris muy claro, texto casi negro, una sola tinta azul para todo lo que se pulsa y la letra Geist en titulares grandes y apretados.
+
+La densidad es baja en la portada (una banda por producto, centrada) y media en las fichas y el comparador, donde mandan las tablas con números alineados. No hay degradados, texturas, sombras de adorno ni marcos alrededor de las tarjetas: la profundidad se consigue cambiando el tono del gris.
+
+Los datos no confirmados se ven como «—» y los precios siempre llevan «orientativo» y fecha. Mientras no haya fotos propias, el hueco de la foto enseña la valoración por criterios o un dibujo de cámara sin texto.
+
+**Key Characteristics:**
+- Blanco y gris #f5f5f7 alternados por bandas a todo el ancho.
+- Un solo azul (acento) para botones y enlaces.
+- Titulares Geist 600 muy grandes con interletra negativa.
+- Botones, buscador y chips en forma de pastilla.
+- Tarjetas sin borde ni sombra: solo cambio de tono.
+- Números en cifras tabulares; «—» siempre visible.
+
+## Colors
+
+Paleta casi monocroma de grises fríos con un único azul de acción; el verde y el rojo solo dan significado (mejor dato, a favor, en contra, oferta).
+
+### Primary
+- **Azul Acción** (acento): todos los botones principales («Ver en Amazon»), enlaces de texto, enlace «Comparador» de la cabecera, contador, anillo de foco y las barras de valoración por criterio. Al pasar el ratón pasa a **Azul Acción Profundo** (acento-hover). Su versión **Azul Niebla** (acento-suave) es el halo del buscador con foco.
+
+### Neutral
+- **Blanco Escaparate** (fondo): fondo general, cabecera fija y bandas alternas.
+- **Gris Vitrina** (banda): bandas del escaparate, tarjetas, pie, botón secundario, buscador y chips.
+- **Gris Vitrina Pulsado** (banda-2): el mismo elemento gris al pasar el ratón.
+- **Casi Negro** (texto): titulares y texto principal; también el relleno del botón o pestaña seleccionada.
+- **Grafito** (texto-2): entradillas, menú, etiquetas de tablas.
+- **Gris Nota** (texto-3): fechas, notas al pie, «Orientativo», migas. Cumple 4.5:1 sobre blanco y sobre banda.
+- **Línea** (linea) y **Línea Suave** (linea-suave): filetes de 1px que separan filas de tabla, bloques de la ficha y la cabecera. Nunca rodean una tarjeta.
+
+### Colores de significado
+- **Verde Mejor** (verde / verde-suave): mejor valor de cada fila del comparador, puntos de «a favor», caja «ideal para».
+- **Rojo Contra** (rojo / rojo-suave): puntos de «en contra», caja «no ideal para», chapa de descuento.
+- **Amarillo Ejemplo** (aviso-fondo / aviso-texto): marca de producto «Ejemplo», aviso de ejemplo y texto resaltado del buscador.
+
+### Colores de gráfico
+Los productos en el radar y el comparador se distinguen con la lista COLORES de `tools/build_site.py`: #0066cc, #d9480f, #2b8a3e, #ae3ec9, #0c8599, #5c5f66. Son colores de datos: solo pintan series del radar y el punto de color junto al nombre de cada columna.
+
+### Named Rules
+**La Regla de la Tinta Única.** Todo lo que se pulsa es azul acento, y el azul acento solo se usa para lo que se pulsa (y para las barras de valoración). No hay un segundo color de acción.
+
+**La Regla de los Colores de Datos.** Los colores de COLORES identifican productos en gráficos; nunca se usan en botones, fondos, titulares ni chapas.
+
+## Typography
+
+**Display Font:** Geist (con -apple-system, Segoe UI, Roboto, sans-serif)
+**Body Font:** Geist, la misma familia
+
+**Character:** Una sola sans moderna y neutra, servida desde la propia web (archivos geist-latin.woff2 y geist-latin-ext.woff2 en `plantilla/`). La personalidad sale del tamaño y del interletrado negativo en titulares, no de una segunda familia.
+
+### Hierarchy
+- **Display** (600, clamp 2–3.25rem, 1.08): nombre del producto en cada banda del escaparate. Nunca mayor que el titular de la página.
+- **Headline** (600, clamp 2.25–3.75rem, 1.08): h1 de cada página; en la ficha baja a clamp 2.1–3.25rem.
+- **Section** (600, clamp 1.6–2.25rem, 1.08): h2 de secciones; en bloques de la ficha clamp 1.5–2rem.
+- **Title** (600, 1.15rem): nombres en tarjetas, tarjetas de categoría, h3.
+- **Lead** (400, clamp 1.1–1.3rem, 1.45, máx. 60ch): entradillas bajo el h1.
+- **Body** (400, 17px; 16px en móvil; 1.5): texto general. Texto de análisis a 1.06rem, 1.6, máx. 68ch.
+- **Label** (400–500, 0.8125–0.9375rem): fechas, notas al pie, meta de tarjeta, migas, pie.
+- **Score** (500, 3.25rem, -0.04em): nota grande del editor en la ficha, siempre «X,X/10» con el «/10» pequeño y gris.
+
+### Named Rules
+**La Regla de las Cifras Tabulares.** Precios, notas y celdas de tablas usan cifras tabulares para que los números queden alineados en columna.
+
+**La Regla del Titular Apretado.** Titulares con peso 600, interlineado 1.08 e interletrado negativo (-0.028em, -0.035em en el escaparate), con equilibrado de líneas. Nada de mayúsculas forzadas.
+
+## Layout
+
+Contenedor central de 1120px de ancho máximo con 20px de margen a cada lado (16px en móvil). Textos largos (avisos, «cómo elegimos») a 720px.
+
+La portada es una columna de bandas a todo el ancho: introducción centrada en blanco (titular, entradilla, buscador, 4 botones de uso y la línea de confianza), luego las 9 categorías (3 columnas; 2 compactas en móvil), luego 3 bandas del escaparate de categorías distintas que alternan gris y blanco (72px arriba, 64px abajo; 52/40px en móvil), luego «Destacados de cada categoría» (una tarjeta por cada categoría restante, 3 columnas), guías y «Cómo elegimos», con 88px de separación entre secciones (64px en móvil). Rejillas automáticas: tarjetas de producto desde 260px, categorías desde 230px, guías desde 300px, con 12–16px de hueco.
+
+La ficha usa dos columnas (1.15fr / 1fr, 56px de hueco) con la imagen fija al hacer scroll; a menos de 900px pasa a una columna. El cuerpo del análisis va a 820px centrado, con bloques separados 72px por un filete.
+
+Puntos de corte: 1100px (menú en desplegable con botón «Menú»), 900px (ficha y franja de confianza a una columna), 760px (móvil: tarjetas con miniatura a la derecha, barra de compra fija abajo, pestañas del comparador deslizables), 430px (el enlace Comparar queda solo con su dibujo). Todo lo que se toca mide al menos 44px en móvil.
+
+## Elevation & Depth
+
+Sistema plano. La profundidad se da con tono: blanco frente a gris #f5f5f7, y gris un paso más oscuro al pasar el ratón. Los separadores son filetes de 1px.
+
+### Shadow Vocabulary
+- **Aviso flotante** (`box-shadow: 0 8px 24px rgba(0, 0, 0, .18)`): solo el aviso oscuro que aparece abajo al añadir un producto al comparador, porque flota sobre la página.
+- **Halo de foco del buscador** (`box-shadow: 0 0 0 3px` acento-suave): anillo de foco, no sombra de adorno.
+
+### Named Rules
+**La Regla del Tono, no el Marco.** Una tarjeta o caja se separa del fondo cambiando de gris, nunca con borde ni sombra. La única sombra del sistema es la del aviso flotante.
+
+## Shapes
+
+Tres radios: 18px (radio) para tarjetas, bandas de valoración, cajas de pros y contras e imágenes grandes; 12px (radio-peq) para cajas pequeñas, miniaturas y avisos; forma de pastilla (980px) para botones, buscador, chips, pestañas, chapas y contador. El anillo de foco es de 2px azul con 3px de separación y esquinas de 8px.
+
+Los dibujos son SVG trazados a mano en el código: logotipo (cuadrado casi negro con una N blanca), flecha de enlace externo (ICONO_EXT), flecha fina «›» hecha con CSS tras los enlaces «Ver más», círculos con marca de verificación o guion en pros y contras, y el contorno de cámara gris (dibujo-pendiente) para las fotos que faltan.
+
+## Components
+
+### Buttons
+Sobrios y redondos, como los de una tienda de tecnología.
+- **Shape:** pastilla completa (980px), alto mínimo 44px.
+- **Primary** («Ver en Amazon» en tarjetas y fichas; «Ver el análisis» en el escaparate): fondo acento, texto blanco, peso 500; si sale de la web, con la flecha ICONO_EXT detrás. Tamaños grande (50px, escaparate) y pequeño (36px, tarjetas; 44px en móvil).
+- **Regla del análisis primero:** en el escaparate el botón principal es «Ver el análisis»; «Ver en Amazon» va al lado como secundario.
+- **Hover / Focus:** el fondo oscurece a acento-hover en 0.2s; foco con anillo azul de 2px.
+- **Secondary** («Comparar»): fondo gris banda (blanco dentro de una tarjeta gris), texto casi negro; hover banda-2.
+- **Seleccionado:** fondo casi negro y texto blanco (Comparar activo, pestaña de categoría pulsada).
+- **Sin enlace:** «Enlace pendiente» en gris, sin poder pulsarse.
+- **Enlace con flecha** («Ver el análisis ›»): texto azul 500 con flecha fina CSS; subrayado al pasar el ratón.
+
+### Chips
+- **Style:** pastilla gris banda, 40px (44px en móvil), con casilla nativa teñida de azul.
+- **State:** marcado = fondo Casi Negro (texto) y letra blanca, igual que las pestañas, los botones de uso y «En el comparador»: todo lo elegido se marca igual.
+- **Chapas:** pastillas pequeñas de 0.75rem: blanca (versiones), roja suave (descuento «−X %»), amarilla (Ejemplo).
+
+### Cards / Containers
+- **Corner Style:** 18px.
+- **Background:** gris banda; banda-2 al pasar el ratón.
+- **Shadow Strategy:** ninguna (ver Elevation & Depth).
+- **Border:** ninguno.
+- **Internal Padding:** 20px (22–28px en tarjetas de categoría y guía).
+- **Contenido de la tarjeta de producto:** imagen 4:3 a sangre (solo si hay foto propia; sin foto la tarjeta es solo texto, sin hueco gris), nombre, nota «X,X/10», marca, «para qué sirve» (en lenguaje llano; el resumen técnico queda en la ficha), precio con «Orientativo · fecha» o «Precio sin confirmar» en gris, y los botones Amazon + Comparar. En móvil la foto pasa a una miniatura cuadrada de 92px a la derecha.
+
+### Inputs / Fields
+- **Style:** buscador en pastilla gris banda, 50px de alto, sin borde visible.
+- **Focus:** fondo blanco, borde azul de 1px y halo acento-suave de 3px.
+- **Selector de orden:** pastilla gris banda de 40px sin borde.
+- **Interruptor «Solo con precio confirmado»:** casilla nativa teñida de Casi Negro, 44px de zona táctil, junto al selector de orden en las categorías.
+
+### Navigation
+- **Cabecera:** blanca, fija arriba, 52px, filete inferior linea-suave. Logo a la izquierda; categorías en Grafito a 0.875rem; la actual en Casi Negro 600; «Comparador» en azul con contador redondo azul.
+- **Móvil (≤1100px):** botón de texto «Menú» que abre un panel blanco con filas separadas por filetes (tres columnas desde 600px). Enlace Comparar con dibujo de columnas.
+- **Pie:** fondo gris banda, texto Gris Nota a 0.8125rem, aviso de afiliados separado por un filete.
+
+### Banda del escaparate (componente propio)
+Un producto a todo el ancho y centrado: nombre en Display, «para qué sirve», línea con nota del editor y precio («Orientativo · fecha»), «Ideal para» y «No es para ti si», botones «Ver el análisis» (principal) + «Ver en Amazon» (secundario), y debajo la foto (16:9, máx. 720px) o, si no hay foto propia, la caja de valoración: barras finas de 4px por criterio (relleno acento sobre linea-suave) con su número, «No aplica» en gris cuando el criterio no tiene sentido para ese producto, y una nota con enlace a «Qué mide cada criterio». Las bandas alternan gris y blanco; la caja interior y el botón secundario toman el tono contrario.
+
+### Radar y tabla del comparador
+Radar SVG solo cuando hay varias series (comparador y guías): malla y ejes en Línea, series casi sin relleno (6% de su color de COLORES) con trazo de 2.25px para que se lean al superponerse. La ficha de un producto usa solo las barras por criterio (dos columnas; una en móvil) y un desplegable «¿Qué mide cada criterio?». La tabla compara con primera columna fija, filetes suaves, el mejor valor en verde con un punto, «—» en Gris Nota cuando falta el dato y «No aplica» en Gris Nota cuando el criterio no tiene sentido; la leyenda va en la celda de arriba a la izquierda. En móvil (≤760px) el nombre de cada fila va encima de sus valores, para que quepan 2–3 productos sin deslizar.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** usar el azul acento (#0066cc) para cada botón de acción y cada enlace, y solo para eso (además de las barras de valoración).
+- **Do** separar zonas alternando blanco (fondo) y gris (banda), y marcar el hover con banda-2.
+- **Do** mostrar «—» cuando un dato no está confirmado, en tablas, leyendas y fichas.
+- **Do** acompañar cada precio de «orientativo» y la fecha de revisión («Orientativo · 30/11/2026»).
+- **Do** usar el contorno de cámara gris (ficha) o la caja de valoración (escaparate) mientras no haya fotos propias en `fotos/<id>-1.jpg`; en tarjetas y comparador, sin foto no se pinta hueco.
+- **Do** explicar las palabras técnicas en la ficha (desplegable «Palabras técnicas de esta ficha», desde `datos/esquema.json > glosario`).
+- **Do** dibujar los iconos como SVG en el código (ICONO_LOGO, ICONO_EXT, flechas CSS).
+- **Do** hacer los cambios de diseño en `plantilla/` (styles.css, app.js) o en `tools/build_site.py` y regenerar con `python tools/build_site.py`; la carpeta `sitio/` se genera sola.
+- **Do** mantener toda zona táctil en al menos 44px en móvil.
+
+### Don't:
+- **Don't** añadir un segundo color de acción ni usar los colores de COLORES fuera de los gráficos.
+- **Don't** usar degradados, texturas ni sombras de adorno; la única sombra es la del aviso flotante.
+- **Don't** poner bordes ni sombras alrededor de tarjetas o cajas: cambia el tono.
+- **Don't** poner etiquetas pequeñas tipo «antetítulo» encima de los titulares.
+- **Don't** usar emojis ni símbolos de texto como iconos.
+- **Don't** usar fotos, textos ni reseñas copiados de Amazon.
+- **Don't** inventar precios, datos técnicos, notas ni valoraciones de clientes para rellenar un hueco.
+- **Don't** editar a mano los HTML de `sitio/`: se pierden al volver a generar la web.

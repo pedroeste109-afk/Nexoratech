@@ -111,12 +111,14 @@
     {
      "id": "imagen",
      "etiqueta": "Imagen",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad de foto y vídeo: nitidez, color y cómo se ve con poca luz."
     },
     {
      "id": "estabilidad",
      "etiqueta": "Estabilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo firme que sale el vídeo cuando caminas o te mueves."
     },
     {
      "id": "autonomia",
@@ -124,7 +126,8 @@
      "tipo": "dato",
      "campo": "bateria_min",
      "min": 60,
-     "max": 200
+     "max": 200,
+     "mide": "Tiempo de grabación con una carga de batería."
     },
     {
      "id": "portabilidad",
@@ -133,17 +136,20 @@
      "campo": "peso_g",
      "min": 100,
      "max": 700,
-     "invertir": true
+     "invertir": true,
+     "mide": "Lo fácil que es llevarla encima, según su peso."
     },
     {
      "id": "versatilidad",
      "etiqueta": "Versatilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Para cuántas situaciones distintas sirve: vlog, deporte, viaje, directos…"
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -209,27 +215,32 @@
     {
      "id": "ver",
      "etiqueta": "Ver pelis y jugar",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Pantalla para ver películas y series o jugar: tamaño de imagen, nitidez y brillo."
     },
     {
      "id": "grabar",
      "etiqueta": "Grabar y hacer fotos",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Cámara para hacer fotos y vídeos desde tu punto de vista."
     },
     {
      "id": "comodidad",
      "etiqueta": "Comodidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Peso y ajuste para llevarlas puestas mucho rato."
     },
     {
      "id": "estilo",
      "etiqueta": "Estilo",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que se parecen a unas gafas normales."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -288,12 +299,14 @@
     {
      "id": "sonido",
      "etiqueta": "Sonido",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad del sonido: claridad, graves y detalle."
     },
     {
      "id": "cancelacion",
      "etiqueta": "Cancelación",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Cuánto ruido de fuera eliminan. Es cosa de auriculares; en altavoces no aplica."
     },
     {
      "id": "autonomia",
@@ -301,24 +314,27 @@
      "tipo": "dato",
      "campo": "bateria_h",
      "min": 6,
-     "max": 60
+     "max": 60,
+     "mide": "Horas de uso con una carga."
     },
     {
      "id": "comodidad",
      "etiqueta": "Comodidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo cómodo que es de llevar y de usar en el día a día."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
   {
    "id": "estudio",
    "nombre": "Tecnología para estudiar",
-   "corto": "Estudio",
+   "corto": "Para estudiar",
    "intro": "Tabletas, lectores con lápiz, teclados, ratones, baterías y memorias para estudiar y trabajar con comodidad.",
    "grupos": [
     {
@@ -389,17 +405,20 @@
     {
      "id": "utilidad",
      "etiqueta": "Utilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Cuánto ayuda en el estudio o el trabajo diario."
     },
     {
      "id": "calidad",
      "etiqueta": "Calidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad de fabricación y de lo que hace: pantalla, sonido, escritura…"
     },
     {
      "id": "autonomia",
      "etiqueta": "Autonomía",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Tiempo de uso sin enchufar."
     },
     {
      "id": "portabilidad",
@@ -408,12 +427,14 @@
      "campo": "peso_g",
      "min": 20,
      "max": 700,
-     "invertir": true
+     "invertir": true,
+     "mide": "Lo fácil que es llevarlo en la mochila, según su peso."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -463,27 +484,32 @@
     {
      "id": "facilidad",
      "etiqueta": "Facilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo fácil que es instalarlo y usarlo sin conocimientos técnicos."
     },
     {
      "id": "compatibilidad",
      "etiqueta": "Compatibilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Con cuántos asistentes y sistemas funciona: Alexa, Google, Apple, Matter…"
     },
     {
      "id": "privacidad",
      "etiqueta": "Privacidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Cuánto control te da sobre tus datos y grabaciones."
     },
     {
      "id": "funciones",
      "etiqueta": "Funciones",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Cuántas cosas útiles hace."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -549,7 +575,8 @@
     {
      "id": "imagen",
      "etiqueta": "Imagen",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad de foto y vídeo desde el aire."
     },
     {
      "id": "autonomia",
@@ -557,7 +584,8 @@
      "tipo": "dato",
      "campo": "tiempo_vuelo_min",
      "min": 15,
-     "max": 50
+     "max": 50,
+     "mide": "Minutos de vuelo con una batería."
     },
     {
      "id": "portabilidad",
@@ -566,17 +594,20 @@
      "campo": "peso_g",
      "min": 130,
      "max": 750,
-     "invertir": true
+     "invertir": true,
+     "mide": "Lo fácil que es llevarlo, según su peso."
     },
     {
      "id": "facilidad",
      "etiqueta": "Facilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo fácil que es volarlo si empiezas."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -640,12 +671,14 @@
     {
      "id": "salud",
      "etiqueta": "Salud",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Medidas de salud: pulso, sueño, oxígeno en sangre…"
     },
     {
      "id": "deporte",
      "etiqueta": "Deporte",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Ayuda para entrenar: GPS, modos deportivos y precisión."
     },
     {
      "id": "autonomia",
@@ -653,17 +686,20 @@
      "tipo": "dato",
      "campo": "bateria_dias",
      "min": 1,
-     "max": 20
+     "max": 20,
+     "mide": "Días de uso con una carga."
     },
     {
      "id": "funciones",
      "etiqueta": "Funciones",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Pagos, notificaciones, apps y llamadas."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -724,27 +760,32 @@
     {
      "id": "calidad",
      "etiqueta": "Calidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad del resultado: sonido, imagen o luz, según el producto."
     },
     {
      "id": "facilidad",
      "etiqueta": "Facilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo fácil que es empezar a usarlo."
     },
     {
      "id": "portabilidad",
      "etiqueta": "Portabilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo fácil que es llevarlo encima."
     },
     {
      "id": "versatilidad",
      "etiqueta": "Versatilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Para cuántos usos sirve: vídeo, directos, pódcast…"
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   },
@@ -806,27 +847,32 @@
     {
      "id": "imagen",
      "etiqueta": "Imagen",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad de imagen: nitidez, brillo y color."
     },
     {
      "id": "sonido",
      "etiqueta": "Sonido",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Calidad del sonido sin altavoces extra."
     },
     {
      "id": "facilidad",
      "etiqueta": "Facilidad",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo fácil que es instalarlo y usarlo."
     },
     {
      "id": "funciones",
      "etiqueta": "Funciones",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Apps, conexiones y extras."
     },
     {
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
-     "tipo": "editor"
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
     }
    ]
   }
@@ -853,5 +899,62 @@
     }
    ]
   }
- ]
+ ],
+ "glosario": {
+  "APS-C": "Tamaño de sensor de muchas cámaras sin espejo: bastante más grande que el de un móvil, así que capta más luz y desenfoca mejor el fondo.",
+  "1 pulgada": "Sensor de «1 pulgada»: más grande que el de la mayoría de móviles; mejora la imagen con poca luz.",
+  "1/1,3": "Tamaño de sensor (1/1,3 pulgadas): algo más pequeño que el de 1 pulgada, parecido al de los móviles buenos.",
+  "4K": "Vídeo con unos 8 millones de puntos por imagen, cuatro veces más que Full HD (1080p).",
+  "8K": "Vídeo con cuatro veces más puntos que el 4K. Permite recortar o reencuadrar después sin perder mucha calidad.",
+  "1080p": "Vídeo Full HD: 1920 × 1080 puntos por imagen.",
+  "fps": "Imágenes por segundo del vídeo. 30 es lo normal; 60 se ve más fluido y 120 o más sirve para cámara lenta.",
+  "60p": "Vídeo a 60 imágenes por segundo: el movimiento se ve más fluido.",
+  "HDR": "Alto rango dinámico: se ven a la vez detalles en las zonas muy claras y en las muy oscuras.",
+  "HDR10": "Formato de HDR muy extendido en televisores y proyectores.",
+  "HLG": "Formato de HDR pensado para emisiones de televisión; también lo usan algunas cámaras.",
+  "Dolby Vision": "Formato de HDR que ajusta la imagen escena a escena.",
+  "Log": "Modo de grabación «plano» que guarda más detalle en luces y sombras para retocar el color después.",
+  "D-Log": "Modo de grabación «plano» de DJI que guarda más detalle en luces y sombras para retocar el color después.",
+  "10 bits": "Más tonos de color por punto: degradados más suaves y más margen para retocar el color.",
+  "LDAC": "Sistema para enviar música por Bluetooth con más calidad. Necesita un móvil compatible (la mayoría de Android).",
+  "multipunto": "Conexión a dos aparatos a la vez, por ejemplo al móvil y al portátil.",
+  "true wireless": "Auriculares de botón sin ningún cable, ni siquiera entre ellos.",
+  "OLED": "Pantalla en la que cada punto da su propia luz: negros perfectos y mucho contraste.",
+  "Micro-OLED": "Pantalla OLED diminuta y muy nítida, como la de las gafas que muestran una imagen delante de los ojos.",
+  "AMOLED": "Tipo de pantalla OLED muy usada en móviles y relojes: colores vivos y negros profundos.",
+  "LCD": "Pantalla con una luz de fondo detrás. Más barata que la OLED; los negros se ven algo grises.",
+  "IPS": "Tipo de pantalla LCD con buenos colores, que se ve bien también desde los lados.",
+  "E Ink": "Tinta electrónica: pantalla sin luz propia que se lee como el papel y gasta muy poca batería.",
+  "nits": "Medida del brillo de una pantalla. Cuantos más nits, mejor se ve a pleno sol.",
+  "lúmenes": "Medida de la luz que da un proyector o una lámpara. Con más lúmenes la imagen se ve mejor sin apagar la luz.",
+  "Hz": "Veces por segundo que se refresca la pantalla. 120 Hz o más se ve más fluido que 60 Hz.",
+  "ms": "Milisegundos. En monitores, lo que tarda un punto en cambiar de color: cuanto menos, menos estela al moverse la imagen.",
+  "IP67": "Protegido contra el polvo y contra el agua: aguanta sumergido a 1 metro durante 30 minutos.",
+  "IP68": "Protegido contra el polvo y contra el agua: aguanta sumergido más de 1 metro; el fabricante indica cuánto.",
+  "IPX4": "Resiste salpicaduras de agua, como sudor o lluvia ligera. No se puede sumergir.",
+  "Matter": "Estándar común para que aparatos del hogar de distintas marcas funcionen con Alexa, Google Home y Apple Casa.",
+  "Thread": "Red inalámbrica de bajo consumo para aparatos del hogar; la usa Matter. Necesita un aparato «concentrador» compatible.",
+  "Zigbee": "Red inalámbrica de bajo consumo para aparatos del hogar. Suele necesitar un concentrador (puente).",
+  "ActiveTrack": "Función de DJI para que la cámara o el dron sigan solos a una persona o un objeto.",
+  "gimbal": "Estabilizador con motores que mantiene la cámara firme aunque te muevas.",
+  "campo de visión": "Lo amplia que se ve la imagen, en grados. Cuanto mayor, más espacio ocupa la imagen delante de los ojos.",
+  "electrocrómico": "Cristal que se oscurece o se aclara al momento, como unas gafas de sol que se ajustan.",
+  "Wi-Fi 6": "Versión de Wi-Fi más rápida y estable cuando hay muchos aparatos conectados.",
+  "Wi-Fi 7": "La versión más reciente de Wi-Fi. Solo aprovechas su velocidad con un router compatible.",
+  "HDMI": "Cable para conectar a la tele o a un monitor con imagen y sonido.",
+  "eARC": "Conexión HDMI que pasa el sonido de la tele a la barra de sonido con la mejor calidad.",
+  "Dolby Atmos": "Sonido envolvente que añade efectos por encima de ti, no solo alrededor.",
+  "Dolby Digital": "Formato clásico de sonido envolvente de películas y televisión.",
+  "ECG": "Electrocardiograma: el reloj registra el ritmo del corazón y puede avisar de arritmias. No sustituye al médico.",
+  "doble frecuencia": "GPS que usa dos señales a la vez: más preciso entre edificios altos o árboles.",
+  "LiDAR": "Sensor láser que mide distancias; en los robots aspiradores sirve para hacer el mapa de la casa.",
+  "360°": "Graba todo alrededor a la vez; después eliges hacia dónde mirar o cómo encuadrar.",
+  "Pa": "Pascales: medida de la fuerza de succión de un aspirador. Más Pa, más fuerza.",
+  "mAh": "Capacidad de una batería. Cuantos más mAh, más carga guarda.",
+  "XLR": "Conector profesional de micrófono, de tres patillas.",
+  "FPV": "Vuelo en primera persona: pilotas viendo lo que ve el dron, con unas gafas.",
+  "250 g": "En Europa, los drones de menos de 250 g tienen normas más sencillas. Consulta siempre las normas de AESA antes de volar.",
+  "DisplayPort": "Conexión de vídeo para monitores, habitual en ordenadores.",
+  "MP": "Megapíxeles: millones de puntos de una foto. Más no siempre es mejor; también importa el tamaño del sensor."
+ }
 }

@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-03T23:05:53.786Z",
+        "reason": "Agent: owner asked for a modern Apple-like sans in the chosen 'Escaparate premium' direction; Geist is the deliberate pick"
+      },
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "sitio/index.html"
+        ],
+        "createdAt": "2026-12-04T00:23:13.044Z",
+        "reason": "False positive: the 'Ideal para: ... / No es para ti si: ...' lines are structured product-fit labels from the data, not rhetorical cadence"
+      }
+    ]
+  }
+}
