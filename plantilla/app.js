@@ -463,94 +463,108 @@
     var D = JSON.parse(datosEl.textContent);
     var panel = $("[data-filtros]", raiz), rej = $("[data-rejilla-filtros]", raiz);
     var tarjetas = $$(".tarjeta", rej);
-    var orden = $("[data-f-orden]", panel);
+    // «Ordenar» va en la barra de arriba (y en la del móvil); en Rebajas, dentro del panel
+    var orden = $("[data-f-orden]", raiz), ordenMovil = $("[data-f-orden-movil]", raiz);
     var ordenInicial = orden && orden.options.length ? orden.options[0].value : "nota"; // el primero de la lista
     var pmin = $('[data-f-precio="min"]', panel), pmax = $('[data-f-precio="max"]', panel);
     var precioDoble = $("[data-doble-precio]", panel);
     var sinDato = $("[data-f-sindato]", panel);
     var casillas = $$('input[type="checkbox"][data-f]', panel);
-    var rangos = $$('input[type="range"][data-f]', panel);      // una barra: nota mínima
-    var dobles = $$("[data-doble]", panel);                     // dos tiradores: datos con número
-    var abrir = $("[data-filtros-abrir]", raiz);
+    var padres = $$("input[data-padre]", panel);                // árbol de categorías
+    var notas = $$("input[data-f-nota]", panel);                // Nota Nexora en pastillas
+    var rangos = $$('input[type="range"][data-f]', panel);      // nota mínima por criterio
+    var abrirBotones = $$("[data-filtros-abrir]", raiz);
     var copiar = $("[data-filtros-copiar]", raiz);
     var barritasPrecio = $("[data-precio-barritas]", panel);
+    var buscaLista = $("[data-buscar-lista]", raiz), buscaFiltro = $("[data-buscar-filtro]", panel);
+    var filtroNada = $("[data-filtro-nada]", panel);
+    var atajos = $$("[data-atajo]", raiz);
+    var conBarraMovil = !!$("[data-barra-movil]", raiz);
+    var pantallaMovil = window.matchMedia ? window.matchMedia("(max-width: 900px)") : { matches: false };
 
-    // Marca: buscador y «Ver más» (las de más productos salen primero)
-    function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+    // Marca: buscador y «Ver N más» (las de más productos salen primero)
+    var MARCAS_VISTAS = 9;
     var cajaMarcas = $("[data-marcas]", panel);
-    if (cajaMarcas) {
-      var buscaM = $("[data-marca-buscar]", cajaMarcas), masM = $("[data-marca-mas]", cajaMarcas), listaM = $(".opciones-chips", cajaMarcas);
-      if (masM) {
-        masM.setAttribute("data-texto", masM.textContent);
-        masM.addEventListener("click", function () {
-          var todas = listaM.classList.toggle("todas");
-          masM.setAttribute("aria-expanded", todas ? "true" : "false");
-          masM.textContent = todas ? "Ver menos" : masM.getAttribute("data-texto");
-        });
-      }
-      if (buscaM) buscaM.addEventListener("input", function () {
-        var q = sinAcentos(buscaM.value.trim());
-        listaM.classList.toggle("buscando", !!q);
-        if (masM) masM.hidden = !!q;
-        $$("li", listaM).forEach(function (li) {
-          li.classList.toggle("no-coincide", !!q && sinAcentos(li.textContent).indexOf(q) === -1);
-        });
+    var listaM = cajaMarcas ? $(".opciones", cajaMarcas) : null;
+    var masM = cajaMarcas ? $("[data-marca-mas]", cajaMarcas) : null, buscaM = cajaMarcas ? $("[data-marca-buscar]", cajaMarcas) : null;
+    function plegarMarcas() {
+      // Las 9 primeras de las que se ven (siguen a la categoría y tienen productos); el resto, tras «Ver N más».
+      if (!listaM || !masM) return;
+      var vistas = $$("li", listaM).filter(function (li) {
+        var op = $(".opcion", li);
+        return !li.hidden && !(op && op.classList.contains("opcion-vacia"));
       });
+      $$("li", listaM).forEach(function (li) { li.classList.remove("marca-extra"); });
+      vistas.forEach(function (li, i) { if (i >= MARCAS_VISTAS) li.classList.add("marca-extra"); });
+      var extra = vistas.length - MARCAS_VISTAS, todas = listaM.classList.contains("todas");
+      masM.hidden = extra <= 0 || !!(buscaM && buscaM.value.trim());
+      masM.textContent = todas ? "Ver menos" : "Ver " + extra + " más";
     }
+    if (masM) masM.addEventListener("click", function () {
+      var todas = listaM.classList.toggle("todas");
+      masM.setAttribute("aria-expanded", todas ? "true" : "false");
+      plegarMarcas();
+    });
+    if (buscaM) buscaM.addEventListener("input", function () {
+      var q = sinAcentos(buscaM.value.trim());
+      listaM.classList.toggle("buscando", !!q);
+      $$("li", listaM).forEach(function (li) {
+        li.classList.toggle("no-coincide", !!q && sinAcentos(li.textContent).indexOf(q) === -1);
+      });
+      plegarMarcas();
+    });
 
     function numES(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
     function conUnidad(v, u) { return numES(v) + (u ? (u === '"' ? u : " " + u) : ""); }
     function valores(el) { return JSON.parse(el.getAttribute("data-valores")); }
-    // Barra sencilla (nota mínima)
+    // Barra sencilla (nota mínima de un criterio)
     function inicio(r) { return r.getAttribute("data-modo") === "min" ? 0 : +r.max; }
     function rangoActivo(r) { return +r.value !== inicio(r); }
     function textoRango(r) {
       if (!rangoActivo(r)) return "Cualquiera";
       return (r.getAttribute("data-modo") === "min" ? "Al menos " : "Como mucho ") + conUnidad(valores(r)[+r.value], r.getAttribute("data-unidad"));
     }
-    // Barra doble (mínimo y máximo sobre los valores que existen)
+    // Precio (solo si la web enseña precios): dos tiradores y dos cajas
     function extremos(dv) { return { lo: $('[data-extremo="min"]', dv), hi: $('[data-extremo="max"]', dv) }; }
-    function dobleActivo(dv) { var x = extremos(dv); return +x.lo.value > 0 || +x.hi.value < +x.hi.max; }
-    function dobleValores(dv) { var x = extremos(dv), v = valores(dv); return { lo: v[+x.lo.value], hi: v[+x.hi.value] }; }
-    function textoDoble(dv) {
-      if (!dobleActivo(dv)) return "Cualquiera";
-      var u = dv.getAttribute("data-unidad"), r = dobleValores(dv);
-      return r.lo === r.hi ? conUnidad(r.lo, u) : "De " + conUnidad(r.lo, u) + " a " + conUnidad(r.hi, u);
-    }
     function pintarPista(lo, hi) {
       var max = +hi.max - +hi.min || 1, a = (lo.value - lo.min) / max * 100, b = (hi.value - hi.min) / max * 100;
       lo.parentNode.style.setProperty("--a", a + "%");
       lo.parentNode.style.setProperty("--b", b + "%");
     }
     function precio(input) { var v = parseFloat(String(input ? input.value : "").replace(",", ".")); return isNaN(v) ? null : v; }
+    function notaMin() { var r = notas.filter(function (x) { return x.checked; })[0]; return r ? +r.value : 0; }
+    function textoBusca() { return buscaLista ? buscaLista.value.trim() : ""; }
     function estado() {
-      var st = { grupos: {}, rangos: [], dobles: [], pmin: precio(pmin), pmax: precio(pmax), sinDato: !sinDato || sinDato.checked };
+      var st = { grupos: {}, rangos: [], pmin: precio(pmin), pmax: precio(pmax), sinDato: !sinDato || sinDato.checked,
+                 notaMin: notaMin(), q: sinAcentos(textoBusca()) };
       casillas.forEach(function (c) {
         if (!c.checked) return;
         var k = c.getAttribute("data-f");
         (st.grupos[k] = st.grupos[k] || []).push(c.value);
       });
       rangos.forEach(function (r) { if (rangoActivo(r)) st.rangos.push({ k: r.getAttribute("data-f"), v: valores(r)[+r.value] }); });
-      dobles.forEach(function (dv) { if (dobleActivo(dv)) { var r = dobleValores(dv); st.dobles.push({ k: dv.getAttribute("data-doble"), lo: r.lo, hi: r.hi }); } });
       return st;
     }
     function valorDe(d, k) { return k === "marca" ? d.marca : d.f[k]; }
     // ¿Cumple todos los filtros? «saltar»: un grupo que no se mira (para contar sus propias opciones).
     function cumple(d, st, saltar) {
+      if (st.q && sinAcentos((d.nombre || "") + " " + (d.marca || "")).indexOf(st.q) === -1) return false;
       if (st.pmin != null || st.pmax != null) {
         if (d.precio == null) { if (!st.sinDato) return false; }
         else if ((st.pmin != null && d.precio < st.pmin) || (st.pmax != null && d.precio > st.pmax)) return false;
       }
+      if (st.notaMin) {
+        var nn = d.f["c:_nota"];
+        if (nn == null) { if (!st.sinDato) return false; }
+        else if (nn < st.notaMin) return false;
+      }
       for (var k in st.grupos) {
         if (k === saltar) continue;
         var v = valorDe(d, k);
-        if (v == null && k !== "marca" && k !== "ap" && k !== "modelo") { if (!st.sinDato) return false; continue; }
+        if (v == null && k !== "marca" && k !== "ap" && k !== "sec") { if (!st.sinDato) return false; continue; }
         if (st.grupos[k].indexOf(v) === -1) return false;
-      }
-      for (var i = 0; i < st.dobles.length; i++) {
-        var b = st.dobles[i], n = d.f[b.k];
-        if (n == null) { if (!st.sinDato) return false; continue; }
-        if (n < b.lo || n > b.hi) return false;
       }
       for (var j = 0; j < st.rangos.length; j++) {
         var r = st.rangos[j], m = d.f[r.k];
@@ -561,22 +575,20 @@
     }
     function nombreOpcion(c) {
       var t = $(".opcion-texto", c.closest(".opcion"));
-      var caja = c.closest("fieldset") || c.closest(".grupo-cuerpo");
-      var titulo = "";
-      var sub = c.closest("ul") && c.closest("ul").previousElementSibling;
-      if (sub && sub.classList.contains("subfiltro")) titulo = sub.textContent.trim();
-      else if (caja && caja.tagName === "FIELDSET") titulo = $("legend", caja).textContent.trim();
       var texto = t ? t.childNodes[0].textContent.trim() : c.value;
+      if (c.getAttribute("data-f") === "ap" && c.closest("[data-arbol]")) return texto; // «Mandos», sin «Categoría:»
+      var caja = c.closest("[data-nombre]") || c.closest("fieldset");
+      var titulo = "";
+      if (caja) titulo = caja.getAttribute("data-nombre") || ($("legend", caja) ? $("legend", caja).textContent.trim() : "");
       return titulo ? titulo + ": " + texto : texto;
     }
     function activos() {
       var out = [];
+      if (textoBusca()) out.push({ texto: "Busca: " + textoBusca(), quitar: function () { buscaLista.value = ""; } });
       casillas.forEach(function (c) { if (c.checked) out.push({ texto: nombreOpcion(c), quitar: function () { c.checked = false; } }); });
-      dobles.forEach(function (dv) {
-        if (dobleActivo(dv)) out.push({ texto: dv.getAttribute("data-etiqueta") + ": " + textoDoble(dv).toLowerCase(), quitar: function () { var x = extremos(dv); x.lo.value = 0; x.hi.value = x.hi.max; } });
-      });
+      if (notaMin()) out.push({ texto: "Nota Nexora: " + notaMin() + " o más", quitar: function () { notas.forEach(function (x) { x.checked = x.value === "0"; }); } });
       rangos.forEach(function (r) {
-        if (rangoActivo(r)) out.push({ texto: (r.getAttribute("data-f") === "c:_nota" ? "Nota Nexora" : "Nota en " + r.getAttribute("data-etiqueta").toLowerCase()) + ": " + textoRango(r).toLowerCase(), quitar: function () { r.value = inicio(r); } });
+        if (rangoActivo(r)) out.push({ texto: "Nota en " + r.getAttribute("data-etiqueta").toLowerCase() + ": " + textoRango(r).toLowerCase(), quitar: function () { r.value = inicio(r); } });
       });
       if (precio(pmin) != null) out.push({ texto: "Desde " + numES(precio(pmin)) + " €", quitar: function () { pmin.value = ""; } });
       if (precio(pmax) != null) out.push({ texto: "Hasta " + numES(precio(pmax)) + " €", quitar: function () { pmax.value = ""; } });
@@ -619,11 +631,9 @@
       pmax.value = +x.hi.value < +x.hi.max ? x.hi.value : "";
     }
     var cajaActivos = $("[data-filtros-activos]", raiz);
-    // Bloques que dependen de otro (en Rebajas: Apartado y Marca dependen de Sección): ocultos hasta
+    // Rebajas: bloques que dependen de otro (Apartado y Marca dependen de Sección): ocultos hasta
     // elegir algo arriba, y entonces solo con las opciones relacionadas. Lo que se oculta se desmarca.
     function dependientes() {
-      // data-depende="sec,ap": se abre al elegir algo en el primero; las opciones salen solo si algún
-      // producto cumple lo elegido en todos (p. ej. Marca: las de la sección y, si hay, del apartado elegido).
       $$("[data-depende]", panel).forEach(function (bl) {
         var claves = bl.getAttribute("data-depende").split(","), sel = {};
         claves.forEach(function (k) {
@@ -644,8 +654,75 @@
         });
       });
     }
+    function apsElegidos() {
+      return casillas.filter(function (c) { return c.checked && c.getAttribute("data-f") === "ap"; }).map(function (c) { return c.value; });
+    }
+    // Página de una sección: la marca sigue a la categoría (data-sigue="ap") y los datos técnicos de
+    // cada apartado (data-aps) salen al elegirlo; con varios, solo los que tienen en común.
+    function seguirCategoria() {
+      var elegidos = apsElegidos();
+      $$("[data-sigue]", panel).forEach(function (bl) {
+        var k = bl.getAttribute("data-sigue");
+        $$('input[type="checkbox"][data-f]', bl).forEach(function (c) {
+          var kk = c.getAttribute("data-f"), rel = !elegidos.length;
+          if (!rel) for (var id in D) if (elegidos.indexOf(valorDe(D[id], k)) !== -1 && valorDe(D[id], kk) === c.value) { rel = true; break; }
+          c.closest("li").hidden = !rel;
+          if (!rel) c.checked = false;
+        });
+      });
+      $$("[data-aps]", panel).forEach(function (g) {
+        var lista = g.getAttribute("data-aps").split(" ");
+        var ver = elegidos.length > 0 && elegidos.every(function (a) { return lista.indexOf(a) !== -1; });
+        g.hidden = !ver;
+        if (!ver) $$("input[data-f]", g).forEach(function (c) { c.checked = false; });
+      });
+      var pista = $("[data-campos-pista]", panel);
+      if (pista) pista.hidden = elegidos.length > 0;
+    }
+    // Árbol: cada padre, marcado (todos sus hijos), a medias (algunos) o vacío; su número, la suma de sus hijos.
+    function hijosDe(p) {
+      var ids = p.getAttribute("data-hijos").split(" ");
+      return casillas.filter(function (c) { return c.getAttribute("data-f") === "ap" && ids.indexOf(c.value) !== -1; });
+    }
+    function pintarArbol() {
+      padres.forEach(function (p) {
+        var hijos = hijosDe(p), n = hijos.filter(function (c) { return c.checked; }).length, suma = 0;
+        p.checked = n > 0 && n === hijos.length;
+        p.indeterminate = n > 0 && n < hijos.length;
+        hijos.forEach(function (c) { var k = $("[data-cuenta]", c.closest(".opcion")); suma += k ? +k.textContent || 0 : 0; });
+        var op = p.closest(".opcion"), cuenta = $("[data-cuenta-padre]", op);
+        if (cuenta) cuenta.textContent = suma;
+        op.classList.toggle("opcion-vacia", suma === 0 && !n);
+      });
+    }
+    // Atajos: un toque pone exactamente su filtro (y quita los de los demás atajos); «Todos» los quita.
+    var clavesAtajos = {};
+    atajos.forEach(function (a) {
+      try { a._f = JSON.parse(a.getAttribute("data-atajo")) || {}; } catch (e) { a._f = {}; }
+      for (var k in a._f) clavesAtajos[k] = true;
+    });
+    function listaDe(v) { return v == null ? [] : [].concat(v).map(String); }
+    function ponerAtajo(f) {
+      casillas.forEach(function (c) {
+        var k = c.getAttribute("data-f");
+        if (clavesAtajos[k]) c.checked = listaDe(f[k]).indexOf(c.value) !== -1;
+      });
+      aplicar();
+    }
+    function pintarAtajos(st) {
+      atajos.forEach(function (a) {
+        var igual = true;
+        for (var k in clavesAtajos) {
+          if (listaDe(a._f[k]).sort().join("\u0001") !== (st.grupos[k] || []).slice().sort().join("\u0001")) { igual = false; break; }
+        }
+        a.setAttribute("aria-pressed", igual ? "true" : "false");
+      });
+    }
+    atajos.forEach(function (a) { a.addEventListener("click", function () { ponerAtajo(a._f); }); });
+
     function aplicar() {
       dependientes();
+      seguirCategoria();
       var st = estado(), visibles = 0;
       tarjetas.forEach(function (t) {
         var d = D[t.dataset.producto], ok = !d || cumple(d, st);
@@ -660,10 +737,13 @@
         if (cuenta) cuenta.textContent = n;
         op.classList.toggle("opcion-vacia", n === 0 && !c.checked);
       });
+      pintarArbol();
+      plegarMarcas();
+      pintarAtajos(st);
       // Un bloque de casillas sin ninguna opción con productos: fuera entero
-      $$("fieldset.filtro", panel).forEach(function (f) {
+      $$("fieldset.filtro, [data-grupo-filtro]", panel).forEach(function (f) {
         var ops = $$(".opcion", f);
-        if (!ops.length || $("[data-doble], input[type=range]", f)) return;
+        if (!ops.length || $("input[type=range]", f)) return;
         f.classList.toggle("filtro-sin-opciones", ops.every(function (o) { return o.classList.contains("opcion-vacia"); }));
       });
       rangos.forEach(function (r) {
@@ -671,12 +751,6 @@
         if (out) out.textContent = textoRango(r);
         r.style.setProperty("--relleno", (1 - r.value / r.max) * 100 + "%");
         r.classList.toggle("activo", rangoActivo(r));
-      });
-      dobles.forEach(function (dv) {
-        var x = extremos(dv);
-        pintarPista(x.lo, x.hi);
-        $("output", dv).textContent = textoDoble(dv);
-        dv.classList.toggle("activo", dobleActivo(dv));
       });
       if (precioDoble) precioDesdeCajas();
       // Barritas del precio: las de los tramos que entran, en color
@@ -687,93 +761,139 @@
           b.classList.toggle("dentro", (bLo == null || a >= bLo) && (bHi == null || de <= bHi));
         });
       }
-      // Grupos por tema: cuántos filtros puestos lleva cada uno (casillas, barras y notas)
+      // Grupos plegados: cuántos filtros puestos lleva cada uno
       $$("[data-grupo-filtro]", panel).forEach(function (g) {
-        var n = $$("input:checked", g).length + $$("[data-doble].activo", g).length + $$('input[type="range"][data-f].activo', g).length, b = $("[data-grupo-n]", g);
+        var n = $$("input:checked", g).length + $$('input[type="range"][data-f].activo', g).length, b = $("[data-grupo-n]", g);
         if (b) { b.hidden = !n; b.textContent = n; }
       });
       var lista = activos();
       $$("[data-filtros-total]").forEach(function (el) { el.textContent = visibles; });
       $$("[data-filtros-palabra]").forEach(function (el) { el.textContent = visibles === 1 ? "producto" : "productos"; });
       $$("[data-filtros-limpiar]", raiz).forEach(function (b) { if (!b.closest("[data-filtros-vacio]")) b.hidden = !lista.length; });
-      var n = $("[data-filtros-n]", raiz);
-      if (n) { n.hidden = !lista.length; n.textContent = lista.length; }
+      $$("[data-filtros-n]", raiz).forEach(function (n) { n.hidden = !lista.length; n.textContent = lista.length; });
+      var puestos = $("[data-filtros-puestos]", panel);
+      if (puestos) { puestos.hidden = !lista.length; puestos.textContent = " · " + lista.length + (lista.length === 1 ? " puesto" : " puestos"); }
       var fF = $("[data-franja-filtros]", raiz), fP = $("[data-franja-productos]", raiz);
       if (fF) fF.textContent = lista.length + (lista.length === 1 ? " filtro" : " filtros");
       if (fP) fP.textContent = visibles + (visibles === 1 ? " producto" : " productos");
       var franja = $("[data-franja]", raiz);
-      if (franja) franja.hidden = !lista.length; // sin filtros puestos no tapa los productos (sobre todo en el móvil)
+      if (franja) franja.hidden = !lista.length; // sin filtros puestos no tapa los productos
       $("[data-filtros-vacio]", raiz).hidden = visibles > 0;
       if (cajaActivos) {
         cajaActivos.hidden = !lista.length;
         cajaActivos.innerHTML = lista.map(function (a, i) {
           return '<button type="button" class="chip chip-quitar" data-quitar="' + i + '" aria-label="Quitar filtro ' + esc(a.texto) + '">' + esc(a.texto) +
             '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"/></svg></button>';
-        }).join("") + (lista.length ? '<button type="button" class="enlace-boton" data-borrar-todo>Borrar todo</button>' : "");
+        }).join("") + (lista.length ? '<button type="button" class="enlace-boton" data-borrar-todo>Borrar todo</button>' : "") +
+          // En el móvil la franja de abajo no sale (está la barra de «Ordenar» y «Filtrar»): el enlace va aquí
+          (lista.length && conBarraMovil ? '<button type="button" class="enlace-boton copiar-movil" data-copiar-movil>Copiar enlace</button>' : "");
         cajaActivos._lista = lista;
       }
+      if (ordenMovil && orden) ordenMovil.value = orden.value;
       ordenar();
       guardarURL();
     }
     function limpiar() {
       casillas.forEach(function (c) { c.checked = false; });
+      notas.forEach(function (x) { x.checked = x.value === "0"; });
       rangos.forEach(function (r) { r.value = inicio(r); });
-      dobles.forEach(function (dv) { var x = extremos(dv); x.lo.value = 0; x.hi.value = x.hi.max; });
+      if (buscaLista) buscaLista.value = "";
       if (pmin) pmin.value = "";
       if (pmax) pmax.value = "";
       if (sinDato) sinDato.checked = true;
       aplicar();
     }
-    panel.addEventListener("change", aplicar);
+    raiz.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (t.type === "search") return; // los buscadores van con «input»
+      if (t === ordenMovil && orden) orden.value = ordenMovil.value;
+      if (t.hasAttribute && t.hasAttribute("data-padre")) hijosDe(t).forEach(function (c) { c.checked = t.checked; });
+      aplicar();
+    });
     panel.addEventListener("input", function (ev) {
       var t = ev.target;
-      if (t.type === "range" && t.hasAttribute("data-extremo")) {
-        var dv = t.closest("[data-doble]");
-        if (dv) {
-          var x = extremos(dv);
-          if (+x.lo.value > +x.hi.value) { if (t === x.lo) x.hi.value = x.lo.value; else x.lo.value = x.hi.value; }
-        } else if (t.closest("[data-doble-precio]")) precioDesdeTiradores(t);
-      }
+      if (t.type === "range" && t.closest("[data-doble-precio]")) precioDesdeTiradores(t);
       if (t.type === "range" || t.type === "number") aplicar();
     });
+    if (buscaLista) buscaLista.addEventListener("input", aplicar);
     $$("[data-filtros-limpiar]", raiz).forEach(function (b) { b.addEventListener("click", limpiar); });
     if (cajaActivos) cajaActivos.addEventListener("click", function (ev) {
-      if (ev.target.closest && ev.target.closest("[data-borrar-todo]")) { limpiar(); return; }
-      var b = ev.target.closest ? ev.target.closest("[data-quitar]") : null;
+      if (!ev.target.closest) return;
+      if (ev.target.closest("[data-borrar-todo]")) { limpiar(); return; }
+      if (ev.target.closest("[data-copiar-movil]")) { copiarEnlace(); return; }
+      var b = ev.target.closest("[data-quitar]");
       if (!b || !cajaActivos._lista) return;
       cajaActivos._lista[+b.getAttribute("data-quitar")].quitar();
       aplicar();
     });
 
-    // Móvil: el panel de filtros se abre con un botón y se cierra con «Ver N productos», la X o Escape.
+    // Buscador de filtros: solo quedan los grupos y opciones que coinciden (sin acentos ni mayúsculas).
+    // Los grupos plegados que coinciden se abren; al vaciarlo, todo vuelve a como estaba. No cambia los filtros.
+    if (buscaFiltro) buscaFiltro.addEventListener("input", function () {
+      var q = sinAcentos(buscaFiltro.value.trim()), alguno = false;
+      panel.classList.toggle("buscando-filtro", !!q);
+      $$("[data-nombre]", panel).forEach(function (bl) {
+        var lis = $$("li", bl);
+        if (!q) {
+          bl.classList.remove("no-coincide");
+          lis.forEach(function (li) { li.classList.remove("no-coincide-op"); });
+          if (bl.tagName === "DETAILS" && bl._antes != null) { bl.open = bl._antes; bl._antes = null; }
+          return;
+        }
+        var porNombre = sinAcentos(bl.getAttribute("data-nombre")).indexOf(q) !== -1, porOpcion = false;
+        lis.forEach(function (li) {
+          var si = porNombre || sinAcentos(li.textContent).indexOf(q) !== -1;
+          li.classList.toggle("no-coincide-op", !si);
+          if (si && !porNombre) porOpcion = true;
+        });
+        var coincide = porNombre || porOpcion;
+        bl.classList.toggle("no-coincide", !coincide);
+        if (bl.tagName === "DETAILS") {
+          if (bl._antes == null) bl._antes = bl.open;
+          bl.open = coincide;
+        }
+        if (coincide && !bl.hidden) alguno = true;
+      });
+      if (filtroNada) filtroNada.hidden = !q || alguno;
+    });
+
+    // Panel de filtros. Ordenador: se ve de entrada y el botón «Filtros» lo esconde o lo enseña.
+    // Móvil: se abre a pantalla completa y se cierra con «Ver N productos», la X o Escape.
+    var quienAbrio = null;
     function poner(abierto) {
       panel.classList.toggle("abierto", abierto);
       document.body.classList.toggle("filtros-abiertos", abierto);
-      if (abrir) abrir.setAttribute("aria-expanded", abierto ? "true" : "false");
+      abrirBotones.forEach(function (b) { if (!b.classList.contains("btn-filtros")) b.setAttribute("aria-expanded", abierto ? "true" : "false"); });
       if (abierto) { var x = $(".filtros-cerrar", panel); if (x) x.focus(); }
-      else if (abrir && document.activeElement && panel.contains(document.activeElement)) abrir.focus();
+      else if (quienAbrio && document.activeElement && panel.contains(document.activeElement)) quienAbrio.focus();
     }
-    if (abrir) abrir.addEventListener("click", function () { poner(!panel.classList.contains("abierto")); });
+    abrirBotones.forEach(function (b) {
+      b.addEventListener("click", function () {
+        quienAbrio = b;
+        if (pantallaMovil.matches || !b.classList.contains("btn-filtros")) { poner(!panel.classList.contains("abierto")); return; }
+        var cerrado = raiz.classList.toggle("panel-cerrado");
+        b.setAttribute("aria-expanded", cerrado ? "false" : "true");
+      });
+    });
     $$("[data-filtros-cerrar]", panel).forEach(function (b) { b.addEventListener("click", function () { poner(false); }); });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && panel.classList.contains("abierto")) poner(false); });
 
-    // Los filtros se guardan en la dirección (#marca=Sony&hasta=200…): el enlace se puede compartir
-    // y al volver atrás desde una ficha siguen puestos.
+    // Los filtros se guardan en la dirección (#marca=Sony&nota=8&q=mando…): el enlace se puede compartir
+    // y al volver atrás desde una ficha siguen puestos. Lo que ya no existe (#modelo=, #n:…) se ignora.
     function aURL() {
       var partes = [], grupos = {};
       if (orden && orden.value !== ordenInicial) partes.push("orden=" + encodeURIComponent(orden.value));
       if (precio(pmin) != null) partes.push("desde=" + precio(pmin));
       if (precio(pmax) != null) partes.push("hasta=" + precio(pmax));
       if (sinDato && !sinDato.checked) partes.push("sindato=0");
+      if (notaMin()) partes.push("nota=" + notaMin());
+      if (textoBusca()) partes.push("q=" + encodeURIComponent(textoBusca()));
       casillas.forEach(function (c) {
         if (!c.checked) return;
         var k = c.getAttribute("data-f");
         (grupos[k] = grupos[k] || []).push(encodeURIComponent(c.value));
       });
       for (var k in grupos) partes.push(encodeURIComponent(k) + "=" + grupos[k].join(","));
-      dobles.forEach(function (dv) {
-        if (dobleActivo(dv)) { var r = dobleValores(dv); partes.push(encodeURIComponent(dv.getAttribute("data-doble")) + "=" + r.lo + "~" + r.hi); }
-      });
       rangos.forEach(function (r) {
         if (rangoActivo(r)) partes.push(encodeURIComponent(r.getAttribute("data-f")) + "=" + valores(r)[+r.value]);
       });
@@ -800,26 +920,23 @@
       if (pmin) pmin.value = q.desde && !isNaN(+q.desde) ? q.desde : "";
       if (pmax) pmax.value = q.hasta && !isNaN(+q.hasta) ? q.hasta : "";
       if (sinDato) sinDato.checked = q.sindato !== "0";
+      var nota = q.nota === "7" || q.nota === "8" ? q.nota : "0";
+      notas.forEach(function (x) { x.checked = x.value === nota; });
+      if (buscaLista) { try { buscaLista.value = q.q ? decodeURIComponent(q.q) : ""; } catch (e) { buscaLista.value = ""; } }
       casillas.forEach(function (c) {
         var v = q[c.getAttribute("data-f")], lista = [];
         if (v) v.split(",").forEach(function (x) { try { lista.push(decodeURIComponent(x)); } catch (e) { /* nada */ } });
         c.checked = lista.indexOf(c.value) !== -1;
       });
-      dobles.forEach(function (dv) {
-        var x = extremos(dv), vals = valores(dv), par = String(q[dv.getAttribute("data-doble")] || "").split("~");
-        x.lo.value = par.length === 2 ? cercano(vals, parseFloat(par[0]), 0) : 0;
-        x.hi.value = par.length === 2 ? cercano(vals, parseFloat(par[1]), +x.hi.max) : x.hi.max;
-      });
       rangos.forEach(function (r) { r.value = cercano(valores(r), parseFloat(q[r.getAttribute("data-f")]), inicio(r)); });
       // Abre los grupos que llevan algo marcado
       $$("[data-grupo-filtro]", panel).forEach(function (g) {
-        var puesto = $$("input:checked", g).length || $$("[data-doble]", g).some(dobleActivo) || $$('input[type="range"][data-f]', g).some(rangoActivo);
-        if (puesto) g.open = true;
+        if ($$("input:checked", g).length || $$('input[type="range"][data-f]', g).some(rangoActivo)) g.open = true;
       });
       return true;
     }
     window.addEventListener("hashchange", function () { if (leerURL()) aplicar(); });
-    if (copiar) copiar.addEventListener("click", function () {
+    function copiarEnlace() {
       var dir = location.href;
       function hecho() { avisar("Enlace copiado. Pégalo donde quieras: se abrirá con estos mismos filtros."); }
       function aMano() {
@@ -833,7 +950,8 @@
       }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dir).then(hecho, aMano);
       else aMano();
-    });
+    }
+    if (copiar) copiar.addEventListener("click", copiarEnlace);
     leerURL();
     raiz.classList.add("con-js");
     aplicar();

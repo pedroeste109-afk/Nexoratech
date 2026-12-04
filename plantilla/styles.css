@@ -1229,3 +1229,97 @@ body.con-bandeja .franja-filtros { bottom: 96px; }
   .resumen { grid-template-columns: minmax(0, 1fr); }
   .resumen-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* =========================================================================
+   Filtros nuevos (4/12/2026, ideas de phantom-node y PcComponentes, con nuestro aspecto):
+   barra de arriba (Filtros · Buscar en… · atajos · Ordenar), buscador de filtros, categoría en
+   árbol, marcas en lista, Nota en pastillas y, en el móvil, barra fija con «Ordenar» y «Filtrar».
+   ========================================================================= */
+.contador[hidden] { display: none; }
+.listado-herramientas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-bottom: 16px; border-bottom: 1px solid var(--linea-suave); }
+.btn-filtros { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 16px; border: 1px solid var(--texto); border-radius: var(--pastilla); background: var(--fondo); color: var(--texto); font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.btn-filtros:hover { background: var(--banda); }
+.btn-filtros .contador { margin-left: 0; }
+.caja-buscar { position: relative; display: flex; align-items: center; }
+.caja-buscar .ico { position: absolute; left: 13px; width: 18px; height: 18px; color: var(--texto-3); pointer-events: none; }
+.caja-buscar input { width: 100%; min-height: 40px; padding: 8px 14px 8px 38px; border: 1px solid var(--linea); border-radius: var(--pastilla); background: var(--fondo); color: var(--texto); font: inherit; font-size: .9375rem; }
+.caja-buscar input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-suave); }
+.buscar-lista { flex: 0 1 300px; }
+.atajos { display: flex; gap: 6px; }
+.atajo { flex: none; min-height: 36px; padding: 6px 14px; border: 1px solid var(--linea); border-radius: var(--pastilla); background: var(--fondo); color: var(--texto-2); font: inherit; font-size: .875rem; cursor: pointer; }
+.atajo:hover { border-color: var(--texto-3); color: var(--texto); }
+.atajo[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: #fff; }
+.orden-arriba { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: .9375rem; color: var(--texto-2); }
+.orden-arriba select { min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--pastilla); background: var(--banda); color: var(--texto); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; }
+/* Panel: cabecera «Filtros · N puestos», buscador de filtros */
+.filtros-puestos { font-weight: 400; font-size: .9375rem; color: var(--texto-3); letter-spacing: 0; }
+.filtros-busca { padding: 0 0 14px; }
+.filtros-busca .caja-buscar input { border-radius: var(--radio-peq); }
+.filtros-busca .filtro-pista { margin-top: 10px; }
+.filtros [data-nombre].no-coincide, .filtros li.no-coincide-op { display: none !important; }
+.buscando-filtro [data-campos-pista], .buscando-filtro .marca-mas { display: none !important; }
+/* Categoría en árbol */
+.arbol, .arbol-hijos { list-style: none; margin: 0; padding: 0; }
+.arbol-hijos { padding-left: 22px; }
+.opcion-padre .opcion-texto { font-weight: 500; }
+.opcion-arbol { color: var(--texto-2); text-decoration: none; }
+.opcion-arbol:hover { color: var(--acento); text-decoration: none; }
+.arbol-caja { position: relative; width: 18px; height: 18px; flex: none; border: 1.5px solid var(--linea); border-radius: 4px; background: var(--fondo); }
+.opcion-arbol.actual, .opcion-arbol.a-medias { color: var(--texto); }
+.opcion-arbol.actual { font-weight: 600; }
+.opcion-arbol.actual .arbol-caja, .opcion-arbol.a-medias .arbol-caja { background: var(--acento); border-color: var(--acento); }
+.opcion-arbol.actual .arbol-caja::after, .opcion-arbol.a-medias .arbol-caja::after { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
+.opcion-arbol.actual .arbol-caja::after { content: "✓"; }
+.opcion-arbol.a-medias .arbol-caja::after { content: "–"; }
+/* Marca: casillas en lista con su número a la derecha; con muchas, «Ver N más» */
+.opciones-marcas .marca-extra { display: none; }
+.opciones-marcas.todas .marca-extra, .opciones-marcas.buscando .marca-extra, .buscando-filtro .opciones-marcas .marca-extra { display: list-item; }
+.opciones-marcas li.no-coincide { display: none !important; }
+/* Nota Nexora en pastillas */
+.pastillas { display: flex; flex-wrap: wrap; gap: 6px; }
+.pastilla { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border: 1px solid var(--linea); border-radius: var(--pastilla); background: var(--fondo); color: var(--texto-2); font-size: .875rem; cursor: pointer; }
+.pastilla input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pastilla:has(input:checked) { border-color: var(--acento); background: var(--acento-suave); color: var(--acento); font-weight: 600; }
+.pastilla:has(input:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+/* Datos técnicos: un grupo plegado por dato */
+.filtro-grupos[data-campos] { padding-top: 4px; }
+.filtro-grupos [data-campos-pista] { margin: 8px 0 4px; }
+.copiar-movil { display: none; }
+@media (min-width: 901px) {
+  .listado.panel-cerrado .filtros { display: none; }
+  .listado.envoltura-ancha.panel-cerrado { grid-template-columns: minmax(0, 1fr) 250px; }
+  .listado.envoltura-ancha.panel-cerrado:not(:has(.lateral)) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 901px) and (max-width: 1280px) {
+  .listado.envoltura-ancha.panel-cerrado { grid-template-columns: minmax(0, 1fr); }
+  .listado.panel-cerrado .lateral { grid-column: 1; }
+}
+@media (max-width: 900px) {
+  .listado-herramientas { flex-direction: column; align-items: stretch; margin-bottom: 14px; padding-bottom: 14px; }
+  .listado-herramientas .btn-filtros, .listado-herramientas .orden-arriba { display: none; }
+  .buscar-lista { flex: none; }
+  .buscar-lista input { font-size: 1rem; } /* 16 px: el iPhone no hace zoom al escribir */
+  .atajos { overflow-x: auto; margin-inline: -16px; padding: 0 16px 2px; scrollbar-width: none; }
+  .atajos::-webkit-scrollbar { display: none; }
+  .atajo { min-height: 40px; }
+  .filtros-busca { padding-top: 12px; }
+  .filtros-busca .caja-buscar input { font-size: 1rem; }
+  .filtros-pie { display: flex; gap: 10px; }
+  .filtros-pie .btn { flex: 1; width: auto; }
+  .filtros-pie .btn[hidden] { display: none; }
+  .pastilla { min-height: 44px; }
+  /* Barra fija abajo: «Ordenar» y «Filtrar · N»; deja hueco para que no tape la última tarjeta */
+  .listado.con-js { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .listado.con-js .barra-movil { display: flex; align-items: center; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--linea-suave); }
+  .listado .barra-movil > * { flex: 1; min-height: 46px; padding-inline: 12px; }
+  .barra-orden { position: relative; }
+  .barra-orden select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 1rem; cursor: pointer; }
+  .listado:has(.barra-movil) .franja-filtros { display: none !important; }
+  .listado:has(.barra-movil) .resultados-barra { position: static; margin: 0 0 8px; padding: 0; min-height: 0; }
+  .copiar-movil { display: inline; }
+  body:has(.listado .barra-movil) .bandeja { display: none; }
+}
+.filtros-cabeza h2 { min-width: 0; white-space: nowrap; }
+.filtros-puestos { margin-left: -4px; font-size: .8125rem; }
+.filtros-cabeza .enlace-boton { white-space: nowrap; }

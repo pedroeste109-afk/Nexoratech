@@ -251,7 +251,7 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 - «Lo mejor de cada sección»: un panel por sección (3 por fila; 2 en tableta; deslizables en el móvil) con su tinte claro de fondo, un cuadradito de su tinta junto al título y sus 3 productos en filas cortas (foto, nombre, nota y precio) (`TINTES_SECCION` en `tools/build_site.py`): móviles #eef1fe/#3b4cca, gaming #f4eefc/#7b3fc4, imagen #edf4ff/#1f5fbf, audio #f3effe/#6b3fd4, salud #ebf7f0/#1a7f37, hogar #fff4e6/#b35c00, ocio #fdeef1/#c2185b, estudio #e9f7f8/#0b7285.
 - Los tintes no son colores de acción: lo que se pulsa sigue siendo azul (Tinta Única), incluido el círculo «vs» de las comparativas.
 
-**Escala de la nota en los filtros (4/12/2026).** Las barras de «Nota Nexora» y «Notas por criterio» van en cinco tramos de color plano, de 0 a 10: #e5534b, #f0883e, #e3b341, #8cc152, #2f9e57. La parte que queda por debajo del mínimo elegido se apaga con un velo blanco. Solo se usan en esas barras.
+**Escala de la nota en los filtros (4/12/2026).** Las barras de «Notas por criterio» van en cinco tramos de color plano, de 0 a 10: #e5534b, #f0883e, #e3b341, #8cc152, #2f9e57. La parte que queda por debajo del mínimo elegido se apaga con un velo blanco. Solo se usan en esas barras.
 
 **La Regla de los Colores de Datos.** Los colores de COLORES identifican productos en gráficos; nunca se usan en botones, fondos, titulares ni chapas.
 
@@ -335,6 +335,15 @@ Sobrios y redondos, como los de una tienda de tecnología.
 - **Focus:** fondo blanco, borde azul de 1px y halo acento-suave de 3px.
 - **Selector de orden:** pastilla gris banda de 40px sin borde.
 - **Interruptor «Solo con precio confirmado»:** casilla nativa teñida de Casi Negro, 44px de zona táctil, junto al selector de orden en las categorías.
+
+### Filtros (4/12/2026, ideas de phantom-node y PcComponentes con nuestro aspecto)
+- **Barra de arriba del listado:** botón «Filtros» en pastilla blanca con borde Casi Negro y contador azul; buscador «Buscar en…» en pastilla blanca con borde linea y lupa; atajos en pastillas blancas con borde linea (el elegido, fondo Casi Negro y letra blanca); «Ordenar:» a la derecha con el selector gris banda. En el móvil, en columna y sin el botón ni el selector (los sustituye la barra de abajo).
+- **Panel:** buscador de filtros con lupa (esquinas de 12px); grupos separados por filetes.
+- **Casillas en lista:** casilla nativa azul a la izquierda y el número en Gris Nota a la derecha. Las vacías desaparecen.
+- **Árbol de categorías:** sangría de 22px por nivel; el padre a medias muestra la casilla azul con «–». En la página de un apartado las filas son enlaces con una casilla dibujada (azul con ✓ el actual, azul con «–» su categoría).
+- **Nota Nexora en pastillas:** blancas con borde linea; la elegida, fondo acento-suave, borde y letra azules (es un filtro, no una nota: por eso no va en verde).
+- **Grupos de datos:** plegados (`details`), con el nombre del dato y un contador azul de filtros puestos.
+- **Barra del móvil (≤900px):** fija abajo, blanca con filete; «Ordenar» (botón secundario) y «Filtrar · N» (botón principal azul). Deja 76px de hueco al final del listado para no tapar la última tarjeta.
 
 ### Navigation
 - **Cabecera:** blanca, fija arriba, 52px, filete inferior linea-suave. Logo a la izquierda; categorías en Grafito a 0.875rem; la actual en Casi Negro 600; «Comparador» en azul con contador redondo azul.

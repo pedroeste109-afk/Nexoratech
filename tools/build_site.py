@@ -529,6 +529,7 @@ ICONOS = {
     "ordenar": '<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>',
     "gama": '<path d="M5 20v-5M10 20v-9M15 20V7M20 20V4"/>',
     "cerrar": '<path d="M6 6l12 12M18 6 6 18"/>',
+    "lupa": '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
     "abajo": '<path d="M6 9.5l6 6 6-6"/>',
     "enlace": '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
     "vs": '<rect x="3" y="5" width="7" height="14" rx="1.6"/><rect x="14" y="5" width="7" height="14" rx="1.6"/><path d="M12 8v8"/>',
@@ -1493,49 +1494,157 @@ def fecha_nuevo(p):
     return str(p.get("lanzamiento") or p.get("alta") or "")
 
 
+def num_es(v):
+    """Número en español: coma decimal y punto de miles (6,3 · 5.000 · 12)."""
+    t = f"{round(float(v), 2):,.2f}".rstrip("0").rstrip(".")
+    return t.replace(",", "·").replace(".", ",").replace("·", ".")
+
+
+def con_unidad(texto, unidad):
+    """«8 GB», «5.000 mAh», pero «6,3″» (las pulgadas van pegadas)."""
+    if not unidad:
+        return texto
+    return f"{texto}{unidad}" if unidad in ('"', "″") else f"{texto} {unidad}"
+
+
+VALORES_EN_CASILLAS = 5          # un dato de número con 5 valores distintos o menos: una casilla por valor
+PASOS_REDONDOS = (5, 2.5, 2, 1)  # los cortes de los tramos caen en múltiplos de estos × 10ⁿ
+
+
+def _cuentas_tramos(vals, cortes):
+    lims = [None] + list(cortes) + [None]
+    return [sum(1 for v in vals if (lo is None or v > lo) and (hi is None or v <= hi)) for lo, hi in zip(lims, lims[1:])]
+
+
+def tramos_de(valores, unidad="", cortes=None):
+    """Tramos de un dato de número: [(etiqueta, desde sin incluir o None, hasta incluido o None)].
+    Sin `cortes`: 3 tramos (4 con 12 valores distintos o más), partidos por el número de productos
+    y con cortes redondos (el paso más grande de 5, 2,5, 2 o 1 × 10ⁿ que no deje tramos vacíos)."""
+    vals = sorted(float(v) for v in valores if es_numero(v))
+    if cortes is None:
+        distintos = sorted(set(vals))
+        if len(distintos) < 2:
+            return []
+        k = 4 if len(distintos) >= 12 else 3
+        crudos = [vals[math.ceil(i * len(vals) / k) - 1] for i in range(1, k)]
+        rango = distintos[-1] - distintos[0]
+        exp = math.floor(math.log10(rango))
+        mejor = []
+        for n in range(exp, exp - 5, -1):
+            for m in PASOS_REDONDOS:
+                paso = m * 10 ** n
+                if paso > rango / 2:
+                    continue
+                cs = sorted({round(round(c / paso) * paso, 6) for c in crudos})
+                cs = [c for c in cs if distintos[0] <= c < distintos[-1]]
+                if not cs or 0 in _cuentas_tramos(vals, cs):
+                    continue
+                if len(cs) > len(mejor):
+                    mejor = cs
+                if len(cs) == k - 1:
+                    break
+            if len(mejor) == k - 1:
+                break
+        cortes = mejor or [distintos[-2]]
+    cortes = sorted(cortes)
+    etiquetas = ([f"Hasta {con_unidad(num_es(cortes[0]), unidad)}"]
+                 + [f"De {num_es(a)} a {con_unidad(num_es(b), unidad)}" for a, b in zip(cortes, cortes[1:])]
+                 + [f"Más de {con_unidad(num_es(cortes[-1]), unidad)}"])
+    lims = [None] + cortes + [None]
+    return [(et, lo, hi) for et, lo, hi in zip(etiquetas, lims, lims[1:])]
+
+
+# Familias de procesador que se reconocen (lo demás no entra en el filtro «Procesador»)
+FAMILIAS_PROCESADOR = [(r"snapdragon", "Snapdragon"), (r"exynos", "Exynos"), (r"\bapple\b", "Apple"),
+                       (r"tensor", "Google Tensor"), (r"mediatek|dimensity|helio", "MediaTek"),
+                       (r"\bintel\b", "Intel"), (r"\bamd\b|ryzen", "AMD"), (r"nvidia|tegra", "NVIDIA")]
+
+
+def agrupar_opcion(campo_id, valor):
+    """La opción de filtro de un valor. Sistema: Android / iOS (iPhone) / iPadOS / Google TV o la
+    primera palabra; procesador: su familia (Snapdragon, Exynos, Apple…). Lo demás, como `opcion_texto`."""
+    if campo_id == "sistema" and isinstance(valor, str) and valor.strip():
+        t = valor.strip()
+        tl = t.lower()
+        if "ipados" in tl:
+            return "iPadOS"
+        if re.search(r"\bios\b", tl):
+            return "iOS (iPhone)"
+        if "google tv" in tl:
+            return "Google TV"
+        if re.search(r"android|one ui|hyperos", tl):
+            return "Android"
+        if "windows" in tl:
+            return "Windows"
+        # Textos largos (descripciones de altavoces y barras de sonido) no son un sistema
+        return t.split()[0] if len(t) <= 20 else None
+    if campo_id == "procesador" and isinstance(valor, str):
+        tl = valor.lower()
+        return next((nombre for patron, nombre in FAMILIAS_PROCESADOR if re.search(patron, tl)), None)
+    return opcion_texto(valor)
+
+
+def filtro_campo(c, prods):
+    """Un dato técnico convertido en filtro de casillas, o None si no sirve para filtrar.
+    {"clave", "etiqueta", "id", "opciones": [(valor, n)], "valor_de": {id de producto: valor}, "si_no"}.
+    Claves: v:<id> (número con pocos valores: una casilla por valor), r:<id> (número con muchos: tramos),
+    t:<id> (texto o sí/no, agrupado con `agrupar_opcion`)."""
+    cid = c["id"]
+    vals = {p["id"]: (p.get("specs") or {}).get(cid) for p in prods}
+    base = {"etiqueta": c["etiqueta"], "id": cid, "si_no": False}
+    if c.get("tipo") == "numero":
+        unidad = "″" if c.get("unidad") == '"' else (c.get("unidad") or "")
+        nums = {pid: float(v) for pid, v in vals.items() if es_numero(v)}
+        distintos = sorted(set(nums.values()))
+        if len(nums) < 2 or len(distintos) < 2:
+            return None
+        if len(distintos) <= VALORES_EN_CASILLAS and not c.get("tramos"):
+            valor_de = {pid: con_unidad(num_es(v), unidad) for pid, v in nums.items()}
+            orden = [con_unidad(num_es(v), unidad) for v in distintos]
+            clave = "v:" + cid
+        else:
+            tramos = tramos_de(list(nums.values()), unidad, c.get("tramos"))
+            valor_de = {pid: next(et for et, lo, hi in tramos if (lo is None or v > lo) and (hi is None or v <= hi))
+                        for pid, v in nums.items()}
+            orden = [et for et, _, _ in tramos]
+            clave = "r:" + cid
+        cuenta = {o: sum(1 for x in valor_de.values() if x == o) for o in orden}
+        opciones = [(o, n) for o, n in cuenta.items() if n]
+        if len(opciones) < 2:
+            return None
+        return {**base, "clave": clave, "opciones": opciones, "valor_de": valor_de}
+    valor_de = {}
+    for pid, v in vals.items():
+        o = agrupar_opcion(cid, v)
+        if o:
+            valor_de[pid] = o
+    ops = {}
+    for o in valor_de.values():
+        ops[o] = ops.get(o, 0) + 1
+    total = sum(ops.values())
+    if ops and set(ops) <= SI_NO:
+        # Sí/no: una casilla «Sí», si hay alguno que sí y alguno que no o sin dato.
+        if ops.get("Sí") and ops["Sí"] < len(prods) and len(prods) >= 3:
+            return {**base, "clave": "t:" + cid, "opciones": [("Sí", ops["Sí"])], "valor_de": valor_de, "si_no": True}
+        return None
+    if 2 <= len(ops) <= FILTRO_MAX_OPCIONES and total >= 3 and len(ops) < total:
+        return {**base, "clave": "t:" + cid, "opciones": sorted(ops.items(), key=lambda kv: (-kv[1], kv[0])), "valor_de": valor_de}
+    return None
+
+
 def filtros_de(s, cat, prods):
     """Qué filtros tiene sentido ofrecer en este apartado y los datos de cada producto para filtrar.
-    Devuelve (numéricos, sí/no, de tipo, criterios, datos). Solo datos que ya están en productos.json."""
+    Devuelve (filtros de datos técnicos —ver `filtro_campo`—, criterios, datos). Solo datos de productos.json."""
     campos = campos_de(cat)
     orden = claves_de(prods[0], cat) + [c for c in campos if c not in claves_de(prods[0], cat)]
-    numericos, si_no, tipos = [], [], []
-    for cid in orden:
-        c = campos[cid]
-        vals = [(p.get("specs") or {}).get(cid) for p in prods]
-        if c.get("tipo") == "numero":
-            nums = sorted({v for v in vals if es_numero(v)})
-            if len([v for v in vals if es_numero(v)]) >= 2 and len(nums) >= 2:
-                numericos.append((c, nums))
-            continue
-        ops = {}
-        for v in vals:
-            o = opcion_texto(v)
-            if o:
-                ops[o] = ops.get(o, 0) + 1
-        total = sum(ops.values())
-        if ops and set(ops) <= SI_NO:
-            # Sí/no: una casilla («Sumergible»), si hay alguno que sí y alguno que no o sin dato.
-            if ops.get("Sí") and ops["Sí"] < len(prods) and len(prods) >= 3:
-                si_no.append((c, ops["Sí"]))
-        elif 2 <= len(ops) <= FILTRO_MAX_OPCIONES and total >= 3 and len(ops) < total:
-            tipos.append((c, sorted(ops.items(), key=lambda kv: (-kv[1], kv[0]))))
+    filtros = [f for f in (filtro_campo(campos[cid], prods) for cid in orden) if f]
     criterios = [ej for ej in cat["ejes"] if sum(1 for p in prods if p["_punt"].get(ej["id"]) is not None) >= 2]
     datos = {}
     for p in prods:
-        specs = p.get("specs") or {}
         f = {}
-        for c, _ in numericos:
-            v = specs.get(c["id"])
-            if es_numero(v):
-                f["n:" + c["id"]] = v
-        for c, _ in si_no:
-            o = opcion_texto(specs.get(c["id"]))
-            if o:
-                f["t:" + c["id"]] = o
-        for c, _ in tipos:
-            o = opcion_texto(specs.get(c["id"]))
-            if o:
-                f["t:" + c["id"]] = o
+        for fc in filtros:
+            if p["id"] in fc["valor_de"]:
+                f[fc["clave"]] = fc["valor_de"][p["id"]]
         for ej in criterios:
             v = p["_punt"].get(ej["id"])
             if v is not None:
@@ -1544,7 +1653,7 @@ def filtros_de(s, cat, prods):
             f["ap"] = p["_ap"]
         datos[p["id"]] = {"precio": p.get("precio"), "nota": media(p["_punt"]), "marca": p.get("marca") or "—",
                           "nuevo": fecha_nuevo(p), "f": f}
-    return numericos, si_no, tipos, criterios, datos
+    return filtros, criterios, datos
 
 
 def casilla(grupo, valor, texto, n, extra="", ico=""):
@@ -1553,55 +1662,123 @@ def casilla(grupo, valor, texto, n, extra="", ico=""):
             f'<span class="opcion-texto">{texto}{extra}</span><span class="cuenta" data-cuenta>{n}</span></label></li>')
 
 
-def doble_rango(clave, etiqueta, ico, valores, unidad="", sin=0):
-    """Barra con dos tiradores (mínimo y máximo) sobre los valores que existen en los datos."""
-    rid = "r-" + re.sub(r"[^a-z0-9]+", "-", clave.lower())
-    u = e(unidad)
-    sin_txt = f'<span class="rango-sin">{sin} sin dato</span>' if sin else ""
-    return f"""<div class="filtro filtro-doble" data-doble="{e(clave)}" data-valores="{e(json.dumps(valores))}" data-unidad="{u}" data-etiqueta="{e(etiqueta)}">
-  <p class="filtro-titulo" id="{rid}">{icono(ico)}{e(etiqueta)}</p>
-  <div class="doble-pista">
-    <input type="range" min="0" max="{len(valores) - 1}" step="1" value="0" data-extremo="min" aria-label="{e(etiqueta)}: mínimo">
-    <input type="range" min="0" max="{len(valores) - 1}" step="1" value="{len(valores) - 1}" data-extremo="max" aria-label="{e(etiqueta)}: máximo">
-  </div>
-  <p class="rango-texto"><output>Cualquiera</output>{sin_txt}</p>
-</div>"""
+MARCAS_VISTAS = 9  # con más marcas: buscador y «Ver N más»
+
+
+def arbol_categorias(sec, aps, actual=None):
+    """Categoría en árbol: sección → categoría → apartado, cada fila con su número.
+    En la página de la sección: casillas (data-f="ap"); un padre (data-padre) marca o desmarca a sus hijos.
+    En la página de un apartado (`actual`): las mismas filas como enlaces, con el actual marcado.
+    Una categoría con un solo apartado es una sola fila. Sin dos apartados o más, no hay árbol."""
+    if len(aps) < 2:
+        return ""
+    grupos = []  # [(categoría, [(apartado, n)])], en el orden de la sección
+    for ap, c, suyos in aps:
+        if grupos and grupos[-1][0] is c:
+            grupos[-1][1].append((ap, len(suyos)))
+        else:
+            grupos.append((c, [(ap, len(suyos))]))
+    total = sum(len(suyos) for _, _, suyos in aps)
+    pag_sec = f"categoria-{sec['id']}.html"
+    if actual is None:
+        def padre(texto, ids, n):
+            return (f'<label class="opcion opcion-padre"><input type="checkbox" data-padre data-hijos="{e(ids)}">'
+                    f'<span class="opcion-texto">{texto}</span><span class="cuenta" data-cuenta-padre>{n}</span></label>')
+        filas = ""
+        for c, hijos in grupos:
+            if len(hijos) == 1:
+                ap, n = hijos[0]
+                filas += casilla("ap", ap["id"], e(ap["nombre"]), n)
+            else:
+                lis = "".join(casilla("ap", ap["id"], e(ap["nombre"]), n) for ap, n in hijos)
+                filas += (f'<li>{padre(e(c["corto"]), " ".join(ap["id"] for ap, _ in hijos), sum(n for _, n in hijos))}'
+                          f'<ul class="opciones arbol-hijos">{lis}</ul></li>')
+        todos = " ".join(ap["id"] for ap, _, _ in aps)
+        return (f'<fieldset class="filtro filtro-arbol" data-arbol data-nombre="Categoría">'
+                f'<legend class="filtro-titulo">{icono("multi")}Categoría</legend>'
+                f'<ul class="opciones arbol"><li>{padre(e(sec["corto"]), todos, total)}'
+                f'<ul class="opciones arbol-hijos">{filas}</ul></li></ul></fieldset>')
+
+    def enlace(href, texto, n, clase=""):
+        actual_attr = " aria-current=page" if clase == "actual" else ""
+        return (f'<a class="opcion opcion-arbol {clase}" href="{e(href)}"{actual_attr}><span class="arbol-caja" aria-hidden="true"></span>'
+                f'<span class="opcion-texto">{texto}</span><span class="cuenta">{n}</span></a>')
+    filas = ""
+    for c, hijos in grupos:
+        if len(hijos) == 1:
+            ap, n = hijos[0]
+            filas += f'<li>{enlace(url_apartado(ap["id"], sec), e(ap["nombre"]), n, "actual" if ap["id"] == actual else "")}</li>'
+        else:
+            dentro = any(ap["id"] == actual for ap, _ in hijos)
+            lis = "".join(f'<li>{enlace(url_apartado(ap["id"], sec), e(ap["nombre"]), n, "actual" if ap["id"] == actual else "")}</li>'
+                          for ap, n in hijos)
+            href = pag_sec + "#ap=" + ",".join(ap["id"] for ap, _ in hijos)
+            filas += (f'<li>{enlace(href, e(c["corto"]), sum(n for _, n in hijos), "a-medias" if dentro else "")}'
+                      f'<ul class="opciones arbol-hijos">{lis}</ul></li>')
+    return (f'<nav class="filtro filtro-arbol" data-arbol data-nombre="Categoría" aria-label="Categorías de {e(sec["corto"])}">'
+            f'<p class="filtro-titulo">{icono("multi")}Categoría</p>'
+            f'<ul class="opciones arbol"><li>{enlace(pag_sec, e(sec["corto"]), total, "a-medias")}'
+            f'<ul class="opciones arbol-hijos">{filas}</ul></li></ul></nav>')
+
+
+def campos_seccion(aps):
+    """En la página de una sección: un filtro por cada dato técnico de sus apartados, con los apartados
+    que lo tienen («aps»); las opciones salen de los productos de esos apartados (`filtro_campo`)."""
+    por_campo, orden = {}, []
+    for ap, c, suyos in aps:
+        campos = campos_de(c)
+        claves = claves_de(suyos[0], c)
+        for cid in claves + [x for x in campos if x not in claves]:
+            campo = campos[cid]
+            if not any((p.get("specs") or {}).get(cid) not in (None, "") for p in suyos):
+                continue
+            k = (cid, campo.get("tipo"))
+            if k not in por_campo:
+                por_campo[k] = (campo, [], [])
+                orden.append(k)
+            por_campo[k][1].append(ap["id"])
+            por_campo[k][2].extend(suyos)
+    out = []
+    for k in orden:
+        campo, ids, suyos = por_campo[k]
+        fc = filtro_campo(campo, suyos)
+        if fc:
+            fc["aps"] = ids
+            out.append(fc)
+    return out
 
 
 def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
-    """Columna de filtros, en este orden: ordenar, precio, (apartado), marca, datos con número,
-    datos de sí/no o de tipo (en grupos por tema que se abren y cierran) y nota mínima por criterio.
-    Con `aps` (sección con varios apartados) solo los filtros comunes; los datos técnicos, en cada apartado."""
+    """Columna de filtros, en este orden: buscador de filtros, categoría en árbol, marca, Nota Nexora,
+    (precio, si la web enseña precios), un grupo plegado por cada dato técnico, notas por criterio y «sin dato».
+    Con `aps` (página de una sección con varios apartados), los datos técnicos salen al elegir apartados.
+    Devuelve (html del panel, datos de cada producto, opciones de «Ordenar»)."""
     if aps:
-        numericos, si_no, tipos, criterios, datos = [], [], [], [], {}
+        criterios, datos = [], {}
+        filtros = campos_seccion(aps)
         for ap, c, suyos in aps:
-            datos.update(filtros_de(ap, c, suyos)[4])
+            datos.update(filtros_de(ap, c, suyos)[2])
             for p in suyos:
-                datos[p["id"]]["f"] = {"ap": ap["id"]}
+                f = {"ap": ap["id"]}
+                for fc in filtros:
+                    if p["id"] in fc["valor_de"]:
+                        f[fc["clave"]] = fc["valor_de"][p["id"]]
+                datos[p["id"]]["f"] = f
     else:
-        numericos, si_no, tipos, criterios, datos = filtros_de(s, cat, prods)
-    # Nota Nexora (la media) para el filtro «Nota Nexora mínima»; los «Sin valorar» no tienen.
+        filtros, criterios, datos = filtros_de(s, cat, prods)
+    for p in prods:
+        if p["id"] in datos:
+            datos[p["id"]]["nombre"] = p.get("nombre") or ""  # para «Buscar en…»
+    # Nota Nexora (la media) para el filtro «Nota Nexora»; los «Sin valorar» no tienen.
     for p in prods:
         n = media(p["_punt"])
         if n is not None and not p.get("_sin_valorar") and p["id"] in datos:
             datos[p["id"]]["f"]["c:_nota"] = n
     hay_lanzamiento = any(p.get("lanzamiento") for p in prods)
-    # Móviles: filtro «Modelo» (cada teléfono por su nombre, sin la marca) y precio y marca
-    # aunque aún haya pocos móviles a la vista, para que se vea como las demás páginas.
     es_movil = not aps and any(isinstance(x, dict) and x.get("id") == "moviles" for x in (s, cat))
-    modelos = {}
-    if es_movil:
-        for p in prods:
-            nom, marca = p.get("nombre") or "", p.get("marca") or ""
-            mod = nom[len(marca):].strip() if marca and nom.lower().startswith(marca.lower()) else nom
-            mod = mod or nom
-            modelos[mod] = modelos.get(mod, 0) + 1
-            if p["id"] in datos:
-                datos[p["id"]]["f"]["modelo"] = mod
-    bloques = []
-    # 1. Ordenar
-    # Ordenar por (4/12/2026, idea de Kimovil). El propietario permite «Más baratos» y «Más caros» aquí.
-    # «Más vendidos», oculto. Lo que aún no tiene datos sale apagado y dice «aún no disponible».
+    # Ordenar por (4/12/2026, idea de Kimovil): va en la barra de arriba del listado, no en el panel.
+    # El propietario permite «Más baratos» y «Más caros». «Más vendidos», oculto.
+    # Lo que aún no tiene datos sale apagado y dice «aún no disponible».
     NO_DISP = " (aún no disponible)"
     hay_rebaja = any(en_oferta(p) for p in prods)
     ops_orden = ['<option value="nota">Mejor nota</option>',
@@ -1623,15 +1800,42 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
             datos[p["id"]]["desc"] = (round((p["precio_antes"] - p["precio"]) / p["precio_antes"], 4) if en_oferta(p) else 0)
             if hay_lanzamiento:
                 datos[p["id"]]["lanz"] = p.get("lanzamiento") or ""
-    bloques.append(f"""<div class="filtro">
-  <label class="filtro-titulo" for="orden">{icono("ordenar")}Ordenar por</label>
-  <select id="orden" data-f-orden>
-    {"".join(ops_orden)}
-  </select>
-</div>""")
-    # 2. Precio: dos tiradores y dos cajas
-    con_precio = [p["precio"] for p in prods if p.get("precio") is not None]
-    if len(con_precio) >= 2 or (es_movil and con_precio):
+    bloques = []
+    # 1. Categoría en árbol (sección → categoría → apartado)
+    if aps:
+        bloques.append(arbol_categorias(sec, aps))
+    elif otros and sec:
+        bloques.append(arbol_categorias(sec, otros, s["id"]))
+    # 2. Marca: casillas en lista, las de más productos primero. Con muchas: buscador y «Ver N más».
+    # En una sección sigue a la categoría (data-sigue="ap"): al elegir apartados, solo sus marcas (app.js).
+    marcas = {}
+    for p in prods:
+        m = p.get("marca") or "—"
+        marcas[m] = marcas.get(m, 0) + 1
+    if len(marcas) >= 2:
+        orden_m = sorted(marcas.items(), key=lambda kv: (-kv[1], kv[0].lower()))
+        plegar = len(marcas) > MARCAS_VISTAS
+        ops = "".join(casilla("marca", m, e(m), n).replace("<li>", '<li class="marca-extra">', 1) if plegar and i >= MARCAS_VISTAS
+                      else casilla("marca", m, e(m), n) for i, (m, n) in enumerate(orden_m))
+        buscar = ('<label class="marca-buscar"><span class="sr">Buscar marcas</span>'
+                  '<input type="search" placeholder="Buscar marca…" autocomplete="off" data-marca-buscar></label>') if plegar else ""
+        mas = (f'<button type="button" class="enlace-boton marca-mas" data-marca-mas aria-expanded="false">'
+               f'Ver {len(marcas) - MARCAS_VISTAS} más</button>') if plegar else ""
+        sigue = ' data-sigue="ap"' if aps else ""
+        bloques.append(f'<fieldset class="filtro filtro-marca" data-marcas data-nombre="Marca"{sigue}>'
+                       f'<legend class="filtro-titulo">{icono("tipo")}Marca</legend>'
+                       f'{buscar}<ul class="opciones opciones-marcas">{ops}</ul>{mas}</fieldset>')
+    # 3. Nota Nexora en pastillas
+    if any("c:_nota" in d["f"] for d in datos.values()):
+        pastillas = "".join(
+            f'<label class="pastilla"><input type="radio" name="f-nota" data-f-nota value="{v}"{" checked" if v == "0" else ""}>'
+            f'<span>{t}</span></label>' for v, t in (("0", "Todas"), ("7", "7 o más"), ("8", "8 o más")))
+        bloques.append(f'<fieldset class="filtro filtro-nota-pastillas" data-nombre="Nota Nexora">'
+                       f'<legend class="filtro-titulo">{icono("estrella")}Nota Nexora</legend>'
+                       f'<div class="pastillas">{pastillas}</div></fieldset>')
+    # 4. Precio (solo si la web enseña precios): dos tiradores y dos cajas
+    con_precio = [p["precio"] for p in prods if p.get("precio") is not None] if PRECIOS else []
+    if len(con_precio) >= 2:
         lo, hi = int(math.floor(min(con_precio))), int(math.ceil(max(con_precio)))
         if hi <= lo:  # un solo precio: la barra va de 0 a ese precio
             lo = 0
@@ -1646,7 +1850,7 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
             f'<i style="height:{max(4, round(100 * c / mayor)) if c else 0}%" data-de="{lo + i * ancho:.2f}" data-a="{lo + (i + 1) * ancho:.2f}"'
             f' title="{c} {"producto" if c == 1 else "productos"} entre {round(lo + i * ancho)} y {round(lo + (i + 1) * ancho)} €"></i>'
             for i, c in enumerate(cuentas))
-        bloques.append(f"""<fieldset class="filtro filtro-doble filtro-precio-doble" data-doble-precio data-min="{lo}" data-max="{hi}">
+        bloques.append(f"""<fieldset class="filtro filtro-doble filtro-precio-doble" data-doble-precio data-min="{lo}" data-max="{hi}" data-nombre="Precio">
   <legend class="filtro-titulo">{icono("euro")}Precio</legend>
   <div class="barritas barritas-filtro" data-precio-barritas aria-hidden="true">{barritas}</div>
   <div class="doble-pista">
@@ -1659,94 +1863,24 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
   </div>
   {f'<p class="rango-texto"><span class="rango-sin">{sin} sin precio confirmado</span></p>' if sin else ''}
 </fieldset>""")
-    # Apartado (solo en la página de una sección con varios)
-    if aps:
-        ops = "".join(casilla("ap", ap["id"], e(ap["nombre"]), len(suyos)) for ap, _, suyos in aps)
-        enlaces = " · ".join(f'<a href="{e(url_apartado(ap["id"], sec))}">{e(ap["nombre"])}</a>' for ap, _, _ in aps if AP_URL.get(ap["id"]))
-        pista = (f'<p class="filtro-pista">Para filtrar por características y por nota de cada criterio, entra en un apartado: {enlaces}.</p>'
-                 if enlaces else "")
-        bloques.append(f'<fieldset class="filtro"><legend class="filtro-titulo">{icono("multi")}Apartado</legend>'
-                       f'<ul class="opciones">{ops}</ul>'
-                       f'<p class="filtro-pista" data-depende-pista="ap">Elige un apartado y se abren sus marcas.</p>{pista}</fieldset>')
-    elif otros and len(otros) >= 2 and sec:
-        # En un apartado: saltar a los otros apartados de la sección (enlaces, no casillas)
-        total = sum(len(suyos) for _, _, suyos in otros)
-        filas = [(f"categoria-{sec['id']}.html", "Todos", total, False)] + [
-            (url_apartado(ap["id"], sec), ap["nombre"], len(suyos), ap["id"] == s["id"]) for ap, _, suyos in otros]
-        ops = "".join(f'<li><a class="opcion-enlace{" actual" if act else ""}" href="{e(u)}"{" aria-current=page" if act else ""}>'
-                      f'<span>{e(n)}</span><span class="cuenta">{k}</span></a></li>' for u, n, k, act in filas)
-        bloques.append(f'<nav class="filtro" aria-label="Apartados de {e(sec["corto"])}"><p class="filtro-titulo">{icono("multi")}Apartado</p>'
-                       f'<ul class="opciones">{ops}</ul></nav>')
-    elif es_movil and len(modelos) >= 2:
-        ops = "".join(casilla("modelo", m, e(m), n) for m, n in sorted(modelos.items(), key=lambda kv: kv[0].lower()))
-        bloques.append(f'<fieldset class="filtro"><legend class="filtro-titulo">{icono("movil")}Modelo</legend>'
-                       f'<ul class="opciones">{ops}</ul>'
-                       f'<p class="filtro-pista" data-depende-pista="modelo">Elige un modelo y se abre su marca.</p></fieldset>')
-    # 4. Marca
-    marcas = {}
-    for p in prods:
-        m = p.get("marca") or "—"
-        marcas[m] = marcas.get(m, 0) + 1
-    if len(marcas) >= 2 or (es_movil and len(prods) >= 2):
-        # Pastillas, las de más productos primero. Con muchas: buscador y «Ver más».
-        MARCAS_VISTAS = 9
-        orden_m = sorted(marcas.items(), key=lambda kv: (-kv[1], kv[0].lower()))
-        # Con «Apartado» (página de sección) ya solo salen las marcas del elegido: sin «Ver más».
-        plegar = len(marcas) > MARCAS_VISTAS and not aps
-        ops = "".join(casilla("marca", m, e(m), n).replace("<li>", '<li class="marca-extra">', 1) if plegar and i >= MARCAS_VISTAS
-                      else casilla("marca", m, e(m), n) for i, (m, n) in enumerate(orden_m))
-        muchas = len(marcas) > MARCAS_VISTAS
-        buscar = ('<label class="marca-buscar"><span class="sr">Buscar marcas</span>'
-                  '<input type="search" placeholder="Buscar marcas" autocomplete="off" data-marca-buscar></label>') if muchas else ""
-        mas = (f'<button type="button" class="enlace-boton marca-mas" data-marca-mas aria-expanded="false">'
-               f'Ver más ({len(marcas) - MARCAS_VISTAS})</button>') if plegar else ""
-        # En una sección con varios apartados, la marca se abre al elegir apartado y solo con sus marcas
-        # En Móviles, igual con «Modelo»: la marca sale al elegir un modelo.
-        dep = ' data-depende="ap" hidden' if aps else (' data-depende="modelo" hidden' if es_movil and len(modelos) >= 2 else "")
-        bloques.append(f'<fieldset class="filtro filtro-marca"{dep} data-marcas><legend class="filtro-titulo">{icono("tipo")}Marca</legend>'
-                       f'{buscar}<ul class="opciones opciones-chips">{ops}</ul>{mas}</fieldset>')
-    # Nota Nexora mínima: barra de colores (de rojo a verde), como la nota de las tarjetas
-    if sum(1 for d in datos.values() if "c:_nota" in d["f"]) >= 2:
-        pasos_n = [x / 2 for x in range(0, 21)]
-        bloques.append(f"""<div class="filtro">
-  <p class="filtro-titulo">{icono("estrella")}Nota Nexora</p>
-  <div class="filtro-rango filtro-nota filtro-nota-general">
-    <label for="c-nota-general">Nota mínima</label>
-    <input type="range" id="c-nota-general" min="0" max="{len(pasos_n) - 1}" step="1" value="0" data-f="c:_nota" data-modo="min"
-      data-valores="{e(json.dumps(pasos_n))}" data-unidad="" data-etiqueta="Nota Nexora">
-    <output for="c-nota-general">Cualquiera</output>
-  </div>
-</div>""")
-    # 5. Datos con número: barra de mínimo y máximo
-    # 5 y 6. Características por tema (se abren y se cierran): primero las barras de los datos con número,
-    # luego las casillas de sí/no y de tipo.
-    por_tema = {}
-    for c, nums in numericos:
-        ic, tema = CAMPOS_INFO.get(c["id"], ("info", "otros"))
-        sin = sum(1 for p in prods if not es_numero((p.get("specs") or {}).get(c["id"])))
-        por_tema.setdefault(tema if tema in NOMBRE_TEMA else "otros", []).append(
-            doble_rango("n:" + c["id"], c["etiqueta"], ic, nums, c.get("unidad", ""), sin))
-    for c, n in si_no:
-        tema = CAMPOS_INFO.get(c["id"], ("info", "otros"))[1]
-        ic = CAMPOS_INFO.get(c["id"], ("info",))[0]
-        por_tema.setdefault(tema if tema in NOMBRE_TEMA else "otros", []).append(
-            f'<ul class="opciones">{casilla("t:" + c["id"], "Sí", e(c["etiqueta"]), n, ico=ic)}</ul>')
-    for c, ops in tipos:
-        tema = CAMPOS_INFO.get(c["id"], ("info", "otros"))[1]
-        ic = CAMPOS_INFO.get(c["id"], ("info",))[0]
-        lis = "".join(casilla("t:" + c["id"], o, e(o), n, ico=ic) for o, n in ops)
-        por_tema.setdefault(tema if tema in NOMBRE_TEMA else "otros", []).append(f'<p class="subfiltro">{e(c["etiqueta"])}</p><ul class="opciones">{lis}</ul>')
-    # En Móviles el propietario no quiere «Características» ni «Notas por criterio» (4/12/2026).
-    if por_tema and not es_movil:
-        grupos = ""
-        for t, nombre, ic in TEMAS:
-            if t in por_tema:
-                abierto = "" if grupos else " open"  # el primero, abierto
-                grupos += (f'<details class="grupo-filtro" data-grupo-filtro{abierto}><summary>{icono(ic)}<span>{e(nombre)}</span>'
-                           f'<b class="grupo-n" data-grupo-n hidden></b>{icono("abajo", "ico ico-flecha")}</summary>'
-                           f'<div class="grupo-cuerpo">{"".join(por_tema[t])}</div></details>')
-        bloques.append(f'<div class="filtro filtro-grupos"><p class="filtro-titulo">{icono("filtros")}Características</p>{grupos}</div>')
-    # 7. Nota mínima en cada criterio
+    # 5. Datos técnicos: un grupo plegado por dato (abierto solo si lleva algo puesto, lo hace app.js).
+    # En una sección, cada grupo dice de qué apartados es (data-aps) y sale al elegirlos.
+    grupos = []
+    for fc in filtros:
+        ic = CAMPOS_INFO.get(fc["id"], ("info", "otros"))[0]
+        if fc["si_no"]:
+            lis = casilla(fc["clave"], "Sí", "Sí", fc["opciones"][0][1])
+        else:
+            lis = "".join(casilla(fc["clave"], o, e(o), n) for o, n in fc["opciones"])
+        de_aps = f' data-aps="{e(" ".join(fc["aps"]))}" hidden' if "aps" in fc else ""
+        grupos.append(f'<details class="grupo-filtro" data-grupo-filtro data-nombre="{e(fc["etiqueta"])}"{de_aps}>'
+                      f'<summary>{icono(ic)}<span>{e(fc["etiqueta"])}</span><b class="grupo-n" data-grupo-n hidden></b>'
+                      f'{icono("abajo", "ico ico-flecha")}</summary><div class="grupo-cuerpo"><ul class="opciones">{lis}</ul></div></details>')
+    if grupos:
+        pista = ('<p class="filtro-pista" data-campos-pista>Elige una categoría y salen sus filtros: batería, tamaño, conexiones…</p>'
+                 if aps else "")
+        bloques.append(f'<div class="filtro filtro-grupos" data-campos>{pista}{"".join(grupos)}</div>')
+    # 6. Nota mínima en cada criterio (no en Móviles: lo pidió el propietario el 4/12/2026)
     if criterios and not es_movil:
         pasos = [x / 2 for x in range(0, 21)]
         barras = ""
@@ -1758,22 +1892,26 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
     data-valores="{e(json.dumps(pasos))}" data-unidad="" data-etiqueta="{e(ej['etiqueta'])}">
   <output for="{rid}">Cualquiera</output>
 </div>"""
-        bloques.append(f'<div class="filtro filtro-grupos"><details class="grupo-filtro" data-grupo-filtro open><summary>{icono("estrella")}'
+        bloques.append(f'<div class="filtro filtro-grupos"><details class="grupo-filtro" data-grupo-filtro data-nombre="Notas por criterio"><summary>{icono("estrella")}'
                        f'<span>Notas por criterio</span><b class="grupo-n" data-grupo-n hidden></b>{icono("abajo", "ico ico-flecha")}</summary>'
                        f'<div class="grupo-cuerpo"><p class="filtro-pista">Nota mínima del editor, de 0 a 10, en cada criterio.</p>{barras}</div></details></div>')
-    # Productos a los que les falta el dato: no se esconden por eso (se puede cambiar)
-    bloques.append("""<div class="filtro"><label class="opcion opcion-sola"><input type="checkbox" data-f-sindato checked>
+    # 7. Productos a los que les falta el dato: no se esconden por eso (se puede cambiar)
+    bloques.append("""<div class="filtro" data-nombre="Incluir los que no tienen el dato"><label class="opcion opcion-sola"><input type="checkbox" data-f-sindato checked>
   <span class="opcion-texto">Incluir los que no tienen el dato<small>Si a un producto le falta un dato, sigue saliendo aunque filtres por él («sin dato»).</small></span></label></div>""")
     html_panel = f"""<aside class="filtros" id="filtros" data-filtros aria-label="Filtros">
   <div class="filtros-cabeza">
-    <h2>{icono("filtros")}Filtros</h2>
-    <button type="button" class="enlace-boton" data-filtros-limpiar hidden>Borrar todo</button>
+    <h2>{icono("filtros")}Filtros<span class="filtros-puestos" data-filtros-puestos hidden></span></h2>
+    <button type="button" class="enlace-boton" data-filtros-limpiar hidden>Limpiar todo</button>
     <button type="button" class="filtros-cerrar" data-filtros-cerrar aria-label="Cerrar filtros">{icono("cerrar")}</button>
   </div>
-  <div class="filtros-cuerpo">{"".join(bloques)}</div>
-  <div class="filtros-pie"><button type="button" class="btn btn-prim" data-filtros-cerrar>Ver <span data-filtros-total>{len(prods)}</span> productos</button></div>
+  <div class="filtros-cuerpo">
+    <div class="filtros-busca"><label class="caja-buscar">{icono("lupa")}<span class="sr">Buscar un filtro</span><input type="search" placeholder="Buscar un filtro…" autocomplete="off" data-buscar-filtro></label>
+      <p class="filtro-pista" data-filtro-nada hidden>Ningún filtro se llama así.</p></div>
+    {"".join(bloques)}
+  </div>
+  <div class="filtros-pie"><button type="button" class="btn btn-sec" data-filtros-limpiar hidden>Limpiar todo</button><button type="button" class="btn btn-prim" data-filtros-cerrar>Ver <span data-filtros-total>{len(prods)}</span> productos</button></div>
 </aside>"""
-    return html_panel, datos
+    return html_panel, datos, "".join(ops_orden)
 
 
 def columna_ofertas(prods):
@@ -1801,32 +1939,65 @@ def columna_ofertas(prods):
             f'<ul>{"".join(filas)}</ul>{mas}</aside>')
 
 
+def atajos_html(s, datos):
+    """Atajos de un toque encima del listado (esquema.json > apartado > "atajos": [{"nombre", "filtro"}]).
+    «Todos» los quita. Un atajo cuyo filtro no tiene ningún producto no sale. Sin atajos, no hay fila."""
+    validos = []
+    for a in (s or {}).get("atajos") or []:
+        filtro = a.get("filtro") or {}
+        if a.get("nombre") and filtro and all(any(d["f"].get(k) == v for d in datos.values()) for k, v in filtro.items()):
+            validos.append(a)
+        else:
+            avisar(f"Atajo «{a.get('nombre')}» de {s['id']}: ningún producto tiene ese filtro; no sale")
+    if not validos:
+        return ""
+
+    def boton(nombre, filtro, pulsado=False):
+        dato = json.dumps(filtro, ensure_ascii=False).replace("&", "&amp;").replace("'", "&#39;").replace("<", "&lt;")
+        return (f"<button type=\"button\" class=\"atajo\" data-atajo='{dato}' aria-pressed=\"{'true' if pulsado else 'false'}\">"
+                f"{e(nombre)}</button>")
+    return (f'<div class="atajos" role="group" aria-label="Atajos">{boton("Todos", {}, True)}'
+            + "".join(boton(a["nombre"], a["filtro"]) for a in validos) + "</div>")
+
+
 def listado_apartado(s, cat, prods, sec, aps=None, otros=None):
-    """Filtros a la izquierda, tarjetas en el centro y rebajas a la derecha (en el móvil, los filtros
-    se abren con un botón). Con `aps`, el listado de toda una sección, con filtro «Apartado»."""
-    panel, datos = panel_filtros(s, cat, prods, aps, sec, otros)
+    """Barra de arriba (Filtros, buscar en la página, atajos, ordenar), filtros a la izquierda, tarjetas en el
+    centro y rebajas a la derecha. En el móvil, barra fija abajo con «Ordenar» y «Filtrar».
+    Con `aps`, el listado de toda una sección, con la categoría en árbol."""
+    panel, datos, ops_orden = panel_filtros(s, cat, prods, aps, sec, otros)
     cat_de = {p["id"]: c for _, c, suyos in aps for p in suyos} if aps else {}
     tarjetas = "".join(tarjeta(p, cat_de.get(p["id"], cat), {"punt": p["_punt"]}) for p in por_nota(prods))
     dato_ap = "" if aps else f' data-apartado="{e(s["id"])}"'
     comparar = f"comparador.html#sec={e(sec['id'])}" if aps else f"comparador.html#ap={e(s['id'])}"
+    nombre = sec["corto"] if aps else s["nombre"]
+    atajos = "" if aps else atajos_html(s, datos)
     return f"""
 <div class="envoltura-ancha listado" data-listado{dato_ap}>
+  <div class="listado-herramientas">
+    <button type="button" class="btn-filtros" data-filtros-abrir aria-controls="filtros" aria-expanded="true">{icono("filtros")}Filtros <span class="contador" data-filtros-n hidden></span></button>
+    <label class="caja-buscar buscar-lista">{icono("lupa")}<span class="sr">Buscar en {e(nombre)}</span><input type="search" placeholder="Buscar en {e(nombre)}…" autocomplete="off" data-buscar-lista></label>
+    {atajos}
+    <label class="orden-arriba" for="orden"><span>Ordenar:</span><select id="orden" data-f-orden>{ops_orden}</select></label>
+  </div>
   {panel}
   <div class="listado-resultados">
+    <div class="filtros-activos" data-filtros-activos hidden></div>
     <div class="resultados-barra">
       <p class="resultados-total" aria-live="polite"><b data-filtros-total>{len(prods)}</b> <span data-filtros-palabra>productos</span></p>
-      <button type="button" class="btn btn-sec filtros-abrir" data-filtros-abrir aria-controls="filtros" aria-expanded="false">{icono("filtros")}Filtros <span class="contador" data-filtros-n hidden></span></button>
     </div>
-    <div class="filtros-activos" data-filtros-activos hidden></div>
     <div class="rejilla rejilla-listado rejilla-compacta" data-rejilla-filtros>{tarjetas}</div>
     <div class="vacia" data-filtros-vacio hidden><p>Ningún producto cumple todos estos filtros.</p><p><button type="button" class="btn btn-sec" data-filtros-limpiar>Quitar filtros</button></p></div>
     <p class="centrado"><a class="btn btn-sec" href="{comparar}">Comparar lado a lado</a></p>
     <div class="franja-filtros" data-franja hidden>
       <p><b data-franja-filtros>0 filtros</b> · <span data-franja-productos>{len(prods)} productos</span></p>
-      <button type="button" class="btn btn-sec btn-peq" data-filtros-copiar>{icono("enlace")}Copiar enlace</button>
+      <button type="button" class="btn btn-sec btn-peq" data-filtros-copiar>{icono("enlace")}Copiar enlace de esta búsqueda</button>
     </div>
   </div>
   {columna_ofertas(prods)}
+  <div class="barra-movil" data-barra-movil>
+    <label class="btn btn-sec barra-orden">{icono("ordenar")}Ordenar<select data-f-orden-movil aria-label="Ordenar">{ops_orden}</select></label>
+    <button type="button" class="btn btn-prim" data-filtros-abrir aria-controls="filtros" aria-expanded="false">{icono("filtros")}Filtrar <span class="contador" data-filtros-n hidden></span></button>
+  </div>
 </div>
 <script type="application/json" id="datos-filtros">{json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")}</script>"""
 

@@ -1404,6 +1404,10 @@
      "id": "moviles",
      "nombre": "Móviles",
      "intro": "Del móvil barato que cumple al más potente del año. Fíjate en los años de actualizaciones: alargan la vida del móvil.",
+     "atajos": [
+      {"nombre": "Android", "filtro": {"t:sistema": "Android"}},
+      {"nombre": "iPhone", "filtro": {"t:sistema": "iOS (iPhone)"}}
+     ],
      "gamas": [
       250,
       600
