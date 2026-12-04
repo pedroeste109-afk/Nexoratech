@@ -6796,10 +6796,10 @@
   "nombre": "Apple Watch SE 3",
   "marca": "Apple",
   "variante": "GPS, caja de aluminio blanco estrella de 40 mm con correa deportiva blanco estrella",
-  "asin": "B0FQG1VG1C",
-  "affiliate_url": "https://www.amazon.es/dp/B0FQG1VG1C?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "asin": "B0HJB44KZS",
+  "affiliate_url": "https://www.amazon.es/dp/B0HJB44KZS?tag=minijowi-21",
+  "precio": 229,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Apple Watch SE 3 de aluminio blanco estrella con correa deportiva blanca",
@@ -6849,8 +6849,7 @@
    }
   ],
   "no_ideal_para": "Quien necesita ECG u oxígeno en sangre, que no aparecen en su ficha.",
-  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio",
-  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
+  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio"
  },
  {
   "id": "samsung-galaxy-watch8",
@@ -13285,6 +13284,80 @@
   ],
   "fuentes": [],
   "no_ideal_para": "Quien quiera tomar notas a mano o leer cómics y revistas en color.",
+  "para_que": "Leer libros durante semanas sin cargar y sin cansar la vista",
+  "oculto": true
+ },
+ {
+  "id": "kindle-paperwhite-2026",
+  "categoria": "estudio",
+  "subcategoria": "lectores",
+  "nombre": "Kindle Paperwhite (2026)",
+  "marca": "Amazon",
+  "variante": "16 GB",
+  "asin": "B0GV5TP9KW",
+  "affiliate_url": "https://www.amazon.es/dp/B0GV5TP9KW?tag=minijowi-21",
+  "precio": 229.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Lector de libros electrónicos Kindle Paperwhite de 2026 con un libro en pantalla",
+  "resumen": "El Kindle más equilibrado, renovado en 2026: pantalla de 7 pulgadas al ras del marco, luz cálida y batería de semanas. Para quien lee a diario.",
+  "destacado_editorial": "El lector más recomendable para la mayoría",
+  "specs": {
+   "tipo": "Lector de libros electrónicos",
+   "pantalla": "7 pulgadas, tinta electrónica al ras del marco, luz cálida ajustable",
+   "procesador": null,
+   "lapiz": null,
+   "almacenamiento_gb": 16,
+   "capacidad_mah": null,
+   "potencia_w": null,
+   "autonomia": "Hasta 12 semanas",
+   "conexion": null,
+   "peso_g": 204
+  },
+  "specs_extra": {
+   "Resistencia al agua": "IPX8",
+   "Medidas": "126,8 × 174,7 × 6,8 mm",
+   "Botón de encendido": "En el lateral"
+  },
+  "puntuaciones_editor": {
+   "utilidad": 8,
+   "calidad": 8,
+   "autonomia": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Lectores habituales que quieren leer cómodamente en cualquier sitio, también en la playa o la bañera.",
+  "cuerpo_editorial": [
+   "El Paperwhite es el Kindle que más sentido tiene para casi todo el mundo: su pantalla de tinta electrónica cansa poco la vista y la batería dura hasta 12 semanas.",
+   "La versión de 2026 tiene la pantalla al ras del marco, el botón de encendido en el lateral y es algo más fina y ligera que la de 2024 (204 g frente a 211 g). Con 16 GB caben miles de libros.",
+   "Si solo vas a leer novelas y ensayos, no necesitas más. Si quieres escribir o subrayar a mano, mira un lector con lápiz, como el Kobo Elipsa 2E."
+  ],
+  "pros": [
+   "Pantalla de 7 pulgadas cómoda para leer muchas horas",
+   "Batería de hasta 12 semanas",
+   "Resistente al agua (IPX8)",
+   "Más fino y ligero que el modelo de 2024"
+  ],
+  "contras": [
+   "La luz no se ajusta sola (eso es de la Signature Edition)",
+   "Sin escritura a mano ni color",
+   "Atado al ecosistema de Amazon"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Amazon · presentación de los nuevos Kindle 2026",
+    "url": "https://www.aboutamazon.com/news/devices/new-kindle-lineup-2026"
+   },
+   {
+    "titulo": "Xataka · qué cambia en el nuevo Kindle Paperwhite",
+    "url": "https://www.xataka.com/seleccion/todo-que-cambia-que-no-nuevo-kindle-paperwhite-su-generacion-anterior"
+   },
+   {
+    "titulo": "Notebookcheck · nuevos Kindle 2026",
+    "url": "https://www.notebookcheck.net/Amazon-announces-new-Kindle-e-readers-with-flush-displays-aluminum-casings-and-thinner-designs.1413641.0.html"
+   }
+  ],
+  "no_ideal_para": "Quien quiera tomar notas a mano o leer cómics y revistas en color.",
   "para_que": "Leer libros durante semanas sin cargar y sin cansar la vista"
  },
  {
@@ -18492,10 +18565,10 @@
   "nombre": "XREAL One",
   "marca": "XREAL",
   "variante": "Estándar",
-  "asin": "B0DP4M8D8B",
-  "affiliate_url": "https://www.amazon.es/dp/B0DP4M8D8B?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "asin": "B0F1FNMMGV",
+  "affiliate_url": "https://www.amazon.es/dp/B0F1FNMMGV?tag=minijowi-21",
+  "precio": 499.95,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Gafas XREAL One de pantalla en negro",
