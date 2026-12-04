@@ -30,7 +30,7 @@ Datos honestos y comprobados. Solo se publican datos de fuentes oficiales o veri
 - Sin cookies propias ni analítica. El comparador guarda la selección solo en el navegador.
 - No se copian fotos, textos ni reseñas de Amazon.
 - No se inventan precios, datos técnicos, reseñas ni enlaces.
-- Pendiente: datos del titular para el aviso legal; más productos y categorías.
+- Pendiente: más productos y categorías.
 
 ## Brand Commitments
 
