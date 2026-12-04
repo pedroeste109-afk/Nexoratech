@@ -4672,7 +4672,7 @@
    "facilidad": 8,
    "calidad_precio": 8
   },
-  "ideal_para": "Quien quiere mejor imagen al atardecer que la de los drones básicos sin pasar de 400 €.",
+  "ideal_para": "Quien quiere mejor imagen al atardecer que la de los drones básicos.",
   "no_ideal_para": "Quien vuela entre árboles o edificios y quiere que el dron frene solo.",
   "cuerpo_editorial": [
    "El ATOM 3 es el salto de Potensic a la gama media: su sensor es de 1/1,3 pulgadas, como el de drones bastante más caros, y graba en 4K a 60 fps. Sigue pesando 249 g y es de clase C0.",
@@ -5718,7 +5718,7 @@
   "alta": "2026-12-04",
   "alt": "Barra de sonido Sony BRAVIA Theatre Bar 5 con subwoofer",
   "resumen": "Barra 3.1 con canal central y subwoofer inalámbrico. Mejora mucho voces y graves con una instalación muy sencilla.",
-  "destacado_editorial": "Canal central y subwoofer por poco más de 300 €",
+  "destacado_editorial": "Con canal central y subwoofer",
   "specs": {
    "tipo": "Barra de sonido 3.1 con subwoofer inalámbrico",
    "resolucion": null,
@@ -6516,7 +6516,7 @@
   "cuerpo_editorial": [
    "La TV Box S de tercera generación es una cajita con Google TV que se conecta por HDMI a la tele. Frente a un stick, ofrece 32 GB de almacenamiento y un puerto USB.",
    "Soporta Dolby Vision, HDR10+ y sonido DTS:X, así que aprovecha bien las teles y barras de sonido actuales.",
-   "Hoy su precio ronda los 100 €: compara con el stick 4K de la misma marca, que hace casi lo mismo si no necesitas tanto espacio."
+   "Compáralo con el stick 4K de la misma marca: hace casi lo mismo si no necesitas tanto espacio."
   ],
   "pros": [
    "32 GB de almacenamiento",
@@ -8691,7 +8691,7 @@
   "alta": "2026-12-04",
   "alt": "Pulsera de actividad Xiaomi Smart Band 10 Pro en plata",
   "resumen": "Pulsera con GPS propio, pantalla AMOLED de 1,74 pulgadas y hasta 21 días de batería. Para salir a correr o pedalear sin el móvil.",
-  "destacado_editorial": "GPS propio por menos de 70 €",
+  "destacado_editorial": "Pulsera con GPS propio",
   "specs": {
    "tipo": "pulsera",
    "pantalla": "AMOLED de 1,74\" (480 x 336 px), hasta 2000 nits",
@@ -11334,7 +11334,7 @@
   "cuerpo_editorial": [
    "Es el Echo Show más pequeño: pantalla de 5,5 pulgadas que cabe en una mesilla y sirve de reloj, despertador y marco de fotos.",
    "Su cámara de 2 MP es justa, pero tiene tapa y un botón que apaga micrófonos y cámara. Controla aparatos Wi-Fi y Matter, aunque no sirve de centralita Zigbee.",
-   "Hoy cuesta 119 €, casi lo mismo que el Echo Dot Max. Compénsale si de verdad quieres pantalla y cámara en poco espacio."
+   "Merece la pena si de verdad quieres pantalla y cámara en poco espacio."
   ],
   "pros": [
    "Muy compacto",
@@ -11396,7 +11396,7 @@
   "cuerpo_editorial": [
    "El Echo Spot es un despertador con Alexa. Su pantalla de 2,83 pulgadas muestra la hora, el tiempo o la canción que suena, y no hay cámara, algo que se agradece en el dormitorio.",
    "Tiene un altavoz de 44 mm para música o radio y controla luces y enchufes compatibles con la voz. Incluye botón para apagar los micrófonos.",
-   "A 119 € no es barato: si no te importa la pantalla, un Echo Dot hace casi lo mismo por menos."
+   "Si no te importa la pantalla, un Echo Dot hace casi lo mismo."
   ],
   "pros": [
    "Sin cámara: pensado para el dormitorio",
@@ -11458,7 +11458,7 @@
   "cuerpo_editorial": [
    "El Echo Dot Max tiene dos altavoces (tweeter y woofer), así que suena con más cuerpo que un Echo Dot normal, y ajusta el sonido a la habitación.",
    "Lo más útil: hace de centralita Zigbee, Matter y Thread, de modo que conectas bombillas y sensores sin comprar otro puente. Además mide temperatura, luz y presencia para lanzar rutinas.",
-   "Cuesta 129 €, solo 10 € más que el Echo Spot o el Echo Show 5, y a cambio suma una centralita completa."
+   "Frente al Echo Spot o el Echo Show 5, suma una centralita completa."
   ],
   "pros": [
    "Centralita Zigbee, Matter y Thread",
@@ -11520,7 +11520,7 @@
   "cuerpo_editorial": [
    "Es la versión nueva del Echo Show 8: pantalla de 8,7 pulgadas, más grande que la del modelo de 2023, y mejor sonido gracias a su woofer.",
    "La cámara de 13 MP te sigue en las videollamadas y desde la pantalla puedes ver tus cámaras de vigilancia. También hace de centralita Zigbee, Matter y Thread.",
-   "La ficha oficial habla de un botón que apaga micrófonos y cámara, pero no menciona tapa física. Cuesta 219 €."
+   "La ficha oficial habla de un botón que apaga micrófonos y cámara, pero no menciona tapa física."
   ],
   "pros": [
    "Pantalla de 8,7 pulgadas",
@@ -11582,7 +11582,7 @@
   "cuerpo_editorial": [
    "El Echo Studio de 2025 es el altavoz grande de Amazon: cuatro altavoces, Dolby Atmos y ajuste automático a la habitación. Llena bien un salón.",
    "También hace de centralita Zigbee, Matter y Thread y tiene sensores de temperatura, luz y presencia para crear rutinas.",
-   "Cuesta 239 €. Si la música es secundaria, el Echo Dot Max ofrece la misma centralita por bastante menos."
+   "Si la música es secundaria, el Echo Dot Max ofrece la misma centralita por bastante menos."
   ],
   "pros": [
    "Sonido potente con Dolby Atmos",
@@ -13172,7 +13172,7 @@
   "cuerpo_editorial": [
    "Es el nuevo Echo Dot, presentado a finales de octubre de 2026. Mantiene la forma de bola, pero suma un cuarto micrófono para oírte mejor desde lejos y, según Amazon, un 50 % más de graves que el anterior.",
    "La gran novedad es que hace de centralita Zigbee, Matter y Thread: conectas bombillas y sensores sin comprar otro aparato. También mide temperatura y presencia para lanzar rutinas y, si tienes Wi-Fi eero, amplía la cobertura.",
-   "Cuesta 104 €, unos 14 € más que el Echo Dot de 2022 y 25 € menos que el Echo Dot Max, que suena con más cuerpo."
+   "Si quieres un sonido con más cuerpo, mira el Echo Dot Max."
   ],
   "pros": [
    "Centralita Zigbee, Matter y Thread",
@@ -13238,7 +13238,7 @@
   "cuerpo_editorial": [
    "Es como un Echo Show 8 en grande: pantalla de 11 pulgadas, cámara de 13 MP para videollamadas y altavoces estéreo con un woofer para que la música llene la habitación.",
    "Lleva el procesador AZ3 Pro y hace de centralita Zigbee, Matter y Thread, así que controla bombillas, enchufes y sensores sin otro aparato.",
-   "Hoy cuesta 269 €, 50 € más que el Echo Show 8. Compénsale si quieres ver recetas o vídeos desde más lejos."
+   "Frente al Echo Show 8, merece la pena si quieres ver recetas o vídeos desde más lejos."
   ],
   "pros": [
    "Pantalla grande de 11 pulgadas",
@@ -13304,7 +13304,7 @@
   "cuerpo_editorial": [
    "El Era 300 es, ante todo, un altavoz para música: cuatro tweeters y dos woofers repartidos para que el sonido llegue desde los lados y desde arriba con Dolby Atmos. Trueplay ajusta el sonido a tu habitación.",
    "Trae Alexa integrada y el control por voz de Sonos, Wi-Fi 6, Bluetooth 5.3 y AirPlay 2 para el iPhone. Un interruptor en la parte de atrás corta los micrófonos de verdad.",
-   "Cuesta 439 € y no hace de centralita. Tiene sentido si la música es lo que más te importa y usas Alexa para lo básico."
+   "No hace de centralita. Tiene sentido si la música es lo que más te importa y usas Alexa para lo básico."
   ],
   "pros": [
    "Sonido espacial con Dolby Atmos",
@@ -17534,7 +17534,7 @@
   "cuerpo_editorial": [
    "Son los auriculares de botón sencillos de Xiaomi. Tienen cancelación activa de ruido (la marca habla de hasta 50 dB), resistencia IP54 al polvo y las salpicaduras y conexión con dos aparatos a la vez.",
    "Con la cancelación encendida duran 6,5 horas seguidas y 28 horas contando el estuche; sin ella llegan a 44 horas. Admiten LHDC, un códec de más calidad que solo funciona con algunos móviles Android.",
-   "No esperes el sonido ni el aislamiento de unos auriculares de 200 €, pero por lo que cuestan cumplen de sobra para ir en metro, estudiar o hacer llamadas."
+   "No esperes el sonido ni el aislamiento de los modelos más completos, pero por lo que cuestan cumplen de sobra para ir en metro, estudiar o hacer llamadas."
   ],
   "pros": [
    "Cancelación de ruido a precio bajo",
@@ -17654,7 +17654,7 @@
    "comodidad": 7,
    "calidad_precio": 8
   },
-  "ideal_para": "Quien quiere cancelación, LDAC y conexión con dos aparatos sin pasar de 100 €.",
+  "ideal_para": "Quien quiere cancelación, LDAC y conexión con dos aparatos.",
   "no_ideal_para": "Quien escucha sobre todo con LDAC: con ese códec la batería baja a 20 h con el estuche.",
   "cuerpo_editorial": [
    "Son los auriculares de botón asequibles de Nothing. Tienen cancelación de ruido de hasta 45 dB según la marca, LDAC para más calidad en Android y Bluetooth 6.0.",
@@ -17668,7 +17668,7 @@
   ],
   "contras": [
    "Con LDAC la batería baja bastante",
-   "Cancelación lejos de los modelos de 200 €"
+   "Cancelación lejos de los modelos más completos"
   ],
   "fuentes": [
    {
@@ -17837,7 +17837,7 @@
    "calidad_precio": 9
   },
   "ideal_para": "Quien quiere cancelación de ruido y buena batería gastando lo mínimo.",
-  "no_ideal_para": "Quien busca un acabado premium o la cancelación de los modelos de 200 €.",
+  "no_ideal_para": "Quien busca un acabado premium o la cancelación de los modelos más completos.",
   "cuerpo_editorial": [
    "Son el modelo con cancelación de ruido de la gama barata de Soundcore. La cancelación es adaptativa: se ajusta sola según el ruido que haya (la marca habla de hasta 52 dB).",
    "La batería es de lo mejor a este precio: 8 horas seguidas con la cancelación encendida y 40 horas contando el estuche; sin ella, 10 y 50 horas. Resisten polvo y agua (IP55) y admiten LDAC para escuchar con más calidad en Android.",
@@ -17963,7 +17963,7 @@
   "cuerpo_editorial": [
    "Son los primeros cascos de diadema de Nothing y se reconocen a la legua: partes transparentes y botones físicos en lugar de solo zonas táctiles. El sonido lo han afinado junto a la marca de altavoces KEF.",
    "Tienen cancelación de ruido adaptativa, LDAC para escuchar con más calidad en Android y conexión con dos aparatos a la vez. Duran hasta 35 horas con la cancelación encendida y hasta 80 sin ella. También se pueden usar con cable USB-C o jack de 3,5 mm.",
-   "Pesan 329 g, algo más que la media. A su precio actual en Amazon, muy por debajo de los cascos de 300 € o más, son una opción a tener en cuenta si te gusta su estilo."
+   "Pesan 329 g, algo más que la media. Son una opción a tener en cuenta si te gusta su estilo."
   ],
   "pros": [
    "Diseño diferente con botones físicos",
@@ -18146,7 +18146,7 @@
   "cuerpo_editorial": [
    "Son los cascos inalámbricos más sencillos de Logitech G. Pesan solo 210 g y se conectan con un receptor USB de 2,4 GHz (lo que Logitech llama LIGHTSPEED) o por Bluetooth.",
    "Logitech habla de más de 20 horas de batería. El micrófono se silencia al levantar la varilla, algo muy práctico en mitad de una partida.",
-   "Por unos 34 € es raro encontrar inalámbricos de una marca conocida. No cancelan el ruido y no traen cargador de pared, pero vale el de cualquier móvil."
+   "Son inalámbricos y de una marca conocida. No cancelan el ruido y no traen cargador de pared, pero vale el de cualquier móvil."
   ],
   "pros": [
    "Muy ligeros (210 g)",
@@ -18211,7 +18211,7 @@
   "cuerpo_editorial": [
    "Son unos cascos con cable muy ligeros: 240 g. Se enchufan con un jack de 3,5 mm, así que valen para el mando de PS5 o Xbox, la Switch, el móvil o el ordenador.",
    "Llevan altavoces de 50 mm y un micrófono flexible que se acerca a la boca. Las almohadillas de espuma aíslan algo, pero no hay cancelación activa. El sonido envolvente 7.1 solo funciona en Windows 11.",
-   "Por menos de 45 € son una apuesta segura si no te molesta el cable: no hay batería que se gaste ni retraso de conexión."
+   "Son una apuesta segura si no te molesta el cable: no hay batería que se gaste ni retraso de conexión."
   ],
   "pros": [
    "Muy ligeros (240 g)",
@@ -18398,7 +18398,7 @@
   "cuerpo_editorial": [
    "Los INZONE H5 son los cascos inalámbricos ligeros de Sony para jugar: pesan unos 260 g y se conectan con un transceptor USB de 2,4 GHz, pensado para PC y PS5.",
    "Sony anuncia hasta 28 horas de batería, y con 10 minutos de carga tienes unas 3 horas. No tienen cancelación de ruido.",
-   "Hoy cuestan unos 127 €. Valen la pena si lo que más te importa es la comodidad; si quieres más batería y Bluetooth, mira el Arctis Nova 5, que cuesta menos."
+   "Valen la pena si lo que más te importa es la comodidad; si quieres más batería y Bluetooth, mira el Arctis Nova 5."
   ],
   "pros": [
    "Muy ligeros (260 g)",
@@ -18527,7 +18527,7 @@
   "cuerpo_editorial": [
    "Son los cascos para jugar más completos de Sony: cancelan el ruido de fuera y pesan unos 260 g sin el micrófono, que se puede quitar.",
    "Se conectan con un transceptor USB-C y, a la vez, por Bluetooth 5.3, así que puedes jugar y atender una llamada del móvil. Sony anuncia 24 horas con cancelación y 40 sin ella.",
-   "Cuestan 249 €. Merecen la pena si juegas en un sitio con ruido o quieres un solo casco para jugar y para el día a día."
+   "Merecen la pena si juegas en un sitio con ruido o quieres un solo casco para jugar y para el día a día."
   ],
   "pros": [
    "Cancelación de ruido",
@@ -18565,7 +18565,7 @@
   "alta": "2026-12-04",
   "alt": "Auriculares para jugar HyperX Cloud Jet inalámbricos",
   "resumen": "Cascos inalámbricos baratos con receptor USB para PC y PS5 y Bluetooth para el móvil, con hasta 25 horas de batería.",
-  "destacado_editorial": "Receptor y Bluetooth por menos de 35 €",
+  "destacado_editorial": "Con receptor y Bluetooth",
   "specs": {
    "tipo": "Diadema inalámbricos (2,4 GHz y Bluetooth)",
    "cancelacion": "No",
@@ -19543,7 +19543,7 @@
    "Lo que más flojea es la app: los datos van a Xiaomi Home, que sirve también para enchufes y robots, y no es tan cómoda como una app solo de salud. Como en todas, las cifras de grasa y músculo son estimaciones para ver tendencias."
   ],
   "pros": [
-   "25 datos por menos de 30 €",
+   "Mide 25 datos",
    "Hasta 36 perfiles",
    "Muestra grasa y pulso en la pantalla",
    "Pilas para unos 6 meses"
