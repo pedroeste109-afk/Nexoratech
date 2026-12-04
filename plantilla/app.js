@@ -15,6 +15,16 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-temporada]"), function (x) { x.hidden = true; });
   })();
 
+  // Rebajas con fecha de fin: al día siguiente se quita el tachado, aunque la web no se haya vuelto a generar.
+  function hoyISO() {
+    var d = new Date(), dos = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-oferta-hasta]"), function (x) {
+    if (x.getAttribute("data-oferta-hasta") >= hoyISO()) return;
+    Array.prototype.forEach.call(x.querySelectorAll(".precio-antes, .chapa-oferta, .oferta-hasta"), function (y) { y.remove(); });
+  });
+
   var DB = window.__DB__ || { productos: [], categorias: [] };
   var CLAVE = "nexora-comparar";
   var COLORES = ["#0066cc", "#d9480f", "#2b8a3e", "#ae3ec9", "#0c8599", "#5c5f66"];
@@ -53,28 +63,36 @@
   // Misma tarjeta que genera build_site.py, para productos que no salen en la página.
   function precioHTML(p) {
     if (p.precio == null) return '<p class="precio precio-sin">Precio sin confirmar</p>';
-    var oferta = p.precio_antes && p.precio_antes > p.precio;
+    // La decide build_site.py (en_oferta): fecha «Hasta» o precio de 7 días o menos.
+    var oferta = p.oferta && p.precio_antes > p.precio && !(p.oferta_hasta && p.oferta_hasta < hoyISO());
     return '<p class="precio"><span class="precio-actual">' + euros(p.precio) + "</span>" +
       (oferta ? '<s class="precio-antes">' + euros(p.precio_antes) + '</s><span class="chapa chapa-oferta">−' +
-        Math.round(100 * (p.precio_antes - p.precio) / p.precio_antes) + " %</span>" : "") +
+        Math.round(100 * (p.precio_antes - p.precio) / p.precio_antes) + " %</span>" +
+        (p.oferta_hasta ? '<span class="oferta-hasta">Oferta hasta el ' + fechaES(p.oferta_hasta) + "</span>" : "") : "") +
       '<span class="precio-nota">Orientativo · ' + fechaES(p.precio_fecha) + "</span></p>";
   }
   function tarjetaHTML(p) {
     var url = "producto-" + esc(p.id) + ".html";
     var sinFoto = /pendiente(-mini)?\.svg$/.test(p.img || "");
+    var marca = p.marca && p.nombre.toLowerCase().indexOf(p.marca.toLowerCase()) === -1 ? "<span>" + esc(p.marca) + "</span>" : "";
+    var chapas = (p.ejemplo ? '<span class="chapa chapa-ejemplo">Ejemplo</span>' : "") +
+      (p.nver >= 2 ? '<span class="chapa chapa-versiones">' + p.nver + " versiones</span>" : "");
+    // Datos clave con su icono (el mismo dibujo que en las tarjetas generadas: #i-nombre)
+    var datos = (p.clave || []).map(function (d) {
+      return '<li title="' + esc(d[4] + ": " + d[3]) + '"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-' + esc(d[0]) + '"/></svg>' +
+        "<span><b" + (d[3] === "—" ? ' class="sin-dato"' : "") + ">" + esc(d[2]) + "</b><small>" + esc(d[1]) + "</small></span></li>";
+    }).join("");
     return '<article class="tarjeta' + (sinFoto ? " sin-foto" : "") + '" data-producto="' + esc(p.id) + '">' +
-      (sinFoto ? "" : '<a class="tarjeta-img" href="' + url + '" tabindex="-1" aria-hidden="true"><img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy" width="800" height="600"></a>') +
-      '<div class="tarjeta-cuerpo"><h3 class="tarjeta-titulo"><a href="' + url + '">' + esc(p.nombre) + "</a></h3>" +
-      '<p class="tarjeta-meta">' +
-      (p.marca && p.nombre.toLowerCase().indexOf(p.marca.toLowerCase()) === -1 ? "<span>" + esc(p.marca) + "</span>" : "") +
-      (p.ejemplo ? '<span class="chapa chapa-ejemplo">Ejemplo</span>' : "") +
-      (p.nver >= 2 ? '<span class="chapa chapa-versiones">' + p.nver + " versiones</span>" : "") +
-      (p.nota != null ? '<span class="nota" title="Nota media del editor">' + notaTxt(p.nota) + "<small>/10</small></span>" : "") + "</p>" +
-      (p.para_que ? '<p class="tarjeta-paraque">' + esc(p.para_que) + "</p>" : '<p class="tarjeta-resumen">' + esc(p.resumen) + "</p>") + precioHTML(p) +
+      '<a class="tarjeta-img' + (sinFoto ? " foto-pendiente" : "") + '" href="' + url + '" tabindex="-1" aria-hidden="true"><img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy" width="800" height="600"></a>' +
+      '<div class="tarjeta-cuerpo"><div class="tarjeta-cabeza"><h3 class="tarjeta-titulo"><a href="' + url + '">' + esc(p.nombre) + "</a></h3>" +
+      (p.nota != null ? '<span class="nota tarjeta-nota" title="Nota media del editor">' + notaTxt(p.nota) + "<small>/10</small></span>"
+                      : '<span class="nota tarjeta-nota sin-dato" title="Sin nota todavía">—</span>') + "</div>" +
+      (marca || chapas ? '<p class="tarjeta-meta">' + marca + chapas + "</p>" : "") +
+      (datos ? '<ul class="tarjeta-datos">' + datos + "</ul>" : "") + precioHTML(p) +
       '<div class="tarjeta-acciones">' +
+      '<a class="btn btn-sec btn-peq" href="comparador.html#c=' + esc(p.id) + '" data-comparar="' + esc(p.id) + '" data-cat="' + esc(p.categoria) + '">Comparar</a>' +
       (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon' + ICONO_EXT + "</a>"
              : '<span class="btn btn-amazon btn-peq btn-off" aria-disabled="true">Enlace pendiente</span>') +
-      '<a class="btn btn-sec btn-peq" href="comparador.html#c=' + esc(p.id) + '" data-comparar="' + esc(p.id) + '" data-cat="' + esc(p.categoria) + '">Comparar</a>' +
       "</div></div></article>";
   }
   // Para buscar sin importar tildes ni mayúsculas («camara» encuentra «Cámara»).
@@ -112,6 +130,69 @@
       b.textContent = dentro ? "En el comparador" : (b.closest(".ficha") ? "Añadir al comparador" : "Comparar");
       if (dentro) b.title = "Pulsa para quitarlo del comparador"; else b.removeAttribute("title");
     });
+    pintarBandeja(lista);
+  }
+
+  /* --- barra fija del comparador: los elegidos del apartado, a mano en cualquier página --- */
+  var bandeja = null, MAX_BANDEJA = 4;
+  function apartadoDePagina(lista) {
+    var l = $("[data-listado][data-apartado]");
+    if (l) return l.getAttribute("data-apartado");
+    var f = $("[data-ficha]"), p = f && porId(f.getAttribute("data-ficha"));
+    if (p && p.ap) return p.ap;
+    var ultimo = lista.length ? porId(lista[lista.length - 1]) : null; // si no, el último que se añadió
+    return ultimo ? ultimo.ap : null;
+  }
+  function pintarBandeja(lista) {
+    if ($("[data-comparador]") || !document.body) return; // en el propio comparador no hace falta
+    var ap = apartadoDePagina(lista);
+    var suyos = lista.filter(function (x) { var p = porId(x); return p && p.ap === ap; });
+    if (!bandeja) {
+      if (!suyos.length) return;
+      bandeja = document.createElement("section");
+      bandeja.className = "bandeja";
+      bandeja.setAttribute("aria-label", "Productos elegidos para comparar");
+      document.body.appendChild(bandeja);
+      bandeja.addEventListener("click", function (ev) {
+        var q = ev.target.closest ? ev.target.closest("[data-bandeja-quitar]") : null;
+        if (q) { guardarSel(leerSel().filter(function (x) { return x !== q.getAttribute("data-bandeja-quitar"); })); return; }
+        if (ev.target.closest && ev.target.closest("[data-bandeja-vaciar]")) {
+          var dejar = leerSel().filter(function (x) { var p = porId(x); return !p || p.ap !== bandeja._ap; });
+          guardarSel(dejar);
+          avisar("Comparador vaciado.");
+          return;
+        }
+        if (ev.target.closest && ev.target.closest("[data-bandeja-plegar]")) {
+          var plegada = !bandeja.classList.contains("plegada");
+          bandeja.classList.toggle("plegada", plegada);
+          try { sessionStorage.setItem("nexora-bandeja-plegada", plegada ? "1" : ""); } catch (e) { /* nada */ }
+          pintarBandeja(leerSel());
+        }
+      });
+      try { if (sessionStorage.getItem("nexora-bandeja-plegada")) bandeja.classList.add("plegada"); } catch (e) { /* nada */ }
+    }
+    bandeja._ap = ap;
+    bandeja.hidden = !suyos.length;
+    document.body.classList.toggle("con-bandeja", !!suyos.length);
+    if (!suyos.length) { bandeja.innerHTML = ""; return; }
+    var a = apartado(ap), nombreAp = a ? a.a.nombre : "Comparador";
+    var plegada = bandeja.classList.contains("plegada");
+    var minis = suyos.slice(0, MAX_BANDEJA).map(function (id) {
+      var p = porId(id);
+      return '<li><a class="bandeja-prod" href="producto-' + esc(id) + '.html"><img src="' + esc(imgMini(p.img)) + '" alt="" width="48" height="36"><span>' + esc(p.nombre) + "</span></a>" +
+        '<button type="button" class="bandeja-quitar" data-bandeja-quitar="' + esc(id) + '" aria-label="Quitar ' + esc(p.nombre) + ' del comparador"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"/></svg></button></li>';
+    }).join("");
+    for (var i = suyos.length; i < 2; i++) minis += '<li class="bandeja-hueco"><span>Añade otro para comparar</span></li>';
+    var mas = suyos.length > MAX_BANDEJA ? '<li class="bandeja-mas">+' + (suyos.length - MAX_BANDEJA) + "</li>" : "";
+    var ir = suyos.length >= 2
+      ? '<a class="btn btn-prim btn-peq" href="comparador.html#c=' + suyos.map(encodeURIComponent).join(",") + '">Comparar ' + suyos.length + "</a>"
+      : '<span class="btn btn-prim btn-peq btn-off" aria-disabled="true">Comparar</span>';
+    bandeja.innerHTML = '<div class="bandeja-dentro envoltura">' +
+      '<button type="button" class="bandeja-titulo" data-bandeja-plegar aria-expanded="' + (plegada ? "false" : "true") + '">' +
+      '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-vs"/></svg><span><b>Comparador</b><small>' + esc(nombreAp) + " · " + suyos.length +
+      (suyos.length === 1 ? " elegido" : " elegidos") + "</small></span></button>" +
+      (plegada ? "" : '<ul class="bandeja-lista">' + minis + mas + "</ul>") +
+      '<div class="bandeja-acciones">' + (plegada ? "" : '<button type="button" class="enlace-boton" data-bandeja-vaciar>Vaciar</button>') + ir + "</div></div>";
   }
 
   /* --- aviso breve (se lee también con lector de pantalla) -------------- */
@@ -159,6 +240,116 @@
   });
 
   /* --- galería de la ficha ---------------------------------------------- */
+  /* --- «Vistos hace poco»: las últimas fichas abiertas, guardadas solo en este navegador --- */
+  safe("vistos", function () {
+    var CLAVE_V = "nexora-vistos", MAX_V = 8, lista = [];
+    try { lista = JSON.parse(localStorage.getItem(CLAVE_V) || "[]"); } catch (e) { lista = []; }
+    if (!Array.isArray(lista)) lista = [];
+    lista = lista.filter(function (x, i, a) { return porId(x) && a.indexOf(x) === i; });
+    var ficha = $("[data-ficha]"), actual = ficha ? ficha.getAttribute("data-ficha") : null;
+    if (actual && porId(actual)) {
+      lista = [actual].concat(lista.filter(function (x) { return x !== actual; })).slice(0, MAX_V);
+      try { localStorage.setItem(CLAVE_V, JSON.stringify(lista)); } catch (e) { /* modo privado */ }
+    }
+    // Se enseña en la portada, las secciones, los apartados y las fichas (sin repetir la ficha abierta).
+    var dondeSi = ficha || $("[data-listado]") || /(^|\/)(index\.html)?$|categoria-[^/]*\.html$/.test(location.pathname);
+    var main = $("main");
+    var ver = lista.filter(function (x) { return x !== actual; });
+    if (!dondeSi || !main || !ver.length || $("[data-comparador]")) return;
+    var sec = document.createElement("section");
+    sec.className = "envoltura vistos";
+    sec.setAttribute("aria-labelledby", "vistos-titulo");
+    sec.innerHTML = '<div class="vistos-cabeza"><h2 id="vistos-titulo">Vistos hace poco</h2>' +
+      '<button type="button" class="enlace-boton" data-vistos-borrar>Borrar la lista</button></div>' +
+      '<ul class="vistos-lista">' + ver.map(function (id) {
+        var p = porId(id);
+        return '<li><a href="producto-' + esc(id) + '.html"><img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy" width="64" height="48">' +
+          '<span class="vistos-texto"><b>' + esc(p.nombre) + "</b><small>" +
+          (p.nota != null ? notaTxt(p.nota) + "/10" : "Sin nota") + " · " + (p.precio != null ? esc(euros(p.precio)) : "—") +
+          "</small></span></a></li>";
+      }).join("") + "</ul>";
+    main.appendChild(sec);
+    $("[data-vistos-borrar]", sec).addEventListener("click", function () {
+      try { localStorage.setItem(CLAVE_V, JSON.stringify(actual ? [actual] : [])); } catch (e) { /* nada */ }
+      sec.parentNode.removeChild(sec);
+      avisar("Lista de vistos borrada.");
+    });
+  });
+
+  /* --- ficha: menú de partes fijo; marca la parte que se está leyendo --- */
+  safe("ficha-nav", function () {
+    var nav = $("[data-ficha-nav]");
+    if (!nav || !("IntersectionObserver" in window)) return;
+    var enlaces = $$("a", nav), partes = enlaces.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var visibles = {};
+    function marcar() {
+      var actual = null;
+      for (var i = 0; i < partes.length; i++) if (partes[i] && visibles[partes[i].id]) { actual = i; break; }
+      if (actual == null) return;
+      enlaces.forEach(function (a, i) {
+        var si = i === actual;
+        a.classList.toggle("actual", si);
+        if (si) { a.setAttribute("aria-current", "true"); var c = nav.firstElementChild; if (c.scrollWidth > c.clientWidth) c.scrollLeft = a.offsetLeft - 16; }
+        else a.removeAttribute("aria-current");
+      });
+    }
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) { visibles[en.target.id] = en.isIntersecting; });
+      marcar();
+    }, { rootMargin: "-120px 0px -55% 0px" });
+    partes.forEach(function (p) { if (p) obs.observe(p); });
+  });
+
+  /* --- ficha: «Comparar» con buscador para añadir otros del mismo apartado --- */
+  safe("comparar-con", function () {
+    var caja = $("[data-comparar-con]");
+    if (!caja) return;
+    var base = caja.getAttribute("data-comparar-con"), MAX = 3, elegidos = [];
+    var input = $("[data-comparar-buscar]", caja), lista = $("[data-comparar-lista]", caja);
+    var zona = $("[data-comparar-elegidos]", caja), ir = $("[data-comparar-ir]", caja);
+    var items = $$("li", lista);
+    function pintar() {
+      zona.innerHTML = elegidos.map(function (id) {
+        var p = porId(id);
+        return '<button type="button" class="chip chip-quitar" data-quitar-elegido="' + esc(id) + '" aria-label="Quitar ' + esc(p ? p.nombre : id) + '">' +
+          esc(p ? p.nombre : id) + '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"/></svg></button>';
+      }).join("");
+      ir.href = "comparador.html#c=" + [base].concat(elegidos).map(encodeURIComponent).join(",");
+      ir.setAttribute("aria-disabled", elegidos.length ? "false" : "true");
+      ir.classList.toggle("btn-off", !elegidos.length);
+      input.hidden = elegidos.length >= MAX;
+      filtrar();
+    }
+    function filtrar() {
+      var q = plano(input.value.trim()), n = 0;
+      items.forEach(function (li) {
+        var a = $("a", li), id = a.getAttribute("data-sugerencia");
+        var ok = elegidos.indexOf(id) === -1 && elegidos.length < MAX && (!q || plano(a.getAttribute("data-nombre")).indexOf(q) !== -1);
+        li.hidden = !ok || n >= 6;
+        if (ok) n++;
+      });
+    }
+    lista.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest("[data-sugerencia]") : null;
+      if (!a) return;
+      ev.preventDefault();
+      elegidos.push(a.getAttribute("data-sugerencia"));
+      input.value = "";
+      pintar();
+      if (!input.hidden) input.focus();
+    });
+    zona.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-quitar-elegido]") : null;
+      if (!b) return;
+      elegidos = elegidos.filter(function (x) { return x !== b.getAttribute("data-quitar-elegido"); });
+      pintar();
+    });
+    ir.addEventListener("click", function (ev) { if (!elegidos.length) { ev.preventDefault(); input.focus(); } });
+    input.addEventListener("input", filtrar);
+    caja.classList.add("con-js");
+    pintar();
+  });
+
   safe("galeria", function () {
     var main = $("[data-galeria-main]");
     if (!main) return;
@@ -231,6 +422,344 @@
   });
 
   /* --- buscador de la portada ------------------------------------------- */
+  /* --- filtros de un apartado (columna izquierda; en el móvil, panel que se abre) ---
+     Orden: ordenar, precio (dos tiradores), marca, datos con número (mínimo y máximo),
+     datos de sí/no o de tipo (grupos por tema) y nota mínima por criterio.
+     Un producto al que le falta un dato no se esconde por ese filtro mientras esté marcada
+     «Incluir los que no tienen el dato». Todo se guarda en la dirección de la página. */
+  safe("filtros", function () {
+    var raiz = $("[data-listado]"), datosEl = $("#datos-filtros");
+    if (!raiz || !datosEl) return;
+    var D = JSON.parse(datosEl.textContent);
+    var panel = $("[data-filtros]", raiz), rej = $("[data-rejilla-filtros]", raiz);
+    var tarjetas = $$(".tarjeta", rej);
+    var orden = $("[data-f-orden]", panel);
+    var ordenInicial = orden && orden.options.length ? orden.options[0].value : "nota"; // el primero de la lista
+    var pmin = $('[data-f-precio="min"]', panel), pmax = $('[data-f-precio="max"]', panel);
+    var precioDoble = $("[data-doble-precio]", panel);
+    var sinDato = $("[data-f-sindato]", panel);
+    var casillas = $$('input[type="checkbox"][data-f]', panel);
+    var rangos = $$('input[type="range"][data-f]', panel);      // una barra: nota mínima
+    var dobles = $$("[data-doble]", panel);                     // dos tiradores: datos con número
+    var abrir = $("[data-filtros-abrir]", raiz);
+    var copiar = $("[data-filtros-copiar]", raiz);
+
+    function numES(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
+    function conUnidad(v, u) { return numES(v) + (u ? (u === '"' ? u : " " + u) : ""); }
+    function valores(el) { return JSON.parse(el.getAttribute("data-valores")); }
+    // Barra sencilla (nota mínima)
+    function inicio(r) { return r.getAttribute("data-modo") === "min" ? 0 : +r.max; }
+    function rangoActivo(r) { return +r.value !== inicio(r); }
+    function textoRango(r) {
+      if (!rangoActivo(r)) return "Cualquiera";
+      return (r.getAttribute("data-modo") === "min" ? "Al menos " : "Como mucho ") + conUnidad(valores(r)[+r.value], r.getAttribute("data-unidad"));
+    }
+    // Barra doble (mínimo y máximo sobre los valores que existen)
+    function extremos(dv) { return { lo: $('[data-extremo="min"]', dv), hi: $('[data-extremo="max"]', dv) }; }
+    function dobleActivo(dv) { var x = extremos(dv); return +x.lo.value > 0 || +x.hi.value < +x.hi.max; }
+    function dobleValores(dv) { var x = extremos(dv), v = valores(dv); return { lo: v[+x.lo.value], hi: v[+x.hi.value] }; }
+    function textoDoble(dv) {
+      if (!dobleActivo(dv)) return "Cualquiera";
+      var u = dv.getAttribute("data-unidad"), r = dobleValores(dv);
+      return r.lo === r.hi ? conUnidad(r.lo, u) : "De " + conUnidad(r.lo, u) + " a " + conUnidad(r.hi, u);
+    }
+    function pintarPista(lo, hi) {
+      var max = +hi.max - +hi.min || 1, a = (lo.value - lo.min) / max * 100, b = (hi.value - hi.min) / max * 100;
+      lo.parentNode.style.setProperty("--a", a + "%");
+      lo.parentNode.style.setProperty("--b", b + "%");
+    }
+    function precio(input) { var v = parseFloat(String(input ? input.value : "").replace(",", ".")); return isNaN(v) ? null : v; }
+    function estado() {
+      var st = { grupos: {}, rangos: [], dobles: [], pmin: precio(pmin), pmax: precio(pmax), sinDato: !sinDato || sinDato.checked };
+      casillas.forEach(function (c) {
+        if (!c.checked) return;
+        var k = c.getAttribute("data-f");
+        (st.grupos[k] = st.grupos[k] || []).push(c.value);
+      });
+      rangos.forEach(function (r) { if (rangoActivo(r)) st.rangos.push({ k: r.getAttribute("data-f"), v: valores(r)[+r.value] }); });
+      dobles.forEach(function (dv) { if (dobleActivo(dv)) { var r = dobleValores(dv); st.dobles.push({ k: dv.getAttribute("data-doble"), lo: r.lo, hi: r.hi }); } });
+      return st;
+    }
+    function valorDe(d, k) { return k === "marca" ? d.marca : d.f[k]; }
+    // ¿Cumple todos los filtros? «saltar»: un grupo que no se mira (para contar sus propias opciones).
+    function cumple(d, st, saltar) {
+      if (st.pmin != null || st.pmax != null) {
+        if (d.precio == null) { if (!st.sinDato) return false; }
+        else if ((st.pmin != null && d.precio < st.pmin) || (st.pmax != null && d.precio > st.pmax)) return false;
+      }
+      for (var k in st.grupos) {
+        if (k === saltar) continue;
+        var v = valorDe(d, k);
+        if (v == null && k !== "marca" && k !== "ap") { if (!st.sinDato) return false; continue; }
+        if (st.grupos[k].indexOf(v) === -1) return false;
+      }
+      for (var i = 0; i < st.dobles.length; i++) {
+        var b = st.dobles[i], n = d.f[b.k];
+        if (n == null) { if (!st.sinDato) return false; continue; }
+        if (n < b.lo || n > b.hi) return false;
+      }
+      for (var j = 0; j < st.rangos.length; j++) {
+        var r = st.rangos[j], m = d.f[r.k];
+        if (m == null) { if (!st.sinDato) return false; continue; }
+        if (m < r.v) return false;
+      }
+      return true;
+    }
+    function nombreOpcion(c) {
+      var t = $(".opcion-texto", c.closest(".opcion"));
+      var caja = c.closest("fieldset") || c.closest(".grupo-cuerpo");
+      var titulo = "";
+      var sub = c.closest("ul") && c.closest("ul").previousElementSibling;
+      if (sub && sub.classList.contains("subfiltro")) titulo = sub.textContent.trim();
+      else if (caja && caja.tagName === "FIELDSET") titulo = $("legend", caja).textContent.trim();
+      var texto = t ? t.childNodes[0].textContent.trim() : c.value;
+      return titulo ? titulo + ": " + texto : texto;
+    }
+    function activos() {
+      var out = [];
+      casillas.forEach(function (c) { if (c.checked) out.push({ texto: nombreOpcion(c), quitar: function () { c.checked = false; } }); });
+      dobles.forEach(function (dv) {
+        if (dobleActivo(dv)) out.push({ texto: dv.getAttribute("data-etiqueta") + ": " + textoDoble(dv).toLowerCase(), quitar: function () { var x = extremos(dv); x.lo.value = 0; x.hi.value = x.hi.max; } });
+      });
+      rangos.forEach(function (r) {
+        if (rangoActivo(r)) out.push({ texto: "Nota en " + r.getAttribute("data-etiqueta").toLowerCase() + ": " + textoRango(r).toLowerCase(), quitar: function () { r.value = inicio(r); } });
+      });
+      if (precio(pmin) != null) out.push({ texto: "Desde " + numES(precio(pmin)) + " €", quitar: function () { pmin.value = ""; } });
+      if (precio(pmax) != null) out.push({ texto: "Hasta " + numES(precio(pmax)) + " €", quitar: function () { pmax.value = ""; } });
+      if (sinDato && !sinDato.checked) out.push({ texto: "Sin los que no tienen el dato", quitar: function () { sinDato.checked = true; } });
+      return out;
+    }
+    function ordenar() {
+      var modo = orden ? orden.value : "nota";
+      var info = function (t) { var d = D[t.dataset.producto] || {}; return { p: d.precio, n: d.nota == null ? -1 : d.nota, f: d.nuevo || "", r: d.desc || 0 }; };
+      tarjetas.slice().sort(function (a, b) {
+        var x = info(a), y = info(b);
+        if (modo === "descuento" && x.r !== y.r) return y.r - x.r;
+        if (modo === "nuevo" && x.f !== y.f) return x.f < y.f ? 1 : -1;
+        if (modo === "precio-asc" || modo === "precio-desc") {
+          if (x.p == null && y.p != null) return 1;
+          if (y.p == null && x.p != null) return -1;
+          if (x.p != null && y.p != null && x.p !== y.p) return modo === "precio-asc" ? x.p - y.p : y.p - x.p;
+        }
+        return y.n - x.n || (x.p == null ? 1e9 : x.p) - (y.p == null ? 1e9 : y.p);
+      }).forEach(function (t) { rej.appendChild(t); });
+    }
+    // Precio: los tiradores y las cajas van a la par
+    function precioDesdeCajas() {
+      if (!precioDoble) return;
+      var x = extremos(precioDoble), lo = precio(pmin), hi = precio(pmax);
+      x.lo.value = lo == null ? x.lo.min : Math.max(+x.lo.min, Math.min(lo, +x.lo.max));
+      x.hi.value = hi == null ? x.hi.max : Math.max(+x.hi.min, Math.min(hi, +x.hi.max));
+      pintarPista(x.lo, x.hi);
+    }
+    function precioDesdeTiradores(cual) {
+      var x = extremos(precioDoble);
+      if (+x.lo.value > +x.hi.value) { if (cual === x.lo) x.hi.value = x.lo.value; else x.lo.value = x.hi.value; }
+      pmin.value = +x.lo.value > +x.lo.min ? x.lo.value : "";
+      pmax.value = +x.hi.value < +x.hi.max ? x.hi.value : "";
+    }
+    var cajaActivos = $("[data-filtros-activos]", raiz);
+    // Bloques que dependen de otro (en Rebajas: Apartado y Marca dependen de Sección): ocultos hasta
+    // elegir algo arriba, y entonces solo con las opciones relacionadas. Lo que se oculta se desmarca.
+    function dependientes() {
+      // data-depende="sec,ap": se abre al elegir algo en el primero; las opciones salen solo si algún
+      // producto cumple lo elegido en todos (p. ej. Marca: las de la sección y, si hay, del apartado elegido).
+      $$("[data-depende]", panel).forEach(function (bl) {
+        var claves = bl.getAttribute("data-depende").split(","), sel = {};
+        claves.forEach(function (k) {
+          sel[k] = casillas.filter(function (c) { return c.checked && c.getAttribute("data-f") === k; }).map(function (c) { return c.value; });
+        });
+        var k = claves[0], elegidos = sel[k];
+        var pista = $('[data-depende-pista="' + k + '"]', panel);
+        if (pista) pista.hidden = elegidos.length > 0;
+        bl.hidden = !elegidos.length;
+        function encaja(d) {
+          return claves.every(function (kk) { return !sel[kk].length || sel[kk].indexOf(valorDe(d, kk)) !== -1; });
+        }
+        $$('input[type="checkbox"][data-f]', bl).forEach(function (c) {
+          var kk = c.getAttribute("data-f"), rel = false;
+          if (elegidos.length) for (var id in D) if (encaja(D[id]) && valorDe(D[id], kk) === c.value) { rel = true; break; }
+          c.closest("li").hidden = !rel;
+          if (!rel) c.checked = false;
+        });
+      });
+    }
+    function aplicar() {
+      dependientes();
+      var st = estado(), visibles = 0;
+      tarjetas.forEach(function (t) {
+        var d = D[t.dataset.producto], ok = !d || cumple(d, st);
+        t.hidden = !ok;
+        if (ok) visibles++;
+      });
+      // Cuántos saldrían con cada opción (respetando el resto de filtros); sin productos, apagada.
+      casillas.forEach(function (c) {
+        var k = c.getAttribute("data-f"), n = 0;
+        for (var id in D) if (valorDe(D[id], k) === c.value && cumple(D[id], st, k)) n++;
+        var op = c.closest(".opcion"), cuenta = $("[data-cuenta]", op);
+        if (cuenta) cuenta.textContent = n;
+        op.classList.toggle("opcion-vacia", n === 0 && !c.checked);
+      });
+      rangos.forEach(function (r) {
+        var out = r.parentNode.querySelector("output");
+        if (out) out.textContent = textoRango(r);
+        r.style.setProperty("--relleno", (1 - r.value / r.max) * 100 + "%");
+        r.classList.toggle("activo", rangoActivo(r));
+      });
+      dobles.forEach(function (dv) {
+        var x = extremos(dv);
+        pintarPista(x.lo, x.hi);
+        $("output", dv).textContent = textoDoble(dv);
+        dv.classList.toggle("activo", dobleActivo(dv));
+      });
+      if (precioDoble) precioDesdeCajas();
+      // Grupos por tema: cuántas casillas marcadas lleva cada uno
+      $$("[data-grupo-filtro]", panel).forEach(function (g) {
+        var n = $$("input:checked", g).length, b = $("[data-grupo-n]", g);
+        if (b) { b.hidden = !n; b.textContent = n; }
+      });
+      var lista = activos();
+      $$("[data-filtros-total]").forEach(function (el) { el.textContent = visibles; });
+      $$("[data-filtros-palabra]").forEach(function (el) { el.textContent = visibles === 1 ? "producto" : "productos"; });
+      $$("[data-filtros-limpiar]", raiz).forEach(function (b) { if (!b.closest("[data-filtros-vacio]")) b.hidden = !lista.length; });
+      var n = $("[data-filtros-n]", raiz);
+      if (n) { n.hidden = !lista.length; n.textContent = lista.length; }
+      var fF = $("[data-franja-filtros]", raiz), fP = $("[data-franja-productos]", raiz);
+      if (fF) fF.textContent = lista.length + (lista.length === 1 ? " filtro" : " filtros");
+      if (fP) fP.textContent = visibles + (visibles === 1 ? " producto" : " productos");
+      $("[data-filtros-vacio]", raiz).hidden = visibles > 0;
+      if (cajaActivos) {
+        cajaActivos.hidden = !lista.length;
+        cajaActivos.innerHTML = lista.map(function (a, i) {
+          return '<button type="button" class="chip chip-quitar" data-quitar="' + i + '" aria-label="Quitar filtro ' + esc(a.texto) + '">' + esc(a.texto) +
+            '<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"/></svg></button>';
+        }).join("") + (lista.length ? '<button type="button" class="enlace-boton" data-borrar-todo>Borrar todo</button>' : "");
+        cajaActivos._lista = lista;
+      }
+      ordenar();
+      guardarURL();
+    }
+    function limpiar() {
+      casillas.forEach(function (c) { c.checked = false; });
+      rangos.forEach(function (r) { r.value = inicio(r); });
+      dobles.forEach(function (dv) { var x = extremos(dv); x.lo.value = 0; x.hi.value = x.hi.max; });
+      if (pmin) pmin.value = "";
+      if (pmax) pmax.value = "";
+      if (sinDato) sinDato.checked = true;
+      aplicar();
+    }
+    panel.addEventListener("change", aplicar);
+    panel.addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (t.type === "range" && t.hasAttribute("data-extremo")) {
+        var dv = t.closest("[data-doble]");
+        if (dv) {
+          var x = extremos(dv);
+          if (+x.lo.value > +x.hi.value) { if (t === x.lo) x.hi.value = x.lo.value; else x.lo.value = x.hi.value; }
+        } else if (t.closest("[data-doble-precio]")) precioDesdeTiradores(t);
+      }
+      if (t.type === "range" || t.type === "number") aplicar();
+    });
+    $$("[data-filtros-limpiar]", raiz).forEach(function (b) { b.addEventListener("click", limpiar); });
+    if (cajaActivos) cajaActivos.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest("[data-borrar-todo]")) { limpiar(); return; }
+      var b = ev.target.closest ? ev.target.closest("[data-quitar]") : null;
+      if (!b || !cajaActivos._lista) return;
+      cajaActivos._lista[+b.getAttribute("data-quitar")].quitar();
+      aplicar();
+    });
+
+    // Móvil: el panel de filtros se abre con un botón y se cierra con «Ver N productos», la X o Escape.
+    function poner(abierto) {
+      panel.classList.toggle("abierto", abierto);
+      document.body.classList.toggle("filtros-abiertos", abierto);
+      if (abrir) abrir.setAttribute("aria-expanded", abierto ? "true" : "false");
+      if (abierto) { var x = $(".filtros-cerrar", panel); if (x) x.focus(); }
+      else if (abrir && document.activeElement && panel.contains(document.activeElement)) abrir.focus();
+    }
+    if (abrir) abrir.addEventListener("click", function () { poner(!panel.classList.contains("abierto")); });
+    $$("[data-filtros-cerrar]", panel).forEach(function (b) { b.addEventListener("click", function () { poner(false); }); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && panel.classList.contains("abierto")) poner(false); });
+
+    // Los filtros se guardan en la dirección (#marca=Sony&hasta=200…): el enlace se puede compartir
+    // y al volver atrás desde una ficha siguen puestos.
+    function aURL() {
+      var partes = [], grupos = {};
+      if (orden && orden.value !== ordenInicial) partes.push("orden=" + encodeURIComponent(orden.value));
+      if (precio(pmin) != null) partes.push("desde=" + precio(pmin));
+      if (precio(pmax) != null) partes.push("hasta=" + precio(pmax));
+      if (sinDato && !sinDato.checked) partes.push("sindato=0");
+      casillas.forEach(function (c) {
+        if (!c.checked) return;
+        var k = c.getAttribute("data-f");
+        (grupos[k] = grupos[k] || []).push(encodeURIComponent(c.value));
+      });
+      for (var k in grupos) partes.push(encodeURIComponent(k) + "=" + grupos[k].join(","));
+      dobles.forEach(function (dv) {
+        if (dobleActivo(dv)) { var r = dobleValores(dv); partes.push(encodeURIComponent(dv.getAttribute("data-doble")) + "=" + r.lo + "~" + r.hi); }
+      });
+      rangos.forEach(function (r) {
+        if (rangoActivo(r)) partes.push(encodeURIComponent(r.getAttribute("data-f")) + "=" + valores(r)[+r.value]);
+      });
+      return partes.join("&");
+    }
+    function guardarURL() {
+      var h = aURL(), dir = location.pathname + location.search + (h ? "#" + h : "");
+      if (history.replaceState) history.replaceState(null, "", dir);
+    }
+    function cercano(vals, v, porDefecto) {
+      var mejor = porDefecto, dist = Infinity;
+      if (!isNaN(v)) vals.forEach(function (x, i) { if (Math.abs(x - v) < dist) { dist = Math.abs(x - v); mejor = i; } });
+      return mejor;
+    }
+    function leerURL() {
+      var h = location.hash.replace(/^#/, "");
+      if (h.indexOf("=") === -1) return false; // #ap-… y otros anclas no son filtros
+      var q = {};
+      h.split("&").forEach(function (par) {
+        var i = par.indexOf("=");
+        if (i > 0) { try { q[decodeURIComponent(par.slice(0, i))] = par.slice(i + 1); } catch (e) { /* trozo roto */ } }
+      });
+      if (orden) orden.value = q.orden && $('option[value="' + q.orden.replace(/[^a-z-]/g, "") + '"]', orden) ? q.orden : ordenInicial;
+      if (pmin) pmin.value = q.desde && !isNaN(+q.desde) ? q.desde : "";
+      if (pmax) pmax.value = q.hasta && !isNaN(+q.hasta) ? q.hasta : "";
+      if (sinDato) sinDato.checked = q.sindato !== "0";
+      casillas.forEach(function (c) {
+        var v = q[c.getAttribute("data-f")], lista = [];
+        if (v) v.split(",").forEach(function (x) { try { lista.push(decodeURIComponent(x)); } catch (e) { /* nada */ } });
+        c.checked = lista.indexOf(c.value) !== -1;
+      });
+      dobles.forEach(function (dv) {
+        var x = extremos(dv), vals = valores(dv), par = String(q[dv.getAttribute("data-doble")] || "").split("~");
+        x.lo.value = par.length === 2 ? cercano(vals, parseFloat(par[0]), 0) : 0;
+        x.hi.value = par.length === 2 ? cercano(vals, parseFloat(par[1]), +x.hi.max) : x.hi.max;
+      });
+      rangos.forEach(function (r) { r.value = cercano(valores(r), parseFloat(q[r.getAttribute("data-f")]), inicio(r)); });
+      // Abre los grupos que llevan algo marcado
+      $$("[data-grupo-filtro]", panel).forEach(function (g) { if ($$("input:checked", g).length) g.open = true; });
+      return true;
+    }
+    window.addEventListener("hashchange", function () { if (leerURL()) aplicar(); });
+    if (copiar) copiar.addEventListener("click", function () {
+      var dir = location.href;
+      function hecho() { avisar("Enlace copiado. Pégalo donde quieras: se abrirá con estos mismos filtros."); }
+      function aMano() {
+        var t = document.createElement("textarea");
+        t.value = dir; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { /* sin permiso */ }
+        document.body.removeChild(t);
+        if (ok) hecho(); else avisar("No se ha podido copiar solo. Copia la dirección de la barra del navegador.");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(dir).then(hecho, aMano);
+      else aMano();
+    });
+    leerURL();
+    raiz.classList.add("con-js");
+    aplicar();
+  });
+
   safe("buscar", function () {
     var input = $("[data-buscar]"), caja = $("[data-resultados]"), rej = $("[data-rejilla-busqueda]");
     var cuenta = $("[data-resultados-cuenta]");

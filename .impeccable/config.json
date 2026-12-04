@@ -7,7 +7,7 @@
         "rule": "overused-font",
         "value": "geist",
         "createdAt": "2026-12-03T23:05:53.786Z",
-        "reason": "Agent: owner asked for a modern Apple-like sans in the chosen 'Escaparate premium' direction; Geist is the deliberate pick"
+        "reason": "propietario: eligió el aspecto «Escaparate premium» con letra Geist el 4/12/2026 (03-guia/ESTADO-DEL-PROYECTO.md, 01-web/DESIGN.md)"
       },
       {
         "rule": "aphoristic-cadence",
@@ -17,6 +17,24 @@
         ],
         "createdAt": "2026-12-04T00:23:13.044Z",
         "reason": "False positive: the 'Ideal para: ... / No es para ti si: ...' lines are structured product-fit labels from the data, not rhetorical cadence"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "sitio/*.html"
+        ],
+        "createdAt": "2026-12-04T07:32:55.533Z",
+        "reason": "Luces de Navidad de temporada (.luces i::after en plantilla/styles.css): el propietario pidió «todo tipo de decoración» y «dar la vida» a la web el 4/12/2026; bombillas que brillan y parpadean a propósito, se quitan solas el 6/1/2027"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "sitio/*.html"
+        ],
+        "createdAt": "2026-12-04T07:32:55.630Z",
+        "reason": "Luces de Navidad de temporada (.luces i::after en plantilla/styles.css): el propietario pidió «todo tipo de decoración» y «dar la vida» a la web el 4/12/2026; bombillas que brillan y parpadean a propósito, se quitan solas el 6/1/2027"
       }
     ]
   }

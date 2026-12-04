@@ -14,7 +14,15 @@
    "titulo": "Rebajas de Navidad",
    "menu": "Rebajas",
    "desde": "2026-12-01",
-   "hasta": "2027-01-06"
+   "hasta": "2027-01-06",
+   "saludo": "¡Feliz Navidad! ¿No sabes qué regalar? Te echamos una mano",
+   "regalo": "Idea de regalo",
+   "consejos": [
+    "Antes de mirar el precio, fíjate en «Ideal para». Así aciertas con el regalo.",
+    "¿Dudas entre dos? Pulsa «Comparar» y míralos lado a lado, sin prisas.",
+    "Lo más caro no siempre es lo mejor: mira la nota de calidad-precio.",
+    "Estos días los precios cambian mucho. Míralo en Amazon justo antes de comprar."
+   ]
   },
   "titular": {
    "nombre": "Roberto Carlos dos Santos (Nexora Tech)",
@@ -24,6 +32,31 @@
   }
  },
  "secciones": [
+  {
+   "id": "moviles",
+   "nombre": "Móviles",
+   "corto": "Móviles",
+   "resumen": "Móviles de todos los precios",
+   "intro": "Móviles Android e iPhone de todos los precios, de los más baratos a los más potentes. Compara pantalla, cámara, batería, años de actualizaciones y precio.",
+   "categorias": [
+    "moviles"
+   ]
+  },
+  {
+   "id": "gaming",
+   "nombre": "Gaming",
+   "corto": "Gaming",
+   "resumen": "Consolas, portátiles y periféricos",
+   "intro": "Consolas, consolas portátiles, mandos, portátiles y monitores gaming, ratones, teclados y sillas. Compara potencia, pantalla, comodidad y precio antes de elegir.",
+   "categorias": [
+    "consolas",
+    "mandos",
+    "portatiles-gaming",
+    "monitores-gaming",
+    "perifericos-gaming",
+    "sillas-gaming"
+   ]
+  },
   {
    "id": "imagen",
    "nombre": "Imagen y vídeo",
@@ -75,7 +108,8 @@
    "intro": "Proyectores, aparatos para la tele, barras de sonido y gafas con pantalla o con cámara, para ver series, jugar y escuchar en casa o de viaje.",
    "categorias": [
     "cine",
-    "gafas"
+    "gafas",
+    "televisores"
    ]
   },
   {
@@ -85,7 +119,8 @@
    "resumen": "Tabletas, lectores y teclados",
    "intro": "Tabletas, lectores de libros, teclados, ratones, baterías y monitores para estudiar y trabajar mejor.",
    "categorias": [
-    "estudio"
+    "estudio",
+    "portatiles"
    ]
   }
  ],
@@ -1340,6 +1375,1031 @@
      "etiqueta": "Funciones",
      "tipo": "editor",
      "mide": "Apps, conexiones y extras."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "moviles",
+   "nombre": "Móviles",
+   "corto": "Móviles",
+   "intro": "Móviles Android e iPhone ordenados por nota, con datos oficiales de pantalla, cámara, batería y actualizaciones.",
+   "datos_clave": [
+    "pantalla",
+    "procesador",
+    "camara_mp",
+    "bateria_mah"
+   ],
+   "subcategorias": [
+    {
+     "id": "moviles",
+     "nombre": "Móviles",
+     "intro": "Del móvil barato que cumple al más potente del año. Fíjate en los años de actualizaciones: alargan la vida del móvil.",
+     "gamas": [
+      250,
+      600
+     ]
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "pantalla",
+       "etiqueta": "Pantalla",
+       "tipo": "texto"
+      },
+      {
+       "id": "pulgadas",
+       "etiqueta": "Tamaño de pantalla",
+       "tipo": "numero",
+       "unidad": "\""
+      },
+      {
+       "id": "procesador",
+       "etiqueta": "Procesador",
+       "tipo": "texto"
+      },
+      {
+       "id": "ram_gb",
+       "etiqueta": "Memoria RAM",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "almacenamiento_gb",
+       "etiqueta": "Almacenamiento",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "camara_mp",
+       "etiqueta": "Cámara principal",
+       "tipo": "numero",
+       "unidad": "MP",
+       "mejor": "max"
+      },
+      {
+       "id": "camaras",
+       "etiqueta": "Cámaras",
+       "tipo": "texto"
+      },
+      {
+       "id": "bateria_mah",
+       "etiqueta": "Batería",
+       "tipo": "numero",
+       "unidad": "mAh",
+       "mejor": "max"
+      },
+      {
+       "id": "potencia_w",
+       "etiqueta": "Carga rápida",
+       "tipo": "numero",
+       "unidad": "W",
+       "mejor": "max"
+      },
+      {
+       "id": "resistencia",
+       "etiqueta": "Resistencia al agua",
+       "tipo": "texto"
+      },
+      {
+       "id": "cinco_g",
+       "etiqueta": "5G",
+       "tipo": "texto"
+      },
+      {
+       "id": "sistema",
+       "etiqueta": "Sistema",
+       "tipo": "texto"
+      },
+      {
+       "id": "actualizaciones",
+       "etiqueta": "Actualizaciones",
+       "tipo": "texto"
+      },
+      {
+       "id": "peso_g",
+       "etiqueta": "Peso",
+       "tipo": "numero",
+       "unidad": "g",
+       "mejor": "min"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "pantalla",
+     "etiqueta": "Pantalla",
+     "tipo": "editor",
+     "mide": "Calidad, brillo y fluidez de la pantalla."
+    },
+    {
+     "id": "rendimiento",
+     "etiqueta": "Rendimiento",
+     "tipo": "editor",
+     "mide": "Lo rápido que va en el día a día y con juegos."
+    },
+    {
+     "id": "camara",
+     "etiqueta": "Cámara",
+     "tipo": "editor",
+     "mide": "Calidad de fotos y vídeo, de día y de noche."
+    },
+    {
+     "id": "autonomia",
+     "etiqueta": "Autonomía",
+     "tipo": "editor",
+     "mide": "Cuánto dura la batería y lo rápido que carga."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "consolas",
+   "nombre": "Consolas",
+   "corto": "Consolas",
+   "intro": "Consolas de sobremesa, híbridas y portátiles para jugar en la tele o donde quieras.",
+   "subcategorias": [
+    {
+     "id": "consolas",
+     "nombre": "Consolas",
+     "intro": "PlayStation, Xbox y Nintendo. Mira la resolución, el espacio para juegos y si tiene lector de discos.",
+     "gamas": [
+      300,
+      550
+     ],
+     "datos_clave": [
+      "tipo",
+      "resolucion",
+      "almacenamiento_gb",
+      "lector_discos"
+     ]
+    },
+    {
+     "id": "consolas-portatiles",
+     "nombre": "Consolas portátiles",
+     "intro": "Consolas para jugar fuera de casa, incluidas las que llevan juegos de PC. Fíjate en la pantalla, la batería y el peso.",
+     "gamas": [
+      400,
+      700
+     ],
+     "datos_clave": [
+      "pantalla",
+      "procesador",
+      "bateria_h",
+      "peso_g"
+     ]
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "tipo",
+       "etiqueta": "Tipo",
+       "tipo": "texto"
+      },
+      {
+       "id": "procesador",
+       "etiqueta": "Procesador",
+       "tipo": "texto"
+      },
+      {
+       "id": "resolucion",
+       "etiqueta": "Resolución máxima",
+       "tipo": "texto"
+      },
+      {
+       "id": "pantalla",
+       "etiqueta": "Pantalla",
+       "tipo": "texto"
+      },
+      {
+       "id": "almacenamiento_gb",
+       "etiqueta": "Almacenamiento",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "lector_discos",
+       "etiqueta": "Lector de discos",
+       "tipo": "texto"
+      },
+      {
+       "id": "bateria_h",
+       "etiqueta": "Batería",
+       "tipo": "numero",
+       "unidad": "h",
+       "mejor": "max"
+      },
+      {
+       "id": "sistema",
+       "etiqueta": "Sistema",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexiones",
+       "etiqueta": "Conexiones",
+       "tipo": "texto"
+      },
+      {
+       "id": "peso_g",
+       "etiqueta": "Peso",
+       "tipo": "numero",
+       "unidad": "g",
+       "mejor": "min"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "potencia",
+     "etiqueta": "Potencia",
+     "tipo": "editor",
+     "mide": "Gráficos, fluidez y tiempos de carga."
+    },
+    {
+     "id": "juegos",
+     "etiqueta": "Juegos",
+     "tipo": "editor",
+     "mide": "Catálogo de juegos y servicios disponibles."
+    },
+    {
+     "id": "comodidad",
+     "etiqueta": "Comodidad",
+     "tipo": "editor",
+     "mide": "Lo cómodo que es jugar: mando, menús, ruido y, en las portátiles, peso y agarre."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "mandos",
+   "nombre": "Mandos",
+   "corto": "Mandos",
+   "intro": "Mandos para consola y PC: con cable, inalámbricos y profesionales.",
+   "subcategorias": [
+    {
+     "id": "mandos",
+     "nombre": "Mandos",
+     "intro": "Mandos para PlayStation, Xbox, Nintendo Switch y PC. Los joysticks de efecto Hall evitan el famoso «drift».",
+     "gamas": [
+      40,
+      90
+     ]
+    }
+   ],
+   "datos_clave": [
+    "compatibilidad",
+    "conexion",
+    "bateria_h",
+    "joysticks"
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "compatibilidad",
+       "etiqueta": "Compatible con",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexion",
+       "etiqueta": "Conexión",
+       "tipo": "texto"
+      },
+      {
+       "id": "bateria_h",
+       "etiqueta": "Batería",
+       "tipo": "numero",
+       "unidad": "h",
+       "mejor": "max"
+      },
+      {
+       "id": "joysticks",
+       "etiqueta": "Joysticks",
+       "tipo": "texto"
+      },
+      {
+       "id": "extras",
+       "etiqueta": "Extras",
+       "tipo": "texto"
+      },
+      {
+       "id": "peso_g",
+       "etiqueta": "Peso",
+       "tipo": "numero",
+       "unidad": "g",
+       "mejor": "min"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "comodidad",
+     "etiqueta": "Comodidad",
+     "tipo": "editor",
+     "mide": "Agarre y peso en partidas largas."
+    },
+    {
+     "id": "precision",
+     "etiqueta": "Precisión",
+     "tipo": "editor",
+     "mide": "Joysticks, gatillos y botones: lo fino que responde."
+    },
+    {
+     "id": "autonomia",
+     "etiqueta": "Autonomía",
+     "tipo": "editor",
+     "mide": "Horas de juego sin cargar."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "portatiles-gaming",
+   "nombre": "Portátiles gaming",
+   "corto": "Portátiles gaming",
+   "intro": "Portátiles con tarjeta gráfica para jugar y crear contenido.",
+   "subcategorias": [
+    {
+     "id": "portatiles-gaming",
+     "nombre": "Portátiles gaming",
+     "intro": "La tarjeta gráfica manda: mírala primero. Luego la pantalla (Hz), la RAM y el peso si lo vas a mover.",
+     "gamas": [
+      1000,
+      1800
+     ]
+    }
+   ],
+   "datos_clave": [
+    "grafica",
+    "procesador",
+    "pantalla",
+    "ram_gb"
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "grafica",
+       "etiqueta": "Tarjeta gráfica",
+       "tipo": "texto"
+      },
+      {
+       "id": "procesador",
+       "etiqueta": "Procesador",
+       "tipo": "texto"
+      },
+      {
+       "id": "pantalla",
+       "etiqueta": "Pantalla",
+       "tipo": "texto"
+      },
+      {
+       "id": "pulgadas",
+       "etiqueta": "Tamaño de pantalla",
+       "tipo": "numero",
+       "unidad": "\""
+      },
+      {
+       "id": "frecuencia_hz",
+       "etiqueta": "Frecuencia de pantalla",
+       "tipo": "numero",
+       "unidad": "Hz",
+       "mejor": "max"
+      },
+      {
+       "id": "ram_gb",
+       "etiqueta": "Memoria RAM",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "almacenamiento_gb",
+       "etiqueta": "Almacenamiento",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "autonomia",
+       "etiqueta": "Autonomía",
+       "tipo": "texto"
+      },
+      {
+       "id": "sistema",
+       "etiqueta": "Sistema",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexiones",
+       "etiqueta": "Conexiones",
+       "tipo": "texto"
+      },
+      {
+       "id": "peso_g",
+       "etiqueta": "Peso",
+       "tipo": "numero",
+       "unidad": "g",
+       "mejor": "min"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "potencia",
+     "etiqueta": "Potencia",
+     "tipo": "editor",
+     "mide": "Rendimiento en juegos según su tarjeta gráfica y procesador."
+    },
+    {
+     "id": "pantalla",
+     "etiqueta": "Pantalla",
+     "tipo": "editor",
+     "mide": "Nitidez, fluidez (Hz) y color."
+    },
+    {
+     "id": "portabilidad",
+     "etiqueta": "Portabilidad",
+     "tipo": "dato",
+     "campo": "peso_g",
+     "min": 1400,
+     "max": 3500,
+     "invertir": true,
+     "mide": "Lo fácil que es llevarlo, según su peso."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "monitores-gaming",
+   "nombre": "Monitores gaming",
+   "corto": "Monitores gaming",
+   "intro": "Monitores rápidos para jugar: muchos hercios y poco tiempo de respuesta.",
+   "subcategorias": [
+    {
+     "id": "monitores-gaming",
+     "nombre": "Monitores gaming",
+     "intro": "Para jugar importan los hercios (Hz) y el tiempo de respuesta. Los OLED dan el mejor contraste.",
+     "gamas": [
+      200,
+      500
+     ]
+    }
+   ],
+   "datos_clave": [
+    "pantalla",
+    "resolucion",
+    "frecuencia_hz",
+    "tiempo_respuesta_ms"
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "pantalla",
+       "etiqueta": "Pantalla",
+       "tipo": "texto"
+      },
+      {
+       "id": "pulgadas",
+       "etiqueta": "Tamaño",
+       "tipo": "numero",
+       "unidad": "\""
+      },
+      {
+       "id": "resolucion",
+       "etiqueta": "Resolución",
+       "tipo": "texto"
+      },
+      {
+       "id": "panel",
+       "etiqueta": "Tipo de panel",
+       "tipo": "texto"
+      },
+      {
+       "id": "frecuencia_hz",
+       "etiqueta": "Frecuencia",
+       "tipo": "numero",
+       "unidad": "Hz",
+       "mejor": "max"
+      },
+      {
+       "id": "tiempo_respuesta_ms",
+       "etiqueta": "Tiempo de respuesta",
+       "tipo": "numero",
+       "unidad": "ms",
+       "mejor": "min"
+      },
+      {
+       "id": "hdr",
+       "etiqueta": "HDR",
+       "tipo": "texto"
+      },
+      {
+       "id": "sincronizacion",
+       "etiqueta": "Sincronización",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexiones",
+       "etiqueta": "Conexiones",
+       "tipo": "texto"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "imagen",
+     "etiqueta": "Imagen",
+     "tipo": "editor",
+     "mide": "Nitidez, color y contraste."
+    },
+    {
+     "id": "fluidez",
+     "etiqueta": "Fluidez",
+     "tipo": "editor",
+     "mide": "Hercios y tiempo de respuesta: lo suave que se ve al jugar."
+    },
+    {
+     "id": "conectividad",
+     "etiqueta": "Conexiones",
+     "tipo": "editor",
+     "mide": "Puertos y ajustes útiles (altura, USB-C…)."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "perifericos-gaming",
+   "nombre": "Ratones y teclados gaming",
+   "corto": "Ratones y teclados gaming",
+   "intro": "Ratones y teclados para jugar: rápidos, precisos y cómodos.",
+   "subcategorias": [
+    {
+     "id": "ratones-gaming",
+     "nombre": "Ratones gaming",
+     "intro": "Un ratón ligero y con buen sensor se nota en los juegos rápidos. Mira el peso y si es inalámbrico.",
+     "gamas": [
+      40,
+      100
+     ],
+     "datos_clave": [
+      "dpi",
+      "conexion",
+      "peso_g",
+      "bateria_h"
+     ]
+    },
+    {
+     "id": "teclados-gaming",
+     "nombre": "Teclados gaming",
+     "intro": "Teclados mecánicos y magnéticos para jugar. Mira el tamaño, los interruptores y la conexión.",
+     "gamas": [
+      60,
+      150
+     ],
+     "datos_clave": [
+      "tipo",
+      "interruptores",
+      "conexion",
+      "bateria_h"
+     ]
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "tipo",
+       "etiqueta": "Tipo",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexion",
+       "etiqueta": "Conexión",
+       "tipo": "texto"
+      },
+      {
+       "id": "dpi",
+       "etiqueta": "Sensor (DPI)",
+       "tipo": "numero",
+       "unidad": "DPI",
+       "mejor": "max"
+      },
+      {
+       "id": "interruptores",
+       "etiqueta": "Interruptores",
+       "tipo": "texto"
+      },
+      {
+       "id": "bateria_h",
+       "etiqueta": "Batería",
+       "tipo": "numero",
+       "unidad": "h",
+       "mejor": "max"
+      },
+      {
+       "id": "iluminacion",
+       "etiqueta": "Iluminación",
+       "tipo": "texto"
+      },
+      {
+       "id": "peso_g",
+       "etiqueta": "Peso",
+       "tipo": "numero",
+       "unidad": "g",
+       "mejor": "min"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "rendimiento",
+     "etiqueta": "Rendimiento",
+     "tipo": "editor",
+     "mide": "Precisión y rapidez al jugar."
+    },
+    {
+     "id": "comodidad",
+     "etiqueta": "Comodidad",
+     "tipo": "editor",
+     "mide": "Forma, peso y tacto en sesiones largas."
+    },
+    {
+     "id": "calidad",
+     "etiqueta": "Calidad",
+     "tipo": "editor",
+     "mide": "Materiales, acabados y software."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "sillas-gaming",
+   "nombre": "Sillas gaming",
+   "corto": "Sillas gaming",
+   "intro": "Sillas gaming y ergonómicas para pasar horas sentado con buena postura.",
+   "subcategorias": [
+    {
+     "id": "sillas-gaming",
+     "nombre": "Sillas gaming",
+     "intro": "Lo más importante es el soporte lumbar y que se ajuste a tu altura. Mira también el peso máximo.",
+     "gamas": [
+      150,
+      300
+     ]
+    }
+   ],
+   "datos_clave": [
+    "material",
+    "reposabrazos",
+    "soporte_lumbar",
+    "carga_max_kg"
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "tipo",
+       "etiqueta": "Tipo",
+       "tipo": "texto"
+      },
+      {
+       "id": "material",
+       "etiqueta": "Material",
+       "tipo": "texto"
+      },
+      {
+       "id": "carga_max_kg",
+       "etiqueta": "Peso máximo",
+       "tipo": "numero",
+       "unidad": "kg",
+       "mejor": "max"
+      },
+      {
+       "id": "altura_usuario",
+       "etiqueta": "Altura recomendada",
+       "tipo": "texto"
+      },
+      {
+       "id": "reclinable",
+       "etiqueta": "Respaldo",
+       "tipo": "texto"
+      },
+      {
+       "id": "reposabrazos",
+       "etiqueta": "Reposabrazos",
+       "tipo": "texto"
+      },
+      {
+       "id": "soporte_lumbar",
+       "etiqueta": "Soporte lumbar",
+       "tipo": "texto"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "comodidad",
+     "etiqueta": "Comodidad",
+     "tipo": "editor",
+     "mide": "Lo cómoda que es tras horas sentado."
+    },
+    {
+     "id": "calidad",
+     "etiqueta": "Calidad",
+     "tipo": "editor",
+     "mide": "Materiales y fabricación: lo que aguanta con los años."
+    },
+    {
+     "id": "ajustes",
+     "etiqueta": "Ajustes",
+     "tipo": "editor",
+     "mide": "Cuánto se adapta a ti: altura, respaldo, reposabrazos y lumbar."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "televisores",
+   "nombre": "Televisores",
+   "corto": "Televisores",
+   "intro": "Televisores para el salón y el dormitorio: OLED, QLED, Mini LED y LED, de todos los tamaños y precios.",
+   "datos_clave": [
+    "pulgadas",
+    "panel",
+    "resolucion",
+    "frecuencia_hz"
+   ],
+   "subcategorias": [
+    {
+     "id": "televisores",
+     "nombre": "Televisores",
+     "intro": "Elige primero el tamaño según la distancia al sofá. Después el tipo de panel: OLED da negros perfectos; Mini LED, mucho brillo.",
+     "gamas": [
+      400,
+      1000
+     ]
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "pulgadas",
+       "etiqueta": "Tamaño",
+       "tipo": "numero",
+       "unidad": "\""
+      },
+      {
+       "id": "panel",
+       "etiqueta": "Tipo de panel",
+       "tipo": "texto"
+      },
+      {
+       "id": "resolucion",
+       "etiqueta": "Resolución",
+       "tipo": "texto"
+      },
+      {
+       "id": "frecuencia_hz",
+       "etiqueta": "Frecuencia",
+       "tipo": "numero",
+       "unidad": "Hz",
+       "mejor": "max"
+      },
+      {
+       "id": "hdr",
+       "etiqueta": "HDR",
+       "tipo": "texto"
+      },
+      {
+       "id": "sistema",
+       "etiqueta": "Sistema",
+       "tipo": "texto"
+      },
+      {
+       "id": "sonido",
+       "etiqueta": "Sonido",
+       "tipo": "texto"
+      },
+      {
+       "id": "juegos",
+       "etiqueta": "Para jugar",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexiones",
+       "etiqueta": "Conexiones",
+       "tipo": "texto"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "imagen",
+     "etiqueta": "Imagen",
+     "tipo": "editor",
+     "mide": "Contraste, color, brillo y nitidez."
+    },
+    {
+     "id": "sonido",
+     "etiqueta": "Sonido",
+     "tipo": "editor",
+     "mide": "Lo bien que suena sin barra de sonido."
+    },
+    {
+     "id": "smart",
+     "etiqueta": "Sistema y apps",
+     "tipo": "editor",
+     "mide": "Lo fácil y rápido que va su sistema, con las apps de siempre."
+    },
+    {
+     "id": "juegos",
+     "etiqueta": "Para jugar",
+     "tipo": "editor",
+     "mide": "Hercios, HDMI 2.1 y poco retraso para consolas."
+    },
+    {
+     "id": "calidad_precio",
+     "etiqueta": "Calidad-precio",
+     "tipo": "editor",
+     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+    }
+   ]
+  },
+  {
+   "id": "portatiles",
+   "nombre": "Portátiles",
+   "corto": "Portátiles",
+   "intro": "Portátiles para estudiar, trabajar y el día a día: Windows, Mac y Chromebook de todos los precios.",
+   "datos_clave": [
+    "procesador",
+    "pantalla",
+    "ram_gb",
+    "peso_g"
+   ],
+   "subcategorias": [
+    {
+     "id": "portatiles",
+     "nombre": "Portátiles",
+     "intro": "Mira la RAM (16 GB es lo cómodo hoy), la autonomía y el peso si lo vas a llevar a clase o al trabajo.",
+     "gamas": [
+      500,
+      1000
+     ]
+    }
+   ],
+   "grupos": [
+    {
+     "nombre": "Lo básico",
+     "campos": [
+      {
+       "id": "procesador",
+       "etiqueta": "Procesador",
+       "tipo": "texto"
+      },
+      {
+       "id": "pantalla",
+       "etiqueta": "Pantalla",
+       "tipo": "texto"
+      },
+      {
+       "id": "pulgadas",
+       "etiqueta": "Tamaño de pantalla",
+       "tipo": "numero",
+       "unidad": "\""
+      },
+      {
+       "id": "ram_gb",
+       "etiqueta": "Memoria RAM",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "almacenamiento_gb",
+       "etiqueta": "Almacenamiento",
+       "tipo": "numero",
+       "unidad": "GB",
+       "mejor": "max"
+      },
+      {
+       "id": "autonomia",
+       "etiqueta": "Autonomía",
+       "tipo": "texto"
+      },
+      {
+       "id": "sistema",
+       "etiqueta": "Sistema",
+       "tipo": "texto"
+      },
+      {
+       "id": "conexiones",
+       "etiqueta": "Conexiones",
+       "tipo": "texto"
+      },
+      {
+       "id": "peso_g",
+       "etiqueta": "Peso",
+       "tipo": "numero",
+       "unidad": "g",
+       "mejor": "min"
+      }
+     ]
+    }
+   ],
+   "ejes": [
+    {
+     "id": "rendimiento",
+     "etiqueta": "Rendimiento",
+     "tipo": "editor",
+     "mide": "Lo rápido que va con varias tareas a la vez."
+    },
+    {
+     "id": "pantalla",
+     "etiqueta": "Pantalla",
+     "tipo": "editor",
+     "mide": "Nitidez, brillo y color."
+    },
+    {
+     "id": "autonomia",
+     "etiqueta": "Autonomía",
+     "tipo": "editor",
+     "mide": "Horas de uso real lejos del enchufe."
+    },
+    {
+     "id": "portabilidad",
+     "etiqueta": "Portabilidad",
+     "tipo": "dato",
+     "campo": "peso_g",
+     "min": 900,
+     "max": 2500,
+     "invertir": true,
+     "mide": "Lo fácil que es llevarlo, según su peso."
     },
     {
      "id": "calidad_precio",

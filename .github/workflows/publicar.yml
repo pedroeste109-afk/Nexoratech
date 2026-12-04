@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Cada noche (00:05 en invierno y 01:05 en verano, hora de España) se vuelve a generar la web:
+  # así se quitan solas las rebajas que han terminado y la decoración de temporada al acabar.
+  schedule:
+    - cron: "5 23 * * *"
 permissions:
   contents: read
   pages: write
@@ -23,6 +27,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python tools/build_site.py
+        env:
+          TZ: Europe/Madrid   # «hoy» es el día de España, no el de Londres
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
