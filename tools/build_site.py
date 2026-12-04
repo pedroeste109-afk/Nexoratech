@@ -1588,7 +1588,7 @@ def listado_apartado(s, cat, prods, sec, aps=None, otros=None):
     <div class="rejilla rejilla-listado rejilla-compacta" data-rejilla-filtros>{tarjetas}</div>
     <div class="vacia" data-filtros-vacio hidden><p>Ningún producto cumple todos estos filtros.</p><p><button type="button" class="btn btn-sec" data-filtros-limpiar>Quitar filtros</button></p></div>
     <p class="centrado"><a class="btn btn-sec" href="{comparar}">Comparar lado a lado</a></p>
-    <div class="franja-filtros" data-franja>
+    <div class="franja-filtros" data-franja hidden>
       <p><b data-franja-filtros>0 filtros</b> · <span data-franja-productos>{len(prods)} productos</span></p>
       <button type="button" class="btn btn-sec btn-peq" data-filtros-copiar>{icono("enlace")}Copiar enlace</button>
     </div>
@@ -1908,7 +1908,7 @@ def listado_rebajas(lista, cats, rebajas):
     <div class="filtros-activos" data-filtros-activos hidden></div>
     <div class="rejilla rejilla-listado rejilla-compacta" data-rejilla-filtros>{tarjetas}</div>
     <div class="vacia" data-filtros-vacio hidden><p>Ningún producto cumple todos estos filtros.</p><p><button type="button" class="btn btn-sec" data-filtros-limpiar>Quitar filtros</button></p></div>
-    <div class="franja-filtros" data-franja>
+    <div class="franja-filtros" data-franja hidden>
       <p><b data-franja-filtros>0 filtros</b> · <span data-franja-productos>{len(lista)} productos</span></p>
       <button type="button" class="btn btn-sec btn-peq" data-filtros-copiar>{icono("enlace")}Copiar enlace</button>
     </div>

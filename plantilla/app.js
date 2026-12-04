@@ -627,6 +627,8 @@
       var fF = $("[data-franja-filtros]", raiz), fP = $("[data-franja-productos]", raiz);
       if (fF) fF.textContent = lista.length + (lista.length === 1 ? " filtro" : " filtros");
       if (fP) fP.textContent = visibles + (visibles === 1 ? " producto" : " productos");
+      var franja = $("[data-franja]", raiz);
+      if (franja) franja.hidden = !lista.length; // sin filtros puestos no tapa los productos (sobre todo en el móvil)
       $("[data-filtros-vacio]", raiz).hidden = visibles > 0;
       if (cajaActivos) {
         cajaActivos.hidden = !lista.length;

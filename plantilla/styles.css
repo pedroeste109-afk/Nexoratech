@@ -191,7 +191,7 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .guia-card:hover { background: var(--banda-2); text-decoration: none; }
 .guia-card b { font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .guia-card span { color: var(--acento); font-weight: 500; }
-.guia-enlace { display: inline-block; margin-top: 4px; padding: 8px 0; font-weight: 500; }
+.guia-enlace { display: inline-block; max-width: 100%; margin-top: 4px; padding: 8px 0; font-weight: 500; white-space: normal; } /* títulos largos: saltan de línea en el móvil */
 .confianza h2 { margin-bottom: 28px; }
 .confianza-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 1px solid var(--linea-suave); padding-top: 28px; }
 .confianza-fila b { display: block; margin-bottom: 6px; font-size: 1.06rem; font-weight: 600; }
@@ -889,6 +889,7 @@ body.filtros-abiertos .bandeja { display: none; }
 .filtros-activos .enlace-boton { padding: 6px 4px; }
 
 /* Franja fija abajo: «N filtros · N productos» y «Copiar enlace» */
+.franja-filtros[hidden] { display: none; }
 .franja-filtros { position: sticky; bottom: 12px; z-index: 12; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: fit-content; max-width: 100%;
   margin: 24px auto 0; padding: 8px 8px 8px 20px; border-radius: var(--pastilla); background: var(--texto); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
 .franja-filtros p { margin: 0; font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
