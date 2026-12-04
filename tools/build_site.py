@@ -725,6 +725,14 @@ ICONO_ACEBO = ('<svg class="icono-temporada" viewBox="0 0 24 24" aria-hidden="tr
                '<circle cx="12.2" cy="19.8" r="2.6" fill="#b3261e"/></svg>')
 
 
+# Logo de Amazon para el botón de la franja de temporada (palabra y sonrisa naranja; dibujado aquí, sin archivos de fuera).
+LOGO_AMAZON = ('<svg class="logo-amazon" viewBox="0 0 70 22" aria-hidden="true">'
+               '<text x="0" y="14" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="-.4" '
+               'fill="currentColor">amazon</text>'
+               '<path d="M4 16.6c12 5 30 5.6 46 .8" fill="none" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/>'
+               '<path d="M45.5 14.6l5.2 2.6-3 4.4" fill="none" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 def luces_html(n=56, clase="luces"):
     """Tira de bombillas de colores (los colores y el parpadeo, en styles.css). En la franja de temporada,
     «luces luces-mini» cuelga encima de la palabra «Navidad»."""
@@ -870,20 +878,32 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         cuerpo_attr = f' class="{e(TEMPORADA.get("estilo") or "navidad")}" data-temporada-hasta="{e(TEMPORADA["hasta"])}"'
         n = sitio.get("_n_ofertas", 0)
         saludo = TEMPORADA.get("saludo")
-        # Franja oscura (4/12/2026, idea de una captura del propietario, con diseño propio): regalo, «Navidad» con
-        # lucecitas encima, raya, dos líneas de texto y un botón con borde.
+        # Franja de temporada (4/12/2026, a partir de capturas del propietario): blanca y arriba del todo. Regalo,
+        # «Navidad» con lucecitas encima, texto que lleva a las ideas de regalo y botón con el logo de Amazon,
+        # que lleva a sitio.temporada.enlace_amazon (el propietario lo pidió así).
         if n:
             etiqueta, frase, boton = TEMPORADA["titulo"], f'{n} producto{"s" if n != 1 else ""} rebajado{"s" if n != 1 else ""} en Amazon', "Ver rebajas"
         else:
             # «¡Feliz Navidad! ¿No sabes qué regalar?…» -> sin el «¡Feliz Navidad!», que ya lo dice la palabra grande
             frase = saludo.split("! ", 1)[-1] if saludo and saludo.startswith("¡") else (saludo or "La mejor nota de cada apartado")
             etiqueta, boton = "Ideas de regalo", "Ver ideas"
+        # «Navidad» letra a letra, para que se mueva como una ola (styles.css); el lector de pantalla lee la palabra entera.
+        palabra = TEMPORADA.get("palabra") or "Navidad"
+        letras = "".join(f'<span class="letra" style="--i:{i}">{e(c)}</span>' for i, c in enumerate(palabra))
+        enlace = TEMPORADA.get("enlace_amazon")
+        if enlace:
+            boton_html = (f'<a class="cinta-boton" href="{e(enlace)}" target="_blank" rel="sponsored nofollow noopener" '
+                          f'aria-label="Ver regalos en Amazon (se abre en otra pestaña)">{LOGO_AMAZON}{ICONO_EXT}</a>')
+        else:
+            boton_html = f'<a class="cinta-boton" href="ofertas.html">{boton} <span aria-hidden="true">→</span></a>'
         cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura cinta-dentro">'
-                 f'<span class="cinta-icono">{ICONO_REGALO}</span>'
-                 f'<span class="cinta-palabra">{luces_html(14, "luces luces-mini")}{e(TEMPORADA.get("palabra") or "Navidad")}</span>'
+                 f'<span class="cinta-emoji cinta-regalo" aria-hidden="true">🎁</span>'
+                 f'<span class="cinta-palabra">{luces_html(14, "luces luces-mini")}<span class="sr">{e(palabra)}</span>'
+                 f'<span aria-hidden="true">{letras}</span></span>'
+                 f'<span class="cinta-emoji cinta-arbol" aria-hidden="true">🎄</span>'
                  f'<span class="cinta-raya" aria-hidden="true"></span>'
-                 f'<p class="cinta-texto"><small>{e(etiqueta)}</small><b>{e(frase)}</b></p>'
-                 f'<a class="cinta-boton" href="ofertas.html">{boton} <span aria-hidden="true">→</span></a></div></div>')
+                 f'<a class="cinta-texto" href="ofertas.html"><small>{e(etiqueta)}</small><b>{e(frase)}</b></a>'
+                 f'{boton_html}</div></div>')
     ld = ""
     if jsonld:
         ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
@@ -922,6 +942,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <body{cuerpo_attr}>
 {sprite_html()}
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+{cinta}
 <header class="cabecera">
   <div class="envoltura cabecera-fila">
     <a class="logo" href="index.html">{ICONO_LOGO}<span>{e(sitio["nombre"])}</span></a>
@@ -934,7 +955,6 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
     </nav>
   </div>
 </header>
-{cinta}
 <main id="contenido">
 {cuerpo}
 </main>
