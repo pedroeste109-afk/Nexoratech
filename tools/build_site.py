@@ -22,6 +22,7 @@ import shutil
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -1322,13 +1323,10 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
       {extra_html}
       {glosario_html(p)}
       <p class="nota-pie">«—» significa que no hemos podido confirmar ese dato en una fuente fiable.</p>
+      {f'<p class="nota-pie">De dónde salen los datos:</p><ul class="fuentes">{fuentes}</ul>' if fuentes else ''}
     </section>
+    <!-- «Qué dicen los análisis» quitado (propietario, 4/12/2026): la web solo da datos y la nota final. -->
 
-    <section class="bloque">
-      <h2>Qué dicen los análisis</h2>
-      <p>{e(p.get('resenas_resumen','Todavía no hemos reunido opiniones de análisis independientes.'))}</p>
-      {f'<p class="nota-pie">Fuentes consultadas:</p><ul class="fuentes">{fuentes}</ul>' if fuentes else ''}
-    </section>
 
     {comparar_con_html(p, hermanos)}
 
@@ -1796,83 +1794,263 @@ def pag_redireccion(cid, sec, sitio, cats):
 
 
 # Atajos de búsqueda por uso: cada botón escribe su palabra en el buscador.
-USOS = ["Viajes", "Deporte", "Videollamadas", "Vlogs"]  # «Casa», «Estudiar» y «Música» ya son categorías
+# --------------------------------------------------------------------------- #
+# Portada (opción A aprobada por el propietario el 4/12/2026: «¿Cuánto quieres gastar?»).
+# Diseño en 03-guia/diseno-portada-2026-12-04.md. Cada bloque devuelve su <section> o "".
+# Nunca «barato», «caro» ni «económico»: solo datos, precio con fecha y la nota.
+# --------------------------------------------------------------------------- #
+MIN_PORTADA = 9  # un apartado sale en la portada si tiene al menos estos productos visibles
+ACTUAL = ' aria-current="true"'
 
 
-def botones_uso(prods, cats):
-    """Botones que lanzan una búsqueda. Solo salen los que encuentran al menos 2 productos."""
-    def plano(t):
-        return "".join(ch for ch in unicodedata.normalize("NFD", (t or "").lower()) if not unicodedata.combining(ch))
-    textos = [plano(" ".join([p["nombre"], p.get("marca", ""), p.get("resumen", ""), p.get("para_que", ""),
-                              cats[p["categoria"]]["nombre"]])) for p in prods]
-    botones = "".join(f'<button type="button" aria-pressed="false" data-uso>{e(t)}</button>'
-                      for t in USOS if sum(plano(t) in x for x in textos) >= 2)
-    return f'<div class="usos" role="group" aria-label="Buscar por uso" data-usos hidden>{botones}</div>' if botones else ""
+def con_nota(prods):
+    """Mejor nota primero, sin los «Sin valorar» ni los que no tienen nota."""
+    return [p for p in por_nota(prods) if not p.get("_sin_valorar") and media(p["_punt"]) is not None]
 
 
-def pag_inicio(prods, sitio, cats, guias):
-    prods = [p for p in prods if not p.get("_sin_valorar")]  # sin datos no se destaca
-    dest = [p for p in prods if p.get("destacado")] or prods[:3]
-    # Solo se enlazan las categorías con productos; las demás van en una línea aparte.
-    cat_cards = [f'<a class="cat-card" href="categoria-{s["id"]}.html"><b>{e(s["corto"])}</b><span>{e(s.get("resumen") or s["nombre"])}</span>'
-                 f'<small>{s["_n"]} producto{"s" if s["_n"] != 1 else ""}</small></a>' for s in secciones_con_productos()]
+def minuscula(t):
+    """«Cámaras de acción» -> «cámaras de acción» (para meterlo dentro de una frase)."""
+    return t[:1].lower() + t[1:] if t[1:2].islower() else t
+
+
+def apartados_portada(prods, cats):
+    """[(apartado, sección, sus productos)] con MIN_PORTADA o más productos, en el orden del menú."""
+    out = []
+    for sec in secciones_con_productos():
+        lista = [p for p in prods if p["categoria"] in sec["categorias"]]
+        for a, _cat, suyos in apartados_con_productos(sec, lista, cats):
+            # «Otros de…» no tiene página propia de filtros: no se ofrece.
+            if len(suyos) >= MIN_PORTADA and suyos[0]["_ap"] == a["id"] and a["id"] in AP_URL:
+                out.append((a, sec, suyos))
+    return out
+
+
+def ultimo_video(sitio, prods):
+    """(vídeo, sus productos visibles, vídeos anteriores) o None.
+    Los vídeos se apuntan en esquema.json > sitio > videos: [{"fecha", "titulo", "productos": [ids], "enlace"}]."""
+    por_id = {p["id"]: p for p in prods}
+    buenos = []
+    for v in sitio.get("videos") or []:
+        ids = v.get("productos") or []
+        faltan = [i for i in ids if i not in por_id]
+        if faltan:
+            avisar(f"Vídeo «{v.get('titulo', '')}»: estos productos no existen o están ocultos: {', '.join(faltan)}")
+        suyos = [por_id[i] for i in ids if i in por_id]
+        if len(suyos) >= 2:
+            buenos.append((v, suyos))
+        else:
+            avisar(f"Vídeo «{v.get('titulo', '')}»: no sale en la portada (necesita 2 productos visibles o más)")
+    if not buenos:
+        return None
+    buenos.sort(key=lambda x: x[0].get("fecha") or "")  # orden estable: a igual fecha, gana el último apuntado
+    v, suyos = buenos[-1]
+    return v, suyos, buenos[-2::-1]
+
+
+def nota_html(p):
+    n = media(p["_punt"])
+    if n is None or p.get("_sin_valorar"):
+        return f'<span class="nota sin-dato" title="{SIN_VALORAR}">—</span>'
+    return f'<span class="nota">{nota_txt(n)}<small>/10</small></span>'
+
+
+def mini_tarjeta(p, cats):
+    """Tarjeta pequeña de la portada: foto, nombre, 2 datos clave, nota y precio con fecha.
+    Clase «mini» y no «tarjeta»: el buscador copia las .tarjeta que haya en la página."""
+    img = img_tarjeta(p)
+    datos = [(etq, corto, entero) for _ic, etq, corto, entero, _l in datos_clave(p, cats[p["categoria"]]) if entero != "—"][:2]
+    lis = "".join(f'<li title="{e(etq)}: {e(entero)}"><small>{e(etq)}</small> {e(corto)}</li>' for etq, corto, entero in datos)
+    return f"""<article class="mini">
+  <a class="mini-foto{" foto-pendiente" if img.endswith("pendiente-mini.svg") else ""}" href="producto-{e(p["id"])}.html" tabindex="-1" aria-hidden="true"><img src="{e(img)}" alt="" loading="lazy" width="800" height="600"></a>
+  <div class="mini-cabeza"><h3><a href="producto-{e(p["id"])}.html">{e(p["nombre"])}</a></h3>{nota_html(p)}</div>
+  {f'<ul class="mini-datos">{lis}</ul>' if lis else ''}
+  {bloque_precio(p)}
+</article>"""
+
+
+def bloque_presupuesto(aps, marcado):
+    """Bloque 1. Sin JavaScript, los botones son enlaces normales a cada apartado y la barra no sale."""
+    botones = "".join(
+        f'<a class="chip" href="{e(AP_URL[a["id"]])}" data-precio-ap="{e(a["id"])}"{ACTUAL if a["id"] == marcado else ""}>{e(a["nombre"])}</a>'
+        for a, _sec, _suyos in aps)
+    return f"""
+<section class="intro presupuesto">
+  <div class="envoltura">
+    <h1>¿Cuánto quieres gastar?</h1>
+    <p class="entradilla">Elige qué buscas y mueve la barra. Te enseñamos los que entran, ordenados por nota.</p>
+    <nav class="chips" aria-label="Qué buscas">{botones}</nav>
+    <div class="barra-precio" data-presupuesto hidden>
+      <div class="barritas" data-barritas aria-hidden="true"></div>
+      <input type="range" min="0" max="0" value="0" step="1" data-tope aria-label="Precio máximo">
+      <div class="presupuesto-res">
+        <p aria-live="polite" data-presupuesto-texto></p>
+        <a class="btn btn-prim" href="#" data-presupuesto-ver>Ver</a>
+      </div>
+    </div>
+    <form class="buscador" role="search" hidden>
+      <label class="sr" for="q">Buscar productos</label>
+      <input id="q" type="search" placeholder="O busca una marca o un modelo…" autocomplete="off" enterkeyhint="search" maxlength="80" data-buscar>
+    </form>
+  </div>
+</section>"""
+
+
+def bloque_video(video, prods, cats):
+    if not video:
+        return ""
+    v, suyos, anteriores = video
+    p0 = suyos[0]
+    cat = cats[p0["categoria"]]
+    ap = subcat_de(p0, cat)
+    nombre_ap = ap["nombre"] if ap else cat["corto"]
+    n_ap = sum(1 for p in prods if p["_ap"] == p0["_ap"])
+    botones = [f'<a class="btn btn-prim" href="comparador.html#c={",".join(e(p["id"]) for p in suyos)}">Ver los {len(suyos)} comparados</a>',
+               f'<a class="btn btn-sec" href="{e(url_apartado(p0["_ap"], SECCION_DE[cat["id"]]))}">Ver los {n_ap} de {e(minuscula(nombre_ap))}</a>']
+    enlace = v.get("enlace") or ""
+    if enlace.startswith(("https://", "http://")):
+        botones.append(f'<a class="btn btn-sec" href="{e(enlace)}" target="_blank" rel="noopener">Ver el vídeo</a>')
+    antes = " · ".join(f'<a href="comparador.html#c={",".join(e(p["id"]) for p in ps)}">{e(w.get("titulo", ""))}</a>'
+                       for w, ps in anteriores[:4])
+    return f"""
+<section class="envoltura" data-ultimo-video>
+  <div class="titulo-seccion"><h2>Último vídeo</h2><p class="sub">{e(v.get("titulo", ""))}{" · " + fecha_es(v["fecha"]) if v.get("fecha") else ""}</p></div>
+  <div class="minis">{"".join(mini_tarjeta(p, cats) for p in suyos)}</div>
+  <div class="botones-fila">{"".join(botones)}</div>
+  {f'<p class="anteriores">Vídeos anteriores: {antes}</p>' if antes else ''}
+</section>"""
+
+
+def bloque_mejor_nota(prods):
+    top = con_nota(prods)[:10]
+    if not top:
+        return ""
+    filas = "".join(
+        f'<li data-producto="{e(p["id"])}" data-nota="{media(p["_punt"])}"><a href="producto-{e(p["id"])}.html">'
+        f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600"><span>{e(p["nombre"])}</span></a>'
+        f'{nota_html(p)}<b class="mn-precio">{euros(p.get("precio")) or "—"}</b></li>'
+        for p in top)
+    fechas = sorted(p["precio_fecha"] for p in top if p.get("precio") is not None and p.get("precio_fecha"))
+    if not fechas:
+        cuando = ""
+    elif fechas[0] == fechas[-1]:
+        cuando = f"Precios orientativos del {fecha_es(fechas[0])}."
+    else:
+        cuando = f"Precios orientativos del {fecha_es(fechas[0])} al {fecha_es(fechas[-1])}."
+    return f"""
+<section class="envoltura mejor-nota" data-mejor-nota>
+  <div class="mejor-nota-lista">
+    <div class="titulo-seccion"><h2>Mejor nota</h2><p class="sub">Los 10 con mejor nota de toda la web</p></div>
+    <ol class="ranking">{filas}</ol>
+    {f'<p class="nota-pie">{cuando}</p>' if cuando else ''}
+  </div>
+  <aside class="nota-explica">
+    <p class="nota-grande">0–10</p>
+    <h3>¿Qué es la nota Nexora?</h3>
+    <p>Cada apartado tiene 5 o 6 criterios puntuados de 0 a 10; algunos salen directamente de un dato técnico, como el peso o la autonomía. La nota es su media. Si faltan datos, no hay nota.</p>
+    <a class="mas" href="como-elegimos.html">Cómo elegimos</a>
+  </aside>
+</section>"""
+
+
+def bloque_secciones(aps, cats):
+    grupos = []
+    for sec in secciones_con_productos():
+        suyos = [p for _a, s, lista in aps if s is sec for p in lista]
+        top = con_nota(suyos)[:3]
+        if top:
+            grupos.append(f"""<div class="sec-mejores">
+    <div class="titulo-mini"><h3>{e(sec["corto"])}</h3><a class="mas" href="categoria-{e(sec["id"])}.html">Ver {e(minuscula(sec["corto"]))}</a></div>
+    <div class="minis">{"".join(mini_tarjeta(p, cats) for p in top)}</div>
+  </div>""")
     futuras = [s["corto"].lower() for s in SECCIONES if not s.get("_n")]
     lista_futuras = futuras[0] if len(futuras) == 1 else ", ".join(futuras[:-1]) + " y " + futuras[-1] if futuras else ""
     proximamente = f'<p class="proximamente">Próximamente: {e(lista_futuras)}.</p>' if futuras else ""
-    g_html = "".join(f'<a class="guia-card" href="guia-{e(g["slug"])}.html"><b>{e(g["titulo"])}</b><span class="mas">Leer la guía</span></a>' for g in guias)
-    def tarj(p):
-        return tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]})
-    # Un destacado por sección (el primero que marcó el editor; si no hay, el mejor valorado).
-    uno_por_cat = []
-    for s in secciones_con_productos():
-        de_sec = [p for p in prods if p["categoria"] in s["categorias"]]
-        elegido = next((p for p in dest if p["categoria"] in s["categorias"]), None) or max(de_sec, key=lambda p: media(p["_punt"]) or 0)
-        uno_por_cat.append(elegido)
-    # Escaparate: tres secciones distintas a todo el ancho; el resto, en tarjetas.
-    vitrina = uno_por_cat[:3]
-    recientes = uno_por_cat[3:]
-    bandas = "".join(escaparate(p, cats[p["categoria"]], alterna=i % 2 == 1) for i, p in enumerate(vitrina))
-    antetitulo, regalos_portada = "", ""
-    if TEMPORADA:
-        antetitulo = f'<p class="antetitulo" data-temporada>{ICONO_ESTRELLA} {e(TEMPORADA["nombre"])}</p>\n    '
-        # «Ideas de regalo por precio» ya no sale en la portada (decisión del propietario, 4/12/2026);
-        # sigue en la página de Rebajas.
-    cuerpo = f"""
-<section class="intro">
-  <div class="envoltura">
-    {antetitulo}<h1>Elige tu próxima compra con datos, no con anuncios.</h1>
-    <p class="entradilla">Fichas técnicas con datos comprobados, gráficos de valoración y un comparador para enfrentar modelos lado a lado. Te decimos para quién es cada uno y para quién no.</p>
-    <form class="buscador" role="search" hidden>
-      <label class="sr" for="q">Buscar productos</label>
-      <input id="q" type="search" placeholder="Busca una marca, un modelo o un uso…" autocomplete="off" enterkeyhint="search" maxlength="80" data-buscar>
-    </form>
-    {botones_uso(prods, cats)}
-    <p class="confianza-linea"><span>Datos oficiales y fuentes citadas</span> <span>«—» si un dato no está confirmado</span> <span>Precios con fecha</span> <span>Comisión de Amazon, sin coste para ti</span> <a class="mas" href="como-elegimos.html">Cómo elegimos</a></p>
-  </div>
-</section>
-<section class="envoltura" data-resultados hidden><h2>Resultados <small class="resultados-cuenta" data-resultados-cuenta aria-live="polite"></small></h2><div class="rejilla" data-rejilla-busqueda></div></section>
-<section class="envoltura categorias-portada" id="categorias">
-  <h2 class="sr">Categorías</h2>
-  <div class="cats">{''.join(cat_cards)}</div>
-  {proximamente}
-</section>
-{regalos_portada}
-{bandas}
+    if not grupos:
+        return ""
+    return f"""
 <section class="envoltura">
-  <div class="titulo-seccion"><h2>Destacados de cada categoría</h2></div>
-  <div class="rejilla rejilla-3">{''.join(tarj(p) for p in recientes)}</div>
-</section>
-{f'<section class="envoltura"><div class="titulo-seccion"><h2>Guías de compra</h2></div><div class="guias">{g_html}</div></section>' if g_html else ''}
-<section class="envoltura confianza">
-  <h2>Cómo elegimos</h2>
-  <div class="confianza-fila">
-    <div><b>Datos oficiales</b><p>Sacamos las características de la web del fabricante y de análisis independientes. Si un dato no está confirmado, lo dejamos en blanco.</p></div>
-    <div><b>Nota comparable</b><p>Cada categoría tiene los mismos criterios de 0 a 10, así que puedes comparar modelos de verdad.</p></div>
-    <div><b>Sin letra pequeña</b><p>Ganamos una comisión si compras en Amazon desde aquí. No cambia lo que pagas ni lo que opinamos.</p></div>
+  <div class="titulo-seccion"><h2>Lo mejor de cada sección</h2><p class="sub">Los 3 con mejor nota de cada sección</p></div>
+  {"".join(grupos)}
+  {proximamente}
+</section>"""
+
+
+def bloque_comparativas(aps):
+    """Hasta 6 parejas: los 2 de mejor nota de un apartado, una sección cada vez para que salgan variadas."""
+    por_sec = {}
+    for a, sec, suyos in aps:
+        por_sec.setdefault(sec["id"], []).append((a, suyos))
+    pares, turno = [], 0
+    while len(pares) < 6 and any(len(x) > turno for x in por_sec.values()):
+        for lista in por_sec.values():
+            if len(lista) > turno and len(pares) < 6:
+                a, suyos = lista[turno]
+                dos = con_nota(suyos)[:2]
+                if len(dos) == 2:
+                    pares.append((a, dos))
+        turno += 1
+    if not pares:
+        return ""
+    filas = "".join(
+        f'<li><a href="comparador.html#c={e(x["id"])},{e(y["id"])}"><span>{e(x["nombre"])}</span> <span class="vs">vs</span> '
+        f'<span>{e(y["nombre"])}</span></a><small>{e(a["nombre"])}</small></li>' for a, (x, y) in pares)
+    return f"""
+<section class="envoltura">
+  <div class="titulo-seccion"><h2>Comparativas</h2><p class="sub">Los 2 con mejor nota de cada apartado, frente a frente en el comparador</p></div>
+  <ul class="parejas">{filas}</ul>
+</section>"""
+
+
+def bloque_marcas(prods):
+    cuenta = {}
+    for p in prods:
+        if p.get("marca"):
+            cuenta[p["marca"]] = cuenta.get(p["marca"], 0) + 1
+    top = sorted(cuenta.items(), key=lambda x: (-x[1], x[0].lower()))[:12]
+    if not top:
+        return ""
+    enlaces = "".join(f'<a class="marca" href="index.html?q={quote(m)}">{e(m)}<small>{n}</small></a>' for m, n in top)
+    return f"""
+<section class="envoltura">
+  <div class="titulo-seccion"><h2>Marcas</h2><p class="sub">Toca una para buscarla</p></div>
+  <div class="marcas">{enlaces}</div>
+</section>"""
+
+
+def pie_cifras(prods):
+    n_marcas = len({p["marca"] for p in prods if p.get("marca")})
+    n_aps = len({p["_ap"] for p in prods})
+    return f"""
+<section class="pie-cifras">
+  <div class="envoltura">
+    <p><b>{len(prods)} productos</b><span>{n_marcas} marcas</span><span>{n_aps} apartados</span><span>Precios con fecha</span>
+    <span>Comisión de Amazon, sin coste para ti</span><a class="mas" href="como-elegimos.html">Cómo elegimos</a></p>
   </div>
 </section>"""
+
+
+def pag_inicio(prods, sitio, cats, guias):
+    aps = apartados_portada(prods, cats)
+    video = ultimo_video(sitio, prods)
+    ids_aps = [a["id"] for a, _s, _l in aps]
+    marcado = video[1][0]["_ap"] if video and video[1][0]["_ap"] in ids_aps else (ids_aps[0] if ids_aps else None)
+    g_html = "".join(f'<a class="guia-card" href="guia-{e(g["slug"])}.html"><b>{e(g["titulo"])}</b><span class="mas">Leer la guía</span></a>' for g in guias)
+    guias_html = (f'<section class="envoltura"><div class="titulo-seccion"><h2>Guías de compra</h2></div>'
+                  f'<div class="guias">{g_html}</div></section>') if g_html else ""
+    cuerpo = "".join([
+        bloque_presupuesto(aps, marcado),
+        '\n<section class="envoltura" data-resultados hidden><h2>Resultados <small class="resultados-cuenta" data-resultados-cuenta aria-live="polite"></small></h2>'
+        '<div class="rejilla" data-rejilla-busqueda></div></section>',
+        bloque_video(video, prods, cats),
+        bloque_mejor_nota(prods),
+        bloque_secciones(aps, cats),
+        bloque_comparativas(aps),
+        guias_html,
+        bloque_marcas(prods),
+        pie_cifras(prods),
+    ])
     return pagina(f"{sitio['nombre']} · {sitio['lema']}",
-                  "Comparativas de tecnología para Amazon España: fichas técnicas, gráficos de valoración y comparador lado a lado.",
+                  "Comparativas de tecnología para Amazon España: elige cuánto quieres gastar y mira los productos con mejor nota, con datos oficiales y precio con fecha.",
                   cuerpo, sitio, cats, canonical="index.html")
 
 

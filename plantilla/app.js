@@ -847,24 +847,79 @@
       buscar();
       verResultados();
     });
-    // Botones de uso («Viajes», «Deporte»…): escriben la palabra en el buscador.
-    var usos = $("[data-usos]");
-    if (usos) {
-      usos.hidden = false;
-      var marcarUso = function () {
-        var q = plano(input.value.trim());
-        $$("[data-uso]", usos).forEach(function (b) { b.setAttribute("aria-pressed", plano(b.textContent) === q ? "true" : "false"); });
-      };
-      input.addEventListener("input", marcarUso);
-      usos.addEventListener("click", function (ev) {
-        var b = ev.target.closest ? ev.target.closest("[data-uso]") : null;
-        if (!b) return;
-        var quitar = b.getAttribute("aria-pressed") === "true";
-        input.value = quitar ? "" : b.textContent;
-        buscar();
-        marcarUso();
-        if (!quitar) verResultados();
+    // index.html?q=Sony (botones de Marcas de la portada): llega con la búsqueda hecha.
+    var qURL = /[?&]q=([^&#]*)/.exec(location.search);
+    if (qURL) {
+      try { input.value = decodeURIComponent(qURL[1].replace(/\+/g, " ")).slice(0, 80); } catch (e) { /* dirección rota */ }
+      buscar();
+      verResultados();
+    }
+  });
+
+  // Portada: «¿Cuánto quieres gastar?». Cada botón es un enlace a su apartado; con JavaScript
+  // elige el apartado y la barra cuenta cuántos productos entran hasta ese precio.
+  safe("presupuesto", function () {
+    var caja = $("[data-presupuesto]"), botones = $$("[data-precio-ap]");
+    if (!caja || !botones.length) return;
+    var barritas = $("[data-barritas]", caja), tope = $("[data-tope]", caja);
+    var texto = $("[data-presupuesto-texto]", caja), ver = $("[data-presupuesto-ver]", caja);
+    var N_BARRAS = 10, boton = null, precios = [], pasos = [], total = 0;
+    function pintar() {
+      if (!pasos.length) { // apartado sin ningún precio confirmado
+        texto.textContent = "Aún sin precios confirmados";
+        ver.href = boton.getAttribute("href");
+        ver.textContent = "Ver los " + total + " ›";
+        return;
+      }
+      var hasta = pasos[+tope.value];
+      var n = precios.filter(function (v) { return v <= hasta; }).length;
+      var cuenta = n + (n === 1 ? " entra" : " entran");
+      texto.innerHTML = "<b>Hasta " + esc(euros(hasta)) + "</b> · " + cuenta;
+      tope.setAttribute("aria-valuetext", "Hasta " + euros(hasta) + ", " + cuenta);
+      // sindato=0: sin él, la página del apartado enseñaría también los que no tienen precio
+      ver.href = boton.getAttribute("href") + "#hasta=" + hasta + "&sindato=0";
+      ver.textContent = (n === 1 ? "Ver este" : "Ver estos " + n) + " ›";
+      var min = precios[0], ancho = (precios[precios.length - 1] - min) / N_BARRAS;
+      $$("i", barritas).forEach(function (b, i) { b.classList.toggle("dentro", min + i * ancho <= hasta); });
+    }
+    function elegir(b) {
+      boton = b;
+      botones.forEach(function (x) { if (x === b) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+      var ap = b.getAttribute("data-precio-ap");
+      var suyos = DB.productos.filter(function (p) { return p.ap === ap; });
+      total = suyos.length;
+      precios = suyos.map(function (p) { return p.precio; })
+        .filter(function (v) { return typeof v === "number"; }).sort(function (x, y) { return x - y; });
+      pasos = precios.filter(function (v, i) { return i === 0 || v !== precios[i - 1]; });
+      tope.hidden = barritas.hidden = !pasos.length;
+      tope.max = Math.max(0, pasos.length - 1);
+      tope.value = Math.floor((pasos.length - 1) / 2); // empieza en el precio del medio
+      tope.disabled = pasos.length < 2;
+      // Barritas: cuántos productos hay en cada tramo de precio (10 tramos iguales)
+      var cuentas = [], i;
+      for (i = 0; i < N_BARRAS; i++) cuentas.push(0);
+      if (precios.length) {
+        var min = precios[0], ancho = (precios[precios.length - 1] - min) / N_BARRAS;
+        precios.forEach(function (v) { cuentas[ancho ? Math.min(N_BARRAS - 1, Math.floor((v - min) / ancho)) : 0]++; });
+      }
+      var mayor = Math.max.apply(null, cuentas) || 1;
+      barritas.innerHTML = cuentas.map(function (c) { return '<i style="height:' + Math.round(100 * c / mayor) + '%"></i>'; }).join("");
+      pintar();
+    }
+    botones.forEach(function (b) {
+      b.addEventListener("click", function (ev) {
+        if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return; // abrir en otra pestaña sigue funcionando
+        ev.preventDefault();
+        elegir(b);
       });
+    });
+    tope.addEventListener("input", pintar);
+    caja.hidden = false;
+    var inicial = $("[data-precio-ap][aria-current]") || botones[0];
+    elegir(inicial);
+    if (inicial !== botones[0]) { // en el móvil, que el botón marcado se vea en su fila
+      var fila = inicial.parentNode;
+      fila.scrollLeft = inicial.offsetLeft - botones[0].offsetLeft;
     }
   });
 
