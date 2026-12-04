@@ -764,12 +764,29 @@ legend.filtro-titulo + * { clear: both; }
    app.js lo quita solo después de .hasta aunque la web no se vuelva a generar. */
 [data-temporada][hidden] { display: none !important; }
 .icono-temporada { width: 1.1em; height: 1.1em; vertical-align: -.18em; flex: none; }
-.cinta-temporada { padding: 12px 0 16px; color: #fff; font-size: .875rem;
-  background: repeating-linear-gradient(135deg, #fff 0 8px, var(--verde) 8px 16px) bottom / 100% 4px no-repeat, var(--rojo); }
-.cinta-temporada .envoltura { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; text-align: center; }
-.cinta-temporada p { margin: 0; }
-.cinta-temporada a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.cinta-temporada a:hover { text-decoration-thickness: 2px; }
+/* Franja de temporada (4/12/2026): oscura, con «Navidad» dorada y lucecitas encima, raya roja, texto y botón con borde */
+.cinta-temporada { --cinta-rojo: #ff5a5f; padding: 9px 0 12px; color: #fff;
+  background: repeating-linear-gradient(135deg, #e5484d 0 8px, #2e9e4f 8px 16px) bottom / 100% 3px no-repeat, #121317; }
+.cinta-dentro { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.cinta-icono { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 9px; background: #e5484d; color: #fff;
+  transform: rotate(-10deg); box-shadow: 0 0 14px rgba(229, 72, 77, .45); }
+.cinta-icono .icono-temporada { width: 20px; height: 20px; }
+.cinta-palabra { position: relative; padding-top: 9px; font-size: 1.5rem; font-weight: 800; line-height: 1; letter-spacing: .22em; text-transform: uppercase; color: #e6c068; }
+.cinta-raya { flex: none; width: 2px; height: 32px; border-radius: 1px; background: var(--cinta-rojo); }
+.cinta-texto { margin: 0; display: flex; flex-direction: column; gap: 3px; line-height: 1.15; text-align: left; }
+.cinta-texto small { color: var(--cinta-rojo); font-size: .6875rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.cinta-texto b { font-size: 1rem; font-weight: 500; }
+.cinta-boton { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--cinta-rojo);
+  border-radius: 10px; color: #fff; font-weight: 600; white-space: nowrap; box-shadow: 0 0 12px rgba(229, 72, 77, .35), inset 0 0 8px rgba(229, 72, 77, .18); }
+.cinta-boton:hover { background: rgba(229, 72, 77, .16); color: #fff; text-decoration: none; }
+.cinta-boton:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Lucecitas colgando encima de la palabra (mismos colores y parpadeo que .luces) */
+.cinta-palabra { padding-top: 13px; }
+.luces.luces-mini { top: -4px; left: -2px; right: .1em; height: 17px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M0 1Q18 9 36 1' fill='none' stroke='%23a3a8b0' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / 18px 6px; }
+.luces-mini i { width: 18px; }
+.luces-mini i::before { left: 7.5px; top: 2.5px; width: 3px; height: 2.5px; background: #a3a8b0; }
+.luces-mini i::after { left: 6px; top: 4.5px; width: 6px; height: 9px; box-shadow: 0 0 6px 1px var(--brillo); }
 .antetitulo { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 14px; color: var(--rojo); font-weight: 600; font-size: .9375rem; }
 .antetitulo .icono-temporada { color: #c9a227; }
 .navidad .menu-temporada { color: var(--rojo); font-weight: 600; }
@@ -801,7 +818,6 @@ legend.filtro-titulo + * { clear: both; }
   .luces i:nth-child(5n)::after { animation-duration: 1.6s; }
 }
 @keyframes brillo { 50% { opacity: .3; box-shadow: none; } }
-.navidad .migas { margin-top: 30px; } /* que las bombillas no tapen las migas (la banda gris tiene su propio margen) */
 
 /* Nieve: solo en la entrada de la portada y POR DETRÁS del texto (antes caía por toda la página y tapaba letras y botones).
    Con «reducir movimiento» se queda quieta. */
@@ -845,11 +861,14 @@ legend.filtro-titulo + * { clear: both; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48'%3E%3Cg fill='%236b4a2b'%3E%3Crect x='27' y='40' width='6' height='8'/%3E%3Crect x='97' y='42' width='6' height='6'/%3E%3Crect x='167' y='40' width='6' height='8'/%3E%3Crect x='220' y='42' width='4' height='6'/%3E%3C/g%3E%3Cpath d='M30 6l14 20h-6l10 14H12l10-14h-6z' fill='%231a7f37'/%3E%3Cpath d='M100 16l11 15h-5l8 11H86l8-11h-5z' fill='%2314632b'/%3E%3Cpath d='M170 2l16 22h-7l12 16H149l12-16h-7z' fill='%232e7d3f'/%3E%3Cpath d='M222 20l8 11h-4l6 9h-20l6-9h-4z' fill='%231a7f37'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M30 6l4 6h-8zM170 2l4.5 6h-9zM100 16l3 4h-6z'/%3E%3C/g%3E%3Ccircle cx='30' cy='4' r='2.4' fill='%23f6c343'/%3E%3Ccircle cx='170' cy='3' r='2.4' fill='%23f6c343'/%3E%3C/svg%3E") repeat-x 0 100% / 240px 48px; }
 .regalos-portada { margin-bottom: 88px; }
 @media (max-width: 700px) { .regalos-portada { margin-bottom: 56px; } }
-.cinta-temporada a { white-space: nowrap; margin-left: 4px; }
+@media (max-width: 900px) { .cinta-texto small { display: none; } .cinta-texto b { font-size: .875rem; } }
 @media (max-width: 700px) {
-  .cinta-temporada { font-size: .8125rem; }
-  .cinta-temporada { padding: 10px 0 14px; }
-  .cinta-temporada .icono-temporada { display: none; }
+  .cinta-temporada { padding: 8px 0 11px; }
+  .cinta-dentro { gap: 12px; }
+  .cinta-raya, .cinta-texto { display: none; }
+  .cinta-icono { width: 30px; height: 30px; }
+  .cinta-palabra { font-size: 1.125rem; letter-spacing: .18em; }
+  .cinta-boton { min-height: 44px; margin-left: auto; }
 }
 
 /* --- Barra fija del comparador (los elegidos del apartado) ------------------ */

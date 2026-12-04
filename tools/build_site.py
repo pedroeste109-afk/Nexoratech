@@ -725,9 +725,10 @@ ICONO_ACEBO = ('<svg class="icono-temporada" viewBox="0 0 24 24" aria-hidden="tr
                '<circle cx="12.2" cy="19.8" r="2.6" fill="#b3261e"/></svg>')
 
 
-def luces_html(n=56):
-    """Tira de bombillas de colores que cuelga bajo la franja de temporada (los colores y el parpadeo, en styles.css)."""
-    return f'<div class="luces" aria-hidden="true">{"<i></i>" * n}</div>'
+def luces_html(n=56, clase="luces"):
+    """Tira de bombillas de colores (los colores y el parpadeo, en styles.css). En la franja de temporada,
+    «luces luces-mini» cuelga encima de la palabra «Navidad»."""
+    return f'<span class="{clase}" aria-hidden="true">{"<i></i>" * n}</span>'
 
 
 def consejo_amigo(clave):
@@ -869,12 +870,20 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         cuerpo_attr = f' class="{e(TEMPORADA.get("estilo") or "navidad")}" data-temporada-hasta="{e(TEMPORADA["hasta"])}"'
         n = sitio.get("_n_ofertas", 0)
         saludo = TEMPORADA.get("saludo")
-        txt = (f'<b>{e(TEMPORADA["titulo"])}</b> · {n} producto{"s" if n != 1 else ""} rebajado{"s" if n != 1 else ""} en Amazon'
-               if n else f'<b>{e(saludo)}</b>' if saludo
-               else f'<b>{e(TEMPORADA["nombre"])}</b> · Ideas de regalo{" por precio" if PRECIOS else ""}, con datos comprobados')
-        cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura">{ICONO_REGALO}<p>{txt} '
-                 f'<a href="ofertas.html">{"Ver rebajas" if n else "Ver ideas de regalo"}&nbsp;<span aria-hidden="true">→</span></a></p></div>'
-                 f'{luces_html()}</div>')
+        # Franja oscura (4/12/2026, idea de una captura del propietario, con diseño propio): regalo, «Navidad» con
+        # lucecitas encima, raya, dos líneas de texto y un botón con borde.
+        if n:
+            etiqueta, frase, boton = TEMPORADA["titulo"], f'{n} producto{"s" if n != 1 else ""} rebajado{"s" if n != 1 else ""} en Amazon', "Ver rebajas"
+        else:
+            # «¡Feliz Navidad! ¿No sabes qué regalar?…» -> sin el «¡Feliz Navidad!», que ya lo dice la palabra grande
+            frase = saludo.split("! ", 1)[-1] if saludo and saludo.startswith("¡") else (saludo or "La mejor nota de cada apartado")
+            etiqueta, boton = "Ideas de regalo", "Ver ideas"
+        cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura cinta-dentro">'
+                 f'<span class="cinta-icono">{ICONO_REGALO}</span>'
+                 f'<span class="cinta-palabra">{luces_html(14, "luces luces-mini")}{e(TEMPORADA.get("palabra") or "Navidad")}</span>'
+                 f'<span class="cinta-raya" aria-hidden="true"></span>'
+                 f'<p class="cinta-texto"><small>{e(etiqueta)}</small><b>{e(frase)}</b></p>'
+                 f'<a class="cinta-boton" href="ofertas.html">{boton} <span aria-hidden="true">→</span></a></div></div>')
     ld = ""
     if jsonld:
         ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
