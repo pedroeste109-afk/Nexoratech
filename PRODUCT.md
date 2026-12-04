@@ -12,7 +12,7 @@ Público general: cualquier persona que curiosea tecnología, a menudo sin una c
 
 ## Product Purpose
 
-Nexora Tech es una web de recomendaciones de tecnología con enlaces de afiliado a Amazon (etiqueta `minijowi-21`). Ayuda a entender y elegir productos (cámaras, gafas, audio, estudio, hogar). No vende directamente: no hay carrito ni pagos propios; la compra se hace en Amazon. Éxito: que el visitante entienda las diferencias, confíe en lo que lee y, si quiere, compre desde el enlace.
+Nexora Tech es una web de recomendaciones de tecnología con enlaces de afiliado a Amazon (etiqueta `nexoratech0c-21`). Ayuda a entender y elegir productos (cámaras, gafas, audio, estudio, hogar). No vende directamente: no hay carrito ni pagos propios; la compra se hace en Amazon. Éxito: que el visitante entienda las diferencias, confíe en lo que lee y, si quiere, compre desde el enlace.
 
 ## Positioning
 

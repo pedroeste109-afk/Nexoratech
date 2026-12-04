@@ -74,7 +74,7 @@ Para verla en tu PC: botón «💻 Ver en mi ordenador» del panel, o el comando
 ## Reglas
 Las completas están en `03-guia/REGLAS-DEL-PROYECTO.md`. Las básicas:
 - Solo datos y nota final: nada de «barato», «caro», «económico» ni gamas en la web. Datos técnicos solo de la web oficial de la marca.
-- Etiqueta de afiliado `minijowi-21` en todos los enlaces.
+- Etiqueta de afiliado `nexoratech0c-21` en todos los enlaces.
 - Ningún dato inventado: si no está confirmado, se deja vacío y la web muestra «—».
 - No se copian fotos, textos ni reseñas de Amazon.
 - El aviso de afiliados se queda en todas las páginas.

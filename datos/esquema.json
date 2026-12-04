@@ -5,9 +5,9 @@
   "lema": "Comparativas de tecnología claras, sin humo",
   "url_base": "https://pedroeste109-afk.github.io/Nexoratech",
   "mostrar_precios": false,
-  "etiqueta_afiliado": "minijowi-21",
+  "etiqueta_afiliado": "nexoratech0c-21",
   "analitica": {"_que_es": "Contador de visitas sin cookies. Pega aquí el código (token) que te da Cloudflare Web Analytics; vacío = sin contador. No es una contraseña: es público y sale en la web.", "cloudflare": ""},
-  "ids_seguimiento": {"_que_es": "IDs de seguimiento de Amazon por red (se crean en Afiliados > Administrar ID de seguimiento; terminan en -21). Quien entra con ...?de=tiktok compra con el ID de TikTok. Vacío = se usa minijowi-21.", "tiktok": "", "instagram": "", "youtube": ""},
+  "ids_seguimiento": {"_que_es": "IDs de seguimiento de Amazon por red (se crean en Afiliados > Administrar ID de seguimiento; terminan en -21). Quien entra con ...?de=tiktok compra con el ID de TikTok. Vacío = se usa nexoratech0c-21.", "tiktok": "", "instagram": "", "youtube": ""},
   "mercado": "Amazon.es",
   "moneda": "EUR",
   "temporada": {
@@ -19,7 +19,7 @@
    "desde": "2026-12-01",
    "hasta": "2027-01-06",
    "saludo": "¡Feliz Navidad! ¿No sabes qué regalar? Te echamos una mano",
-   "enlace_amazon": "https://www.amazon.es/s?k=regalos+navidad+tecnologia&tag=minijowi-21",
+   "enlace_amazon": "https://www.amazon.es/s?k=regalos+navidad+tecnologia&tag=nexoratech0c-21",
    "regalo": "Idea de regalo",
    "consejos": [
     "Antes de mirar el precio, fíjate en «Ideal para». Así aciertas con el regalo.",
