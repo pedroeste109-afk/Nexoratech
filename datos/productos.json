@@ -711,7 +711,8 @@
   "para_que": "Pantalla gigante para pelis aunque tengas miopía",
   "no_aplica": [
    "grabar"
-  ]
+  ],
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "razer-anzu",
@@ -829,7 +830,8 @@
   "no_aplica": [
    "ver",
    "grabar"
-  ]
+  ],
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "logitech-c270",
@@ -3322,7 +3324,8 @@
    }
   ],
   "no_ideal_para": "Salones con mucha luz o quien busca sustituir una tele grande.",
-  "para_que": "Cine en cualquier pared, también fuera de casa"
+  "para_que": "Cine en cualquier pared, también fuera de casa",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "samsung-the-freestyle-2",
@@ -3381,7 +3384,8 @@
   ],
   "no_ideal_para": "Quien busca la mejor imagen por euro.",
   "para_que": "Proyectar en pared, techo o suelo con apps de tele incluidas",
-  "aviso_versiones": "Ojo: en Amazon también salen la versión de Estados Unidos (código acabado en XXZA, con otro enchufe) y la 1.ª generación de 2022. La buena para España es la SP-LFF3CLAXXXE, que es la que enlazamos."
+  "aviso_versiones": "Ojo: en Amazon también salen la versión de Estados Unidos (código acabado en XXZA, con otro enchufe) y la 1.ª generación de 2022. La buena para España es la SP-LFF3CLAXXXE, que es la que enlazamos.",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "dangbei-atom",
@@ -3439,7 +3443,8 @@
    }
   ],
   "no_ideal_para": "Quien quiere llevárselo de viaje o necesita 4K nativo.",
-  "para_que": "Una pantalla grande de cine en casa con un proyector muy fino"
+  "para_que": "Una pantalla grande de cine en casa con un proyector muy fino",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "fire-tv-stick-4k-max",
@@ -3552,7 +3557,8 @@
    }
   ],
   "no_ideal_para": "Quien busca gastar lo mínimo.",
-  "para_que": "Ver series y pelis en la tele con la mejor fluidez, ideal con iPhone"
+  "para_que": "Ver series y pelis en la tele con la mejor fluidez, ideal con iPhone",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "sonos-beam-gen-2",
@@ -3610,7 +3616,8 @@
    }
   ],
   "no_ideal_para": "Quien quiere graves contundentes sin añadir subwoofer.",
-  "para_que": "Que la tele suene como un cine"
+  "para_que": "Que la tele suene como un cine",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "sonos-ray",
@@ -3668,7 +3675,8 @@
    }
   ],
   "no_ideal_para": "Quien quiere Dolby Atmos o conectar por HDMI.",
-  "para_que": "Mejorar el sonido de la tele en un espacio pequeño"
+  "para_que": "Mejorar el sonido de la tele en un espacio pequeño",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "apple-watch-series-11",
@@ -3739,7 +3747,8 @@
     "nombre": "Caja de 46 mm",
     "asin": "B0FQGYR7F5"
    }
-  ]
+  ],
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "apple-watch-se-3",
@@ -3801,7 +3810,8 @@
    }
   ],
   "no_ideal_para": "Quien necesita ECG u oxígeno en sangre, que no aparecen en su ficha.",
-  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio"
+  "para_que": "Avisos, deporte y salud básica con iPhone a buen precio",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "samsung-galaxy-watch8",
@@ -4179,7 +4189,8 @@
    }
   ],
   "no_ideal_para": "Quien corre con el reloj y necesita GPS propio o métricas avanzadas.",
-  "para_que": "Contar pasos, sueño y avisos gastando muy poco"
+  "para_que": "Contar pasos, sueño y avisos gastando muy poco",
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
  },
  {
   "id": "fitbit-charge-6",
@@ -7587,7 +7598,8 @@
    }
   ],
   "no_ideal_para": "Quien quiere muchos botones o un ratón ergonómico para trabajar.",
-  "para_que": "Jugar con un ratón ligerísimo y muy rápido"
+  "para_que": "Jugar con un ratón ligerísimo y muy rápido",
+  "oculto": true
  },
  {
   "id": "samsung-odyssey-g5-g50d-27",
@@ -7656,7 +7668,8 @@
   "para_que": "Jugar y trabajar en una pantalla grande y fluida",
   "no_aplica": [
    "autonomia"
-  ]
+  ],
+  "oculto": true
  },
  {
   "id": "sony-wf-1000xm5",
