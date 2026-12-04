@@ -24224,8 +24224,8 @@
   "variante": "256 GB, color negro",
   "asin": "B0FQFJRZNZ",
   "affiliate_url": "https://www.amazon.es/dp/B0FQFJRZNZ?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "precio": 1089,
+  "precio_fecha": "2026-12-04",
   "precio_referencia": {
    "eur": 1109,
    "fuente": "Apple Store España",
@@ -24234,7 +24234,6 @@
   },
   "destacado": false,
   "alta": "2026-12-04",
-  "nuevo": true,
   "alt": "Apple iPhone 17, móvil de 6,3 pulgadas con doble cámara trasera",
   "resumen": "El iPhone 17 de 256 GB es el iPhone estándar de esta generación: pantalla de 6,3 pulgadas que llega a 120 Hz, chip A19 y dos cámaras de 48 MP en un cuerpo de 177 gramos.",
   "destacado_editorial": "El iPhone para casi todos",
