@@ -21,6 +21,14 @@
   }
   function porId(id) { for (var i = 0; i < DB.productos.length; i++) if (DB.productos[i].id === id) return DB.productos[i]; return null; }
   function cat(id) { for (var i = 0; i < DB.categorias.length; i++) if (DB.categorias[i].id === id) return DB.categorias[i]; return null; }
+  // Secciones del menú y sus apartados. El comparador compara dentro de un apartado.
+  function seccion(id) { var ss = DB.secciones || []; for (var i = 0; i < ss.length; i++) if (ss[i].id === id) return ss[i]; return null; }
+  function apartado(id) {
+    var ss = DB.secciones || [];
+    for (var i = 0; i < ss.length; i++) for (var j = 0; j < ss[i].apartados.length; j++)
+      if (ss[i].apartados[j].id === id) return { a: ss[i].apartados[j], s: ss[i] };
+    return null;
+  }
   function euros(v) {
     if (v == null) return "Consultar precio";
     var s = v.toFixed(2).split(".");
@@ -166,13 +174,13 @@
       ev.preventDefault();
       var id = b.getAttribute("data-comparar"), p = porId(id);
       if (!p) { location.href = b.href; return; }
-      // Cada categoría guarda su propia selección: añadir de otra no borra nada.
+      // Cada apartado guarda su propia selección: añadir de otro no borra nada.
       var todos = leerSel();
       var pos = todos.indexOf(id);
       if (pos === -1) todos.push(id); else todos.splice(pos, 1);
       guardarSel(todos);
-      var lista = todos.filter(function (x) { return porId(x).categoria === p.categoria; });
-      var c = cat(p.categoria), grupo = c ? c.corto.toLowerCase() : "productos";
+      var lista = todos.filter(function (x) { return porId(x).ap === p.ap; });
+      var ap = apartado(p.ap), grupo = ap ? ap.a.nombre.toLowerCase() : "productos";
       var ver = lista.length >= 2 ? { href: "comparador.html#c=" + lista.join(","), texto: "Ver comparación" } : null;
       if (pos !== -1) avisar("Quitado del comparador: " + p.nombre + ".", ver);
       else if (lista.length === 1) avisar("Añadido al comparador: " + p.nombre + ". Añade otro de " + grupo + " para compararlos.");
@@ -221,10 +229,8 @@
     if (form) form.hidden = false; // sin JavaScript el buscador no sirve: queda oculto
     var originales = {};
     $$(".tarjeta").forEach(function (t) { if (!originales[t.dataset.producto]) originales[t.dataset.producto] = t; });
-    // Categorías que ya tienen productos, para proponer algo si no hay resultados.
-    var conProductos = DB.categorias.filter(function (c) {
-      return DB.productos.some(function (p) { return p.categoria === c.id; });
-    });
+    // Secciones que ya tienen productos, para proponer algo si no hay resultados.
+    var conProductos = DB.secciones || [];
     function buscar() {
       var original = input.value.trim(), q = plano(original);
       rej.innerHTML = "";
@@ -329,8 +335,15 @@
   safe("comparador", function () {
     var raiz = $("[data-comparador]");
     if (!raiz) return;
-    var selector = $("[data-selector]", raiz), res = $("[data-comparador-res]", raiz);
-    var catActual = null, elegidos = [];
+    var selector = $("[data-selector]", raiz), res = $("[data-comparador-res]", raiz), apCaja = $("[data-ap-tabs]", raiz);
+    var apActual = null, secActual = null, elegidos = [];
+    // Productos de un apartado: de más caro a más barato, como en las secciones.
+    function deAp(id) {
+      return DB.productos.filter(function (p) { return p.ap === id; }).sort(function (a, b) {
+        return (b.precio == null ? -1 : b.precio) - (a.precio == null ? -1 : a.precio);
+      });
+    }
+    function selDe(id) { return leerSel().filter(function (x) { return porId(x).ap === id; }); }
     // «porDefecto»: la selección la puso la web como ejemplo, no el visitante.
     // Mientras sea así, no se guarda ni cambia la dirección de la página.
     var porDefecto = false;
@@ -345,42 +358,74 @@
       return out;
     }
     function enlaceActual() {
-      return location.href.split("#")[0] + "#" + (elegidos.length ? "c=" + elegidos.join(",") : "cat=" + catActual);
+      return location.href.split("#")[0] + "#" + (elegidos.length ? "c=" + elegidos.join(",") : "ap=" + apActual);
     }
     function escribirHash() {
       if (porDefecto) return;
-      var h = elegidos.length ? "c=" + elegidos.join(",") : "cat=" + catActual;
+      var h = elegidos.length ? "c=" + elegidos.join(",") : "ap=" + apActual;
       if (history.replaceState) history.replaceState(null, "", "#" + h); else location.hash = h;
-      // Se guarda lo de esta categoría sin tocar lo elegido en las demás.
-      var otras = leerSel().filter(function (x) { return porId(x).categoria !== catActual; });
+      // Se guarda lo de este apartado sin tocar lo elegido en los demás.
+      var otras = leerSel().filter(function (x) { return porId(x).ap !== apActual; });
       guardarSel(otras.concat(elegidos));
       contarPestanas();
     }
+    // Cada pestaña dice cuántos productos tienes elegidos en ella.
     function contarPestanas() {
       var sel = leerSel();
-      $$("[data-cat-tab]", raiz).forEach(function (b) {
-        var n = sel.filter(function (x) { return porId(x).categoria === b.getAttribute("data-cat-tab"); }).length;
+      function poner(b, n) {
         if (!b.hasAttribute("data-nombre")) b.setAttribute("data-nombre", b.textContent);
         b.textContent = b.getAttribute("data-nombre") + (n ? " (" + n + ")" : "");
+      }
+      $$("[data-sec-tab]", raiz).forEach(function (b) {
+        poner(b, sel.filter(function (x) { var a = apartado(porId(x).ap); return a && a.s.id === b.getAttribute("data-sec-tab"); }).length);
+      });
+      $$("[data-ap-tab]", raiz).forEach(function (b) {
+        poner(b, sel.filter(function (x) { return porId(x).ap === b.getAttribute("data-ap-tab"); }).length);
       });
     }
-    function elegirCat(id, mantener) {
-      catActual = id;
-      $$("[data-cat-tab]", raiz).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-cat-tab") === id ? "true" : "false"); });
-      var prods = DB.productos.filter(function (p) { return p.categoria === id; });
+    // Botones de los apartados de una sección (si tiene más de uno).
+    function pintarApartados(secId) {
+      secActual = secId;
+      $$("[data-sec-tab]", raiz).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sec-tab") === secId ? "true" : "false"); });
+      var s = seccion(secId);
+      if (!apCaja) return;
+      apCaja.innerHTML = s.apartados.map(function (a) {
+        return '<button type="button" aria-pressed="false" data-ap-tab="' + esc(a.id) + '">' + esc(a.nombre) + "</button>";
+      }).join("");
+      apCaja.hidden = s.apartados.length < 2;
+      $$("[data-ap-tab]", apCaja).forEach(function (b) {
+        b.addEventListener("click", function () { elegirAp(b.getAttribute("data-ap-tab"), false); });
+      });
+    }
+    // Al pulsar una sección se abre el apartado donde ya tengas productos elegidos; si no, el primero.
+    function elegirSeccion(secId) {
+      var s = seccion(secId), mejor = s.apartados[0].id, max = 0;
+      s.apartados.forEach(function (a) { var n = selDe(a.id).length; if (n > max) { max = n; mejor = a.id; } });
+      elegirAp(mejor, false);
+    }
+    function elegirAp(id, mantener) {
+      var info = apartado(id);
+      if (info.s.id !== secActual) pintarApartados(info.s.id);
+      apActual = id;
+      $$("[data-ap-tab]", raiz).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ap-tab") === id ? "true" : "false"); });
+      var prods = deAp(id);
       if (!mantener) {
-        // Si ya habías elegido productos de esta categoría, vuelven; si no, se enseña un ejemplo.
-        var guardados = leerSel().filter(function (x) { return porId(x).categoria === id; });
+        // Si ya habías elegido productos de este apartado, vuelven; si no, se enseña un ejemplo.
+        var guardados = selDe(id);
         if (guardados.length >= 2) { elegidos = guardados; porDefecto = false; }
         else {
           elegidos = guardados.slice();
-          prods.forEach(function (p) { if (elegidos.length < (guardados.length ? 2 : 3) && elegidos.indexOf(p.id) === -1) elegidos.push(p.id); });
+          // Ejemplo: el más caro, uno de en medio y el más barato (con precio confirmado).
+          var conPrecio = prods.filter(function (p) { return p.precio != null; });
+          var base = conPrecio.length >= 3 ? conPrecio : prods;
+          var muestra = [base[0], base[Math.floor(base.length / 2)], base[base.length - 1]].concat(prods);
+          muestra.forEach(function (p) { if (p && elegidos.length < (guardados.length ? 2 : 3) && elegidos.indexOf(p.id) === -1) elegidos.push(p.id); });
           porDefecto = true;
         }
       }
       selector.innerHTML = prods.length ? prods.map(function (p) {
         return '<label class="chip"><input type="checkbox" value="' + esc(p.id) + '"' + (elegidos.indexOf(p.id) !== -1 ? " checked" : "") + "> " + esc(p.nombre) + "</label>";
-      }).join("") : '<p class="nota-pie">Aún no hay productos en esta categoría.</p>';
+      }).join("") : '<p class="nota-pie">Aún no hay productos en este apartado.</p>';
       $$("input", selector).forEach(function (inp) {
         inp.addEventListener("change", function () {
           porDefecto = false;
@@ -394,7 +439,8 @@
 
     function pintar() {
       escribirHash();
-      var c = cat(catActual);
+      contarPestanas();
+      var info = apartado(apActual), c = info ? cat(info.a.cat) : null;
       var prods = elegidos.map(porId).filter(Boolean);
       if (!c) { res.innerHTML = '<p class="vacia">Aún no hay productos para comparar.</p>'; return; }
       if (prods.length < 2) { res.innerHTML = '<p class="vacia">Marca al menos dos productos para ver la comparación.</p>'; return; }
@@ -485,8 +531,8 @@
       });
     }
 
-    $$("[data-cat-tab]", raiz).forEach(function (b) {
-      b.addEventListener("click", function () { elegirCat(b.getAttribute("data-cat-tab"), false); });
+    $$("[data-sec-tab]", raiz).forEach(function (b) {
+      b.addEventListener("click", function () { elegirSeccion(b.getAttribute("data-sec-tab")); });
     });
 
     var copiar = $("[data-copiar]");
@@ -501,27 +547,29 @@
       } else fallo();
     });
 
-    // Estado inicial: #c=ids  >  #cat=id  >  lo guardado  >  primera categoría con productos
+    // Estado inicial: #c=ids  >  #ap=id  >  #sec=id  >  #cat=id (enlaces antiguos)  >  lo guardado  >  primer apartado
+    if (!(DB.secciones || []).length) { res.innerHTML = '<p class="vacia">Aún no hay productos para comparar.</p>'; return; }
     var h = leerHash();
-    var ids = (h.c ? h.c.split(",") : leerSel()).filter(function (x, i, a) { return porId(x) && a.indexOf(x) === i; });
-    var primera = null;
-    for (var i = 0; i < DB.categorias.length; i++) {
-      var id = DB.categorias[i].id;
-      if (DB.productos.some(function (p) { return p.categoria === id; })) { primera = id; break; }
-    }
-    contarPestanas();
+    var ids = (h.c ? h.c.split(",") : (h.ap || h.sec || h.cat ? [] : leerSel())).filter(function (x, i, a) { return porId(x) && apartado(porId(x).ap) && a.indexOf(x) === i; });
     if (ids.length) {
-      // Sin enlace: se abre la categoría del último producto que añadiste.
-      var c0 = porId(h.c ? ids[0] : ids[ids.length - 1]).categoria;
-      elegidos = ids.filter(function (x) { return porId(x).categoria === c0; });
+      // Sin enlace: se abre el apartado del último producto que añadiste.
+      var a0 = porId(h.c ? ids[0] : ids[ids.length - 1]).ap;
+      elegidos = ids.filter(function (x) { return porId(x).ap === a0; });
       if (elegidos.length < 2) {
         // Solo había uno: se completa con otro como ejemplo, sin guardarlo.
-        DB.productos.forEach(function (p) { if (p.categoria === c0 && elegidos.length < 2 && elegidos.indexOf(p.id) === -1) elegidos.push(p.id); });
+        deAp(a0).forEach(function (p) { if (elegidos.length < 2 && elegidos.indexOf(p.id) === -1) elegidos.push(p.id); });
         porDefecto = true;
       }
-      elegirCat(c0, true);
+      elegirAp(a0, true);
+    } else if (h.ap && apartado(h.ap)) {
+      elegirAp(h.ap, false);
+    } else if (seccion(h.sec || h.cat)) {
+      elegirSeccion(h.sec || h.cat);
     } else {
-      elegirCat(h.cat && cat(h.cat) ? h.cat : (primera || DB.categorias[0].id), false);
+      // Enlace antiguo a una categoría: su primer apartado con productos.
+      var deCat = null;
+      (DB.secciones || []).forEach(function (s) { s.apartados.forEach(function (a) { if (!deCat && a.cat === h.cat) deCat = a.id; }); });
+      elegirAp(deCat || DB.secciones[0].apartados[0].id, false);
     }
   });
 })();

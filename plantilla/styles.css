@@ -320,6 +320,12 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .pestanas button { min-height: 40px; padding: 8px 18px; border-radius: var(--pastilla); border: 0; background: var(--banda); color: var(--texto); font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; }
 .pestanas button:hover { background: var(--banda-2); }
 .pestanas button[aria-pressed="true"] { background: var(--texto); color: #fff; }
+/* Segunda fila: los apartados de la sección elegida, más discretos */
+.pestanas[hidden] { display: none; }
+.pestanas-ap { margin-top: -8px; }
+.pestanas-ap button { min-height: 36px; padding: 6px 14px; background: transparent; color: var(--texto-2); font-weight: 400; }
+.pestanas-ap button:hover { background: var(--banda); }
+.pestanas-ap button[aria-pressed="true"] { background: var(--banda-2); color: var(--texto); font-weight: 500; }
 .selector { border: 0; padding: 0; margin: 0 0 32px; }
 .selector legend { font-weight: 600; font-size: 1.06rem; padding: 0; margin-bottom: 12px; }
 .selector [data-selector] { display: flex; flex-wrap: wrap; gap: 8px; }

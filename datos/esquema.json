@@ -14,12 +14,106 @@
    "email": "pedroeste109@gmail.com"
   }
  },
+ "secciones": [
+  {
+   "id": "imagen",
+   "nombre": "Imagen y vídeo",
+   "corto": "Imagen y vídeo",
+   "resumen": "Cámaras, drones y micrófonos",
+   "intro": "Cámaras, drones, micrófonos y accesorios para grabar y crear contenido. Compara imagen, estabilización, autonomía y peso.",
+   "categorias": [
+    "camaras",
+    "drones",
+    "creadores"
+   ]
+  },
+  {
+   "id": "audio",
+   "nombre": "Audio",
+   "corto": "Audio",
+   "resumen": "Auriculares y altavoces",
+   "intro": "Auriculares y altavoces para música, viajes y concentración. Compara sonido, cancelación de ruido, autonomía y comodidad.",
+   "categorias": [
+    "audio"
+   ]
+  },
+  {
+   "id": "salud",
+   "nombre": "Salud y deporte",
+   "corto": "Salud y deporte",
+   "resumen": "Relojes, pulseras y anillos",
+   "intro": "Relojes, pulseras y anillos para medir tu salud y tu deporte. Compara sensores, GPS, batería y con qué móvil funcionan.",
+   "categorias": [
+    "relojes"
+   ]
+  },
+  {
+   "id": "hogar",
+   "nombre": "Hogar inteligente",
+   "corto": "Hogar",
+   "resumen": "Robots, cámaras, luces y más",
+   "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Compara compatibilidad, privacidad y si necesita suscripción.",
+   "categorias": [
+    "hogar"
+   ]
+  },
+  {
+   "id": "ocio",
+   "nombre": "Ocio y TV",
+   "corto": "Ocio y TV",
+   "resumen": "Proyectores, TV y gafas",
+   "intro": "Proyectores, aparatos para la tele, barras de sonido y gafas con pantalla o con cámara, para ver series, jugar y escuchar en casa o de viaje.",
+   "categorias": [
+    "cine",
+    "gafas"
+   ]
+  },
+  {
+   "id": "estudio",
+   "nombre": "Estudio y oficina",
+   "corto": "Estudio y oficina",
+   "resumen": "Tabletas, lectores y teclados",
+   "intro": "Tabletas, lectores de libros, teclados, ratones, baterías y monitores para estudiar y trabajar mejor.",
+   "categorias": [
+    "estudio"
+   ]
+  }
+ ],
  "categorias": [
   {
    "id": "camaras",
    "nombre": "Cámaras y creación de contenido",
    "corto": "Cámaras",
    "intro": "Cámaras de bolsillo, de acción, 360°, sin espejo, compactas y webcams para grabar vídeo, vlogs, viajes y clases.",
+   "subcategorias": [
+    {
+     "id": "accion",
+     "nombre": "Cámaras de acción y 360",
+     "intro": "Pequeñas y resistentes, para deporte, bici o agua. Las 360 graban todo a tu alrededor.",
+     "gamas": [
+      150,
+      400
+     ]
+    },
+    {
+     "id": "vlog",
+     "nombre": "Cámaras de fotos y vlog",
+     "intro": "Para grabarte hablando a cámara o hacer buenas fotos de viaje, con mejor imagen que el móvil.",
+     "gamas": [
+      250,
+      700
+     ]
+    },
+    {
+     "id": "webcams",
+     "nombre": "Webcams",
+     "intro": "Para videollamadas y clases online con mejor imagen que la cámara del portátil.",
+     "gamas": [
+      40,
+      100
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Imagen",
@@ -158,6 +252,26 @@
    "nombre": "Gafas inteligentes y realidad virtual",
    "corto": "Gafas",
    "intro": "Gafas con cámara y asistente, gafas con pantalla y visores de realidad virtual. Compara cámara, pantalla, autonomía, peso y funciones disponibles en España.",
+   "subcategorias": [
+    {
+     "id": "gafas-pantalla",
+     "nombre": "Gafas con pantalla y realidad virtual",
+     "intro": "Gafas que ponen una pantalla grande delante de tus ojos, y visores de realidad virtual para jugar.",
+     "gamas": [
+      250,
+      450
+     ]
+    },
+    {
+     "id": "gafas-camara",
+     "nombre": "Gafas con cámara y audio",
+     "intro": "Gafas con cámara, micrófonos o altavoces para grabar, escuchar música y hablar por teléfono.",
+     "gamas": [
+      100,
+      350
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
@@ -249,6 +363,35 @@
    "nombre": "Audio y concentración",
    "corto": "Audio",
    "intro": "Auriculares con cancelación de ruido y altavoces para casa. Compara autonomía, cancelación, comodidad y conexión.",
+   "subcategorias": [
+    {
+     "id": "diadema",
+     "nombre": "Auriculares de diadema",
+     "intro": "Cascos que cubren la oreja: más cómodos en viajes largos y, los buenos, con cancelación de ruido.",
+     "gamas": [
+      60,
+      200
+     ]
+    },
+    {
+     "id": "boton",
+     "nombre": "Auriculares de botón",
+     "intro": "Auriculares pequeños que caben en el bolsillo, para el día a día y el deporte.",
+     "gamas": [
+      50,
+      150
+     ]
+    },
+    {
+     "id": "altavoces",
+     "nombre": "Altavoces",
+     "intro": "Altavoces portátiles para llevar a cualquier parte y altavoces Wi-Fi para casa.",
+     "gamas": [
+      60,
+      150
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
@@ -336,6 +479,53 @@
    "nombre": "Tecnología para estudiar",
    "corto": "Para estudiar",
    "intro": "Tabletas, lectores con lápiz, teclados, ratones, baterías y memorias para estudiar y trabajar con comodidad.",
+   "subcategorias": [
+    {
+     "id": "tabletas",
+     "nombre": "Tabletas",
+     "intro": "Tabletas para estudiar, tomar apuntes y ver series. Mira si admiten lápiz.",
+     "gamas": [
+      200,
+      500
+     ]
+    },
+    {
+     "id": "lectores",
+     "nombre": "Lectores de libros",
+     "intro": "Lectores con pantalla de tinta, que cansa menos la vista. Algunos permiten escribir.",
+     "gamas": [
+      130,
+      300
+     ]
+    },
+    {
+     "id": "teclados",
+     "nombre": "Teclados y ratones",
+     "intro": "Teclados y ratones inalámbricos para trabajar más cómodo y con menos cables.",
+     "gamas": [
+      40,
+      90
+     ]
+    },
+    {
+     "id": "energia",
+     "nombre": "Baterías y memorias",
+     "intro": "Baterías externas para cargar el móvil o el portátil fuera de casa, y memorias USB.",
+     "gamas": [
+      30,
+      80
+     ]
+    },
+    {
+     "id": "monitores",
+     "nombre": "Monitores",
+     "intro": "Pantallas para el escritorio: para trabajar con más espacio o para jugar.",
+     "gamas": [
+      150,
+      300
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
@@ -444,11 +634,51 @@
    "corto": "Hogar",
    "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Compara compatibilidad, privacidad y si necesita suscripción.",
    "subcategorias": [
-    {"id": "robots", "nombre": "Robots aspiradores", "intro": "Aspiran y, muchos, también friegan. Los caros vacían el polvo y lavan las mopas solos en su base.", "gamas": [250, 500]},
-    {"id": "camaras", "nombre": "Cámaras y timbres", "intro": "Para vigilar la casa desde el móvil. Mira si guarda los vídeos en una tarjeta o si pide suscripción.", "gamas": [40, 100]},
-    {"id": "luces", "nombre": "Luces", "intro": "Bombillas y lámparas que cambian de color y se encienden con la voz o a una hora.", "gamas": [20, 80]},
-    {"id": "asistentes", "nombre": "Altavoces y pantallas", "intro": "Alexa o Google en casa: música, recordatorios y control del resto de aparatos con la voz.", "gamas": [50, 120]},
-    {"id": "enchufes", "nombre": "Enchufes, sensores y clima", "intro": "Pequeños aparatos para automatizar la casa y gastar menos: enchufes, sensores y termostatos.", "gamas": [20, 80]}
+    {
+     "id": "robots",
+     "nombre": "Robots aspiradores",
+     "intro": "Aspiran y, muchos, también friegan. Los caros vacían el polvo y lavan las mopas solos en su base.",
+     "gamas": [
+      250,
+      500
+     ]
+    },
+    {
+     "id": "camaras",
+     "nombre": "Cámaras y timbres",
+     "intro": "Para vigilar la casa desde el móvil. Mira si guarda los vídeos en una tarjeta o si pide suscripción.",
+     "gamas": [
+      40,
+      100
+     ]
+    },
+    {
+     "id": "luces",
+     "nombre": "Luces",
+     "intro": "Bombillas y lámparas que cambian de color y se encienden con la voz o a una hora.",
+     "gamas": [
+      20,
+      80
+     ]
+    },
+    {
+     "id": "asistentes",
+     "nombre": "Altavoces y pantallas",
+     "intro": "Alexa o Google en casa: música, recordatorios y control del resto de aparatos con la voz.",
+     "gamas": [
+      50,
+      120
+     ]
+    },
+    {
+     "id": "enchufes",
+     "nombre": "Enchufes, sensores y clima",
+     "intro": "Pequeños aparatos para automatizar la casa y gastar menos: enchufes, sensores y termostatos.",
+     "gamas": [
+      20,
+      80
+     ]
+    }
    ],
    "grupos": [
     {
@@ -525,6 +755,17 @@
    "nombre": "Drones con cámara",
    "corto": "Drones",
    "intro": "Drones ligeros para viajes, vídeo en primera persona y fotos aéreas. Compara peso, autonomía de vuelo, cámara y clase europea.",
+   "subcategorias": [
+    {
+     "id": "drones",
+     "nombre": "Drones",
+     "intro": "Drones con cámara para fotos y vídeo desde el aire. Mira el peso y la clase: los más ligeros tienen menos trámites para volar.",
+     "gamas": [
+      300,
+      700
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
@@ -623,6 +864,44 @@
    "nombre": "Relojes inteligentes y pulseras",
    "corto": "Relojes",
    "intro": "Relojes inteligentes, relojes deportivos con GPS y pulseras de actividad. Compara autonomía, sensores de salud y con qué móvil funcionan.",
+   "subcategorias": [
+    {
+     "id": "relojes",
+     "nombre": "Relojes inteligentes",
+     "intro": "Relojes con notificaciones, pagos y medidas de salud. Mira con qué móvil funcionan.",
+     "gamas": [
+      150,
+      350
+     ]
+    },
+    {
+     "id": "deportivos",
+     "nombre": "Relojes deportivos",
+     "intro": "Relojes pensados para entrenar: GPS preciso, mucha batería y planes de entrenamiento.",
+     "gamas": [
+      150,
+      350
+     ]
+    },
+    {
+     "id": "pulseras",
+     "nombre": "Pulseras",
+     "intro": "Pulseras ligeras y baratas para contar pasos, sueño y pulso, con batería para días.",
+     "gamas": [
+      40,
+      100
+     ]
+    },
+    {
+     "id": "anillos",
+     "nombre": "Anillos",
+     "intro": "Anillos que miden el sueño, el pulso y la actividad sin llevar nada en la muñeca.",
+     "gamas": [
+      150,
+      300
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
@@ -715,6 +994,26 @@
    "nombre": "Micrófonos y accesorios para creadores",
    "corto": "Creadores",
    "intro": "Micrófonos inalámbricos, estabilizadores para móvil, controladores y luces para grabar vídeos, pódcasts y directos.",
+   "subcategorias": [
+    {
+     "id": "microfonos",
+     "nombre": "Micrófonos",
+     "intro": "Micrófonos inalámbricos de solapa y de mesa para que tu voz se oiga clara en vídeos y pódcast.",
+     "gamas": [
+      100,
+      200
+     ]
+    },
+    {
+     "id": "accesorios",
+     "nombre": "Estabilizadores y accesorios",
+     "intro": "Estabilizadores para el móvil, luces y mandos para grabar y emitir con menos esfuerzo.",
+     "gamas": [
+      60,
+      140
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
@@ -801,6 +1100,35 @@
    "nombre": "Cine en casa y TV",
    "corto": "Cine en casa",
    "intro": "Proyectores portátiles, reproductores para la tele y barras de sonido. Compara imagen, sonido, sistema y conexiones.",
+   "subcategorias": [
+    {
+     "id": "proyectores",
+     "nombre": "Proyectores",
+     "intro": "Proyectores para ver películas en grande en casa o llevarlos de viaje.",
+     "gamas": [
+      200,
+      500
+     ]
+    },
+    {
+     "id": "streaming",
+     "nombre": "TV en streaming",
+     "intro": "Aparatos que se enchufan a la tele para ver Netflix, Prime Video y más, con mando y voz.",
+     "gamas": [
+      40,
+      100
+     ]
+    },
+    {
+     "id": "barras",
+     "nombre": "Barras de sonido",
+     "intro": "Barras que mejoran mucho el sonido de la tele sin llenar el salón de altavoces.",
+     "gamas": [
+      150,
+      350
+     ]
+    }
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",
