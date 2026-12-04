@@ -120,13 +120,13 @@
   "ideal_para": "Quien graba deporte, bici, moto, playa o montaña y necesita una cámara que aguante agua y golpes.",
   "no_ideal_para": "Buscas el mejor resultado hablando a cámara en interiores: ahí una Pocket o una sin espejo rinden más.",
   "cuerpo_editorial": [
-   "La Action 6 es la opción todoterreno del grupo: se sumerge hasta 20 metros sin carcasa, es la más ligera y su doble pantalla permite encuadrarte por delante o por detrás.",
+   "La Action 6 es la opción todoterreno del grupo: se sumerge hasta 20 metros sin carcasa, pesa solo 149 g y su doble pantalla permite encuadrarte por delante o por detrás.",
    "Con un sensor de 1/1,1 pulgadas y vídeo hasta 8K, la calidad está muy por encima de lo que se esperaba hace pocos años de una cámara de acción. La estabilización electrónica funciona muy bien en movimiento, aunque no iguala a un estabilizador mecánico al caminar.",
-   "Es la que mejor relación calidad-precio ofrece de la selección. Antes de meterla en el agua, comprueba que las tapas estén bien cerradas."
+   "Su relación calidad-precio es buena. Antes de meterla en el agua, comprueba que las tapas estén bien cerradas."
   ],
   "pros": [
    "Sumergible a 20 m sin carcasa",
-   "La más ligera (149 g)",
+   "Ligera: 149 g",
    "Doble pantalla para grabarte",
    "Vídeo hasta 8K y 4K a 120 fps",
    "Precio contenido"
@@ -391,12 +391,12 @@
   "destacado_editorial": "La más fácil para empezar con gafas inteligentes",
   "specs": {
    "tipo": "Gafas con cámara",
-   "camara_mp": null,
+   "camara_mp": 12,
    "pantalla": "No",
    "asistente": "Meta AI",
-   "bateria_h": null,
-   "peso_g": null,
-   "graduables": null,
+   "bateria_h": 8,
+   "peso_g": 51,
+   "graduables": "Sí, admite lentes graduadas",
    "audio": "Altavoces abiertos"
   },
   "specs_extra": {},
@@ -431,6 +431,10 @@
    {
     "titulo": "Tom's Guide · análisis",
     "url": "https://www.tomsguide.com/computing/vr-ar/best-smart-glasses"
+   },
+   {
+    "titulo": "Meta · Ray-Ban Meta Wayfarer Gen 2 (España)",
+    "url": "https://www.meta.com/es/ai-glasses/ray-ban-meta-wayfarer-gen-2/"
    }
   ],
   "no_ideal_para": "No proyecta una pantalla delante de los ojos. Revisar talla, tipo de lente y funciones disponibles en España.",
@@ -600,9 +604,9 @@
    "pantalla": "Sí: imagen OLED, como una tele de 174\" a 4 m",
    "asistente": null,
    "bateria_h": null,
-   "peso_g": null,
+   "peso_g": 88,
    "graduables": "No; puede necesitar insertos graduados",
-   "audio": null
+   "audio": "Sonido HARMAN AudioEFX, altavoces integrados"
   },
   "specs_extra": {
    "Oscurecimiento": "Electrocrómico de 9 niveles",
@@ -639,6 +643,10 @@
    {
     "titulo": "Tom's Guide · análisis",
     "url": "https://www.tomsguide.com/computing/smart-glasses/viture-beast-review"
+   },
+   {
+    "titulo": "VITURE · Beast XR Glasses (especificaciones oficiales)",
+    "url": "https://viture.com/en-US/product/viture-beast-xr-glasses"
    }
   ],
   "no_ideal_para": "No tiene ajuste de miopía mediante ruedas. Puede necesitar insertos graduados; comprobar talla, conexión y firmware.",
@@ -670,7 +678,7 @@
    "pantalla": "Sí: muy brillante, como una tele de 152\"",
    "asistente": null,
    "bateria_h": null,
-   "peso_g": null,
+   "peso_g": 79,
    "graduables": "Ajuste de miopía hasta −4,0 dioptrías",
    "audio": "Sonido HARMAN"
   },
@@ -705,6 +713,10 @@
    {
     "titulo": "VITURE · página oficial",
     "url": "https://www.viture.com/faq"
+   },
+   {
+    "titulo": "VITURE · Luma Pro XR Glasses (especificaciones oficiales)",
+    "url": "https://www.viture.com/product/viture-luma-pro-xr-glasses"
    }
   ],
   "no_ideal_para": "El ajuste llega hasta −4 dioptrías según VITURE; no corrige cualquier problema visual. Verificar compatibilidad y adaptadores.",
@@ -791,14 +803,14 @@
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Gafas de sol con audio Energy Sistem RayFlex Music",
-  "resumen": "Gafas de sol con audio Bluetooth y micrófono para llamadas. La opción más barata para escuchar música sin auriculares.",
+  "resumen": "Gafas de sol con audio Bluetooth y micrófono para llamadas. Sirve para escuchar música sin auriculares.",
   "destacado_editorial": "Las más baratas con audio",
   "specs": {
    "tipo": "Gafas de sol con altavoces",
    "camara_mp": false,
    "pantalla": "No",
    "asistente": "El del móvil",
-   "bateria_h": null,
+   "bateria_h": 5,
    "peso_g": null,
    "graduables": null,
    "audio": "Altavoces Bluetooth y micrófono"
@@ -813,7 +825,7 @@
   },
   "ideal_para": "Gafas de sol con audio Bluetooth y micrófono para llamadas.",
   "cuerpo_editorial": [
-   "Gafas de sol con audio Bluetooth y micrófono para llamadas. La opción más barata para escuchar música sin auriculares.",
+   "Gafas de sol con audio Bluetooth y micrófono para llamadas. Sirve para escuchar música sin auriculares.",
    "Lo hemos elegido por su precio: es una de las opciones económicas de la categoría. Revisa la variante en Amazon antes de comprar."
   ],
   "pros": [
@@ -824,7 +836,12 @@
    "Sin cámara ni pantalla",
    "Pocos datos técnicos publicados"
   ],
-  "fuentes": [],
+  "fuentes": [
+   {
+    "titulo": "Energy Sistem · RayFlex Music (ficha oficial)",
+    "url": "https://www.energysistem.com/products/rayflex-music"
+   }
+  ],
   "para_que": "Gafas de sol que además ponen música y atienden llamadas",
   "no_aplica": [
    "ver",
@@ -849,14 +866,14 @@
   "destacado_editorial": "La webcam más barata que funciona bien",
   "specs": {
    "sensor": null,
-   "foto_mp": null,
+   "foto_mp": 0.9,
    "video_max": "720p a 30 fps",
    "video_4k_fps_max": null,
    "color_log": null,
    "estabilizacion": null,
    "sumergible_m": null,
    "bateria_min": null,
-   "peso_g": null,
+   "peso_g": 75,
    "pantalla": null,
    "almacenamiento": null,
    "conexiones": "USB"
@@ -890,6 +907,14 @@
    {
     "titulo": "Logitech · ficha técnica (PDF)",
     "url": "https://secure.logitech.com/assets/64996/2/hd-webcam-c270.pdf"
+   },
+   {
+    "titulo": "Logitech España · C270 HD Webcam, especificaciones",
+    "url": "https://www.logitech.com/es-es/products/webcams/c270-hd-webcam.960-001063.html"
+   },
+   {
+    "titulo": "Logitech Soporte · especificaciones técnicas C270",
+    "url": "https://support.logi.com/hc/en-us/articles/360023462093-Logitech-HD-Webcam-C270-Technical-Specifications"
    }
   ],
   "para_que": "Clases online y videollamadas sin gastar casi nada",
@@ -916,14 +941,14 @@
   "destacado_editorial": "La webcam Full HD de referencia",
   "specs": {
    "sensor": null,
-   "foto_mp": null,
+   "foto_mp": 3,
    "video_max": "1080p",
    "video_4k_fps_max": null,
    "color_log": null,
    "estabilizacion": null,
    "sumergible_m": null,
    "bateria_min": null,
-   "peso_g": null,
+   "peso_g": 162,
    "pantalla": null,
    "almacenamiento": null,
    "conexiones": "USB"
@@ -952,6 +977,10 @@
    {
     "titulo": "Logitech · página oficial",
     "url": "https://news.logitech.com/press-releases/news-details/2012/Logitech-Unveils-Full-HD-Webcam-for-1080p-Video-Calling/default.aspx"
+   },
+   {
+    "titulo": "Logitech España · C920 HD Pro Webcam (960-001055), especificaciones",
+    "url": "https://www.logitech.com/es-es/shop/p/c920-pro-hd-webcam.960-001055"
    }
   ],
   "para_que": "Videollamadas y clases con imagen nítida en Full HD",
@@ -1040,20 +1069,20 @@
   "alta": "2026-12-03",
   "alt": "Cámara AKASO Brave 4",
   "resumen": "Cámara de acción económica para empezar a grabar rutas, viajes y actividades. Bajo el agua necesita su carcasa.",
-  "destacado_editorial": "La cámara de acción más barata",
+  "destacado_editorial": "Cámara de acción de AKASO",
   "specs": {
    "sensor": null,
-   "foto_mp": null,
-   "video_max": null,
-   "video_4k_fps_max": null,
+   "foto_mp": 20,
+   "video_max": "4K a 30 fps",
+   "video_4k_fps_max": 30,
    "color_log": null,
-   "estabilizacion": null,
-   "sumergible_m": null,
-   "bateria_min": null,
+   "estabilizacion": "Electrónica (EIS 2.0)",
+   "sumergible_m": 0,
+   "bateria_min": 90,
    "peso_g": null,
-   "pantalla": null,
+   "pantalla": "IPS de 2\" (no táctil) + pantalla frontal",
    "almacenamiento": "microSD",
-   "conexiones": null
+   "conexiones": "Wi‑Fi, USB‑C, micro HDMI"
   },
   "specs_extra": {},
   "puntuaciones_editor": {
@@ -1079,6 +1108,14 @@
    {
     "titulo": "AKASO · página oficial",
     "url": "https://www.akasotech.com/product/brave-4/"
+   },
+   {
+    "titulo": "AKASO · especificaciones oficiales del Brave 4 (soporte)",
+    "url": "https://support.akasotech.com/hc/en-us/articles/8132961561881-AKASO-Brave-4-Camera-Specifications-and-Key-Features"
+   },
+   {
+    "titulo": "AKASO · manual oficial del Brave 4 (V4.3)",
+    "url": "https://www.akasotech.com/usermanual/brave4v4.pdf"
    }
   ],
   "para_que": "Probar a grabar rutas y aventuras por poco dinero"
@@ -2528,11 +2565,11 @@
    "procesador": null,
    "lapiz": null,
    "almacenamiento_gb": null,
-   "capacidad_mah": null,
+   "capacidad_mah": 1500,
    "potencia_w": null,
-   "autonomia": null,
+   "autonomia": "Hasta 10 días; hasta 5 meses sin retroiluminación",
    "conexion": "Bluetooth",
-   "peso_g": null
+   "peso_g": 506.4
   },
   "specs_extra": {
    "Iluminación": "Teclas retroiluminadas"
@@ -2561,6 +2598,14 @@
    {
     "titulo": "Logitech · página oficial",
     "url": "https://www.logitech.com/es-es/shop/p/mx-keys-mini.920-010813"
+   },
+   {
+    "titulo": "Logitech España · MX Keys Mini (920-010498), especificaciones",
+    "url": "https://www.logitech.com/es-es/shop/p/mx-keys-mini.920-010498"
+   },
+   {
+    "titulo": "Logitech EE. UU. · MX Keys Mini, especificaciones",
+    "url": "https://www.logitech.com/en-us/shop/p/mx-keys-mini"
    }
   ],
   "no_ideal_para": "No tiene teclado numérico. Confirmar distribución española y compatibilidad; revisar si hace falta receptor aparte.",
@@ -2869,7 +2914,7 @@
   "alta": "2026-12-03",
   "alt": "Accesorio Amazon Alexa Tablet 8",
   "resumen": "Tableta de 8,7 pulgadas con 64 GB y Alexa incluida, para leer, repasar apuntes y usar aplicaciones de Google Play.",
-  "destacado_editorial": "La tableta más barata",
+  "destacado_editorial": "Tableta de 8,7 pulgadas con Alexa",
   "specs": {
    "tipo": "Tableta",
    "pantalla": "8,7\"",
@@ -3053,9 +3098,9 @@
    "tipo": "Diadema inalámbricos",
    "cancelacion": "Sí, adaptativa",
    "bateria_h": 60,
-   "codecs": null,
-   "multipunto": null,
-   "peso_g": null,
+   "codecs": "SBC, AAC y aptX Adaptive",
+   "multipunto": "Sí, 2 dispositivos",
+   "peso_g": 293,
    "resistencia": null
   },
   "specs_extra": {},
@@ -3088,6 +3133,10 @@
    {
     "titulo": "RTINGS · análisis",
     "url": "https://www.rtings.com/headphones/reviews/sennheiser/momentum-4-wireless"
+   },
+   {
+    "titulo": "Sennheiser · manual de instrucciones MOMENTUM 4 Wireless (M4AEBT), especificaciones",
+    "url": "https://cdn.sennheiser-hearing.com/product-documents/product-downloads/momentum-4-wireless/Instruction%20manual%20MOMENTUM%204%20Wireless/Instruction_manual_MOMENTUM_4_Wireless.pdf"
    }
   ],
   "no_ideal_para": "Es una generación anterior: ya existe MOMENTUM 5. No tiene protección para sudor indicada para entrenamiento.",
@@ -3176,7 +3225,7 @@
    "codecs": null,
    "multipunto": null,
    "peso_g": 2020,
-   "resistencia": null
+   "resistencia": "Resiste humedad alta; no es resistente al agua"
   },
   "specs_extra": {
    "Conexión": "Wi-Fi 6 y Bluetooth 5.3",
@@ -3211,6 +3260,10 @@
    {
     "titulo": "RTINGS · análisis",
     "url": "https://www.rtings.com/speaker/reviews/sonos/era-100"
+   },
+   {
+    "titulo": "Sonos · guía del usuario Era 100 (especificaciones)",
+    "url": "https://www.sonos.com/es-es/guides/era100"
    }
   ],
   "no_ideal_para": "Necesita alimentación de corriente. La entrada de línea requiere adaptador y no reproduce Dolby Atmos.",
@@ -3297,7 +3350,7 @@
    "bateria_h": 40,
    "codecs": null,
    "multipunto": "Sí",
-   "peso_g": null,
+   "peso_g": 246,
    "resistencia": null
   },
   "specs_extra": {
@@ -3326,6 +3379,10 @@
    {
     "titulo": "Soundcore · página oficial",
     "url": "https://www.soundcore.com/eu/products/q20i-a3004g11"
+   },
+   {
+    "titulo": "soundcore · Q20i (especificaciones con peso)",
+    "url": "https://www.soundcore.com/products/q20i-a3004z31"
    }
   ],
   "para_que": "Cancelar ruido sin gastar mucho dinero"
@@ -4087,13 +4144,13 @@
   "destacado_editorial": "El mini dron con mejor cámara",
   "specs": {
    "tipo": "Mini dron plegable con cámara",
-   "camara": null,
-   "video_max": null,
-   "tiempo_vuelo_min": null,
-   "alcance_km": null,
-   "obstaculos": null,
-   "peso_g": null,
-   "clase_ue": null
+   "camara": "CMOS de 1 pulgada, 50 MP",
+   "video_max": "4K a 120 fps",
+   "tiempo_vuelo_min": 36,
+   "alcance_km": 10,
+   "obstaculos": "Visión binocular omnidireccional + LiDAR frontal + infrarrojo hacia abajo",
+   "peso_g": 249.9,
+   "clase_ue": "C0/C1 (UE)"
   },
   "specs_extra": {},
   "puntuaciones_editor": {
@@ -4120,6 +4177,10 @@
    {
     "titulo": "DJI · especificaciones oficiales",
     "url": "https://www.dji.com/de/mini-5-pro/specs"
+   },
+   {
+    "titulo": "DJI · Mini 5 Pro, especificaciones oficiales",
+    "url": "https://www.dji.com/es/mini-5-pro/specs"
    }
   ],
   "no_ideal_para": "Quien solo busca un primer dron barato para probar.",
@@ -4217,13 +4278,13 @@
   "destacado_editorial": "El dron selfie más fácil",
   "specs": {
    "tipo": "Mini dron de seguimiento (selfie)",
-   "camara": null,
-   "video_max": null,
-   "tiempo_vuelo_min": null,
+   "camara": "Sensor de 1/2 pulgada, fotos de 12 MP",
+   "video_max": "4K a 60 fps (100 fps solo con mando o control de movimiento)",
+   "tiempo_vuelo_min": 19,
    "alcance_km": null,
-   "obstaculos": null,
-   "peso_g": null,
-   "clase_ue": null
+   "obstaculos": "Visión monocular omnidireccional + LiDAR frontal + infrarrojo hacia abajo",
+   "peso_g": 151,
+   "clase_ue": "C0 (UE)"
   },
   "specs_extra": {},
   "puntuaciones_editor": {
@@ -4250,6 +4311,10 @@
    {
     "titulo": "DJI · anuncio oficial del Neo 2",
     "url": "https://www.dji.com/ca/media-center/announcements/dji-release-neo-2"
+   },
+   {
+    "titulo": "DJI · Neo 2, especificaciones oficiales",
+    "url": "https://www.dji.com/es/neo-2/specs"
    }
   ],
   "no_ideal_para": "Quien busca tomas paisajísticas lejanas o máxima calidad de imagen.",
@@ -4824,16 +4889,16 @@
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Amazon Fire TV Stick 4K Max con su mando por voz",
-  "resumen": "Stick que convierte cualquier tele en Smart TV con 4K, HDR y Dolby Atmos. La opción más barata para modernizar una tele.",
+  "resumen": "Stick que convierte cualquier tele en Smart TV con 4K, HDR y Dolby Atmos. Sirve para modernizar una tele.",
   "destacado_editorial": "El streamer con mejor relación calidad-precio",
   "specs": {
    "tipo": "Reproductor multimedia (stick HDMI)",
-   "resolucion": null,
+   "resolucion": "Hasta 4K a 60 fps",
    "brillo": null,
-   "hdr": null,
-   "sonido": null,
-   "sistema": null,
-   "conexiones": null,
+   "hdr": "Dolby Vision, HDR10, HDR10+ y HLG",
+   "sonido": "Dolby Atmos",
+   "sistema": "Fire OS 8",
+   "conexiones": "HDMI 2.1 (con ARC), Wi-Fi 6E y Bluetooth 5.2",
    "peso_g": null
   },
   "specs_extra": {},
@@ -4859,7 +4924,16 @@
    "Publicidad en la interfaz",
    "Menos fluido que un Apple TV"
   ],
-  "fuentes": [],
+  "fuentes": [
+   {
+    "titulo": "Amazon Developer · especificaciones Fire TV Stick 4K Max (2.ª gen, 2023)",
+    "url": "https://developer.amazon.com/ja/docs/device-specs/device-specifications-fire-tv-streaming-media-player.html"
+   },
+   {
+    "titulo": "Amazon · nota de prensa Fire TV Stick 4K Max (2023)",
+    "url": "https://press.aboutamazon.com/uk/2023/9/amazon-unveils-its-smartest-most-powerful-fire-tv-sticks"
+   }
+  ],
   "no_ideal_para": "Quien odia la publicidad en la pantalla de inicio.",
   "para_que": "Convertir tu tele en una Smart TV con todas las apps"
  },
@@ -5913,7 +5987,7 @@
    "sonido": "Altavoz de 8 W con Dolby Audio",
    "sistema": "Google TV con Netflix certificado",
    "conexiones": "HDMI, USB, salida de auriculares 3,5 mm, Wi-Fi 5 y Bluetooth 5.1",
-   "peso_g": null
+   "peso_g": 1770
   },
   "specs_extra": {
    "Tamaño de imagen": "De 40 a 120 pulgadas",
@@ -7119,12 +7193,12 @@
   "specs": {
    "tipo": "reloj deportivo",
    "pantalla": "AMOLED",
-   "bateria_dias": null,
-   "gps": null,
-   "salud": null,
-   "compatibilidad": null,
+   "bateria_dias": 18,
+   "gps": "Sí, multibanda con SatIQ",
+   "salud": "Frecuencia cardiaca en la muñeca, Pulse Ox, sueño y estado de VFC",
+   "compatibilidad": "iPhone y Android",
    "resistencia": "10 ATM",
-   "peso_g": null
+   "peso_g": 53
   },
   "specs_extra": {
    "Linterna": "Integrada"
@@ -7159,6 +7233,18 @@
    {
     "titulo": "Garmin · manual del Instinct 3 AMOLED, especificaciones",
     "url": "https://www8.garmin.com/manuals/webhelp/GUID-2DA54DF8-8084-40ED-954F-EDA09C13B47F/EN-US/GUID-A9BDE6AE-2BA9-42A2-B54D-85450F404DCF.html"
+   },
+   {
+    "titulo": "Garmin · manual Instinct 3 AMOLED (ES), autonomía de la batería",
+    "url": "https://www8.garmin.com/manuals/webhelp/GUID-2DA54DF8-8084-40ED-954F-EDA09C13B47F/ES-XM/GUID-7BB65BBD-E34E-4C59-A573-F91F599FD835.html"
+   },
+   {
+    "titulo": "Garmin Singapur · Instinct 3 AMOLED 45 mm, especificaciones",
+    "url": "https://www.garmin.com.sg/products/wearables/instinct-3-amoled-45-neotropic/"
+   },
+   {
+    "titulo": "Garmin · nota de prensa serie Instinct 3",
+    "url": "https://www.garmin.com/en-US/newsroom/press-release/outdoor/introducing-the-instinct-3-series-from-garmin-rugged-smartwatches-now-with-amoled-displays/"
    }
   ],
   "no_ideal_para": "Quien busca un reloj elegante para la oficina o muchas apps.",
@@ -9375,7 +9461,7 @@
   "alta": "2026-12-03",
   "alt": "Kit DJI Mic Mini con dos transmisores pequeños, receptor y estuche de carga",
   "resumen": "Micrófonos inalámbricos diminutos para dos personas, pensados para vlogs y redes sociales con móvil o cámara.",
-  "destacado_editorial": "El micro inalámbrico más ligero y fácil de llevar",
+  "destacado_editorial": "Micro inalámbrico muy ligero (10 g) y fácil de llevar",
   "specs": {
    "tipo": "Micrófono inalámbrico de solapa (2 transmisores + receptor)",
    "destacado": "Transmisor ultraligero de unos 10 g",
@@ -9813,7 +9899,7 @@
    "bateria_h": null,
    "alcance_m": null,
    "grabacion_interna": "No aplica",
-   "peso_g": null
+   "peso_g": 900
   },
   "specs_extra": {
    "Preamplificador": "RØDE Revolution Preamp",
@@ -9847,6 +9933,10 @@
    {
     "titulo": "RØDE · PodMic USB",
     "url": "https://rode.com/en-us/products/podmic-usb"
+   },
+   {
+    "titulo": "RØDE España · PodMic USB, especificaciones",
+    "url": "https://rode.com/es-es/products/podmic-usb"
    }
   ],
   "no_ideal_para": "Quien graba fuera de casa o necesita algo ligero y portátil.",
@@ -10781,7 +10871,7 @@
   "specs": {
    "tipo": "Robot aspirador y friegasuelos con base multifunción",
    "protocolo": null,
-   "asistentes": null,
+   "asistentes": "Alexa, Atajos de Siri y Google Home; asistente de voz integrado «Hello, Rocky»",
    "necesita_hub": "No",
    "suscripcion": null,
    "guardado_local": null
@@ -10817,6 +10907,10 @@
    {
     "titulo": "Roborock · Qrevo Curv series (página oficial)",
     "url": "https://global.roborock.com/pages/roborock-qrevo-curv-series"
+   },
+   {
+    "titulo": "Roborock España · Qrevo Curv",
+    "url": "https://es.roborock.com/products/roborock-qrevo-curv"
    }
   ],
   "no_ideal_para": "Quien busque el robot más barato con base.",
@@ -16199,12 +16293,12 @@
   "destacado_editorial": "Sonido de referencia en un formato mínimo",
   "specs": {
    "tipo": "Auriculares de botón inalámbricos",
-   "cancelacion": null,
+   "cancelacion": "Sí",
    "bateria_h": null,
-   "codecs": null,
-   "multipunto": null,
-   "peso_g": null,
-   "resistencia": null
+   "codecs": "SBC, AAC, LDAC y LC3",
+   "multipunto": "Sí",
+   "peso_g": 5.9,
+   "resistencia": "IPX4 (auriculares; el estuche no)"
   },
   "specs_extra": {},
   "puntuaciones_editor": {
@@ -16230,7 +16324,20 @@
    "Precio alto de salida",
    "Puntas de espuma que se desgastan"
   ],
-  "fuentes": [],
+  "fuentes": [
+   {
+    "titulo": "Sony · Guía de ayuda WF-1000XM5, especificaciones",
+    "url": "https://helpguide.sony.net/mdr/2963/v1/es/contents/TP1000783700.html"
+   },
+   {
+    "titulo": "Sony · Guía de ayuda WF-1000XM5, tiempo de funcionamiento",
+    "url": "https://helpguide.sony.net/mdr/2963/v1/es/contents/TP1000781859.html"
+   },
+   {
+    "titulo": "Sony · Guía de ayuda WF-1000XM5, si se mojan (IPX4)",
+    "url": "https://helpguide.sony.net/mdr/2963/v1/es/contents/TP1000783001.html"
+   }
+  ],
   "no_ideal_para": "Quien tiene orejas pequeñas y nota molestias con puntas de espuma.",
   "para_que": "Silencio total en el metro o el avión con auriculares pequeños"
  },
@@ -16252,12 +16359,12 @@
   "destacado_editorial": "La cancelación de ruido más potente en botón",
   "specs": {
    "tipo": "Auriculares de botón inalámbricos",
-   "cancelacion": null,
+   "cancelacion": "Sí, ajustable",
    "bateria_h": null,
-   "codecs": null,
-   "multipunto": null,
+   "codecs": "SBC, AAC y aptX Adaptive",
+   "multipunto": "Sí",
    "peso_g": null,
-   "resistencia": null
+   "resistencia": "IPX4 (auriculares; el estuche no)"
   },
   "specs_extra": {},
   "puntuaciones_editor": {
@@ -16283,7 +16390,16 @@
    "Estuche voluminoso",
    "Precio alto"
   ],
-  "fuentes": [],
+  "fuentes": [
+   {
+    "titulo": "Bose UK · QuietComfort Ultra Earbuds (2nd Gen)",
+    "url": "https://www.bose.co.uk/p/earbuds/bose-quietcomfort-ultra-earbuds-2nd-gen/QCUE2-HEADPHONEIN.html"
+   },
+   {
+    "titulo": "Bose UK soporte · especificaciones QuietComfort Ultra Earbuds (2nd Gen)",
+    "url": "https://support.bose.co.uk/article/quietcomfort-ultra-earbuds-gen-2-specifications"
+   }
+  ],
   "no_ideal_para": "Quien busca máxima autonomía por carga.",
   "para_que": "La mejor cancelación de ruido en formato de botón"
  },
@@ -18136,7 +18252,7 @@
    "cancelacion": "No",
    "bateria_h": 40,
    "codecs": null,
-   "multipunto": null,
+   "multipunto": "2,4 GHz (Xbox) y Bluetooth a la vez",
    "peso_g": null,
    "resistencia": null
   },
@@ -18172,6 +18288,10 @@
    {
     "titulo": "Turtle Beach · página oficial del Stealth 500",
     "url": "https://www.turtlebeach.com/products/stealth-500-headset"
+   },
+   {
+    "titulo": "Turtle Beach · Stealth 500 (versión Xbox)",
+    "url": "https://www.turtlebeach.com/products/stealth-500-headset?Platform=Xbox"
    }
   ],
   "para_que": "Jugar en Xbox sin cables y largas sesiones"
@@ -18715,10 +18835,10 @@
    "camara_mp": null,
    "pantalla": "Sí, dentro del visor (realidad virtual)",
    "asistente": null,
-   "bateria_h": null,
-   "peso_g": null,
-   "graduables": null,
-   "audio": null
+   "bateria_h": 2.5,
+   "peso_g": 514,
+   "graduables": "Sí, incluye separador para gafas graduadas",
+   "audio": "Audio espacial integrado; admite auriculares USB-C (jack 3,5 mm con adaptador aparte)"
   },
   "specs_extra": {
    "Almacenamiento": "128 GB"
@@ -18751,6 +18871,18 @@
    {
     "titulo": "Meta · página oficial del producto",
     "url": "https://www.meta.com/quest/quest-3s/"
+   },
+   {
+    "titulo": "Meta · Quest 3S (España)",
+    "url": "https://www.meta.com/es/quest/quest-3s/"
+   },
+   {
+    "titulo": "Meta · Quest 3S especificaciones técnicas (España, inglés)",
+    "url": "https://www.meta.com/es/en/quest/quest-3s/"
+   },
+   {
+    "titulo": "Meta · comparar Quest 3S y Quest 3",
+    "url": "https://www.meta.com/es/quest/compare/"
    }
   ],
   "no_ideal_para": "Quien busca unas gafas ligeras para usar en la calle.",
@@ -19315,7 +19447,7 @@
    "pantalla": "Sí: Micro-OLED de Sony, 1920 × 1200 por ojo, pantalla virtual de hasta 500\"",
    "asistente": null,
    "bateria_h": null,
-   "peso_g": null,
+   "peso_g": 82,
    "graduables": null,
    "audio": "Sonido de Bose"
   },
@@ -19353,6 +19485,10 @@
    {
     "titulo": "XREAL · especificaciones oficiales",
     "url": "https://tutorials.xreal.com/es/docs/glasses/one-series/spec/"
+   },
+   {
+    "titulo": "XREAL · XREAL 1S (página oficial)",
+    "url": "https://www.xreal.com/1s"
    }
   ],
   "para_que": "Usar el portátil o ver pelis en una pantalla enorme y nítida",

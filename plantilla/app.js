@@ -5,6 +5,32 @@
 (function () {
   "use strict";
 
+  // De qué red viene la visita (?de=tiktok): los botones de Amazon usan el ID de seguimiento de esa red
+  // y los enlaces de la web conservan «?de=» al navegar. No se guarda nada en el navegador.
+  (function () {
+    var meta = document.querySelector('meta[name="nexora-ids"]');
+    var m = /[?&]de=([a-z0-9-]+)/.exec(location.search);
+    if (!meta || !m) return;
+    var ids; try { ids = JSON.parse(meta.content); } catch (err) { return; }
+    var red = m[1], tag = ids[red];
+    if (!tag) return;
+    function ajustar(a) {
+      if (!a || !a.href) return;
+      var url; try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (/(^|\.)amazon\.es$/.test(url.hostname)) {
+        url.searchParams.set("tag", tag);
+        a.href = url.toString();
+      } else if (url.origin === location.origin && /\.html$|\/$/.test(url.pathname) && !url.searchParams.has("de")) {
+        url.searchParams.set("de", red);
+        a.href = url.toString();
+      }
+    }
+    // Al pulsar (también los enlaces que se pintan después: buscador, comparador...)
+    ["click", "auxclick", "contextmenu"].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { ajustar(e.target.closest && e.target.closest("a[href]")); }, true);
+    });
+  })();
+
   // Temporada (Navidad): pasada la fecha de fin se quita sola, aunque la web no se haya vuelto a generar.
   (function () {
     var hasta = document.body && document.body.getAttribute("data-temporada-hasta");

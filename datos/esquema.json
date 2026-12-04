@@ -5,6 +5,8 @@
   "lema": "Comparativas de tecnología claras, sin humo",
   "url_base": "https://pedroeste109-afk.github.io/Nexoratech",
   "etiqueta_afiliado": "minijowi-21",
+  "analitica": {"_que_es": "Contador de visitas sin cookies. Pega aquí el código (token) que te da Cloudflare Web Analytics; vacío = sin contador. No es una contraseña: es público y sale en la web.", "cloudflare": ""},
+  "ids_seguimiento": {"_que_es": "IDs de seguimiento de Amazon por red (se crean en Afiliados > Administrar ID de seguimiento; terminan en -21). Quien entra con ...?de=tiktok compra con el ID de TikTok. Vacío = se usa minijowi-21.", "tiktok": "", "instagram": "", "youtube": ""},
   "mercado": "Amazon.es",
   "moneda": "EUR",
   "temporada": {
@@ -2417,6 +2419,8 @@
    "categoria": "camaras",
    "intro": "Grabar vlogs no exige la cámara más cara, sino la que llevas encima y graba estable sin pelearte con ella. Aquí comparamos las cámaras de bolsillo, de acción, 360° y sin espejo que mejor encajan para vlogs y viajes.",
    "orden": "puntuacion_media",
+   "_seleccion": "Qué productos salen en la guía: de cada apartado, los mejor valorados hasta «max», en este orden. Los «Sin valorar» nunca salen.",
+   "seleccion": [{"apartado": "vlog", "max": 4}, {"apartado": "accion", "max": 3}],
    "faq": [
     {
      "p": "¿Cámara de bolsillo o cámara sin espejo para empezar?",

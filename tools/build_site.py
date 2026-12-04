@@ -200,6 +200,66 @@ def media(punt):
     return round(sum(vals) / len(vals), 1) if vals else None
 
 
+MIN_DATOS_CLAVE = 2  # con menos datos clave confirmados (de los 4 de la tarjeta), el producto sale «Sin valorar»
+SIN_VALORAR = "Sin valorar: faltan datos confirmados"
+
+
+def faltan_datos(p, cat):
+    """True si el producto no tiene datos suficientes para ponerle nota (regla de honestidad:
+    sin datos no hay nota, ni ranking, ni guía, ni escaparate)."""
+    specs = p.get("specs") or {}
+    return sum(1 for k in claves_de(p, cat) if specs.get(k) is not None) < MIN_DATOS_CLAVE
+
+
+def textos_de(p):
+    """Los textos en los que el producto habla de sí mismo (no «No es para ti si…» ni los contras,
+    que describen lo que NO es), para revisar sus afirmaciones."""
+    for k in ("resumen", "destacado_editorial", "para_que", "ideal_para", "resenas_resumen"):
+        if isinstance(p.get(k), str):
+            yield p[k]
+    yield from (x for x in (p.get("pros") or []) if isinstance(x, str))
+    for par in p.get("cuerpo_editorial") or []:
+        yield texto_parrafo(par) if not isinstance(par, str) else par
+
+
+def afirma(p, patron):
+    """True si algún texto del producto dice «la/el … más X» sin acotarlo a una marca o gama
+    («el más barato de XGIMI», «de la gama RS») ni compararlo con otro («mucho más barato»)."""
+    for t in textos_de(p):
+        for m in re.finditer(r"\b(la|el|lo)( \w+){0,4} m[aá]s " + patron + r"\b", t, re.I):
+            resto = t[m.end():]
+            if re.match(r"\s+(de|del)\s+(la gama\b|[A-Z])", resto) or re.search(r"\bmucho m[aá]s", m.group(0), re.I):
+                continue
+            return True
+    return False
+
+
+def revisar_superlativos(productos, cats):
+    """Avisa si un texto dice «la más ligera», «la más barata» o «la mejor calidad-precio» y otro
+    producto publicado del mismo apartado lo desmiente con sus propios datos."""
+    vis = [p for p in productos if not p.get("oculto")]
+    for p in vis:
+        cat = cats[p["categoria"]]
+        s = subcat_de(p, cat)
+        hermanos = [h for h in vis if h is not p and h["categoria"] == p["categoria"] and subcat_de(h, cat) is s]
+        texto = " ".join(textos_de(p)).lower()
+        peso = (p.get("specs") or {}).get("peso_g")
+        if afirma(p, r"liger[oa]") and isinstance(peso, (int, float)):
+            menos = [h for h in hermanos if isinstance((h.get("specs") or {}).get("peso_g"), (int, float)) and h["specs"]["peso_g"] < peso]
+            if menos:
+                avisar(f'{p["id"]}: el texto dice «la más ligera», pero {menos[0]["id"]} pesa {menos[0]["specs"]["peso_g"]} g (este, {peso} g).')
+        cp = p["_punt"].get("calidad_precio")
+        if re.search(r"\b(la|el) (que )?mejor relaci[oó]n calidad[- ]precio", texto) and cp is not None:
+            mejor = [h for h in hermanos if (h["_punt"].get("calidad_precio") or -1) > cp]
+            if mejor:
+                avisar(f'{p["id"]}: el texto dice «la mejor calidad-precio», pero {mejor[0]["id"]} tiene más nota en calidad-precio.')
+        precio = p.get("precio")
+        if afirma(p, r"barat[oa]") and isinstance(precio, (int, float)):
+            menos = [h for h in hermanos if isinstance(h.get("precio"), (int, float)) and h["precio"] < precio]
+            if menos:
+                avisar(f'{p["id"]}: el texto dice «la más barata», pero {menos[0]["id"]} cuesta {euros(menos[0]["precio"])} (este, {euros(precio)}).')
+
+
 # --------------------------------------------------------------------------- #
 # Apartados y gamas. Una categoría puede tener "subcategorias" en esquema.json:
 #   {"id": "robots", "nombre": "Robots aspiradores", "intro": "...", "gamas": [250, 500]}
@@ -749,6 +809,49 @@ def mientras_tanto(cats):
             f' · <a href="comparador.html">abrir el comparador</a>.</p>')
 
 
+def imagen_compartir(sitio):
+    """assets/compartir.png (1200x630): la imagen que sale al compartir un enlace en WhatsApp, TikTok,
+    Instagram, YouTube o X. Se dibuja con la letra Geist de la web; sin fotos de nadie."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1200, 630
+    im = Image.new("RGB", (W, H), "#ffffff")
+    d = ImageDraw.Draw(im)
+    def letra(tam, peso):
+        fnt = ImageFont.truetype(str(PLANTILLA / "geist-latin.woff2"), tam)
+        try:
+            fnt.set_variation_by_axes([peso])
+        except Exception:
+            pass
+        return fnt
+    # Logo: cuadrado oscuro con la «N» blanca (el mismo dibujo que ICONO_LOGO, a escala 5)
+    x0, y0, k = 96, 120, 5
+    d.rounded_rectangle([x0, y0, x0 + 32 * k, y0 + 32 * k], radius=8 * k, fill="#1d1d1f")
+    pts = [(x0 + 10 * k, y0 + 22.5 * k), (x0 + 10 * k, y0 + 9.5 * k), (x0 + 22 * k, y0 + 22.5 * k), (x0 + 22 * k, y0 + 9.5 * k)]
+    d.line(pts, fill="#ffffff", width=13, joint="curve")
+    for px, py in (pts[0], pts[-1]):
+        d.ellipse([px - 6.5, py - 6.5, px + 6.5, py + 6.5], fill="#ffffff")
+    d.text((96, 330), sitio["nombre"], font=letra(92, 600), fill="#1d1d1f")
+    d.text((96, 450), sitio.get("lema", ""), font=letra(40, 400), fill="#424245")
+    d.rectangle([0, H - 64, W, H], fill="#f5f5f7")
+    pie = (sitio.get("url_base") or "").replace("https://", "")
+    d.text((96, H - 47), pie, font=letra(26, 500), fill="#6e6e73")
+    im.save(SALIDA / "assets" / "compartir.png", optimize=True)
+
+
+def ids_redes(sitio):
+    """IDs de seguimiento de Amazon por red social (esquema.json > sitio > ids_seguimiento).
+    Solo los rellenados y con forma válida («algo-21»)."""
+    out = {}
+    for red, tag in (sitio.get("ids_seguimiento") or {}).items():
+        if red.startswith("_") or not tag:
+            continue
+        if re.fullmatch(r"[a-z0-9][a-z0-9-]*-21", str(tag)):
+            out[red] = tag
+        else:
+            avisar(f"ids_seguimiento.{red}: «{tag}» no parece un ID de seguimiento de Amazon.es (termina en -21).")
+    return out
+
+
 def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", jsonld=None, extra_head=""):
     activo = SECCION_DE[activo]["id"] if activo in SECCION_DE else activo  # una categoría marca su sección
     nav = "".join(
@@ -772,7 +875,20 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
     ld = ""
     if jsonld:
         ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
-    canon = f'<link rel="canonical" href="{e(sitio["url_base"].rstrip("/") + "/" + canonical)}">' if sitio.get("url_base") and canonical else ""
+    base = (sitio.get("url_base") or "").rstrip("/")
+    canon = f'<link rel="canonical" href="{e(base + "/" + canonical)}">' if base and canonical else ""
+    # Para redes sociales y WhatsApp: dirección de la página e imagen al compartir
+    redes = (f'<meta property="og:url" content="{e(base + "/" + canonical)}">\n' if base and canonical else "") + (
+        f'<meta property="og:image" content="{e(base)}/assets/compartir.png">\n'
+        '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+        f'<meta property="og:image:alt" content="{e(sitio["nombre"])}: {e(sitio.get("lema", ""))}">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n' if base else "")
+    # Contador de visitas (Cloudflare Web Analytics, sin cookies): solo si hay código en esquema.json
+    cf = ((sitio.get("analitica") or {}).get("cloudflare") or "").strip()
+    contador = (f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+                f"data-cf-beacon='{{\"token\": \"{e(cf)}\"}}'></script>\n" if re.fullmatch(r"[A-Za-z0-9]{16,64}", cf) else "")
+    ids = ids_redes(sitio)
+    meta_ids = f"<meta name=\"nexora-ids\" content='{e(json.dumps(ids))}'>\n" if ids else ""
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -785,7 +901,9 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(descripcion)}">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="{e(sitio["nombre"])}">
+<meta property="og:locale" content="es_ES">
+{redes}{meta_ids}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 {extra_head}{ld}
 </head>
@@ -821,7 +939,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 </footer>
 <script defer src="assets/db.js?v={VER}"></script>
 <script defer src="assets/app.js?v={VER}"></script>
-</body>
+{contador}</body>
 </html>
 """
 
@@ -1004,11 +1122,10 @@ def tarjeta(p, cat, extra=None):
     chapa_ej = '<span class="chapa chapa-ejemplo">Ejemplo</span>' if p.get("ejemplo") else ""
     if len(p.get("versiones") or []) >= 2:
         chapa_ej += f'<span class="chapa chapa-versiones">{len(p["versiones"])} versiones</span>'
-    if renta(p):
-        chapa_ej += '<span class="chapa chapa-renta">Barato que renta</span>'
+    # Sin etiquetas de «barato/caro/económico»: la web solo da datos y la nota final (propietario, 4/12/2026).
     chapa_ej += chapa_regalo(p)
     nota_html = (f'<span class="nota tarjeta-nota" title="Nota media del editor">{nota_txt(nota)}<small>/10</small></span>' if nota is not None
-                 else '<span class="nota tarjeta-nota sin-dato" title="Sin nota todavía">—</span>')
+                 else f'<span class="nota tarjeta-nota sin-dato" title="{SIN_VALORAR if p.get("_sin_valorar") else "Sin nota todavía"}">—</span>')
     meta = f'<p class="tarjeta-meta">{marca_html}{chapa_ej}</p>' if (marca_html or chapa_ej) else ""
     sin_foto = img.endswith("-pendiente.svg") or img.endswith("pendiente-mini.svg")
     # Siempre hay foto: la propia o, mientras falta, el dibujo gris de «foto pendiente».
@@ -1156,7 +1273,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
       {f'<p class="ficha-regalo">{chapa_regalo(p)}</p>' if chapa_regalo(p) else ''}
       <p class="ficha-destacado">{e(p.get('destacado_editorial',''))}</p>
       {f'<p class="ficha-paraque"><strong>Para qué sirve:</strong> {e(p["para_que"])}</p>' if p.get('para_que') else ''}
-      <div class="ficha-nota"><span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span></div>
+      {f'<div class="ficha-nota"><span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span></div>' if nota is not None else f'<div class="ficha-nota"><span class="nota nota-grande sin-dato">—</span><span>{SIN_VALORAR}</span></div>'}
       {bloque_precio(p, grande=True)}
       <div class="ficha-acciones">
         {boton_amazon(p, "btn btn-amazon btn-grande")}
@@ -1174,7 +1291,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
     <section class="bloque bloque-radar" id="resumen">
       <h2>Resumen</h2>
       <div class="resumen">
-        <div class="resumen-nota"><p><span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span></p>{radar}</div>
+        <div class="resumen-nota"><p>{f'<span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span>' if nota is not None else f'<span class="nota nota-grande sin-dato">—</span><span>{SIN_VALORAR}</span>'}</p>{radar}</div>
         <ul class="resumen-datos">{celdas}</ul>
       </div>
       <h3 class="resumen-sub">Valoración por criterio</h3>
@@ -1254,7 +1371,7 @@ def alternativas(p, mismos, n=3):
         baratas = [s for s in hermanos if s["id"] not in usados and s.get("precio") is not None and s["precio"] < precio_p]
         if baratas:
             s = max(baratas, key=lambda x: (media(x["_punt"]) if media(x["_punt"]) is not None else -1, -x["precio"]))
-            poner(s, "Más barata", f"Cuesta {euros(precio_p - s['precio'])} menos")
+            poner(s, "Cuesta menos", f"{euros(precio_p - s['precio'])} menos")
     # Precio parecido: la más cercana en precio que no haya salido ya.
     if precio_p is not None:
         cerca = [s for s in hermanos if s["id"] not in usados and s.get("precio") is not None]
@@ -1694,6 +1811,7 @@ def botones_uso(prods, cats):
 
 
 def pag_inicio(prods, sitio, cats, guias):
+    prods = [p for p in prods if not p.get("_sin_valorar")]  # sin datos no se destaca
     dest = [p for p in prods if p.get("destacado")] or prods[:3]
     # Solo se enlazan las categorías con productos; las demás van en una línea aparte.
     cat_cards = [f'<a class="cat-card" href="categoria-{s["id"]}.html"><b>{e(s["corto"])}</b><span>{e(s.get("resumen") or s["nombre"])}</span>'
@@ -1717,18 +1835,8 @@ def pag_inicio(prods, sitio, cats, guias):
     antetitulo, regalos_portada = "", ""
     if TEMPORADA:
         antetitulo = f'<p class="antetitulo" data-temporada>{ICONO_ESTRELLA} {e(TEMPORADA["nombre"])}</p>\n    '
-        rangos = []
-        for lo, hi, boton, _, ancla in RANGOS_REGALO:
-            lista = regalos(prods, lo, hi)
-            if lista:
-                ej = ", ".join(p["nombre"] for p in lista[:2])
-                rangos.append(f'<a class="cat-card" href="ofertas.html#ideas-regalo"><b>{e(boton)}</b><span>Por ejemplo: {e(ej)}</span>'
-                              f'<small>{len(lista)} ideas</small></a>')
-        if rangos:
-            regalos_portada = f"""<section class="envoltura regalos-portada" data-temporada>
-  <div class="titulo-seccion"><h2>{ICONO_REGALO} Ideas de regalo por precio</h2><a class="mas" href="ofertas.html">Ver todas</a></div>
-  <div class="cats">{"".join(rangos)}</div>
-</section>"""
+        # «Ideas de regalo por precio» ya no sale en la portada (decisión del propietario, 4/12/2026);
+        # sigue en la página de Rebajas.
     cuerpo = f"""
 <section class="intro">
   <div class="envoltura">
@@ -1794,8 +1902,16 @@ def pag_comparador(sitio, cats):
 
 
 def pag_guia(g, cat, prods, sitio, cats):
-    lista = [p for p in prods if p["categoria"] == cat["id"]]
-    lista.sort(key=lambda p: media(p["_punt"]) or 0, reverse=True)
+    # «seleccion»: [{"apartado": id, "max": n}, ...] en el orden en que se quieren. Sin ella, toda la categoría.
+    candidatos = [p for p in prods if p["categoria"] == cat["id"] and not p.get("_sin_valorar")]
+    if g.get("seleccion"):
+        lista = []
+        for sel in g["seleccion"]:
+            del_ap = [p for p in candidatos if (subcat_de(p, cat) or {}).get("id") == sel["apartado"]]
+            del_ap.sort(key=lambda p: media(p["_punt"]) or 0, reverse=True)
+            lista += del_ap[:sel.get("max", 3)]
+    else:
+        lista = sorted(candidatos, key=lambda p: media(p["_punt"]) or 0, reverse=True)
     items = []
     for i, p in enumerate(lista, 1):
         items.append(f"""<li class="guia-item">
@@ -2004,9 +2120,13 @@ def legales(sitio, cats):
 <p>Los enlaces «Ver en Amazon» son enlaces de afiliado. Las compras se realizan en Amazon, que es responsable de la venta, el envío y las devoluciones. Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.</p>
 <h2>Contenido</h2>
 <p>Las valoraciones son opiniones editoriales. Los datos técnicos se revisan en fuentes oficiales, pero pueden contener errores o cambiar: si ves uno, escríbenos y lo corregimos.</p>"""
+    contador_txt = ("\n<h2>Estadísticas de visitas</h2>\n<p>Para saber cuántas personas visitan la web y qué páginas se leen, usamos "
+                    "Cloudflare Web Analytics, que no usa cookies ni guarda datos en tu navegador y no te sigue por otras webs. "
+                    "Solo vemos cifras de conjunto, nunca quién eres.</p>"
+                    if ((sitio.get("analitica") or {}).get("cloudflare") or "").strip() else "")
     priv = f"""
 <h2>Qué datos recogemos</h2>
-<p>Esta web no tiene formularios, no pide registro y no usa cookies propias de publicidad ni de analítica. Solo guarda en tu navegador (almacenamiento local) los productos que añades al comparador, para recordarlos; no sale de tu dispositivo.</p>
+<p>Esta web no tiene formularios, no pide registro y no usa cookies propias de publicidad ni de analítica. Solo guarda en tu navegador (almacenamiento local) los productos que añades al comparador, para recordarlos; no sale de tu dispositivo.</p>{contador_txt}
 <h2>Al pulsar «Ver en Amazon»</h2>
 <p>Pasas a Amazon.es, que puede usar sus propias cookies para atribuir la compra a nuestro enlace de afiliado. Consulta la política de privacidad y de cookies de Amazon.</p>
 <h2>Alojamiento</h2>
@@ -2040,6 +2160,11 @@ def main():
     for p in productos:
         cat = cats[p["categoria"]]
         p["_punt"] = puntuaciones(p, cat)
+        p["_sin_valorar"] = faltan_datos(p, cat)
+        if p["_sin_valorar"]:
+            p["_punt"] = {k: None for k in p["_punt"]}
+            if not p.get("oculto"):
+                avisar(f"{p['id']}: sale «Sin valorar» (menos de {MIN_DATOS_CLAVE} datos clave confirmados).")
         revisar_contradicciones(p, cat)
         p["_imgs"] = procesar_fotos(p, cat)
         p["_gama"] = gama_de(p, cat)
@@ -2047,6 +2172,7 @@ def main():
             avisar(f"{p['id']}: falta 'subcategoria' (o no existe en esquema.json); sale en «Otros»")
     marcar_renta(productos, cats)
     marcar_regalo(productos, cats)
+    revisar_superlativos(productos, cats)
     # Cada apartado tiene un id único en toda la web (el comparador los usa).
     vistos = {}
     for c in cats.values():
@@ -2141,6 +2267,7 @@ def main():
         if f.is_file():
             shutil.copyfile(f, SALIDA / "assets" / f.name)
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
+    imagen_compartir(sitio)
 
     base = (sitio.get("url_base") or "").rstrip("/")
     paginas = sorted(x.name for x in SALIDA.glob("*.html")
