@@ -7403,7 +7403,8 @@
     "nombre": "64 GB",
     "asin": "B0FC254WQH"
    }
-  ]
+  ],
+  "oculto": true
  },
  {
   "id": "remarkable-paper-pro",
@@ -7533,7 +7534,8 @@
    }
   ],
   "no_ideal_para": "Zurdos o jugadores que buscan un ratón ligero.",
-  "para_que": "Trabajar muchas horas con un ratón cómodo y preciso"
+  "para_que": "Trabajar muchas horas con un ratón cómodo y preciso",
+  "oculto": true
  },
  {
   "id": "logitech-g-pro-x-superlight-2-negro",
