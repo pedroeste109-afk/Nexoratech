@@ -16467,7 +16467,8 @@
   "para_que": "Música potente en la playa, la piscina o el parque",
   "no_aplica": [
    "cancelacion"
-  ]
+  ],
+  "oculto": true
  },
  {
   "id": "marshall-emberton-iii",
