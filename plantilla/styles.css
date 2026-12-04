@@ -228,7 +228,18 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .controles { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
 .interruptor { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--texto-2); font-size: .9375rem; }
 .interruptor input { width: 18px; height: 18px; accent-color: var(--texto); }
-.tarjeta[hidden] { display: none; }
+.tarjeta[hidden], [data-grupo][hidden] { display: none; }
+/* Apartados de una categoría (Hogar: robots, cámaras…) y sus gamas de precio */
+.apartados { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.cabeza-pagina:has(.apartados) + section { margin-top: 32px; } /* sin hueco grande bajo los apartados */
+.apartados .cuenta { color: var(--texto-3); font-variant-numeric: tabular-nums; }
+.apartado { margin-top: 64px; scroll-margin-top: calc(var(--cab) + 16px); }
+.apartado:first-of-type { margin-top: 24px; }
+.apartado-intro { color: var(--texto-2); max-width: 720px; margin-top: 8px; }
+.gama { margin-top: 32px; }
+.gama-titulo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 14px; }
+.gama-titulo span { font-size: .9375rem; font-weight: 400; letter-spacing: 0; color: var(--texto-3); }
+.chapa-renta { background: var(--verde-suave); color: var(--verde); }
 .controles label { color: var(--texto-2); font-size: .9375rem; }
 .controles select { margin-left: 8px; min-height: 40px; padding: 8px 14px; border-radius: var(--pastilla); border: 0; background: var(--banda); color: var(--texto); font: inherit; font-size: .9375rem; }
 

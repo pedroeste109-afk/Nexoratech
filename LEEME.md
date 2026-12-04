@@ -9,6 +9,14 @@ Web de afiliados de Amazon.es hecha a partir de datos: cada producto es una fich
 - `plantilla/`: diseño (estilos, comportamiento, icono).
 - `tools/build_site.py`: genera la web en `sitio/`.
 
+## Apartados y gamas de precio
+Una categoría puede dividirse en apartados (ya lo hace Hogar). En `esquema.json`, dentro de la categoría:
+`"subcategorias": [{"id": "robots", "nombre": "Robots aspiradores", "intro": "…", "gamas": [250, 500]}]`
+y cada producto lleva `"subcategoria": "robots"`.
+- `gamas` son los cortes de precio: menos de 250 € = Económico, de 250 a 500 € = Gama media, 500 € o más = Gama alta. La gama sale sola del precio confirmado.
+- En la página de la categoría salen los apartados y, dentro de cada uno, la gama alta arriba y los económicos abajo. Sin precio confirmado: «Precio sin confirmar», al final.
+- En cada apartado, el económico con mejor nota de calidad-precio (8 o más) lleva la etiqueta «Barato que renta». Solo uno por apartado.
+
 ## Cómo se actualiza
 Pídele a Claude «añade estos productos» con tus enlaces de afiliado. Al guardar los cambios en GitHub, la web se vuelve a publicar sola (GitHub Pages).
 

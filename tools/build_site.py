@@ -187,6 +187,56 @@ def media(punt):
 
 
 # --------------------------------------------------------------------------- #
+# Apartados y gamas. Una categoría puede tener "subcategorias" en esquema.json:
+#   {"id": "robots", "nombre": "Robots aspiradores", "intro": "...", "gamas": [250, 500]}
+# "gamas" son los cortes de precio: menos de 250 € = Económico, de 250 a 500 € =
+# Gama media, 500 € o más = Gama alta. Cada producto dice su "subcategoria".
+# --------------------------------------------------------------------------- #
+GAMAS = [("alta", "Gama alta"), ("media", "Gama media"), ("economica", "Económico")]
+NOMBRE_GAMA = dict(GAMAS)
+RENTA_MIN = 8  # «Barato que renta»: el mejor económico de cada apartado, si su calidad-precio llega a 8
+
+
+def subcat_de(p, cat):
+    """El apartado del producto (del esquema) o None."""
+    return next((s for s in cat.get("subcategorias") or [] if s["id"] == p.get("subcategoria")), None)
+
+
+def gama_de(p, cat):
+    """'alta', 'media', 'economica' o None. Sale del precio confirmado y de los cortes
+    del apartado; si no hay precio, del campo "gama" del producto (si lo tiene)."""
+    s = subcat_de(p, cat)
+    precio = p.get("precio")
+    if s and s.get("gamas") and precio is not None:
+        corte1, corte2 = s["gamas"]
+        return "economica" if precio < corte1 else ("media" if precio < corte2 else "alta")
+    return p.get("gama") if p.get("gama") in NOMBRE_GAMA else None
+
+
+def marcar_renta(productos, cats):
+    """Pone «Barato que renta» al mejor económico de cada apartado: más calidad-precio,
+    luego mejor nota media y, si empatan, el más barato."""
+    for c in cats.values():
+        for s in c.get("subcategorias") or []:
+            baratos = [p for p in productos if p["categoria"] == c["id"] and p.get("subcategoria") == s["id"]
+                       and p.get("_gama") == "economica" and (p["_punt"].get("calidad_precio") or 0) >= RENTA_MIN]
+            if baratos:
+                max(baratos, key=lambda p: (p["_punt"]["calidad_precio"], media(p["_punt"]) or 0, -p["precio"]))["_renta"] = True
+
+
+def renta(p):
+    return bool(p.get("_renta"))
+
+
+def rango_gama(s, g):
+    """Texto del precio de cada gama: '500 € o más', 'de 250 a 500 €', 'menos de 250 €'."""
+    if not s.get("gamas"):
+        return ""
+    a, b = (euros(x).replace(" €", "") for x in s["gamas"])
+    return {"alta": f"{b} € o más", "media": f"de {a} a {b} €", "economica": f"menos de {a} €"}[g]
+
+
+# --------------------------------------------------------------------------- #
 # Fotos: fotos/<id>-N.(jpg|png|webp) -> sitio/assets/img/<id>-N.webp
 # --------------------------------------------------------------------------- #
 
@@ -519,6 +569,8 @@ def tarjeta(p, cat, extra=None):
     chapa_ej = '<span class="chapa chapa-ejemplo">Ejemplo</span>' if p.get("ejemplo") else ""
     if len(p.get("versiones") or []) >= 2:
         chapa_ej += f'<span class="chapa chapa-versiones">{len(p["versiones"])} versiones</span>'
+    if renta(p):
+        chapa_ej += '<span class="chapa chapa-renta">Barato que renta</span>'
     nota_html = f'<span class="nota" title="Nota media del editor">{nota_txt(nota)}<small>/10</small></span>' if nota is not None else ""
     meta = f'<p class="tarjeta-meta">{marca_html}{chapa_ej}{nota_html}</p>' if (marca_html or chapa_ej or nota_html) else ""
     sin_foto = img.endswith("-pendiente.svg") or img.endswith("pendiente-mini.svg")
@@ -588,7 +640,7 @@ def pag_producto(p, cat, sitio, cats, similares):
     }
     ld = {k: v for k, v in ld.items() if v is not None}
     cuerpo = f"""
-<nav class="migas envoltura" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{cat['id']}.html">{e(cat['corto'])}</a> › <span>{e(p['nombre'])}</span></nav>
+<nav class="migas envoltura" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{cat['id']}.html">{e(cat['corto'])}</a> › {migas_apartado(p, cat)}<span>{e(p['nombre'])}</span></nav>
 <article class="ficha envoltura" data-ficha="{e(p['id'])}">
   <div class="ficha-top">
     <section class="galeria" aria-label="Fotos">{galeria_main}{thumbs}</section>
@@ -661,11 +713,18 @@ def pag_producto(p, cat, sitio, cats, similares):
                   canonical=f"producto-{p['id']}.html", activo=cat["id"], jsonld=ld)
 
 
-def controles_orden(prods=None):
+def migas_apartado(p, cat):
+    s = subcat_de(p, cat)
+    return f'<a href="categoria-{cat["id"]}.html#ap-{e(s["id"])}">{e(s["nombre"])}</a> › ' if s else ""
+
+
+def controles_orden(prods=None, ordenar=True):
     # Filtro «solo con precio» solo si hay productos con y sin precio.
     con = sum(1 for p in (prods or []) if p.get("precio") is not None)
     filtro = (f'<label class="interruptor"><input type="checkbox" data-solo-precio> Solo con precio confirmado ({con})</label>'
               if prods and 0 < con < len(prods) else "")
+    if not ordenar:  # categorías con apartados: el orden es fijo (de más caro a más barato)
+        return f'<div class="controles">{filtro}</div>' if filtro else ""
     return f"""<div class="controles">
   {filtro}
   <label>Ordenar por
@@ -678,11 +737,59 @@ def controles_orden(prods=None):
 </div>"""
 
 
+def por_precio_desc(prods):
+    """De más caro a más barato; sin precio, al final (por nota)."""
+    return sorted(prods, key=lambda p: (p.get("precio") is None, -(p.get("precio") or 0), -(media(p["_punt"]) or 0)))
+
+
+def apartados_html(cat, prods):
+    """Productos por apartado y, dentro de cada uno, por gama: alta, media, económico."""
+    subs = list(cat["subcategorias"])
+    sueltos = [p for p in prods if not subcat_de(p, cat)]
+    if sueltos:
+        subs.append({"id": "otros", "nombre": "Otros"})
+    nav, bloques = [], []
+    for s in subs:
+        suyos = sueltos if s["id"] == "otros" else [p for p in prods if p.get("subcategoria") == s["id"]]
+        if not suyos:
+            continue
+        nav.append(f'<a class="chip" href="#ap-{e(s["id"])}">{e(s["nombre"])} <span class="cuenta">{len(suyos)}</span></a>')
+        grupos = [(NOMBRE_GAMA[g], rango_gama(s, g), [p for p in suyos if p["_gama"] == g]) for g, _ in GAMAS]
+        grupos.append(("Precio sin confirmar", "", [p for p in suyos if not p["_gama"]]))
+        gamas = "".join(f"""
+  <div class="gama" data-grupo>
+    <h3 class="gama-titulo">{e(nombre)}{f' <span>{e(rango)}</span>' if rango else ''}</h3>
+    <div class="rejilla" data-rejilla>{"".join(tarjeta(p, cat, {"punt": p["_punt"]}) for p in por_precio_desc(lista))}</div>
+  </div>""" for nombre, rango, lista in grupos if lista)
+        bloques.append(f"""
+<section class="apartado" id="ap-{e(s['id'])}" data-grupo>
+  <h2>{e(s['nombre'])}</h2>
+  {f'<p class="apartado-intro">{e(s["intro"])}</p>' if s.get('intro') else ''}{gamas}
+</section>""")
+    return f'<nav class="apartados" aria-label="Apartados">{"".join(nav)}</nav>', "".join(bloques)
+
+
 def pag_categoria(cat, prods, sitio, cats, guias):
     tarjetas = "".join(tarjeta(p, cat, {"punt": p["_punt"]}) for p in prods)
     vacia = (f'<div class="vacia"><p>Estamos preparando esta categoría. Muy pronto tendrás aquí las primeras comparativas.</p>'
              f'{mientras_tanto(cats)}</div>')
     g_html = "".join(f'<a class="guia-enlace mas" href="guia-{e(g["slug"])}.html">Leer la guía: {e(g["titulo"])}</a>' for g in guias if g["categoria"] == cat["id"])
+    if cat.get("subcategorias") and prods:
+        nav, bloques = apartados_html(cat, prods)
+        cuerpo = f"""
+<section class="cabeza-pagina envoltura">
+  <h1>{e(cat['nombre'])}</h1>
+  <p class="entradilla">{e(cat['intro'])}</p>
+  {g_html}
+  {nav}
+</section>
+<section class="envoltura">
+  {controles_orden(prods, ordenar=False)}
+  {bloques}
+  <p class="centrado"><a class="btn btn-sec" href="comparador.html#cat={cat["id"]}">Comparar {e(cat["corto"].lower())} lado a lado</a></p>
+</section>"""
+        return pagina(f"{cat['nombre']}: comparativa y análisis | {sitio['nombre']}", cat["intro"][:158], cuerpo, sitio, cats,
+                      canonical=f"categoria-{cat['id']}.html", activo=cat["id"])
     cuerpo = f"""
 <section class="cabeza-pagina envoltura">
   <h1>{e(cat['nombre'])}</h1>
@@ -933,6 +1040,10 @@ def main():
         p["_punt"] = puntuaciones(p, cat)
         revisar_contradicciones(p, cat)
         p["_imgs"] = procesar_fotos(p, cat)
+        p["_gama"] = gama_de(p, cat)
+        if cat.get("subcategorias") and not subcat_de(p, cat):
+            avisar(f"{p['id']}: falta 'subcategoria' (o no existe en esquema.json); sale en «Otros»")
+    marcar_renta(productos, cats)
 
     # Cuántos productos tiene cada categoría y si hay ofertas: decide qué sale en el menú.
     for c in cats.values():
@@ -946,6 +1057,8 @@ def main():
         mismos = [s for s in productos if s["categoria"] == p["categoria"] and s["id"] != p["id"]]
         if p.get("precio"):
             mismos.sort(key=lambda s: abs((s.get("precio") or 1e9) - p["precio"]))
+        if p.get("subcategoria"):  # primero, los del mismo apartado
+            mismos.sort(key=lambda s: s.get("subcategoria") != p["subcategoria"])
         escribir(f"producto-{p['id']}.html", pag_producto(p, cat, sitio, cats, mismos[:3]))
 
     for c in cats.values():

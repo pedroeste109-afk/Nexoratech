@@ -2294,13 +2294,14 @@
  {
   "id": "roborock-saros-10r",
   "categoria": "hogar",
+  "subcategoria": "robots",
   "nombre": "Roborock Saros 10R",
   "marca": "Roborock",
   "variante": "Negro, con base",
   "asin": "B0DJ3284BS",
   "affiliate_url": "https://www.amazon.es/dp/B0DJ3284BS?tag=minijowi-21",
-  "precio": 549,
-  "precio_fecha": "2026-11-30",
+  "precio": 599.99,
+  "precio_fecha": "2026-12-04",
   "destacado": true,
   "alta": "2026-12-03",
   "alt": "Robot aspirador Roborock Saros 10R con su base",
@@ -2358,6 +2359,7 @@
  {
   "id": "tapo-c225",
   "categoria": "hogar",
+  "subcategoria": "camaras",
   "nombre": "TP-Link Tapo C225",
   "marca": "TP-Link",
   "variante": "C225",
@@ -2416,13 +2418,14 @@
  {
   "id": "eufy-solocam-s340",
   "categoria": "hogar",
+  "subcategoria": "camaras",
   "nombre": "eufy SoloCam S340",
   "marca": "eufy",
   "variante": "Solar de doble cámara",
   "asin": "B0CF8R2P24",
   "affiliate_url": "https://www.amazon.es/dp/B0CF8R2P24?tag=minijowi-21",
-  "precio": 109.99,
-  "precio_fecha": "2026-11-30",
+  "precio": 133.99,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Cámara de exterior solar eufy SoloCam S340",
@@ -2474,13 +2477,14 @@
  {
   "id": "aqara-fp2",
   "categoria": "hogar",
+  "subcategoria": "enchufes",
   "nombre": "Aqara Presence Sensor FP2",
   "marca": "Aqara",
   "variante": "FP2",
   "asin": "B0BXWZMQJ3",
   "affiliate_url": "https://www.amazon.es/dp/B0BXWZMQJ3?tag=minijowi-21",
-  "precio": 58.09,
-  "precio_fecha": "2026-11-30",
+  "precio": 81.97,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Sensor de presencia Aqara FP2",
@@ -2533,13 +2537,14 @@
  {
   "id": "philips-hue-essential-kit-e27",
   "categoria": "hogar",
+  "subcategoria": "luces",
   "nombre": "Philips Hue Essential · 4 bombillas E27 + Bridge",
   "marca": "Philips Hue",
   "variante": "4 E27 de color, 806 lm, con Bridge",
   "asin": "B0FJXZJ9N7",
   "affiliate_url": "https://www.amazon.es/dp/B0FJXZJ9N7?tag=minijowi-21",
-  "precio": 101.31,
-  "precio_fecha": "2026-11-30",
+  "precio": 114.52,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Kit Philips Hue Essential con cuatro bombillas de color y Bridge",
@@ -2584,13 +2589,14 @@
  {
   "id": "tapo-c230",
   "categoria": "hogar",
+  "subcategoria": "camaras",
   "nombre": "Tapo C230",
   "marca": "TP-Link",
   "variante": "Una cámara",
   "asin": "B0DSW6SF34",
   "affiliate_url": "https://www.amazon.es/dp/B0DSW6SF34?tag=minijowi-21",
-  "precio": 32.99,
-  "precio_fecha": "2026-11-30",
+  "precio": 34.99,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Hogar Tapo C230",
@@ -2640,13 +2646,14 @@
  {
   "id": "tapo-p110",
   "categoria": "hogar",
+  "subcategoria": "enchufes",
   "nombre": "Tapo P110",
   "marca": "TP-Link",
   "variante": "Una unidad",
   "asin": "B09BFT7NZJ",
   "affiliate_url": "https://www.amazon.es/dp/B09BFT7NZJ?tag=minijowi-21",
-  "precio": 8.9,
-  "precio_fecha": "2026-11-30",
+  "precio": 9.9,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Hogar Tapo P110",
@@ -2694,13 +2701,14 @@
  {
   "id": "tapo-l530e",
   "categoria": "hogar",
+  "subcategoria": "luces",
   "nombre": "Tapo L530E",
   "marca": "TP-Link",
   "variante": "Una unidad, E27",
   "asin": "B08GDC99PX",
   "affiliate_url": "https://www.amazon.es/dp/B08GDC99PX?tag=minijowi-21",
-  "precio": 9.49,
-  "precio_fecha": "2026-11-30",
+  "precio": 9.99,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Hogar Tapo L530E",
@@ -2743,13 +2751,14 @@
  {
   "id": "switchbot-meter-plus",
   "categoria": "hogar",
+  "subcategoria": "enchufes",
   "nombre": "SwitchBot Meter Plus",
   "marca": "SwitchBot",
   "variante": "Una unidad",
   "asin": "B09QBR7XJD",
   "affiliate_url": "https://www.amazon.es/dp/B09QBR7XJD?tag=minijowi-21",
-  "precio": 12.99,
-  "precio_fecha": "2026-11-30",
+  "precio": 16.99,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Hogar SwitchBot Meter Plus",
@@ -2798,13 +2807,14 @@
  {
   "id": "echo-dot-5",
   "categoria": "hogar",
+  "subcategoria": "asistentes",
   "nombre": "Amazon Echo Dot (5.ª gen.)",
   "marca": "Amazon",
   "variante": "Antracita, modelo 2022",
   "asin": "B09B8X9RGM",
   "affiliate_url": "https://www.amazon.es/dp/B09B8X9RGM?tag=minijowi-21",
-  "precio": 34.99,
-  "precio_fecha": "2026-11-30",
+  "precio": 89.99,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Hogar Amazon Echo Dot (5.ª gen.)",
@@ -4733,6 +4743,7 @@
  {
   "id": "irobot-roomba-combo-j9-plus",
   "categoria": "hogar",
+  "subcategoria": "robots",
   "nombre": "iRobot Roomba Combo j9+",
   "marca": "iRobot",
   "variante": "Robot + base Clean Base (modelo C9758)",
@@ -4790,11 +4801,13 @@
    }
   ],
   "no_ideal_para": "Quien busque una base que lave y seque las mopas sola.",
-  "para_que": "Aspirar y fregar sin tocar el depósito durante semanas"
+  "para_que": "Aspirar y fregar sin tocar el depósito durante semanas",
+  "oculto": true
  },
  {
   "id": "dreame-l40-ultra",
   "categoria": "hogar",
+  "subcategoria": "robots",
   "nombre": "Dreame L40 Ultra",
   "marca": "Dreame",
   "variante": "Robot + estación todo en uno (11.000 Pa)",
@@ -4852,18 +4865,20 @@
    }
   ],
   "no_ideal_para": "Quien no quiera una cámara moviéndose por casa.",
-  "para_que": "Limpieza a fondo de suelos con una base que lo hace casi todo"
+  "para_que": "Limpieza a fondo de suelos con una base que lo hace casi todo",
+  "oculto": true
  },
  {
   "id": "ecovacs-deebot-t30-omni",
   "categoria": "hogar",
+  "subcategoria": "robots",
   "nombre": "Ecovacs Deebot T30 Omni",
   "marca": "Ecovacs",
   "variante": "Robot + Mini estación Omni",
   "asin": "B0CTSV7PJL",
   "affiliate_url": "https://www.amazon.es/dp/B0CTSV7PJL?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "precio": 699.0,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Robot aspirador Ecovacs Deebot T30 Omni con su mini estación",
@@ -4919,13 +4934,14 @@
  {
   "id": "roborock-qrevo-curv",
   "categoria": "hogar",
+  "subcategoria": "robots",
   "nombre": "Roborock Qrevo Curv",
   "marca": "Roborock",
   "variante": "Robot + base multifunción, blanco",
   "asin": "B0D9446R32",
   "affiliate_url": "https://www.amazon.es/dp/B0D9446R32?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "precio": 1499.0,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Robot aspirador Roborock Qrevo Curv blanco con su base curvada",
@@ -4978,6 +4994,7 @@
  {
   "id": "ring-video-doorbell-2-gen",
   "categoria": "hogar",
+  "subcategoria": "camaras",
   "nombre": "Ring Video Doorbell (2.ª generación)",
   "marca": "Ring",
   "variante": "Videotimbre solo, sin Chime",
@@ -5034,11 +5051,13 @@
    }
   ],
   "no_ideal_para": "Quien no quiera pagar cuota ni depender de la nube.",
-  "para_que": "Ver y hablar con quien llama a tu puerta desde el móvil"
+  "para_que": "Ver y hablar con quien llama a tu puerta desde el móvil",
+  "oculto": true
  },
  {
   "id": "amazon-echo-show-8-3-gen",
   "categoria": "hogar",
+  "subcategoria": "asistentes",
   "nombre": "Amazon Echo Show 8 (3.ª generación)",
   "marca": "Amazon",
   "variante": "Solo pantalla, color antracita",
@@ -5087,11 +5106,13 @@
   ],
   "fuentes": [],
   "no_ideal_para": "Quien prefiera el ecosistema de Google o Apple.",
-  "para_que": "Videollamadas, recetas y control de la casa con pantalla"
+  "para_que": "Videollamadas, recetas y control de la casa con pantalla",
+  "oculto": true
  },
  {
   "id": "google-nest-hub-2-gen",
   "categoria": "hogar",
+  "subcategoria": "asistentes",
   "nombre": "Google Nest Hub (2.ª generación)",
   "marca": "Google",
   "variante": "Color Tiza (Chalk)",
@@ -5146,18 +5167,20 @@
    }
   ],
   "no_ideal_para": "Quien quiera hacer videollamadas.",
-  "para_que": "Ver el tiempo, fotos y controlar la casa con Google"
+  "para_que": "Ver el tiempo, fotos y controlar la casa con Google",
+  "oculto": true
  },
  {
   "id": "tado-termostato-inteligente-x-kit-inicio",
   "categoria": "hogar",
+  "subcategoria": "enchufes",
   "nombre": "tado° Termostato inteligente X (kit de inicio)",
   "marca": "tado°",
   "variante": "Kit de inicio con termostato cableado X y Bridge X",
   "asin": "B0CWPHCWK6",
   "affiliate_url": "https://www.amazon.es/dp/B0CWPHCWK6?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "precio": 152.2,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Termostato inteligente tado° X blanco en la pared con su Bridge X",
@@ -5212,13 +5235,14 @@
  {
   "id": "philips-hue-play-barra-luz",
   "categoria": "hogar",
+  "subcategoria": "luces",
   "nombre": "Philips Hue Play (barra de luz)",
   "marca": "Philips Hue",
   "variante": "Pack de 1, negro, con fuente de alimentación",
   "asin": "B07FXRS4ZW",
   "affiliate_url": "https://www.amazon.es/dp/B07FXRS4ZW?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "precio": 72.9,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Barra de luz Philips Hue Play negra iluminando la pared detrás de un televisor",
@@ -5283,13 +5307,14 @@
  {
   "id": "nanoleaf-shapes-hexagonos-kit-inicio",
   "categoria": "hogar",
+  "subcategoria": "luces",
   "nombre": "Nanoleaf Shapes Hexágonos (kit de inicio)",
   "marca": "Nanoleaf",
   "variante": "Kit de inicio de 9 paneles",
   "asin": "B08BYBP6LX",
   "affiliate_url": "https://www.amazon.es/dp/B08BYBP6LX?tag=minijowi-21",
-  "precio": null,
-  "precio_fecha": null,
+  "precio": 179.99,
+  "precio_fecha": "2026-12-04",
   "destacado": false,
   "alta": "2026-12-03",
   "alt": "Paneles de luz hexagonales Nanoleaf Shapes encendidos en varios colores en una pared",
@@ -5341,6 +5366,1844 @@
   ],
   "no_ideal_para": "Quien busque luz para iluminar una estancia.",
   "para_que": "Decorar la pared con paneles de luz que cambian de color"
+ },
+ {
+  "id": "amazon-echo-show-5-3-gen",
+  "categoria": "hogar",
+  "subcategoria": "asistentes",
+  "nombre": "Amazon Echo Show 5 (3.ª generación)",
+  "marca": "Amazon",
+  "variante": "Antracita, modelo 2023",
+  "asin": "B09B2S8WKD",
+  "affiliate_url": "https://www.amazon.es/dp/B09B2S8WKD?tag=minijowi-21",
+  "precio": 119.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Pantalla inteligente Amazon Echo Show 5 de 3.ª generación en antracita",
+  "resumen": "Pantalla pequeña con Alexa para la mesilla, la cocina o el escritorio. Tiene cámara con tapa para videollamadas.",
+  "destacado_editorial": "Pantalla pequeña con cámara y tapa",
+  "specs": {
+   "tipo": "Pantalla inteligente de 5,5 pulgadas",
+   "protocolo": "Wi-Fi doble banda, Bluetooth, Matter",
+   "asistentes": "Alexa",
+   "necesita_hub": "No para aparatos Wi-Fi y Matter; no incluye Zigbee ni Thread",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Pantalla": "5,5 pulgadas, táctil",
+   "Cámara": "2 MP con tapa integrada",
+   "Altavoz": "44 mm",
+   "Peso": "456 g"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 8,
+   "privacidad": 6,
+   "funciones": 8,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Ver la hora, el tiempo y recetas, y hacer videollamadas sencillas.",
+  "no_ideal_para": "Quien quiera usarlo como centralita para bombillas o sensores Zigbee.",
+  "cuerpo_editorial": [
+   "Es el Echo Show más pequeño: pantalla de 5,5 pulgadas que cabe en una mesilla y sirve de reloj, despertador y marco de fotos.",
+   "Su cámara de 2 MP es justa, pero tiene tapa y un botón que apaga micrófonos y cámara. Controla aparatos Wi-Fi y Matter, aunque no sirve de centralita Zigbee.",
+   "Hoy cuesta 119 €, casi lo mismo que el Echo Dot Max. Compénsale si de verdad quieres pantalla y cámara en poco espacio."
+  ],
+  "pros": [
+   "Muy compacto",
+   "Cámara con tapa y botón de privacidad",
+   "Fácil de configurar"
+  ],
+  "contras": [
+   "Cámara de solo 2 MP",
+   "Sin Zigbee ni Thread",
+   "Precio actual alto para su tamaño"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Amazon · ficha oficial del Echo Show 5 (especificaciones técnicas)",
+    "url": "https://www.amazon.es/dp/B09B2S8WKD"
+   }
+  ],
+  "para_que": "Reloj con pantalla, recetas y videollamadas en poco espacio"
+ },
+ {
+  "id": "amazon-echo-spot-2024",
+  "categoria": "hogar",
+  "subcategoria": "asistentes",
+  "nombre": "Amazon Echo Spot (modelo 2024)",
+  "marca": "Amazon",
+  "variante": "Negro",
+  "asin": "B0C2S2J7JP",
+  "affiliate_url": "https://www.amazon.es/dp/B0C2S2J7JP?tag=minijowi-21",
+  "precio": 119.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Despertador inteligente Amazon Echo Spot de 2024 en negro",
+  "resumen": "Despertador con Alexa y una pantalla redonda pequeña para ver la hora y el tiempo. No tiene cámara.",
+  "destacado_editorial": "Despertador con Alexa y sin cámara",
+  "specs": {
+   "tipo": "Despertador inteligente con pantalla",
+   "protocolo": "Wi-Fi doble banda (2,4 y 5 GHz), Bluetooth, Matter",
+   "asistentes": "Alexa",
+   "necesita_hub": "No para aparatos Wi-Fi y Matter; no incluye Zigbee ni Thread",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Pantalla": "2,83 pulgadas, 240 x 320",
+   "Cámara": "No tiene",
+   "Altavoz": "44 mm",
+   "Memoria": "1 GB RAM y 8 GB"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 8,
+   "privacidad": 6,
+   "funciones": 7,
+   "calidad_precio": 6
+  },
+  "ideal_para": "La mesilla de noche: hora, alarmas, música suave y control de luces.",
+  "no_ideal_para": "Quien quiera ver vídeos, recetas o hacer videollamadas.",
+  "cuerpo_editorial": [
+   "El Echo Spot es un despertador con Alexa. Su pantalla de 2,83 pulgadas muestra la hora, el tiempo o la canción que suena, y no hay cámara, algo que se agradece en el dormitorio.",
+   "Tiene un altavoz de 44 mm para música o radio y controla luces y enchufes compatibles con la voz. Incluye botón para apagar los micrófonos.",
+   "A 119 € no es barato: si no te importa la pantalla, un Echo Dot hace casi lo mismo por menos."
+  ],
+  "pros": [
+   "Sin cámara: pensado para el dormitorio",
+   "Pantalla con hora y tiempo siempre a la vista",
+   "Botón para apagar micrófonos"
+  ],
+  "contras": [
+   "Pantalla muy pequeña, solo para datos básicos",
+   "Sin Zigbee ni Thread",
+   "Caro para ser un despertador"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Amazon · ficha oficial del Echo Spot (especificaciones técnicas)",
+    "url": "https://www.amazon.es/dp/B0C2S2J7JP"
+   }
+  ],
+  "para_que": "Despertarte, ver la hora y apagar luces desde la cama"
+ },
+ {
+  "id": "amazon-echo-dot-max",
+  "categoria": "hogar",
+  "subcategoria": "asistentes",
+  "nombre": "Amazon Echo Dot Max",
+  "marca": "Amazon",
+  "variante": "Grafito, modelo 2025",
+  "asin": "B0DKLFHZDH",
+  "affiliate_url": "https://www.amazon.es/dp/B0DKLFHZDH?tag=minijowi-21",
+  "precio": 129.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Altavoz inteligente Amazon Echo Dot Max en color grafito",
+  "resumen": "Altavoz con Alexa que suena más lleno que un Echo Dot y hace de centralita Zigbee, Matter y Thread.",
+  "destacado_editorial": "Altavoz compacto que hace de centralita",
+  "specs": {
+   "tipo": "Altavoz inteligente",
+   "protocolo": "Wi-Fi 6E, Bluetooth LE 5.3, Zigbee, Matter y Thread",
+   "asistentes": "Alexa",
+   "necesita_hub": "No; hace de centralita (Zigbee, Matter y router de borde Thread)",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Altavoces": "Tweeter de 0,8\" y woofer de 2,5\"",
+   "Respuesta": "53 Hz – 16 kHz",
+   "Sensores": "Temperatura, luz y presencia",
+   "Peso": "505 g"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 9,
+   "privacidad": 6,
+   "funciones": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Salón o habitación donde quieres música decente y una centralita para el hogar.",
+  "no_ideal_para": "Quien busca pantalla o sonido estéreo con un solo aparato.",
+  "cuerpo_editorial": [
+   "El Echo Dot Max tiene dos altavoces (tweeter y woofer), así que suena con más cuerpo que un Echo Dot normal, y ajusta el sonido a la habitación.",
+   "Lo más útil: hace de centralita Zigbee, Matter y Thread, de modo que conectas bombillas y sensores sin comprar otro puente. Además mide temperatura, luz y presencia para lanzar rutinas.",
+   "Cuesta 129 €, solo 10 € más que el Echo Spot o el Echo Show 5, y a cambio suma una centralita completa."
+  ],
+  "pros": [
+   "Centralita Zigbee, Matter y Thread",
+   "Suena mejor que un Echo Dot",
+   "Sensores para rutinas automáticas"
+  ],
+  "contras": [
+   "Sin pantalla",
+   "Sonido mono con un solo aparato",
+   "Muy ligado a Alexa y a Amazon"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Amazon · ficha oficial del Echo Dot Max (especificaciones técnicas)",
+    "url": "https://www.amazon.es/dp/B0DKLFHZDH"
+   }
+  ],
+  "para_que": "Música y control de toda la casa sin comprar otra centralita"
+ },
+ {
+  "id": "amazon-echo-show-8-2025",
+  "categoria": "hogar",
+  "subcategoria": "asistentes",
+  "nombre": "Amazon Echo Show 8 (modelo 2025)",
+  "marca": "Amazon",
+  "variante": "Gris grafito",
+  "asin": "B0DTQF1MQT",
+  "affiliate_url": "https://www.amazon.es/dp/B0DTQF1MQT?tag=minijowi-21",
+  "precio": 219.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Pantalla inteligente Amazon Echo Show 8 de 2025 en gris grafito",
+  "resumen": "Pantalla de 8,7 pulgadas con Alexa, cámara de 13 MP y centralita Zigbee, Matter y Thread. Para cocina o salón.",
+  "destacado_editorial": "Pantalla mediana con centralita completa",
+  "specs": {
+   "tipo": "Pantalla inteligente de 8,7 pulgadas",
+   "protocolo": "Wi-Fi 6E, Bluetooth, Zigbee, Matter y Thread",
+   "asistentes": "Alexa",
+   "necesita_hub": "No; hace de centralita (Zigbee, Matter y router de borde Thread)",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Pantalla": "8,7 pulgadas, 1340 x 800",
+   "Cámara": "13 MP con encuadre automático",
+   "Audio": "Woofer de 2,8\" y 2 altavoces de rango completo",
+   "Peso": "1 kg"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 9,
+   "privacidad": 5,
+   "funciones": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Cocinas y salones con Alexa: recetas, videollamadas, cámaras y control de la casa.",
+  "no_ideal_para": "Dormitorios o quien prefiera no tener cámara en casa.",
+  "cuerpo_editorial": [
+   "Es la versión nueva del Echo Show 8: pantalla de 8,7 pulgadas, más grande que la del modelo de 2023, y mejor sonido gracias a su woofer.",
+   "La cámara de 13 MP te sigue en las videollamadas y desde la pantalla puedes ver tus cámaras de vigilancia. También hace de centralita Zigbee, Matter y Thread.",
+   "La ficha oficial habla de un botón que apaga micrófonos y cámara, pero no menciona tapa física. Cuesta 219 €."
+  ],
+  "pros": [
+   "Pantalla de 8,7 pulgadas",
+   "Centralita Zigbee, Matter y Thread",
+   "Cámara de 13 MP con encuadre automático"
+  ],
+  "contras": [
+   "Precio alto",
+   "La ficha no menciona tapa física para la cámara",
+   "Muy ligado a Alexa y a Amazon"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Amazon · ficha oficial del Echo Show 8 (2025) (especificaciones técnicas)",
+    "url": "https://www.amazon.es/dp/B0DTQF1MQT"
+   }
+  ],
+  "para_que": "Recetas, videollamadas y control de la casa con pantalla"
+ },
+ {
+  "id": "amazon-echo-studio-2025",
+  "categoria": "hogar",
+  "subcategoria": "asistentes",
+  "nombre": "Amazon Echo Studio (modelo 2025)",
+  "marca": "Amazon",
+  "variante": "Grafito",
+  "asin": "B0DXN1YWZZ",
+  "affiliate_url": "https://www.amazon.es/dp/B0DXN1YWZZ?tag=minijowi-21",
+  "precio": 239.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Altavoz inteligente Amazon Echo Studio de 2025 en color grafito",
+  "resumen": "Altavoz grande de Amazon con Alexa y Dolby Atmos, pensado para el salón. También hace de centralita Zigbee, Matter y Thread.",
+  "destacado_editorial": "Para quien quiere buen sonido con Alexa",
+  "specs": {
+   "tipo": "Altavoz inteligente",
+   "protocolo": "Wi-Fi 6E, Bluetooth LE 5.3, Zigbee, Matter y Thread",
+   "asistentes": "Alexa",
+   "necesita_hub": "No; hace de centralita (Zigbee, Matter y router de borde Thread)",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Altavoces": "Woofer de 3,75\" y 3 de rango completo de 2,25\"",
+   "Sonido": "Dolby Atmos y audio 3D",
+   "Respuesta": "30 Hz – 18 kHz",
+   "Peso": "1,63 kg"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 9,
+   "privacidad": 6,
+   "funciones": 8,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Salones donde la música importa y se usa Alexa para la casa.",
+  "no_ideal_para": "Quien busca pantalla o un altavoz para llevar de un sitio a otro.",
+  "cuerpo_editorial": [
+   "El Echo Studio de 2025 es el altavoz grande de Amazon: cuatro altavoces, Dolby Atmos y ajuste automático a la habitación. Llena bien un salón.",
+   "También hace de centralita Zigbee, Matter y Thread y tiene sensores de temperatura, luz y presencia para crear rutinas.",
+   "Cuesta 239 €. Si la música es secundaria, el Echo Dot Max ofrece la misma centralita por bastante menos."
+  ],
+  "pros": [
+   "Sonido potente con Dolby Atmos",
+   "Centralita Zigbee, Matter y Thread",
+   "Sensores para rutinas automáticas"
+  ],
+  "contras": [
+   "Precio alto",
+   "Sin pantalla",
+   "Grande y pesado (1,63 kg)"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Amazon · ficha oficial del Echo Studio (2025) (especificaciones técnicas)",
+    "url": "https://www.amazon.es/dp/B0DXN1YWZZ"
+   }
+  ],
+  "para_que": "Escuchar música con buen sonido y controlar la casa con la voz"
+ },
+ {
+  "id": "xiaomi-smart-camera-c301",
+  "categoria": "hogar",
+  "subcategoria": "camaras",
+  "nombre": "Xiaomi Smart Camera C301",
+  "marca": "Xiaomi",
+  "variante": "Una cámara",
+  "asin": "B0DJH9QY12",
+  "affiliate_url": "https://www.amazon.es/dp/B0DJH9QY12?tag=minijowi-21",
+  "precio": 29.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Cámara de interior orientable Xiaomi Smart Camera C301",
+  "resumen": "Cámara de interior 2K que gira 360° y avisa al móvil cuando detecta a una persona.",
+  "destacado_editorial": "Cámara giratoria 2K muy barata",
+  "specs": {
+   "tipo": "Cámara de interior orientable",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Google",
+   "necesita_hub": "No",
+   "suscripcion": "No con tarjeta microSD; nube de pago opcional",
+   "guardado_local": "microSD de 8 a 256 GB"
+  },
+  "specs_extra": {
+   "Imagen": "2K, 3 MP (2304 × 1296)",
+   "Giro": "360° en horizontal, 107° en vertical",
+   "Detección": "Personas, con IA en la propia cámara"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Vigilar una habitación, la entrada o a la mascota gastando poco.",
+  "no_ideal_para": "Quien quiera grabar en exterior o solo tenga Wi-Fi de 5 GHz.",
+  "cuerpo_editorial": [
+   "Es una cámara de interior que se mueve con el móvil: gira a los lados y arriba y abajo, así que con una sola cubres casi toda la habitación. Graba en 2K y mantiene el color con poca luz.",
+   "Detecta personas dentro de la propia cámara, sin pasar por la nube, y te manda un aviso. Para guardar vídeos basta una tarjeta microSD; la nube es opcional y de pago.",
+   "Necesita Wi-Fi de 2,4 GHz y la tarjeta no viene en la caja. Hoy quedan pocas unidades en Amazon: mira la disponibilidad antes de decidir."
+  ],
+  "pros": [
+   "Gira 360° y cubre toda la sala",
+   "Detecta personas sin nube",
+   "Precio muy bajo"
+  ],
+  "contras": [
+   "Tarjeta microSD aparte",
+   "Solo Wi-Fi 2,4 GHz",
+   "Sin sirena"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Xiaomi · página oficial",
+    "url": "https://www.mi.com/es/product/xiaomi-smart-camera-c301/"
+   },
+   {
+    "titulo": "Xiaomi · especificaciones oficiales",
+    "url": "https://www.mi.com/es/product/xiaomi-smart-camera-c301/specs/"
+   }
+  ],
+  "para_que": "Ver cualquier rincón de casa desde el móvil por poco dinero"
+ },
+ {
+  "id": "tapo-c320ws",
+  "categoria": "hogar",
+  "subcategoria": "camaras",
+  "nombre": "Tapo C320WS",
+  "marca": "TP-Link",
+  "variante": "Una cámara",
+  "asin": "B098TVZ6TS",
+  "affiliate_url": "https://www.amazon.es/dp/B098TVZ6TS?tag=minijowi-21",
+  "precio": 37.68,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Cámara de exterior Tapo C320WS",
+  "resumen": "Cámara de exterior 2K con visión nocturna en color, sirena, focos y conexión por cable de red si la quieres.",
+  "destacado_editorial": "La cámara de exterior barata y completa",
+  "specs": {
+   "tipo": "Cámara de exterior fija",
+   "protocolo": "Wi-Fi 2,4 GHz o cable de red (Ethernet)",
+   "asistentes": "Alexa, Google",
+   "necesita_hub": "No",
+   "suscripcion": "Opcional (Tapo Care)",
+   "guardado_local": "microSD hasta 512 GB (no incluida)"
+  },
+  "specs_extra": {
+   "Imagen": "2K QHD (2560 × 1440)",
+   "Visión nocturna": "Hasta 29,9 m por infrarrojos; también en color",
+   "Alarma": "Sirena de 91 dB y 2 focos",
+   "Protección": "IP66"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 8,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Vigilar la fachada, el patio o el garaje sin pagar cuotas.",
+  "no_ideal_para": "Quien no tenga un enchufe cerca: va siempre conectada a la corriente.",
+  "cuerpo_editorial": [
+   "Cámara para fuera de casa: aguanta lluvia y polvo (IP66) y graba en 2K. De noche ve en color si hay algo de luz y, si no, usa infrarrojos de largo alcance.",
+   "Distingue personas y vehículos, y puede asustar con sirena y focos. Además del Wi-Fi tiene puerto de red, útil si el router queda lejos.",
+   "Necesita corriente fija, así que piensa antes dónde la vas a poner. Para grabar sin cuotas, añade una tarjeta microSD. Los datos técnicos son de la versión V2 en la web de TP-Link."
+  ],
+  "pros": [
+   "2K y visión nocturna en color",
+   "Sirena y focos incluidos",
+   "Admite cable de red"
+  ],
+  "contras": [
+   "Necesita enchufe cerca",
+   "Tarjeta aparte",
+   "Sin Apple Home"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link · especificaciones oficiales",
+    "url": "https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c320ws/"
+   }
+  ],
+  "para_que": "Vigilar el exterior de casa sin gastar mucho"
+ },
+ {
+  "id": "tapo-d210",
+  "categoria": "hogar",
+  "subcategoria": "camaras",
+  "nombre": "Tapo D210",
+  "marca": "TP-Link",
+  "variante": "Videotimbre con timbre interior",
+  "asin": "B0DN6LZGBW",
+  "affiliate_url": "https://www.amazon.es/dp/B0DN6LZGBW?tag=minijowi-21",
+  "precio": 67.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Videotimbre con batería Tapo D210",
+  "resumen": "Videotimbre 2K con batería de hasta 6 meses, timbre interior incluido y detección de personas sin cuota.",
+  "destacado_editorial": "El videotimbre sin obras y sin cuotas",
+  "specs": {
+   "tipo": "Videotimbre con batería",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Google",
+   "necesita_hub": "No",
+   "suscripcion": "Opcional (Tapo Care); detección de personas gratis",
+   "guardado_local": "microSD hasta 512 GB (no incluida)"
+  },
+  "specs_extra": {
+   "Imagen": "2K, 3 MP (2304 × 1296)",
+   "Campo de visión": "160° en diagonal",
+   "Batería": "6400 mAh, hasta 180 días",
+   "Protección": "IP65"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Ver quién llama sin hacer obras ni pagar cuotas.",
+  "no_ideal_para": "Quien no quiera recargar la batería de vez en cuando.",
+  "cuerpo_editorial": [
+   "Es un timbre con cámara que funciona con batería, así que no hace falta cablear nada. Graba en 2K y ve bastante de la puerta gracias a su ángulo amplio.",
+   "Avisa al móvil cuando detecta a una persona sin pagar nada. Hablas con quien llama desde la app y la caja trae un timbre para dentro de casa.",
+   "La batería dura meses, pero hay que recargarla. Para guardar vídeos sin cuota, pon una tarjeta microSD. Solo usa Wi-Fi de 2,4 GHz."
+  ],
+  "pros": [
+   "Instalación sin cables",
+   "Timbre interior incluido",
+   "Detección de personas gratis"
+  ],
+  "contras": [
+   "Hay que recargar la batería",
+   "Tarjeta aparte",
+   "Solo Wi-Fi 2,4 GHz"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link · especificaciones oficiales",
+    "url": "https://www.tp-link.com/es/home-networking/cloud-camera/tapo-d210/"
+   },
+   {
+    "titulo": "Tapo · página oficial",
+    "url": "https://www.tapo.com/en/product/smart-camera/tapo-d210/"
+   }
+  ],
+  "para_que": "Ver y hablar con quien llama a la puerta sin obras"
+ },
+ {
+  "id": "blink-outdoor-4-sync-module-core",
+  "categoria": "hogar",
+  "subcategoria": "camaras",
+  "nombre": "Blink Outdoor 4",
+  "marca": "Blink",
+  "variante": "1 cámara con Sync Module Core",
+  "asin": "B0DHLV4P1B",
+  "affiliate_url": "https://www.amazon.es/dp/B0DHLV4P1B?tag=minijowi-21",
+  "precio": 79.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Cámara de exterior con pilas Blink Outdoor 4",
+  "resumen": "Cámara de exterior sin cables que funciona con dos pilas AA hasta 2 años. Muy fácil de poner, pero para guardar vídeos pide suscripción.",
+  "destacado_editorial": "La más fácil de poner, con cuota",
+  "specs": {
+   "tipo": "Cámara de exterior con pilas",
+   "protocolo": "Wi-Fi a través del Sync Module",
+   "asistentes": "Alexa",
+   "necesita_hub": "Sí, Sync Module (incluido el Core)",
+   "suscripcion": "Necesaria para guardar vídeos en la nube y para detectar personas",
+   "guardado_local": "No con el Sync Module Core; hace falta un Sync Module 2 y una memoria USB, aparte"
+  },
+  "specs_extra": {
+   "Vídeo": "1080p HD",
+   "Campo de visión": "143°",
+   "Pilas": "2 AA de litio, hasta 2 años",
+   "Protección": "IP65"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 5,
+   "privacidad": 4,
+   "funciones": 5,
+   "calidad_precio": 5
+  },
+  "ideal_para": "Quien quiere una cámara sin cables en minutos y ya usa Alexa.",
+  "no_ideal_para": "Quien no quiera pagar cuota: con este pack no se pueden guardar vídeos sin ella.",
+  "cuerpo_editorial": [
+   "Es una cámara para exterior sin cables: va con dos pilas AA que, según Blink, duran hasta 2 años. Se pone en cualquier sitio y aguanta la lluvia (IP65).",
+   "Este pack trae el Sync Module Core, que conecta la cámara al Wi-Fi. Ojo: ese módulo no permite guardar vídeos en casa. Para grabar necesitas el plan de pago de Blink o comprar aparte un Sync Module 2 con memoria USB.",
+   "La detección de personas también pide suscripción. Graba en 1080p, menos que otras de su precio. Le va bien a quien busca comodidad y usa Alexa."
+  ],
+  "pros": [
+   "Sin cables, con pilas que duran mucho",
+   "Muy fácil de instalar",
+   "Se integra con Alexa"
+  ],
+  "contras": [
+   "Sin cuota no guarda vídeos",
+   "Detección de personas de pago",
+   "Solo 1080p"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Blink · preguntas frecuentes de la Outdoor 4",
+    "url": "https://support.blinkforhome.com/es_ES/outdoor4-camera-faq"
+   },
+   {
+    "titulo": "Blink · preguntas frecuentes del Sync Module Core",
+    "url": "https://support.blinkforhome.com/en_US/faq-sync-module-core/sync-module-core-faq"
+   }
+  ],
+  "para_que": "Vigilar el exterior sin cables ni obras"
+ },
+ {
+  "id": "reolink-video-doorbell-wifi",
+  "categoria": "hogar",
+  "subcategoria": "camaras",
+  "nombre": "Reolink Video Doorbell WiFi",
+  "marca": "Reolink",
+  "variante": "Versión Wi-Fi con cable",
+  "asin": "B0B4KBMDD3",
+  "affiliate_url": "https://www.amazon.es/dp/B0B4KBMDD3?tag=minijowi-21",
+  "precio": 121.9,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Videotimbre con cable Reolink Video Doorbell WiFi",
+  "resumen": "Videotimbre de 5 MP con cable, Wi-Fi de 2,4 y 5 GHz y grabación en tarjeta sin cuotas.",
+  "destacado_editorial": "El videotimbre sin cuotas que no depende de la nube",
+  "specs": {
+   "tipo": "Videotimbre con cable",
+   "protocolo": "Wi-Fi 2,4/5 GHz o cable de red (Ethernet)",
+   "asistentes": "Google, Alexa (Echo Show)",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "microSD hasta 256 GB (no incluida); también grabador o Home Hub de Reolink"
+  },
+  "specs_extra": {
+   "Imagen": "5 MP (2560 × 1920)",
+   "Campo de visión": "180° en diagonal",
+   "Alimentación": "Cable de timbre de 12–24 V CA o 24 V CC",
+   "Protección": "IP65"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 6,
+   "compatibilidad": 7,
+   "privacidad": 9,
+   "funciones": 9,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien ya tiene cable de timbre en la puerta y no quiere cuotas.",
+  "no_ideal_para": "Quien no tenga cableado en la puerta: no lleva batería.",
+  "cuerpo_editorial": [
+   "Es un timbre con cámara que va conectado al cable del timbre de siempre, así que nunca hay que cargarlo. La imagen es de 5 MP, con un ángulo muy amplio.",
+   "Graba en tarjeta microSD y detecta personas sin pagar nada, sin depender de la nube. Funciona con Wi-Fi de 2,4 y de 5 GHz, y también por cable de red.",
+   "Según Reolink, la caja trae un timbre para dentro de casa. Antes de comprar, comprueba que en tu puerta hay cable de timbre: si no lo hay, mejor uno con batería."
+  ],
+  "pros": [
+   "Sin cuotas, graba en tarjeta",
+   "Imagen de 5 MP",
+   "Wi-Fi de 5 GHz"
+  ],
+  "contras": [
+   "Necesita cable de timbre",
+   "Instalación más técnica",
+   "Tarjeta aparte"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Reolink · página oficial",
+    "url": "https://reolink.com/es/product/reolink-video-doorbell-wifi/"
+   }
+  ],
+  "para_que": "Ver y hablar con quien llama sin pagar cuotas"
+ },
+ {
+  "id": "tapo-c660-kit",
+  "categoria": "hogar",
+  "subcategoria": "camaras",
+  "nombre": "Tapo C660 KIT",
+  "marca": "TP-Link",
+  "variante": "Cámara con panel solar",
+  "asin": "B0FDQTRVSZ",
+  "affiliate_url": "https://www.amazon.es/dp/B0FDQTRVSZ?tag=minijowi-21",
+  "precio": 129.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Cámara de exterior orientable Tapo C660 con panel solar",
+  "resumen": "Cámara de exterior 4K que gira 360°, sigue a las personas y se carga con el panel solar incluido.",
+  "destacado_editorial": "4K, giro de 360° y panel solar",
+  "specs": {
+   "tipo": "Cámara de exterior orientable con batería y panel solar",
+   "protocolo": "Wi-Fi 2,4/5 GHz",
+   "asistentes": "Alexa, Google",
+   "necesita_hub": "No",
+   "suscripcion": "Opcional (Tapo Care)",
+   "guardado_local": "microSD hasta 512 GB (no incluida); o hub Tapo H500, aparte"
+  },
+  "specs_extra": {
+   "Imagen": "4K, 8 MP (3840 × 2160)",
+   "Giro": "360° en horizontal, 90° en vertical",
+   "Batería": "10 000 mAh con panel solar incluido",
+   "Alarma": "Sirena de 93,3 dB y 2 focos"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 7,
+   "privacidad": 8,
+   "funciones": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Vigilar un jardín o una parcela grande sin cables.",
+  "no_ideal_para": "Quien tenga poca luz solar donde va la cámara.",
+  "cuerpo_editorial": [
+   "Cámara para exterior que se puede girar desde el móvil y seguir sola a una persona. Graba en 4K y ve en color de noche gracias a sus focos.",
+   "Lleva una batería grande y un panel solar en la caja, así que no hace falta enchufe. Distingue personas, mascotas y vehículos, y tiene sirena. Funciona con Wi-Fi de 2,4 y 5 GHz.",
+   "Para grabar sin cuotas, añade una tarjeta microSD. Si el sitio tiene poca luz solar, tendrás que cargarla de vez en cuando."
+  ],
+  "pros": [
+   "4K y giro de 360°",
+   "Panel solar incluido",
+   "Wi-Fi de 5 GHz"
+  ],
+  "contras": [
+   "Tarjeta aparte",
+   "Depende de que le dé el sol",
+   "Sin Apple Home"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link · especificaciones oficiales",
+    "url": "https://www.tp-link.com/es/home-networking/cloud-camera/tapo-c660-kit/"
+   }
+  ],
+  "para_que": "Vigilar el exterior sin cables y con mucho detalle"
+ },
+ {
+  "id": "shelly-plug-m-gen3",
+  "categoria": "hogar",
+  "subcategoria": "enchufes",
+  "nombre": "Shelly Plug M Gen3",
+  "marca": "Shelly",
+  "variante": "Una unidad, blanco",
+  "asin": "B0GHYRQ368",
+  "affiliate_url": "https://www.amazon.es/dp/B0GHYRQ368?tag=minijowi-21",
+  "precio": 12.9,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Enchufe inteligente Shelly Plug M Gen3 blanco",
+  "resumen": "Enchufe inteligente con Matter que mide el consumo y puede funcionar en tu red sin depender de la nube.",
+  "destacado_editorial": "El enchufe barato que no necesita la nube",
+  "specs": {
+   "tipo": "Enchufe inteligente",
+   "protocolo": "Wi-Fi 2,4 GHz, Bluetooth 4.2 y Matter",
+   "asistentes": "Apple Home, Alexa, Google Home, SmartThings y Home Assistant (por Matter)",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "Funciona dentro de tu red; la nube de Shelly es opcional"
+  },
+  "specs_extra": {
+   "Carga máxima": "13 A, 3000 W (cargas resistivas)",
+   "Consumo": "Mide potencia y energía",
+   "Enchufe": "Schuko (tipo F)",
+   "Extra": "Repetidor Wi-Fi y pasarela Bluetooth"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 9,
+   "privacidad": 9,
+   "funciones": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien quiere un enchufe barato que mida el consumo y funcione con Apple, Google, Alexa o Home Assistant.",
+  "no_ideal_para": "Aparatos que pasen de 13 A o quien solo tiene Wi-Fi de 5 GHz.",
+  "cuerpo_editorial": [
+   "El Plug M Gen3 es un enchufe inteligente pequeño de Shelly. Se conecta por Wi-Fi y Bluetooth y es compatible con Matter, así que puedes añadirlo a Apple Home, Google Home, Alexa, SmartThings o Home Assistant.",
+   "Su gran ventaja es que no depende de la nube: puede trabajar solo dentro de tu red, con horarios y acciones locales, y la app de Shelly es opcional. Además mide la potencia y la energía del aparato que conectes, y puede hacer de repetidor Wi-Fi.",
+   "Antes de comprar, mira la potencia: admite hasta 13 A y 3000 W con cargas resistivas. Para casi todo en casa sobra, pero un radiador eléctrico muy potente puede quedarse cerca del límite."
+  ],
+  "pros": [
+   "Compatible con Matter: vale para casi cualquier sistema",
+   "Funciona en local, sin depender de la nube",
+   "Mide el consumo",
+   "Precio muy bajo"
+  ],
+  "contras": [
+   "Solo Wi-Fi de 2,4 GHz",
+   "Con Matter activado no se pueden usar los scripts de Shelly"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Shelly · ficha técnica oficial (Knowledge Base)",
+    "url": "https://kb.shelly.cloud/knowledge-base/shelly-plug-m-gen3"
+   }
+  ],
+  "para_que": "Encender y apagar aparatos y ver cuánto gastan, sin depender de la nube"
+ },
+ {
+  "id": "kasa-ke100-kit",
+  "categoria": "hogar",
+  "subcategoria": "enchufes",
+  "nombre": "Kasa KE100 (kit con concentrador)",
+  "marca": "TP-Link",
+  "variante": "Kit: una válvula KE100 y concentrador KH100",
+  "asin": "B0BG5DWY74",
+  "affiliate_url": "https://www.amazon.es/dp/B0BG5DWY74?tag=minijowi-21",
+  "precio": 39.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Válvula termostática inteligente Kasa KE100 con su concentrador KH100",
+  "resumen": "Cabezal inteligente para radiadores con su concentrador, para poner horarios y temperatura en cada habitación desde el móvil.",
+  "destacado_editorial": "La forma barata de empezar con los radiadores",
+  "specs": {
+   "tipo": "Válvula termostática de radiador con concentrador",
+   "protocolo": "Radio de 868 MHz entre válvula y concentrador; el concentrador va por Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Asistente de Google y Atajos de Siri",
+   "necesita_hub": "Sí, concentrador KH100 (incluido)",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Pilas": "2 × AA; según TP-Link, una temporada de calefacción",
+   "Rosca": "M30 × 1,5, con adaptadores RA, RAV y RAVL",
+   "Capacidad": "Hasta 32 radiadores por concentrador"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 7,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Pisos con radiadores de agua que quieren una temperatura distinta en cada habitación.",
+  "no_ideal_para": "Casas con suelo radiante o sin radiadores de agua caliente.",
+  "cuerpo_editorial": [
+   "Este kit trae un cabezal inteligente KE100 para un radiador y el concentrador KH100, que se enchufa a la corriente y une las válvulas con tu Wi-Fi. Cambias el cabezal de siempre por este y ya puedes fijar la temperatura de esa habitación desde la app Kasa.",
+   "Permite horarios por habitación, protección contra heladas y bloqueo para niños. Las válvulas hablan con el concentrador por una radio de largo alcance y cada concentrador admite hasta 32 radiadores, así que puedes ir añadiendo válvulas poco a poco.",
+   "Antes de comprar, mira la rosca de tus radiadores: encaja en la mayoría (M30 × 1,5) y trae tres adaptadores. Regula cada radiador, pero no enciende ni apaga la caldera."
+  ],
+  "pros": [
+   "Precio bajo para empezar, con concentrador incluido",
+   "Hasta 32 radiadores con un solo concentrador",
+   "Trae adaptadores para la mayoría de válvulas",
+   "Funciona con Alexa y Asistente de Google"
+  ],
+  "contras": [
+   "Usa la app Kasa, aparte de la de Tapo",
+   "Sin Matter ni Apple Home (solo Atajos de Siri)",
+   "No controla la caldera"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link · página oficial del KE100 KIT",
+    "url": "https://www.tp-link.com/es/home-networking/smart-thermostat/ke100-kit/"
+   }
+  ],
+  "para_que": "Calentar cada habitación a su temperatura y gastar menos en calefacción"
+ },
+ {
+  "id": "aqara-sensor-movimiento-luz-p2",
+  "categoria": "hogar",
+  "subcategoria": "enchufes",
+  "nombre": "Aqara Motion and Light Sensor P2",
+  "marca": "Aqara",
+  "variante": "Una unidad",
+  "asin": "B0CT8W9NRB",
+  "affiliate_url": "https://www.amazon.es/dp/B0CT8W9NRB?tag=minijowi-21",
+  "precio": 33.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Sensor de movimiento y luz Aqara P2",
+  "resumen": "Sensor de movimiento con medidor de luz que usa Thread y Matter, para encender luces o recibir avisos al detectar a alguien.",
+  "destacado_editorial": "Sensor de movimiento sin cables y con Matter",
+  "specs": {
+   "tipo": "Sensor de movimiento y de luz",
+   "protocolo": "Thread y Bluetooth 5.0 (Matter sobre Thread)",
+   "asistentes": "Plataformas compatibles con Matter, como Apple Home o Home Assistant",
+   "necesita_hub": "Sí: un router de borde Thread; para usarlo en la app Aqara Home, el Hub M3",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Detección": "Hasta 7 m; 170° en horizontal y 45° en vertical",
+   "Pilas": "2 × CR2450 (Aqara indica hasta 2 años)",
+   "Temperatura de uso": "−10 a 55 °C"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 6,
+   "compatibilidad": 8,
+   "privacidad": 9,
+   "funciones": 6,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Encender luces al pasar por el pasillo, el baño o la entrada, si ya tienes un router Thread.",
+  "no_ideal_para": "Quien no tiene ningún router de borde Thread en casa.",
+  "cuerpo_editorial": [
+   "El P2 es un sensor pequeño que detecta movimiento y mide la luz. Va con pilas, así que lo puedes poner donde quieras sin cables, y se conecta a tu casa inteligente con Thread y Matter.",
+   "Al medir también la luz, puedes hacer que la lámpara solo se encienda cuando de verdad está oscuro. Detecta hasta 7 metros con un ángulo amplio y Aqara indica que las pilas duran hasta dos años.",
+   "Antes de comprar, comprueba que tienes un router de borde Thread (por ejemplo, el Aqara Hub M3 u otro compatible). Tiene menos ajustes que los sensores Zigbee de Aqara: no se puede cambiar la sensibilidad y, por defecto, tarda un minuto en dar la zona por vacía."
+  ],
+  "pros": [
+   "Sin cables y con pilas de larga duración",
+   "Matter: funciona con varias plataformas",
+   "Mide también la luz",
+   "Trabaja en local por Thread"
+  ],
+  "contras": [
+   "Necesita un router de borde Thread",
+   "Pocos ajustes: sin sensibilidad regulable",
+   "En la app Aqara solo funciona con el Hub M3"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Aqara · especificaciones oficiales",
+    "url": "https://www.aqara.com/eu/product/motion-and-light-sensor-p2-specs/"
+   },
+   {
+    "titulo": "SmartHomeScene · análisis del Aqara P2",
+    "url": "https://smarthomescene.com/reviews/aqara-p2-thread-motion-and-light-sensor-review"
+   }
+  ],
+  "para_que": "Que las luces se enciendan solas al pasar"
+ },
+ {
+  "id": "switchbot-hub-2",
+  "categoria": "hogar",
+  "subcategoria": "enchufes",
+  "nombre": "SwitchBot Hub 2",
+  "marca": "SwitchBot",
+  "variante": "Una unidad",
+  "asin": "B0BM8VS13P",
+  "affiliate_url": "https://www.amazon.es/dp/B0BM8VS13P?tag=minijowi-21",
+  "precio": 71.89,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Concentrador SwitchBot Hub 2 con mando por infrarrojos y sensor de temperatura",
+  "resumen": "Hub de SwitchBot que hace de mando universal por infrarrojos y mide la temperatura y la humedad de la habitación.",
+  "destacado_editorial": "Mando universal y termómetro en uno",
+  "specs": {
+   "tipo": "Concentrador con mando por infrarrojos y termohigrómetro",
+   "protocolo": "Wi-Fi 2,4 GHz, Bluetooth 4.2 e infrarrojos; Matter por Wi-Fi",
+   "asistentes": "Alexa, Asistente de Google, Atajos de Siri, IFTTT y Apple Home (por Matter)",
+   "necesita_hub": "No; para usar Matter hace falta un controlador como HomePod mini o Google Nest",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Infrarrojos": "Emite hasta 30 m",
+   "Temperatura": "−20 a 80 °C (±0,2 °C entre 0 y 65 °C)",
+   "Humedad": "0 a 99 % (±2 % entre 10 y 90 %)",
+   "Tamaño": "80 × 70 × 23 mm, 63 g"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 9,
+   "privacidad": 7,
+   "funciones": 9,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Manejar aire acondicionado, tele o ventiladores con mando desde el móvil o con la voz.",
+  "no_ideal_para": "Quien solo tiene Wi-Fi de 5 GHz o no tiene aparatos con mando a distancia.",
+  "cuerpo_editorial": [
+   "El Hub 2 es el centro de la casa SwitchBot. Hace de mando universal por infrarrojos: la tele, el aire acondicionado o el ventilador pasan a manejarse desde el móvil o con la voz, con Alexa, Google o Siri.",
+   "Además lleva un sensor de temperatura y humedad bastante preciso, así que puedes crear reglas como encender el aire cuando la habitación pase de cierta temperatura. También conecta a internet los aparatos Bluetooth de SwitchBot y los lleva a Apple Home mediante Matter.",
+   "Antes de comprar, ten en cuenta que solo usa Wi-Fi de 2,4 GHz y que, para Matter, necesitas un controlador aparte (por ejemplo, un HomePod mini o un Google Nest). Si solo quieres un termómetro, el Meter Plus sale mucho más barato."
+  ],
+  "pros": [
+   "Mando universal por infrarrojos con alcance de hasta 30 m",
+   "Termómetro e higrómetro precisos",
+   "Lleva los aparatos SwitchBot a Alexa, Google y Apple Home"
+  ],
+  "contras": [
+   "Solo Wi-Fi de 2,4 GHz",
+   "Para Matter necesita un controlador aparte",
+   "Caro si solo quieres medir la temperatura"
+  ],
+  "fuentes": [
+   {
+    "titulo": "SwitchBot · página oficial del Hub 2",
+    "url": "https://www.switch-bot.com/pages/switchbot-hub-2"
+   }
+  ],
+  "para_que": "Manejar la tele y el aire acondicionado desde el móvil"
+ },
+ {
+  "id": "netatmo-estacion-meteorologica",
+  "categoria": "hogar",
+  "subcategoria": "enchufes",
+  "nombre": "Netatmo Estación Meteorológica Inteligente",
+  "marca": "Netatmo",
+  "variante": "Módulo interior y exterior (NWS01-EC)",
+  "asin": "B0098MGWA8",
+  "affiliate_url": "https://www.amazon.es/dp/B0098MGWA8?tag=minijowi-21",
+  "precio": 99.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Estación meteorológica Netatmo con módulo interior y módulo exterior",
+  "resumen": "Estación con un módulo para dentro y otro para fuera que mide temperatura, humedad, presión, CO₂ y ruido, y lo guarda todo en la app.",
+  "destacado_editorial": "Para saber el tiempo y cuándo ventilar",
+  "specs": {
+   "tipo": "Estación meteorológica interior y exterior",
+   "protocolo": "Wi-Fi 2,4 GHz (802.11 b/g/n); radio de 868 MHz entre módulos",
+   "asistentes": "Alexa",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "Historial de medidas en la app"
+  },
+  "specs_extra": {
+   "Exterior": "−40 a 65 °C (±0,3 °C)",
+   "Calidad del aire": "CO₂ de 0 a 5000 ppm (módulo interior)",
+   "Ruido": "35 a 120 dB",
+   "Alimentación": "Interior a la corriente; exterior con pilas AAA incluidas"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 6,
+   "privacidad": 7,
+   "funciones": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien quiere ver el tiempo de su casa y la calidad del aire interior desde el móvil.",
+  "no_ideal_para": "Quien quiere una pantalla para mirar los datos sin usar el móvil.",
+  "cuerpo_editorial": [
+   "La estación de Netatmo tiene dos piezas de aluminio: una dentro de casa, enchufada, y otra fuera, con pilas. Miden temperatura, humedad y presión, y la de dentro también el CO₂ y el ruido. Guarda los datos cada 5 minutos y los ves en la app.",
+   "Lo más útil es el CO₂: al tocar el módulo interior se ilumina de un color según la calidad del aire, y la app puede avisarte cuando conviene ventilar. Se puede ampliar con pluviómetro o anemómetro, que se venden aparte.",
+   "Antes de comprar, ten en cuenta que no tiene pantalla: todo se consulta en el móvil. Netatmo vende también una 2.ª generación, más cara; esta es la versión clásica."
+  ],
+  "pros": [
+   "Mide CO₂ y ruido además del tiempo",
+   "Datos precisos con historial en la app",
+   "Ampliable con pluviómetro y anemómetro",
+   "Diseño de aluminio discreto"
+  ],
+  "contras": [
+   "No tiene pantalla: todo se ve en el móvil",
+   "Pocas integraciones de voz confirmadas (Alexa)"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Netatmo · página oficial con ficha técnica",
+    "url": "https://www.netatmo.com/en-gb/smart-weather-station"
+   },
+   {
+    "titulo": "Netatmo · página oficial en España",
+    "url": "https://www.netatmo.com/es-es/smart-weather-station"
+   }
+  ],
+  "para_que": "Saber el tiempo que hace fuera y cuándo ventilar dentro"
+ },
+ {
+  "id": "aqara-hub-m3",
+  "categoria": "hogar",
+  "subcategoria": "enchufes",
+  "nombre": "Aqara Hub M3",
+  "marca": "Aqara",
+  "variante": "Una unidad",
+  "asin": "B0CWLHSKYC",
+  "affiliate_url": "https://www.amazon.es/dp/B0CWLHSKYC?tag=minijowi-21",
+  "precio": 159.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Centralita domótica Aqara Hub M3",
+  "resumen": "Centralita que une aparatos Zigbee, Thread y Matter, hace las automatizaciones en local y trae emisor de infrarrojos.",
+  "destacado_editorial": "La centralita para una casa con muchos sensores",
+  "specs": {
+   "tipo": "Centralita domótica (hub) con Matter",
+   "protocolo": "Zigbee, Thread, Bluetooth 5.1, Wi-Fi 2,4/5 GHz y cable de red con PoE",
+   "asistentes": "Apple Home, Google Home y Alexa (por Matter)",
+   "necesita_hub": "No: es la propia centralita",
+   "suscripcion": "No",
+   "guardado_local": "Automatizaciones en local, sin depender de la nube"
+  },
+  "specs_extra": {
+   "Conexión": "Wi-Fi 2,4/5 GHz o cable de red con PoE (48 V)",
+   "Infrarrojos": "Emisor IR para el aire acondicionado",
+   "Altavoz": "95 dB",
+   "Tamaño": "105 × 105 × 36,5 mm"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 6,
+   "compatibilidad": 9,
+   "privacidad": 9,
+   "funciones": 10,
+   "calidad_precio": 7
+  },
+  "ideal_para": "Casas con muchos sensores Aqara que quieren todo en local y compatible con Matter.",
+  "no_ideal_para": "Quien solo tiene un par de aparatos o busca algo sencillo para empezar.",
+  "cuerpo_editorial": [
+   "El Hub M3 es la centralita grande de Aqara. Habla Zigbee, Thread y Bluetooth, y se conecta a internet por Wi-Fi de 2,4 o 5 GHz o por cable de red, que incluso puede darle la corriente (PoE).",
+   "Hace de controlador Matter y de router de borde Thread, y pasa tus aparatos Aqara a Apple Home, Google Home o Alexa. Las automatizaciones van en local, sin depender de la nube. Además trae emisor de infrarrojos para el aire acondicionado y un altavoz de 95 dB.",
+   "Antes de comprar, piensa si te compensa: para dos o tres sensores es mucho aparato y Aqara tiene hubs más baratos. Encaja en casas con muchos dispositivos o si quieres usar sensores Thread, como el P2, en la app de Aqara."
+  ],
+  "pros": [
+   "Une Zigbee, Thread y Matter en un solo aparato",
+   "Automatizaciones en local",
+   "Wi-Fi de 5 GHz y opción de cable con PoE",
+   "Emisor de infrarrojos y altavoz"
+  ],
+  "contras": [
+   "Precio alto si tienes pocos aparatos",
+   "Muchas opciones para quien empieza"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Aqara · especificaciones oficiales",
+    "url": "https://www.aqara.com/eu/product/hub-m3-specs/"
+   },
+   {
+    "titulo": "HomeKit News · análisis del Hub M3",
+    "url": "https://homekitnews.com/2024/05/27/aqara-hub-m3-review/"
+   }
+  ],
+  "para_que": "Juntar y automatizar todos los aparatos de casa en local"
+ },
+ {
+  "id": "tapo-l900-5",
+  "categoria": "hogar",
+  "subcategoria": "luces",
+  "nombre": "Tapo L900-5",
+  "marca": "TP-Link",
+  "variante": "Tira de 5 m, una unidad",
+  "asin": "B098FJ6LXB",
+  "affiliate_url": "https://www.amazon.es/dp/B098FJ6LXB?tag=minijowi-21",
+  "precio": 16.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Tira LED inteligente Tapo L900-5 de 5 metros",
+  "resumen": "Tira LED de colores de 5 m que se pega con adhesivo y se maneja desde el móvil o con la voz, sin centralita.",
+  "destacado_editorial": "La tira LED sencilla y barata",
+  "specs": {
+   "tipo": "Tira LED de colores",
+   "protocolo": "Wi-Fi 2,4 GHz",
+   "asistentes": "Alexa, Asistente de Google",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Longitud": "5 m (se puede cortar)",
+   "Consumo": "13,5 W",
+   "Regulación": "1–100 % desde la app"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 6,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Dar luz de ambiente detrás de la tele, un mueble o la cama gastando poco.",
+  "no_ideal_para": "Quien solo tiene Wi-Fi de 5 GHz o quiere regular la luz sin internet.",
+  "cuerpo_editorial": [
+   "Es una tira de luces de colores de 5 metros que se pega con el adhesivo 3M que trae. Se conecta al Wi-Fi de casa y se maneja con la app Tapo, con Alexa o con el Asistente de Google. No hace falta centralita.",
+   "Lo bueno: cuesta poco, se pone en un momento y permite horarios, ambientes guardados y un modo ausente que enciende y apaga la luz como si hubiera alguien en casa.",
+   "Antes de comprar: se puede cortar a medida, pero el trozo sobrante ya no sirve, así que mide bien. Solo usa Wi-Fi de 2,4 GHz y, según TP-Link, la intensidad se regula a través de la app y la nube."
+  ],
+  "pros": [
+   "Muy barata para 5 m",
+   "Sin centralita",
+   "Se corta a medida",
+   "Horarios y modo ausente"
+  ],
+  "contras": [
+   "Solo Wi-Fi de 2,4 GHz",
+   "El trozo cortado no se reutiliza",
+   "Regular la luz depende de internet"
+  ],
+  "fuentes": [
+   {
+    "titulo": "TP-Link Tapo · página oficial L900-5",
+    "url": "https://www.tapo.com/es/product/tapo-l900-5-light-strip/v1.20/1-pack"
+   }
+  ],
+  "para_que": "Poner luz de colores detrás de la tele o de un mueble por poco dinero"
+ },
+ {
+  "id": "govee-h618a-tira-rgbic-5m",
+  "categoria": "hogar",
+  "subcategoria": "luces",
+  "nombre": "Govee tira LED RGBIC 5 m (H618A)",
+  "marca": "Govee",
+  "variante": "Tira de 5 m, modelo H618A",
+  "asin": "B0DHZWT4DV",
+  "affiliate_url": "https://www.amazon.es/dp/B0DHZWT4DV?tag=minijowi-21",
+  "precio": 18.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Tira LED Govee RGBIC de 5 metros",
+  "resumen": "Tira LED de 5 m que muestra varios colores a la vez, con Wi-Fi y Bluetooth, controlada con la app Govee o con Alexa.",
+  "destacado_editorial": "Efectos de colores por poco dinero",
+  "specs": {
+   "tipo": "Tira LED RGBIC",
+   "protocolo": "Wi-Fi y Bluetooth",
+   "asistentes": "Alexa",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Longitud": "5 m (no se puede cortar, según Govee)",
+   "LED": "90",
+   "Consumo": "12 W",
+   "Alimentación": "Adaptador de 24 V"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 6,
+   "privacidad": 6,
+   "funciones": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien quiere efectos de colores en movimiento detrás de la tele o del escritorio.",
+  "no_ideal_para": "Quien necesita cortarla a medida o quiere usarla con Matter.",
+  "cuerpo_editorial": [
+   "Es una tira de 5 metros con tecnología RGBIC: puede mostrar varios colores a la vez en distintos tramos, así que los efectos lucen más que en una tira normal de un solo color. Se maneja con la app Govee Home por Wi-Fi o Bluetooth, y también con Alexa.",
+   "Por lo que cuesta, es una forma muy económica de probar efectos de luz. Lleva 90 LED en los 5 metros, así que queda mejor escondida detrás de la tele o de un mueble que a la vista.",
+   "Antes de comprar: Govee indica que este modelo no se puede cortar y no es compatible con Matter. Mide el hueco antes de pedirla."
+  ],
+  "pros": [
+   "Varios colores a la vez (RGBIC)",
+   "Wi-Fi y Bluetooth",
+   "Consume solo 12 W",
+   "Precio muy bajo"
+  ],
+  "contras": [
+   "No se puede cortar",
+   "Sin Matter",
+   "Pocos LED por metro"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Govee · tabla oficial de especificaciones de tiras (H618A)",
+    "url": "https://community.govee.com/support/faqs/specs"
+   },
+   {
+    "titulo": "Govee · comparativa oficial de tiras (H618A, 12 W)",
+    "url": "https://eu.govee.com/products/govee-rgbic-wi-fi-bluetooth-led-strip-lights-with-protective-coating"
+   }
+  ],
+  "para_que": "Crear efectos de colores en movimiento por muy poco dinero"
+ },
+ {
+  "id": "wiz-a60-e27-color-1521lm",
+  "categoria": "hogar",
+  "subcategoria": "luces",
+  "nombre": "WiZ A60 E27 de color (1521 lm)",
+  "marca": "WiZ",
+  "variante": "Una unidad, E27, equivalente a 100 W",
+  "asin": "B0FJ8WNFDN",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJ8WNFDN?tag=minijowi-21",
+  "precio": 19.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Bombilla inteligente WiZ A60 E27 de color",
+  "resumen": "Bombilla de colores E27 muy luminosa (hasta 1521 lm) con Wi-Fi y Bluetooth, compatible con Alexa, Google y Matter.",
+  "destacado_editorial": "Mucha luz y Matter por poco dinero",
+  "specs": {
+   "tipo": "Bombilla inteligente de colores",
+   "protocolo": "Wi-Fi 2,4 GHz y Bluetooth",
+   "asistentes": "Alexa, Google Home, SmartThings; compatible con Matter",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Luz": "Hasta 1521 lm a 2700 K, 2200–6500 K",
+   "Consumo": "12,5 W",
+   "Casquillo": "E27 (forma A60)"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 9,
+   "privacidad": 7,
+   "funciones": 7,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Salones o lámparas de techo donde una bombilla de colores normal se queda corta de luz.",
+  "no_ideal_para": "Lámparas pequeñas donde sobra tanta luz, o casas con solo Wi-Fi de 5 GHz.",
+  "cuerpo_editorial": [
+   "Es una bombilla E27 de colores de WiZ, la marca de bombillas Wi-Fi de Signify (la empresa de Philips Hue). Da hasta 1521 lúmenes, casi el doble que una bombilla inteligente típica de 806 lm, así que sirve como luz principal de una habitación.",
+   "Se conecta por Wi-Fi y Bluetooth, sin centralita, y funciona con Alexa, Google Home y SmartThings. También es compatible con Matter si ya tienes un controlador Matter en casa.",
+   "Antes de comprar: comprueba que tu lámpara es E27 y le cabe una bombilla de 12,2 cm de alto. Consume 12,5 W y su etiqueta energética es E."
+  ],
+  "pros": [
+   "Mucha luz: hasta 1521 lm",
+   "Compatible con Matter",
+   "Sin centralita",
+   "Alexa, Google y SmartThings"
+  ],
+  "contras": [
+   "Consume más que una de 806 lm",
+   "Solo Wi-Fi de 2,4 GHz"
+  ],
+  "fuentes": [
+   {
+    "titulo": "WiZ · página oficial Bombilla 100 W A60 E27",
+    "url": "https://www.wizconnected.com/es-es/p/bombilla-moderna-bombilla-100-w-a60-e27/8720169078802"
+   }
+  ],
+  "para_que": "Una bombilla de colores con luz de sobra para el salón"
+ },
+ {
+  "id": "govee-h6076-lampara-pie",
+  "categoria": "hogar",
+  "subcategoria": "luces",
+  "nombre": "Govee lámpara de pie RGBICW (H6076)",
+  "marca": "Govee",
+  "variante": "Color negro, modelo H6076",
+  "asin": "B09TZZXSK2",
+  "affiliate_url": "https://www.amazon.es/dp/B09TZZXSK2?tag=minijowi-21",
+  "precio": 53.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Lámpara de pie inteligente Govee H6076",
+  "resumen": "Lámpara de pie de esquina con luz blanca y de colores, 1000 lúmenes, Wi-Fi y Bluetooth, y control con Alexa o Google.",
+  "destacado_editorial": "Lámpara de pie de colores a buen precio",
+  "specs": {
+   "tipo": "Lámpara de pie LED",
+   "protocolo": "Wi-Fi y Bluetooth",
+   "asistentes": "Alexa, Asistente de Google",
+   "necesita_hub": "No",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Luz": "1000 lm",
+   "Consumo": "24 W",
+   "Escenas": "Más de 85",
+   "Colores": "RGBICW (varios colores a la vez y blanco)"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 6,
+   "funciones": 8,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Dar luz de ambiente a una esquina del salón o del dormitorio sin obras.",
+  "no_ideal_para": "Quien busca luz fuerte para leer o quiere usarla con Matter.",
+  "cuerpo_editorial": [
+   "Es una lámpara de pie de esquina. Da luz blanca y de colores, y como es RGBICW puede mostrar varios colores a la vez.",
+   "Se enchufa, se conecta con la app Govee Home por Wi-Fi o Bluetooth y lista. Trae más de 85 escenas y un modo música que mueve la luz al ritmo del sonido. Funciona con Alexa y con el Asistente de Google.",
+   "Antes de comprar: es una luz de ambiente; con 1000 lúmenes no sustituye a la lámpara del techo. Govee no indica compatibilidad con Matter en este modelo."
+  ],
+  "pros": [
+   "Fácil de montar y usar",
+   "Escenas y modo música",
+   "Alexa y Google",
+   "Precio contenido"
+  ],
+  "contras": [
+   "Sin Matter",
+   "Luz de ambiente, no para leer"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Govee · página oficial H6076",
+    "url": "https://us.govee.com/products/govee-rgbicw-smart-corner-floor-lamp"
+   }
+  ],
+  "para_que": "Llenar de color una esquina del salón o del cuarto"
+ },
+ {
+  "id": "philips-hue-essential-flex-5m",
+  "categoria": "hogar",
+  "subcategoria": "luces",
+  "nombre": "Philips Hue Essential tira flexible 5 m",
+  "marca": "Philips Hue",
+  "variante": "5 m, efecto neón (929004295101)",
+  "asin": "B0GHRJTVKW",
+  "affiliate_url": "https://www.amazon.es/dp/B0GHRJTVKW?tag=minijowi-21",
+  "precio": 70.01,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Tira de luz flexible Philips Hue Essential de 5 metros",
+  "resumen": "Tira de luz flexible tipo neón de 5 m con varios colores a la vez, que funciona por Bluetooth o con el Hue Bridge.",
+  "destacado_editorial": "Una tira Hue para dibujar con luz",
+  "specs": {
+   "tipo": "Tira de luz flexible (efecto neón)",
+   "protocolo": "Bluetooth y Zigbee",
+   "asistentes": "Alexa, Google Home, Apple Home, SmartThings; compatible con Matter",
+   "necesita_hub": "No para lo básico (Bluetooth); el Hue Bridge añade funciones",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Longitud": "5 m (no se corta ni se amplía)",
+   "Consumo": "19 W",
+   "Colores": "RGBIC",
+   "Uso": "Interior (IP20)"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 7,
+   "compatibilidad": 10,
+   "privacidad": 8,
+   "funciones": 7,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Quien ya tiene luces Hue y quiere una tira para decorar con formas.",
+  "no_ideal_para": "Quien necesita cortarla a medida o busca la tira más barata.",
+  "cuerpo_editorial": [
+   "Es una tira de silicona flexible de 5 metros con aspecto de neón. Puedes doblarla para seguir el borde de un mueble o dibujar formas en la pared. Es RGBIC: muestra varios colores a la vez.",
+   "Sin Bridge se maneja por Bluetooth desde la app Hue. Con el Hue Bridge se une al resto de luces Hue y gana funciones. Según Philips, es compatible con Alexa, Google Home, Apple Home, SmartThings y Matter.",
+   "Antes de comprar: no se puede cortar ni ampliar, es solo para interior (IP20) y cuesta bastante más que tiras de otras marcas con efectos parecidos."
+  ],
+  "pros": [
+   "Muy compatible",
+   "Flexible: permite hacer formas",
+   "Funciona sin Bridge por Bluetooth",
+   "Varios colores a la vez"
+  ],
+  "contras": [
+   "No se puede cortar ni ampliar",
+   "Más cara que Govee o Tapo"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Philips Hue · página oficial Tira flexible Essential 5 m",
+    "url": "https://www.philips-hue.com/es-es/p/tira-de-luces-tira-de-luces-flexible-hue-essential-5-m/8721103096586"
+   }
+  ],
+  "para_que": "Decorar una pared o un mueble con una línea de luz de colores"
+ },
+ {
+  "id": "philips-hue-go",
+  "categoria": "hogar",
+  "subcategoria": "luces",
+  "nombre": "Philips Hue Go",
+  "marca": "Philips Hue",
+  "variante": "Blanca, con batería, 530 lm",
+  "asin": "B07YQHQ892",
+  "affiliate_url": "https://www.amazon.es/dp/B07YQHQ892?tag=minijowi-21",
+  "precio": 94.73,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Lámpara portátil Philips Hue Go blanca",
+  "resumen": "Lámpara portátil con batería, luz blanca y de colores, que puedes llevar de una habitación a otra y manejar desde el móvil.",
+  "destacado_editorial": "La luz Hue que puedes llevar contigo",
+  "specs": {
+   "tipo": "Lámpara portátil con batería",
+   "protocolo": "Bluetooth y Zigbee",
+   "asistentes": "Alexa, Google Home, Apple Home, SmartThings; compatible con Matter",
+   "necesita_hub": "No para lo básico (Bluetooth); el Hue Bridge añade funciones",
+   "suscripcion": "No",
+   "guardado_local": "No aplica"
+  },
+  "specs_extra": {
+   "Luz": "530 lm a 4000 K; 2000–6500 K",
+   "Potencia": "6 W",
+   "Batería": "Integrada (INR18650)",
+   "Uso": "Interior (IP20)"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 10,
+   "privacidad": 8,
+   "funciones": 7,
+   "calidad_precio": 6
+  },
+  "ideal_para": "Mover la luz de ambiente del salón al dormitorio o a la mesa sin buscar enchufe.",
+  "no_ideal_para": "Iluminar una habitación entera o usarla en el exterior (es IP20).",
+  "cuerpo_editorial": [
+   "Es una lámpara pequeña con batería: la cargas con el adaptador incluido y la llevas donde quieras. Da luz blanca, de cálida a fría, y de colores.",
+   "Funciona por Bluetooth con la app Hue y, si tienes el Hue Bridge, se une al resto de luces Hue. Philips la indica compatible con Alexa, Google Home, Apple Home, SmartThings y Matter.",
+   "Antes de comprar: con 530 lúmenes es una luz de ambiente, no de lectura. Es para interior (IP20) y su precio es alto para el tamaño que tiene."
+  ],
+  "pros": [
+   "Batería: sin cables",
+   "Luz blanca y de colores",
+   "Muy compatible",
+   "Funciona sin Bridge"
+  ],
+  "contras": [
+   "Poca luz para su precio",
+   "No apta para exterior (IP20)"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Philips Hue · página oficial Hue Go (blanca)",
+    "url": "https://www.philips-hue.com/es-es/p/hue-white-and-color-ambiance-luz-de-acento-portatil-go/7602031P7"
+   }
+  ],
+  "para_que": "Llevar luz de colores de una habitación a otra"
+ },
+ {
+  "id": "xiaomi-robot-vacuum-s40c",
+  "categoria": "hogar",
+  "subcategoria": "robots",
+  "nombre": "Xiaomi Robot Vacuum S40C",
+  "marca": "Xiaomi",
+  "variante": "Robot con base de carga (sin vaciado automático)",
+  "asin": "B0F4K1H6X5",
+  "affiliate_url": "https://www.amazon.es/dp/B0F4K1H6X5?tag=minijowi-21",
+  "precio": 159.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Robot aspirador Xiaomi Robot Vacuum S40C",
+  "resumen": "Robot que aspira y friega con navegación láser, 5.000 Pa de succión y depósitos grandes. No trae base de vaciado.",
+  "destacado_editorial": "Láser y fregado por poco dinero",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos",
+   "protocolo": null,
+   "asistentes": "Alexa y Asistente de Google",
+   "necesita_hub": "No (se controla con la app Xiaomi Home)",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 5000,
+   "Navegación": "Láser LDS con mapas",
+   "Depósitos": "Polvo 520 ml, agua 260 ml",
+   "Escalones": "Sube hasta 20 mm"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 7,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 5,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Un primer robot para pisos pequeños o medianos sin gastar mucho.",
+  "no_ideal_para": "Quien no quiere vaciar el depósito ni rellenar el agua a mano.",
+  "cuerpo_editorial": [
+   "El S40C es un robot sencillo que aspira y friega a la vez. Usa un láser que gira para dibujar el mapa de la casa, así que limpia por filas y sabe dónde ha pasado, en vez de ir rebotando.",
+   "Su depósito de polvo es de 520 ml y el de agua de 260 ml, más de lo normal en robots de este precio. Se controla con la app Xiaomi Home y con Alexa o Google.",
+   "No tiene base que vacíe el polvo ni lave la mopa: eso lo haces tú. A cambio, cuesta poco para llevar navegación láser."
+  ],
+  "pros": [
+   "Navegación láser con mapas",
+   "Aspira y friega a la vez",
+   "Depósito de polvo de 520 ml",
+   "Funciona con Alexa y Google"
+  ],
+  "contras": [
+   "Hay que vaciar el depósito a mano",
+   "La mopa se lava a mano",
+   "Menos succión que los modelos más caros"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Xiaomi España · página oficial",
+    "url": "https://www.mi.com/es/product/xiaomi-robot-vacuum-s40c/"
+   },
+   {
+    "titulo": "Xiaomi España · especificaciones",
+    "url": "https://www.mi.com/es/product/xiaomi-robot-vacuum-s40c/specs/"
+   }
+  ],
+  "para_que": "Aspirar y fregar a diario sin gastar mucho"
+ },
+ {
+  "id": "roborock-q7-l5-plus",
+  "categoria": "hogar",
+  "subcategoria": "robots",
+  "nombre": "Roborock Q7 L5+",
+  "marca": "Roborock",
+  "variante": "Negro, con base de autovaciado",
+  "asin": "B0DWK7NXXT",
+  "affiliate_url": "https://www.amazon.es/dp/B0DWK7NXXT?tag=minijowi-21",
+  "precio": 209.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Robot aspirador Roborock Q7 L5+ con su base de autovaciado",
+  "resumen": "Robot que aspira y friega con navegación láser, 8.000 Pa de succión y base que vacía el polvo sola durante semanas.",
+  "destacado_editorial": "Autovaciado y láser a precio económico",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con base de vaciado",
+   "protocolo": null,
+   "asistentes": "Alexa y Google Home",
+   "necesita_hub": "No (se controla con la app Roborock)",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 8000,
+   "Navegación": "Láser (LiDAR PreciSense) con mapas de varias plantas",
+   "Vaciado automático": "Sí, hasta 7-9 semanas",
+   "Altura": "9,9 cm"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 7,
+   "privacidad": 7,
+   "funciones": 6,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Casas con mascotas o alergias que quieren tocar poco el robot.",
+  "no_ideal_para": "Quien quiere que la base también lave la mopa.",
+  "cuerpo_editorial": [
+   "El Q7 L5+ aspira y friega a la vez y vuelve solo a una base que le saca el polvo. Según Roborock, la bolsa aguanta hasta 7-9 semanas sin vaciarla.",
+   "Navega con láser, guarda mapas de varias plantas y tiene un sistema para que el pelo se enrede menos en los cepillos. Tiene tres niveles de agua para fregar.",
+   "La mopa no se lava sola: hay que quitarla y lavarla tú. Antes de comprar, deja sitio para la base, que mide unos 26 cm de alto."
+  ],
+  "pros": [
+   "Base que vacía el polvo sola",
+   "Navegación láser con mapas",
+   "8.000 Pa de succión",
+   "Funciona con Alexa y Google"
+  ],
+  "contras": [
+   "La mopa se lava a mano",
+   "Necesita bolsas de recambio para la base"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Roborock España · serie Q7 (página oficial)",
+    "url": "https://es.roborock.com/pages/roborock-q7-series"
+   }
+  ],
+  "para_que": "Aspirar y fregar sin acordarte de vaciar el depósito"
+ },
+ {
+  "id": "dreame-d10-plus-gen-2",
+  "categoria": "hogar",
+  "subcategoria": "robots",
+  "nombre": "Dreame D10 Plus Gen 2",
+  "marca": "Dreame",
+  "variante": "Robot + base de autovaciado",
+  "asin": "B0D3RGFSRB",
+  "affiliate_url": "https://www.amazon.es/dp/B0D3RGFSRB?tag=minijowi-21",
+  "precio": 169.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Robot aspirador Dreame D10 Plus Gen 2 con su base de autovaciado",
+  "resumen": "Robot que aspira y friega, con 6.000 Pa de succión y base que vacía el polvo en una bolsa de 4 litros que dura hasta 90 días.",
+  "destacado_editorial": "El autovaciado más barato de la lista",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con base de vaciado",
+   "protocolo": null,
+   "asistentes": "Alexa, Siri y Asistente de Google",
+   "necesita_hub": "No",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 6000,
+   "Vaciado automático": "Bolsa de 4 l, hasta 90 días",
+   "Batería": "5200 mAh, hasta 285 min",
+   "Depósito de agua": "150 ml"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 9,
+   "compatibilidad": 8,
+   "privacidad": 7,
+   "funciones": 6,
+   "calidad_precio": 10
+  },
+  "ideal_para": "Casas con suelo duro (parqué, gres, tarima) que quieren autovaciado gastando poco.",
+  "no_ideal_para": "Casas con alfombras gruesas o que necesitan un fregado a fondo.",
+  "cuerpo_editorial": [
+   "El D10 Plus Gen 2 aspira y friega a la vez y, al terminar, vuelve a una base que le saca el polvo a una bolsa de 4 litros. Según Dreame, aguanta hasta 90 días sin vaciarla.",
+   "Tiene 6.000 Pa de succión y una batería de 5.200 mAh (hasta 285 minutos, según la marca). Funciona con Alexa, Siri y Google. En el análisis de Tom's Guide limpió muy bien los suelos duros, pero le costó en alfombras de pelo largo.",
+   "Friega con una mopa sencilla que arrastra y un depósito de agua pequeño, de 150 ml: va bien para el polvo del día, no para manchas pegadas."
+  ],
+  "pros": [
+   "Base de autovaciado por muy poco dinero",
+   "Hasta 90 días sin vaciar",
+   "Batería de larga duración",
+   "Funciona con Alexa, Siri y Google"
+  ],
+  "contras": [
+   "Flojo en alfombras gruesas",
+   "Fregado básico",
+   "Depósito de agua pequeño"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Dreame · D10 Plus Gen 2 (página oficial, Canadá)",
+    "url": "https://ca.dreametech.com/products/d10-plus-gen2-robot-vacuum"
+   },
+   {
+    "titulo": "Tom's Guide · análisis",
+    "url": "https://www.tomsguide.com/home/dreame-d10-plus-gen-2-review"
+   }
+  ],
+  "para_que": "Aspirar a diario sin vaciar el depósito durante meses"
+ },
+ {
+  "id": "irobot-roomba-plus-415-combo",
+  "categoria": "hogar",
+  "subcategoria": "robots",
+  "nombre": "iRobot Roomba Plus 415 Combo",
+  "marca": "iRobot",
+  "variante": "Negro, robot + base AutoWash",
+  "asin": "B0GXWKR4VD",
+  "affiliate_url": "https://www.amazon.es/dp/B0GXWKR4VD?tag=minijowi-21",
+  "precio": 329.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Robot aspirador iRobot Roomba Plus 415 Combo con su base AutoWash",
+  "resumen": "Robot que aspira y friega con navegación láser y base que vacía el polvo, lava las mopas y las seca con calor.",
+  "destacado_editorial": "Base que lava y seca a precio medio",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con base AutoWash",
+   "protocolo": null,
+   "asistentes": "Alexa, Siri y Asistente de Google",
+   "necesita_hub": "No (se controla con la app Roomba Home)",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Navegación": "Láser (ClearView LiDAR) con mapas",
+   "Base": "Vacía el polvo hasta 3 meses, lava las mopas y las seca con calor a 45 °C",
+   "Mopas": "DualClean; se levantan 10 mm en alfombras",
+   "Altura": "8,4 cm (3,29 pulgadas)"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 8,
+   "privacidad": 7,
+   "funciones": 8,
+   "calidad_precio": 8
+  },
+  "ideal_para": "Quien quiere una base que lave y seque las mopas sin pagar un robot de gama alta.",
+  "no_ideal_para": "Quien quiere comparar por cifras de succión: iRobot no la da en Pa.",
+  "cuerpo_editorial": [
+   "El Roomba Plus 415 Combo aspira y friega en la misma pasada con dos mopas DualClean que, al detectar una alfombra, se levantan 10 mm para no mojarla. Se orienta con láser y esquiva cables, zapatos y juguetes.",
+   "Su base AutoWash vacía el polvo (hasta 3 meses, según iRobot), lava las mopas con su propio depósito de agua limpia y otro de sucia, y luego las seca con calor a 45 °C para que no cojan olor.",
+   "Es bastante bajo (unos 8,4 cm) y funciona con Alexa, Siri y Google. La web oficial no da la succión en pascales, así que no la comparamos por esa cifra."
+  ],
+  "pros": [
+   "Base que vacía, lava y seca",
+   "Navegación láser",
+   "Mopas que se levantan en alfombras",
+   "Funciona con Alexa, Siri y Google"
+  ],
+  "contras": [
+   "Hay que rellenar y vaciar los depósitos de agua de la base",
+   "La web no da la succión en Pa",
+   "Consumibles"
+  ],
+  "fuentes": [
+   {
+    "titulo": "iRobot España · Roomba Plus 415 Combo (página oficial)",
+    "url": "https://www.irobot.es/es/roomba-plus-415-combo-robot-plus-autowash-dock/G285020.html"
+   }
+  ],
+  "para_que": "Aspirar y fregar sin lavar mopas a mano"
+ },
+ {
+  "id": "roborock-qrevo-s-pro",
+  "categoria": "hogar",
+  "subcategoria": "robots",
+  "nombre": "Roborock Qrevo S Pro",
+  "marca": "Roborock",
+  "variante": "Blanco, robot + base multifunción",
+  "asin": "B0GHN39ZGJ",
+  "affiliate_url": "https://www.amazon.es/dp/B0GHN39ZGJ?tag=minijowi-21",
+  "precio": 349.99,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Robot aspirador Roborock Qrevo S Pro con su base multifunción",
+  "resumen": "Robot que aspira y friega con dos mopas que giran, 18.500 Pa de succión y base que vacía el polvo y lava y seca las mopas.",
+  "destacado_editorial": "Base completa a precio de gama media",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con base multifunción",
+   "protocolo": "Matter (llegará con una actualización)",
+   "asistentes": "Alexa, Siri y Google Home",
+   "necesita_hub": "No",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 18500,
+   "Base": "Lava las mopas hasta 75 °C, las seca con aire a 45 °C y vacía el polvo hasta 65 días",
+   "Mopas": "Dos giratorias; se levantan 10 mm en alfombras",
+   "Altura": "9,65 cm"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 8,
+   "privacidad": 7,
+   "funciones": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Quien quiere una base que lo haga casi todo sin pagar un robot de gama alta.",
+  "no_ideal_para": "Pisos con poco sitio: la base es grande (unos 34 x 49 x 52 cm).",
+  "cuerpo_editorial": [
+   "El Qrevo S Pro tiene lo que antes solo traían los robots caros: una base que vacía el polvo, rellena el agua y lava las mopas con agua caliente. Luego las seca con aire templado para que no huelan.",
+   "Friega con dos mopas que giran y que se levantan 10 mm al pisar alfombras. Esquiva obstáculos con luz estructurada y funciona con Alexa, Siri y Google Home. Roborock promete Matter con una actualización.",
+   "La base es grande (unos 34 x 49 x 52 cm). Mide el hueco antes de comprar y cuenta con gastar en bolsas y mopas de recambio."
+  ],
+  "pros": [
+   "Base que vacía, lava y seca",
+   "18.500 Pa de succión",
+   "Mopas que se levantan en alfombras",
+   "Funciona con Alexa, Siri y Google"
+  ],
+  "contras": [
+   "Base grande",
+   "Matter aún no disponible",
+   "Consumibles"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Roborock España · Qrevo S Pro (página oficial)",
+    "url": "https://es.roborock.com/pages/roborock-qrevo-s-pro"
+   }
+  ],
+  "para_que": "Aspirar y fregar casi sin tocar nada: la base se ocupa del resto"
+ },
+ {
+  "id": "ecovacs-deebot-t50-pro-omni-gen3",
+  "categoria": "hogar",
+  "subcategoria": "robots",
+  "nombre": "Ecovacs Deebot T50 Pro Omni Gen3",
+  "marca": "Ecovacs",
+  "variante": "Blanco, robot + estación Omni",
+  "asin": "B0GQTCDX17",
+  "affiliate_url": "https://www.amazon.es/dp/B0GQTCDX17?tag=minijowi-21",
+  "precio": 399.0,
+  "precio_fecha": "2026-12-04",
+  "destacado": false,
+  "alta": "2026-12-04",
+  "alt": "Robot aspirador Ecovacs Deebot T50 Pro Omni Gen3 con su estación",
+  "resumen": "Robot que aspira y friega, de solo 8,1 cm de alto, con 25.000 Pa de succión y estación que vacía el polvo y lava las mopas con agua caliente.",
+  "destacado_editorial": "Estación completa y solo 8,1 cm de alto",
+  "specs": {
+   "tipo": "Robot aspirador y friegasuelos con estación Omni",
+   "protocolo": null,
+   "asistentes": null,
+   "necesita_hub": "No",
+   "suscripcion": null,
+   "guardado_local": null
+  },
+  "specs_extra": {
+   "Succión (Pa)": 25000,
+   "Altura": "8,1 cm (láser integrado en el cuerpo)",
+   "Base": "Vacía el polvo, lava las mopas a 75 °C y las seca con aire a 45 °C",
+   "Mopa": "Se levanta hasta 9 mm en alfombras"
+  },
+  "puntuaciones_editor": {
+   "facilidad": 8,
+   "compatibilidad": 6,
+   "privacidad": 6,
+   "funciones": 9,
+   "calidad_precio": 9
+  },
+  "ideal_para": "Casas con sofás y camas bajos donde otros robots no caben.",
+  "no_ideal_para": "Quien no quiere cámaras en casa: usa una cámara para ver manchas y obstáculos.",
+  "cuerpo_editorial": [
+   "El T50 Pro Omni Gen3 lleva el láser metido dentro del cuerpo, así que se queda en 8,1 cm de alto y entra bajo muebles donde otros robots se quedan fuera.",
+   "Tiene 25.000 Pa de succión, una mopa que se estira hacia los bordes y una estación que vacía el polvo, lava las mopas con agua a 75 °C y las seca con aire caliente. Usa una cámara para detectar manchas y repasarlas.",
+   "La web oficial no confirma compatibilidad con Alexa o Google, así que no la damos por hecha. Si te preocupa la privacidad, ten en cuenta la cámara."
+  ],
+  "pros": [
+   "Muy bajo: 8,1 cm",
+   "25.000 Pa de succión",
+   "Estación que lava con agua caliente",
+   "Limpia bien los bordes"
+  ],
+  "contras": [
+   "Lleva cámara",
+   "Asistentes de voz no confirmados en la web oficial",
+   "Consumibles"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Ecovacs · Deebot T50 Pro Omni Gen3 (página oficial)",
+    "url": "https://www.ecovacs.com/global/deebot-robotic-vacuum-cleaner/t50-pro-omni-gen-3"
+   }
+  ],
+  "para_que": "Aspirar y fregar debajo de sofás y camas bajas"
  },
  {
   "id": "kindle-paperwhite-2024-16gb",

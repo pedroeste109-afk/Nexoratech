@@ -443,6 +443,13 @@
    "nombre": "Hogar inteligente",
    "corto": "Hogar",
    "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Compara compatibilidad, privacidad y si necesita suscripción.",
+   "subcategorias": [
+    {"id": "robots", "nombre": "Robots aspiradores", "intro": "Aspiran y, muchos, también friegan. Los caros vacían el polvo y lavan las mopas solos en su base.", "gamas": [250, 500]},
+    {"id": "camaras", "nombre": "Cámaras y timbres", "intro": "Para vigilar la casa desde el móvil. Mira si guarda los vídeos en una tarjeta o si pide suscripción.", "gamas": [40, 100]},
+    {"id": "luces", "nombre": "Luces", "intro": "Bombillas y lámparas que cambian de color y se encienden con la voz o a una hora.", "gamas": [20, 80]},
+    {"id": "asistentes", "nombre": "Altavoces y pantallas", "intro": "Alexa o Google en casa: música, recordatorios y control del resto de aparatos con la voz.", "gamas": [50, 120]},
+    {"id": "enchufes", "nombre": "Enchufes, sensores y clima", "intro": "Pequeños aparatos para automatizar la casa y gastar menos: enchufes, sensores y termostatos.", "gamas": [20, 80]}
+   ],
    "grupos": [
     {
      "nombre": "Lo básico",

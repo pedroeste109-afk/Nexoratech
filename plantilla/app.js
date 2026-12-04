@@ -201,10 +201,14 @@
 
   /* --- filtro «solo con precio confirmado» -------------------------------- */
   safe("solo-precio", function () {
-    var chk = $("[data-solo-precio]"), rej = $("[data-rejilla]");
-    if (!chk || !rej) return;
+    var chk = $("[data-solo-precio]");
+    if (!chk) return;
     chk.addEventListener("change", function () {
-      $$(".tarjeta", rej).forEach(function (t) { t.hidden = chk.checked && !t.getAttribute("data-precio"); });
+      $$("[data-rejilla] .tarjeta").forEach(function (t) { t.hidden = chk.checked && !t.getAttribute("data-precio"); });
+      // Apartados y gamas que se quedan sin tarjetas visibles también se ocultan.
+      $$("[data-grupo]").forEach(function (g) {
+        g.hidden = !$$(".tarjeta", g).some(function (t) { return !t.hidden; });
+      });
     });
   });
 
