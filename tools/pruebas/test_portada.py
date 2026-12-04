@@ -18,8 +18,9 @@ import build_site as b  # noqa: E402
 PROHIBIDAS = re.compile(r"\b(barat\w*|car[oa]s?|económic\w*|gama (alta|media|baja))\b", re.I)
 
 
-def generar(videos=None):
-    """Genera la web en una carpeta temporal y devuelve (carpeta, index.html)."""
+def generar(videos=None, precios=None):
+    """Genera la web en una carpeta temporal y devuelve (carpeta, sitio, index.html).
+    precios: None = lo que diga esquema.json; True/False = fuerza sitio.mostrar_precios."""
     tmp = tempfile.TemporaryDirectory()
     original_cargar, original_salida = b.cargar, b.SALIDA
 
@@ -27,6 +28,8 @@ def generar(videos=None):
         esquema, productos, cats = original_cargar()
         if videos is not None:
             esquema["sitio"]["videos"] = videos
+        if precios is not None:
+            esquema["sitio"]["mostrar_precios"] = precios
         return esquema, productos, cats
 
     b.cargar, b.SALIDA = cargar, Path(tmp.name) / "sitio"
@@ -70,15 +73,17 @@ class Portada(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_titular(self):
-        self.assertRegex(self.html, r"<h1[^>]*>¿Cuánto quieres gastar\?</h1>")
+        titular = r"¿Cuánto quieres gastar\?" if b.PRECIOS else r"¿Qué buscas\?"
+        self.assertRegex(self.html, rf"<h1[^>]*>{titular}</h1>")
 
     def test_botones_apartado(self):
         cuenta = collections.Counter(p["_ap"] for p in self.prods)
-        esperados = {ap for ap, n in cuenta.items() if n >= 9}
-        botones = re.findall(r'<a[^>]*href="([^"]+)"[^>]*data-precio-ap="([^"]+)"', self.html)
-        self.assertEqual({ap for _, ap in botones}, esperados)
+        esperados = {b.AP_URL[ap] for ap, n in cuenta.items() if n >= 9}
+        chips = re.search(r'<nav class="chips"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
+        botones = re.findall(r'<a[^>]*href="([^"]+)"', chips)
+        self.assertEqual(set(botones), esperados)
         self.assertEqual(len(botones), len(esperados))
-        for href, _ in botones:
+        for href in botones:
             self.assertTrue((self.salida / href.split("#")[0]).exists(), href)
 
     def test_sin_palabras_de_precio(self):
@@ -106,6 +111,37 @@ class Portada(unittest.TestCase):
 
     def test_sin_videos_no_sale(self):
         self.assertNotIn("data-ultimo-video", self.html)
+
+
+class Precios(unittest.TestCase):
+    """El interruptor esquema.json > sitio > mostrar_precios (propietario, 4/12/2026: apagado hasta tener la API)."""
+
+    # Lo que pone el generador cuando enseña un precio (los textos de cada producto no cuentan).
+    HUELLAS = re.compile(r'class="(precio|mn-precio|sp-precio|par-precio|menu-temporada)|Orientativo|Precio sin confirmar|'
+                         r'Precios orientativos|data-presupuesto|value="precio-(asc|desc)"')
+
+    def test_apagados(self):
+        tmp, salida, html = generar(precios=False)
+        try:
+            self.assertRegex(html, r"<h1[^>]*>¿Qué buscas\?</h1>")
+            for pag in salida.glob("*.html"):
+                m = self.HUELLAS.search(pag.read_text(encoding="utf-8"))
+                self.assertIsNone(m, f"{pag.name}: {m and m.group(0)}")
+            db = (salida / "assets" / "db.js").read_text(encoding="utf-8")
+            self.assertNotRegex(db, r'"precio(_antes|_fecha)?": ')
+            self.assertIn('"precios": false', db)
+            self.assertIn("Ver precio en Amazon", (salida / "producto-dji-osmo-action-5-pro.html").read_text(encoding="utf-8"))
+        finally:
+            tmp.cleanup()
+
+    def test_encendidos(self):
+        tmp, salida, html = generar(precios=True)
+        try:
+            self.assertRegex(html, r"<h1[^>]*>¿Cuánto quieres gastar\?</h1>")
+            self.assertIn("data-precio-ap=", html)
+            self.assertIn('"precio": ', (salida / "assets" / "db.js").read_text(encoding="utf-8"))
+        finally:
+            tmp.cleanup()
 
 
 class Videos(unittest.TestCase):

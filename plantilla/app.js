@@ -52,6 +52,9 @@
   });
 
   var DB = window.__DB__ || { productos: [], categorias: [] };
+  // Precios apagados (esquema.json > sitio > mostrar_precios: false): db.js no los trae y no se enseñan.
+  var SIN_PRECIOS = DB.precios === false;
+  var TXT_AMAZON = SIN_PRECIOS ? "Ver precio en Amazon" : "Ver en Amazon";
   var CLAVE = "nexora-comparar";
   var COLORES = ["#0066cc", "#d9480f", "#2b8a3e", "#ae3ec9", "#0c8599", "#5c5f66"];
 
@@ -88,6 +91,7 @@
   var ICONO_EXT = '<svg class="icono-ext" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg>';
   // Misma tarjeta que genera build_site.py, para productos que no salen en la página.
   function precioHTML(p) {
+    if (SIN_PRECIOS) return "";
     if (p.precio == null) return '<p class="precio precio-sin">Precio sin confirmar</p>';
     // La decide build_site.py (en_oferta): fecha «Hasta» o precio de 7 días o menos.
     var oferta = p.oferta && p.precio_antes > p.precio && !(p.oferta_hasta && p.oferta_hasta < hoyISO());
@@ -117,7 +121,7 @@
       (datos ? '<ul class="tarjeta-datos">' + datos + "</ul>" : "") + precioHTML(p) +
       '<div class="tarjeta-acciones">' +
       '<a class="btn btn-sec btn-peq" href="comparador.html#c=' + esc(p.id) + '" data-comparar="' + esc(p.id) + '" data-cat="' + esc(p.categoria) + '">Comparar</a>' +
-      (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon' + ICONO_EXT + "</a>"
+      (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">' + TXT_AMAZON + ICONO_EXT + "</a>"
              : '<span class="btn btn-amazon btn-peq btn-off" aria-disabled="true">Enlace pendiente</span>') +
       "</div></div></article>";
   }
@@ -291,7 +295,7 @@
         var p = porId(id);
         return '<li><a href="producto-' + esc(id) + '.html"><img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy" width="64" height="48">' +
           '<span class="vistos-texto"><b>' + esc(p.nombre) + "</b><small>" +
-          (p.nota != null ? notaTxt(p.nota) + "/10" : "Sin nota") + " · " + (p.precio != null ? esc(euros(p.precio)) : "—") +
+          (p.nota != null ? notaTxt(p.nota) + "/10" : "Sin nota") + (SIN_PRECIOS ? "" : " · " + (p.precio != null ? esc(euros(p.precio)) : "—")) +
           "</small></span></a></li>";
       }).join("") + "</ul>";
     main.appendChild(sec);
@@ -1011,9 +1015,10 @@
     if (!raiz) return;
     var selector = $("[data-selector]", raiz), res = $("[data-comparador-res]", raiz), apCaja = $("[data-ap-tabs]", raiz);
     var apActual = null, secActual = null, elegidos = [];
-    // Productos de un apartado: de más caro a más barato, como en las secciones.
+    // Productos de un apartado: de más caro a más barato, como en las secciones (sin precios, por nota).
     function deAp(id) {
       return DB.productos.filter(function (p) { return p.ap === id; }).sort(function (a, b) {
+        if (SIN_PRECIOS) return (b.nota == null ? -1 : b.nota) - (a.nota == null ? -1 : a.nota);
         return (b.precio == null ? -1 : b.precio) - (a.precio == null ? -1 : a.precio);
       });
     }
@@ -1132,7 +1137,7 @@
         h += '<th scope="col" class="col-cab" style="--c:' + COLORES[i % COLORES.length] + '">' + (conFoto ? '<img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy">' : "") +
           '<a class="nombre" href="producto-' + esc(p.id) + '.html"><span class="marca-color"></span>' + esc(p.nombre) + "</a>" +
           precioHTML(p) +
-          (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">Ver en Amazon' + ICONO_EXT + '</a>' :
+          (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">' + TXT_AMAZON + ICONO_EXT + '</a>' :
             '<span class="btn btn-off btn-peq">Enlace pendiente</span>') +
           '<p><button type="button" class="quitar" data-quitar="' + esc(p.id) + '">Quitar</button></p></th>';
       });
@@ -1161,7 +1166,7 @@
         prods.forEach(function (p) { h += "<td>" + esc(p.para_que || "—") + "</td>"; });
         h += "</tr>";
       }
-      h += filaNum("Precio orientativo", prods.map(function (p) { return p.precio; }), "min", euros);
+      if (!SIN_PRECIOS) h += filaNum("Precio orientativo", prods.map(function (p) { return p.precio; }), "min", euros);
       c.grupos.forEach(function (g) {
         var filas = "";
         g.campos.forEach(function (campo) {

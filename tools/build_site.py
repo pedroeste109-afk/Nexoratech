@@ -707,6 +707,7 @@ NOINDEX ='<meta name="robots" content="noindex">\n'
 HOY = _dt.date.today()
 DIAS_OFERTA = 7    # una rebaja solo se enseña si su precio se revisó hace 7 días o menos
 TEMPORADA = None   # la pone main() si hoy cae entre sitio.temporada.desde y .hasta
+PRECIOS = True     # la pone main(): sitio.mostrar_precios. false = la web no enseña precios (propietario, 4/12/2026: hasta tener la API de Amazon)
 RANGOS_REGALO = [  # (desde, hasta sin incluir, botón, título, ancla)
     (0, 30, "Menos de 30 €", "Regalos de menos de 30 €", "regalos-30"),
     (30, 50, "De 30 a 50 €", "Regalos de 30 a 50 €", "regalos-50"),
@@ -860,7 +861,8 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         for s in secciones_con_productos()
     )
     actual = " aria-current=page" if activo == "ofertas" else ""
-    ofertas = (f'<a class="menu-temporada" href="ofertas.html"{actual}>{e(TEMPORADA.get("menu") or "Rebajas")}</a>' if TEMPORADA
+    ofertas = ("" if not PRECIOS  # sin precios no hay rebajas: el botón del menú no sale
+               else f'<a class="menu-temporada" href="ofertas.html"{actual}>{e(TEMPORADA.get("menu") or "Rebajas")}</a>' if TEMPORADA
                else f'<a href="ofertas.html"{actual}>Ofertas</a>' if sitio.get("_hay_ofertas") else "")
     cuerpo_attr, cinta = "", ""
     if TEMPORADA:
@@ -869,7 +871,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         saludo = TEMPORADA.get("saludo")
         txt = (f'<b>{e(TEMPORADA["titulo"])}</b> · {n} producto{"s" if n != 1 else ""} rebajado{"s" if n != 1 else ""} en Amazon'
                if n else f'<b>{e(saludo)}</b>' if saludo
-               else f'<b>{e(TEMPORADA["nombre"])}</b> · Ideas de regalo por precio, con datos comprobados')
+               else f'<b>{e(TEMPORADA["nombre"])}</b> · Ideas de regalo{" por precio" if PRECIOS else ""}, con datos comprobados')
         cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura">{ICONO_REGALO}<p>{txt} '
                  f'<a href="ofertas.html">{"Ver rebajas" if n else "Ver ideas de regalo"}&nbsp;<span aria-hidden="true">→</span></a></p></div>'
                  f'{luces_html()}</div>')
@@ -935,7 +937,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
       <a href="aviso-legal.html">Aviso legal y afiliados</a>
       <a href="privacidad.html">Privacidad y cookies</a>
     </nav>
-    <p class="pie-marca">Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados. Precios orientativos: el precio válido es el que muestra Amazon en el momento de la compra.</p>
+    <p class="pie-marca">Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.{' Precios orientativos: el precio válido es el que muestra Amazon en el momento de la compra.' if PRECIOS else ''}</p>
   </div>
 </footer>
 <script defer src="assets/db.js?v={VER}"></script>
@@ -945,7 +947,8 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 """
 
 
-def boton_amazon(p, clase="btn btn-amazon", texto="Ver en Amazon"):
+def boton_amazon(p, clase="btn btn-amazon", texto=None):
+    texto = texto or ("Ver en Amazon" if PRECIOS else "Ver precio en Amazon")
     url = p.get("affiliate_url")
     if not url:
         return f'<span class="{clase} btn-off" aria-disabled="true">Enlace pendiente</span>'
@@ -970,6 +973,8 @@ def bloque_versiones(p):
 
 
 def bloque_precio(p, grande=False):
+    if not PRECIOS:
+        return ""
     precio, antes = p.get("precio"), p.get("precio_antes")
     if precio is None:
         return '<p class="precio precio-sin">Precio sin confirmar</p>'
@@ -1175,7 +1180,7 @@ def comparar_con_html(p, hermanos):
     sug = "".join(
         f'<li><a href="comparador.html#c={e(p["id"])},{e(h["id"])}" data-sugerencia="{e(h["id"])}" data-nombre="{e(h["nombre"].lower())} {e((h.get("marca") or "").lower())}">'
         f'<img src="{e(img_tarjeta(h))}" alt="" loading="lazy" width="40" height="40"><span>{e(h["nombre"])}</span>'
-        f'<small>{nota_txt(media(h["_punt"]))}/10 · {e(euros(h["precio"])) if h.get("precio") else "—"}</small></a></li>'
+        f'<small>{nota_txt(media(h["_punt"]))}/10{(" · " + (e(euros(h["precio"])) if h.get("precio") else "—")) if PRECIOS else ""}</small></a></li>'
         for h in por_nota(hermanos))
     return f"""<section class="bloque" id="comparar">
       <h2>Comparar</h2>
@@ -1256,7 +1261,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
                      for ic, etq, v in resumen_datos(p, cat))
     radar = radar_svg(cat["ejes"], [(p["nombre"], punt, "#0066cc")], tam=300) if len(cat["ejes"]) >= 3 else ""
     lateral = f"""<aside class="precio-lateral" aria-label="Precio en Amazon">
-    <p class="precio-lateral-titulo">{icono("euro")}Precio en Amazon</p>
+    {f'<p class="precio-lateral-titulo">{icono("euro")}Precio en Amazon</p>' if PRECIOS else ""}
     {bloque_precio(p, grande=True)}
     {boton_amazon(p, "btn btn-amazon btn-grande")}
     <a class="btn btn-sec" href="comparador.html#c={e(p['id'])}" data-comparar="{e(p['id'])}" data-cat="{e(cat['id'])}">Añadir al comparador</a>
@@ -1338,7 +1343,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
   {lateral}
   </div>
 </article>
-{f'<section class="envoltura bloque-similares"><h2>Alternativas a {e(p["nombre"])}</h2><p class="nota-pie">Elegidas solo con la nota y el precio confirmados. Pulsa «Comparar con este» para ver los dos lado a lado.</p><div class="rejilla rejilla-alternativas">{sim_html}</div></section>' if sim_html else ''}
+{f'<section class="envoltura bloque-similares"><h2>Alternativas a {e(p["nombre"])}</h2><p class="nota-pie">Elegidas solo con la nota{" y el precio confirmados" if PRECIOS else ""}. Pulsa «Comparar con este» para ver los dos lado a lado.</p><div class="rejilla rejilla-alternativas">{sim_html}</div></section>' if sim_html else ''}
 <div class="barra-movil">{bloque_precio(p)}{boton_amazon(p, "btn btn-amazon")}</div>
 """
     desc = f"{p['nombre']}: análisis, ficha técnica, gráfico de valoración, pros y contras. {p.get('resumen','')}"[:158]
@@ -1571,13 +1576,13 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
     NO_DISP = " (aún no disponible)"
     hay_rebaja = any(en_oferta(p) for p in prods)
     ops_orden = ['<option value="nota">Mejor nota</option>',
-                 '<option value="precio-asc">Más baratos</option>',
-                 '<option value="precio-desc">Más caros</option>',
+                 *(['<option value="precio-asc">Más baratos</option>',
+                    '<option value="precio-desc">Más caros</option>'] if PRECIOS else []),
                  '<option value="nuevo">Más nuevos en la web</option>',
                  '<option value="lanzamiento">Fecha de lanzamiento</option>' if hay_lanzamiento
                  else f'<option disabled>Fecha de lanzamiento{NO_DISP}</option>',
-                 '<option value="descuento">Más rebajados</option>' if hay_rebaja
-                 else '<option disabled>Más rebajados (ninguno rebajado ahora)</option>']
+                 *(['<option value="descuento">Más rebajados</option>' if hay_rebaja
+                    else '<option disabled>Más rebajados (ninguno rebajado ahora)</option>'] if PRECIOS else [])]
     if not aps:
         ops_orden += [f'<option value="crit-{e(ej["id"])}">Nota en {e(ej["etiqueta"].lower())}</option>' for ej in criterios]
     ops_orden.append(f'<option disabled>Más deseados{NO_DISP}</option>')
@@ -1994,6 +1999,23 @@ def bloque_presupuesto(aps, marcado):
 </section>"""
 
 
+def bloque_que_buscas(aps):
+    """Bloque 1 con los precios apagados (4/12/2026): cada botón lleva a su apartado, ordenado por nota."""
+    botones = "".join(f'<a class="chip" href="{e(AP_URL[a["id"]])}">{e(a["nombre"])}</a>' for a, _sec, _suyos in aps)
+    return f"""
+<section class="intro presupuesto que-buscas">
+  <div class="envoltura">
+    <h1>¿Qué buscas?</h1>
+    <p class="entradilla">Elige un tipo de producto y te enseñamos todos, ordenados por nota.</p>
+    <nav class="chips" aria-label="Qué buscas">{botones}</nav>
+    <form class="buscador" role="search" hidden>
+      <label class="sr" for="q">Buscar productos</label>
+      <input id="q" type="search" placeholder="O busca una marca o un modelo…" autocomplete="off" enterkeyhint="search" maxlength="80" data-buscar>
+    </form>
+  </div>
+</section>"""
+
+
 def bloque_video(video, prods, cats):
     if not video:
         return ""
@@ -2028,7 +2050,7 @@ def bloque_mejor_nota(prods):
         f'<li data-producto="{e(p["id"])}" data-nota="{media(p["_punt"])}"><a href="producto-{e(p["id"])}.html">'
         f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
         f'<span class="mn-nombre"><span>{e(p["nombre"])}</span>{nota_html(p)}</span></a>'
-        f'<b class="mn-precio">{euros(p.get("precio")) or "—"}</b></li>'
+        + (f'<b class="mn-precio">{euros(p.get("precio")) or "—"}</b>' if PRECIOS else "") + '</li>'
         for p in top)
     # Recuadro de la nota: las 3 primeras notas de verdad, como fichas apiladas (nada inventado).
     def forma(p):
@@ -2081,7 +2103,7 @@ def bloque_secciones(aps, cats):
             filas = "".join(
                 f'<li><a href="producto-{e(p["id"])}.html"><img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
                 f'<span class="sp-nombre"><span>{e(p["nombre"])}</span>{nota_html(p)}</span></a>'
-                f'<b class="sp-precio">{euros(p.get("precio")) or "—"}</b></li>' for p in top)
+                + (f'<b class="sp-precio">{euros(p.get("precio")) or "—"}</b>' if PRECIOS else "") + '</li>' for p in top)
             grupos.append(f"""<div class="sec-panel" style="{tinte_seccion(sec["id"], i)}">
     <div class="titulo-mini"><h3>{e(sec["corto"])}</h3><a class="mas" href="categoria-{e(sec["id"])}.html" aria-label="Ver {e(minuscula(sec["corto"]))}">Ver</a></div>
     <ol class="sec-filas">{filas}</ol>
@@ -2124,7 +2146,7 @@ def bloque_comparativas(aps):
         return ""
     def lado(p, cual):
         return (f'<span class="par-lado par-{cual}"><b>{e(p["nombre"])}</b>'
-                f'<span class="par-datos">{nota_html(p)}<span class="par-precio">{euros(p.get("precio")) or "—"}</span></span></span>')
+                f'<span class="par-datos">{nota_html(p)}{f'<span class="par-precio">{euros(p.get("precio")) or "—"}</span>' if PRECIOS else ""}</span></span>')
 
     def foto(p):
         img = img_tarjeta(p)
@@ -2164,7 +2186,7 @@ def pie_cifras(prods):
     return f"""
 <section class="pie-cifras">
   <div class="envoltura">
-    <p><b>{len(prods)} productos</b><span>{n_marcas} marcas</span><span>{n_aps} apartados</span><span>Precios con fecha</span>
+    <p><b>{len(prods)} productos</b><span>{n_marcas} marcas</span><span>{n_aps} apartados</span>{"<span>Precios con fecha</span>" if PRECIOS else ""}
     <span>Comisión de Amazon, sin coste para ti</span><a class="mas" href="como-elegimos.html">Cómo elegimos</a></p>
   </div>
 </section>"""
@@ -2179,7 +2201,7 @@ def pag_inicio(prods, sitio, cats, guias):
     guias_html = (f'<section class="envoltura"><div class="titulo-seccion"><h2>Guías de compra</h2></div>'
                   f'<div class="guias">{g_html}</div></section>') if g_html else ""
     cuerpo = "".join([
-        bloque_presupuesto(aps, marcado),
+        bloque_presupuesto(aps, marcado) if PRECIOS else bloque_que_buscas(aps),
         '\n<section class="envoltura" data-resultados hidden><h2>Resultados <small class="resultados-cuenta" data-resultados-cuenta aria-live="polite"></small></h2>'
         '<div class="rejilla" data-rejilla-busqueda></div></section>',
         bloque_video(video, prods, cats),
@@ -2191,7 +2213,8 @@ def pag_inicio(prods, sitio, cats, guias):
         pie_cifras(prods),
     ])
     return pagina(f"{sitio['nombre']} · {sitio['lema']}",
-                  "Comparativas de tecnología para Amazon España: elige cuánto quieres gastar y mira los productos con mejor nota, con datos oficiales y precio con fecha.",
+                  "Comparativas de tecnología para Amazon España: elige cuánto quieres gastar y mira los productos con mejor nota, con datos oficiales y precio con fecha."
+                  if PRECIOS else "Comparativas de tecnología para Amazon España: elige qué buscas y mira los productos con mejor nota, con datos oficiales.",
                   cuerpo, sitio, cats, canonical="index.html")
 
 
@@ -2298,9 +2321,9 @@ def listado_rebajas(lista, cats, rebajas):
         datos[p["id"]] = {"precio": p.get("precio"), "nota": media(p["_punt"]), "marca": m,
                           "nuevo": fecha_nuevo(p), "desc": desc, "f": {"sec": sid, "ap": aid}}
     orden = ('<option value="descuento">Mayor descuento</option>' if rebajas else "") + (
-        '<option value="nota">Mejor nota</option>'
+        '<option value="nota">Mejor nota</option>' + (
         '<option value="precio-asc">Precio: de menor a mayor</option>'
-        '<option value="precio-desc">Precio: de mayor a menor</option>')
+        '<option value="precio-desc">Precio: de mayor a menor</option>' if PRECIOS else ""))
     bloques = [f"""<div class="filtro">
   <label class="filtro-titulo" for="orden">{icono("ordenar")}Ordenar por</label>
   <select id="orden" data-f-orden>{orden}</select>
@@ -2367,6 +2390,9 @@ def pag_ofertas(prods, sitio, cats):
     ante = f'<p class="antetitulo" data-temporada>{ICONO_ESTRELLA} {e(t["nombre"])}</p>' if t else ""
     texto = ("Solo rebajas de verdad: productos analizados que tienen guardado el precio de antes y cuyo precio "
              f"hemos revisado hace {DIAS_OFERTA} días o menos (o hasta el día en que acaba la oferta). Los precios cambian rápido: confírmalo siempre en Amazon antes de comprar.")
+    if not PRECIOS:  # precios apagados: sin rebajas; la página enseña solo las ideas de regalo, sin precio
+        titulo_h1 = "Ideas de regalo"
+        texto = "El que tiene mejor nota en cada apartado. El precio, míralo en Amazon antes de comprar."
     cabeza = f"""
 <section class="cabeza-banda">
   <div class="envoltura-ancha cabeza-banda-dentro">
@@ -2377,6 +2403,14 @@ def pag_ofertas(prods, sitio, cats):
     titulo = (f"{t['titulo']}: rebajas e ideas de regalo de tecnología | {sitio['nombre']}" if t
               else f"Ofertas en tecnología | {sitio['nombre']}")
     desc = "Rebajas de tecnología en Amazon España en productos analizados, con el precio de antes comprobado."
+    if not PRECIOS:
+        titulo = f"Ideas de regalo de tecnología | {sitio['nombre']}"
+        desc = "Ideas de regalo de tecnología: el producto con mejor nota de cada apartado, con datos oficiales."
+        if ideas:
+            return pagina(titulo, desc, cabeza + listado_rebajas(ideas, cats, rebajas=False), sitio, cats,
+                          canonical="ofertas.html", activo="ofertas")
+        vacia = f'<section class="envoltura"><div class="vacia"><p>Ahora no hay ideas de regalo.</p>{mientras_tanto(cats)}</div></section>'
+        return pagina(titulo, desc, cabeza + vacia, sitio, cats, canonical="ofertas.html", activo="ofertas", extra_head=NOINDEX)
     if of:
         regalos_html = ""
         if ideas:
@@ -2430,6 +2464,9 @@ def legales(sitio, cats):
 <h2>Cómo ganamos dinero</h2>
 <p>Si compras en Amazon a través de nuestros enlaces, Amazon nos paga una pequeña comisión. A ti no te cuesta nada más y no influye en las notas.</p>
 <h2 id="criterios">Qué mide cada criterio</h2>"""
+    if not PRECIOS:  # precios apagados (4/12/2026): hasta tener la API de Amazon
+        como = como.replace("<p>Los precios son orientativos y llevan la fecha en que los revisamos. Amazon cambia los precios a menudo: el que vale es el que ves en Amazon al comprar.</p>",
+                            "<p>De momento no enseñamos precios: Amazon los cambia a menudo y el que vale es el que ves allí al comprar. Pulsa «Ver precio en Amazon» en cada producto.</p>")
     como += "".join(f"<h3>{e(c['nombre'])}</h3>{criterios_html(c)}" for c in cats.values())
     legal = f"""
 <h2>Titular de la web</h2>
@@ -2468,8 +2505,9 @@ def main():
     preparar_secciones(esquema, cats)
     GLOSARIO.update(esquema.get("glosario") or {})
     sitio = esquema["sitio"]
-    global TEMPORADA
+    global TEMPORADA, PRECIOS
     TEMPORADA = leer_temporada(sitio)
+    PRECIOS = sitio.get("mostrar_precios", True) is not False
     guias = esquema.get("guias", [])
 
     if SALIDA.exists():
@@ -2492,6 +2530,12 @@ def main():
     marcar_renta(productos, cats)
     marcar_regalo(productos, cats)
     revisar_superlativos(productos, cats)
+    if not PRECIOS:
+        # Precios apagados: siguen en productos.json, pero no llegan a ninguna página ni a db.js.
+        # Se quitan aquí, después de calcular la nota (la calidad-precio los usa) y las ideas de regalo.
+        for p in productos:
+            for k in ("precio", "precio_antes", "precio_fecha", "oferta_hasta"):
+                p.pop(k, None)
     # Cada apartado tiene un id único en toda la web (el comparador los usa).
     vistos = {}
     for c in cats.values():
@@ -2570,11 +2614,12 @@ def main():
             {"id": a["id"], "nombre": a["nombre"], "cat": cid}
             for cid in s["categorias"] for a in apartados_de(cats[cid])
             if any(p["_ap"] == a["id"] for p in productos)]} for s in secciones_con_productos()],
+        "precios": PRECIOS,
         "productos": [{
             "id": p["id"], "categoria": p["categoria"], "ap": p["_ap"], "nombre": p["nombre"], "marca": p.get("marca", ""),
-            "img": p["_imgs"][0], "url": p.get("affiliate_url") or "", "precio": p.get("precio"),
-            "precio_antes": p.get("precio_antes"), "precio_fecha": p.get("precio_fecha"), "specs": p.get("specs") or {},
-            "oferta": en_oferta(p), "oferta_hasta": p.get("oferta_hasta") if en_oferta(p) else None,
+            "img": p["_imgs"][0], "url": p.get("affiliate_url") or "", "specs": p.get("specs") or {},
+            **({"precio": p.get("precio"), "precio_antes": p.get("precio_antes"), "precio_fecha": p.get("precio_fecha"),
+                "oferta": en_oferta(p), "oferta_hasta": p.get("oferta_hasta") if en_oferta(p) else None} if PRECIOS else {}),
             "punt": p["_punt"], "nota": media(p["_punt"]), "resumen": p.get("resumen", ""), "para_que": p.get("para_que", ""), "ejemplo": bool(p.get("ejemplo")), "nver": len(p.get("versiones") or []), "na": p.get("no_aplica") or [],
             "clave": [[ic, etq, corto, entero, largo] for ic, etq, corto, entero, largo in datos_clave(p, cats[p["categoria"]])],
         } for p in productos],

@@ -33,6 +33,12 @@ y cada producto lleva `"subcategoria": "robots"`.
 - «Vistos hace poco»: las últimas 8 fichas abiertas salen al final de la portada, las secciones, los apartados y las fichas. Se guardan solo en el navegador de cada visitante (nada se envía) y se pueden borrar con «Borrar la lista».
 - La etiqueta «Barato que renta» ya no sale (4/12/2026); `marcar_renta()` sigue en el código pero no se muestra.
 
+## Precios apagados (4/12/2026)
+- **Interruptor:** `datos/esquema.json > sitio > mostrar_precios`. `false` = la web no enseña precios (decisión del propietario hasta tener la Creators API de Amazon). `true` o sin la línea = como antes.
+- Con `false`, `build_site.py` quita los precios de cada producto **después** de calcular la nota y las ideas de regalo, así que no llegan a ninguna página ni a `db.js` (que lleva `"precios": false`). `app.js` lo lee y tampoco los pinta.
+- Cambia: botón «Ver precio en Amazon»; portada «¿Qué buscas?» (`bloque_que_buscas`) en vez de «¿Cuánto quieres gastar?»; sin filtro ni orden por precio, sin rebajas ni botón del menú, sin columna «Mejor calidad-precio»; `ofertas.html` = «Ideas de regalo» sin precio.
+- Prueba: `tools/pruebas/test_portada.py > Precios` genera la web con el interruptor apagado y encendido.
+
 ## Portada (4/12/2026)
 Opción A del diseño `03-guia/diseno-portada-2026-12-04.md`. La monta `pag_inicio()` de `tools/build_site.py`, bloque a bloque:
 1. **«¿Cuánto quieres gastar?»:** un botón por apartado con 9 productos o más (`MIN_PORTADA`). Con JavaScript, la barra (`safe("presupuesto")` en `plantilla/app.js`) cuenta los que entran hasta ese precio y «Ver estos N» abre el apartado filtrado (`#hasta=…&sindato=0`). Sin JavaScript, los botones son enlaces al apartado. Debajo, el buscador.
