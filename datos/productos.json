@@ -4924,7 +4924,8 @@
   ],
   "no_ideal_para": "Quien busca gastar lo mínimo.",
   "para_que": "Ver series y pelis en la tele con la mejor fluidez, ideal con iPhone",
-  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda.",
+  "oculto": true
  },
  {
   "id": "sonos-beam-gen-2",
@@ -4983,7 +4984,10 @@
   ],
   "no_ideal_para": "Quien quiere graves contundentes sin añadir subwoofer.",
   "para_que": "Que la tele suene como un cine",
-  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda.",
+  "no_aplica": [
+   "imagen"
+  ]
  },
  {
   "id": "sonos-ray",
@@ -5042,7 +5046,10 @@
   ],
   "no_ideal_para": "Quien quiere Dolby Atmos o conectar por HDMI.",
   "para_que": "Mejorar el sonido de la tele en un espacio pequeño",
-  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda."
+  "revisar": "Sin precio en Amazon.es el 04/12/2026: puede que ya no se venda.",
+  "no_aplica": [
+   "imagen"
+  ]
  },
  {
   "id": "samsung-hw-b450f",
