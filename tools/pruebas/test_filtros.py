@@ -32,7 +32,17 @@ class Piezas(unittest.TestCase):
 
     def test_tramos_cortes_fijos(self):
         self.assertEqual([x[0] for x in b.tramos_de([6.1, 6.5, 7.6], "″", cortes=[6.3, 6.7])],
-                         ["Hasta 6,3″", "De 6,3 a 6,7″", "Más de 6,7″"])
+                         ["Hasta 6,3″", "De 6,5 a 6,7″", "Más de 6,7″"])  # sin pisarse: el del medio empieza en su primer valor
+
+    def test_tramos_equilibrados(self):  # revisión final: ningún tramo con más de la mitad
+        vals = [6.1, 6.3, 6.7, 6.72, 6.78, 6.83, 6.9, 7.6]
+        t = b.tramos_de(vals, "″")
+        cuentas = [sum(1 for v in vals if (lo is None or v > lo) and (hi is None or v <= hi)) for _, lo, hi in t]
+        self.assertLessEqual(max(cuentas), len(vals) // 2)
+
+    def test_pantalla_moviles_equilibrada(self):
+        f = b.filtro_campo({"id": "pulgadas", "etiqueta": "Tamaño de pantalla", "tipo": "numero", "unidad": '"'}, visibles("moviles"))
+        self.assertLessEqual(max(n for _, n in f["opciones"]), sum(n for _, n in f["opciones"]) // 2)
 
     def test_num_es(self):
         self.assertEqual((b.num_es(6.3), b.num_es(5000), b.num_es(12)), ("6,3", "5.000", "12"))
@@ -104,9 +114,24 @@ class Paginas(unittest.TestCase):
             for marca in ("data-buscar-filtro", "data-buscar-lista", "data-f-nota", "data-barra-movil"):
                 self.assertIn(marca, h, f"{f.name} sin {marca}")
 
+    def test_seccion_grupos_de_un_apartado(self):  # con un solo apartado marcado, sus mismos filtros que en su página
+        sec = self.pagina("categoria-gaming.html")
+        ap = self.pagina("apartado-mandos.html")
+        en_ap = set(re.findall(r'<details class="grupo-filtro" data-grupo-filtro data-nombre="([^"]+)">', ap)) - {"Notas por criterio"}
+        en_sec = set(re.findall(r'data-nombre="([^"]+)" data-aps="mandos" data-solo', sec))
+        self.assertTrue(en_ap)
+        self.assertEqual(en_sec, en_ap)
+
     def test_sin_barras_dobles(self):
         for f in self.salida.glob("*.html"):
             self.assertNotIn("data-doble=", f.read_text(encoding="utf-8"), f.name)
+
+
+class Script(unittest.TestCase):
+    def test_sin_acentos_con_escapes(self):  # si el navegador leyera mal el archivo, un rango con letras raras rompería todo app.js
+        js = (b.PLANTILLA / "app.js").read_text(encoding="utf-8")
+        raras = [hex(ord(ch)) for ch in js if 0x300 <= ord(ch) <= 0x36F]
+        self.assertEqual(raras, [])
 
 
 if __name__ == "__main__":

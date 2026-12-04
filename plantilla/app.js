@@ -126,9 +126,11 @@
       "</div></div></article>";
   }
   // Para buscar sin importar tildes ni mayúsculas («camara» encuentra «Cámara»).
+  // Marcas de acento (U+0300 a U+036F), escritas con números: así el código no lleva letras raras
+  var ACENTOS = new RegExp("[" + String.fromCharCode(0x300) + "-" + String.fromCharCode(0x36f) + "]", "g");
   function plano(t) {
     t = String(t == null ? "" : t).toLowerCase();
-    return t.normalize ? t.normalize("NFD").replace(/[̀-ͯ]/g, "") : t;
+    return t.normalize ? t.normalize("NFD").replace(ACENTOS, "") : t;
   }
 
   /* --- selección del comparador (guardada en el navegador) -------------- */
@@ -482,7 +484,7 @@
     var conBarraMovil = !!$("[data-barra-movil]", raiz);
     var pantallaMovil = window.matchMedia ? window.matchMedia("(max-width: 900px)") : { matches: false };
 
-    function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+    function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(ACENTOS, ""); }
 
     // Marca: buscador y «Ver N más» (las de más productos salen primero)
     var MARCAS_VISTAS = 9;
@@ -671,8 +673,10 @@
         });
       });
       $$("[data-aps]", panel).forEach(function (g) {
+        // data-solo: los filtros de un apartado, solo con él marcado; si no, los comunes a dos o más
         var lista = g.getAttribute("data-aps").split(" ");
-        var ver = elegidos.length > 0 && elegidos.every(function (a) { return lista.indexOf(a) !== -1; });
+        var ver = g.hasAttribute("data-solo") ? elegidos.length === 1 && elegidos[0] === lista[0]
+          : elegidos.length >= 2 && elegidos.every(function (a) { return lista.indexOf(a) !== -1; });
         g.hidden = !ver;
         if (!ver) $$("input[data-f]", g).forEach(function (c) { c.checked = false; });
       });

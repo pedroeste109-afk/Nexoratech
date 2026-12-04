@@ -15,6 +15,7 @@ de un producto a mano: se cambia el JSON y se vuelve a ejecutar este script.
 """
 import datetime as _dt
 import html
+import itertools
 import json
 import math
 import re
@@ -1519,7 +1520,9 @@ def _cuentas_tramos(vals, cortes):
 def tramos_de(valores, unidad="", cortes=None):
     """Tramos de un dato de número: [(etiqueta, desde sin incluir o None, hasta incluido o None)].
     Sin `cortes`: 3 tramos (4 con 12 valores distintos o más), partidos por el número de productos
-    y con cortes redondos (el paso más grande de 5, 2,5, 2 o 1 × 10ⁿ que no deje tramos vacíos)."""
+    y con cortes redondos (múltiplos de 5, 2,5, 2 o 1 × 10ⁿ): de todos los pasos que no dejan tramos vacíos,
+    el que deja el tramo más lleno lo más pequeño posible; a igualdad, el paso más grande (el más redondo).
+    Los tramos no se pisan: el del medio empieza en su primer valor real («Hasta 6,5″ · De 6,7 a 6,8″»)."""
     vals = sorted(float(v) for v in valores if es_numero(v))
     if cortes is None:
         distintos = sorted(set(vals))
@@ -1527,28 +1530,34 @@ def tramos_de(valores, unidad="", cortes=None):
             return []
         k = 4 if len(distintos) >= 12 else 3
         crudos = [vals[math.ceil(i * len(vals) / k) - 1] for i in range(1, k)]
+        # Cada corte, justo detrás de su valor o justo delante (si muchos productos comparten ese valor, cambia mucho)
+        pos = {v: i for i, v in enumerate(distintos)}
+        candidatos = [sorted({c} | ({distintos[pos[c] - 1]} if pos[c] else set())) for c in crudos]
         rango = distintos[-1] - distintos[0]
         exp = math.floor(math.log10(rango))
-        mejor = []
-        for n in range(exp, exp - 5, -1):
+        mejor, nota_mejor = [], None
+        for n in range(exp, exp - 4, -1):
             for m in PASOS_REDONDOS:
                 paso = m * 10 ** n
                 if paso > rango / 2:
                     continue
-                cs = sorted({round(round(c / paso) * paso, 6) for c in crudos})
-                cs = [c for c in cs if distintos[0] <= c < distintos[-1]]
-                if not cs or 0 in _cuentas_tramos(vals, cs):
-                    continue
-                if len(cs) > len(mejor):
-                    mejor = cs
-                if len(cs) == k - 1:
-                    break
-            if len(mejor) == k - 1:
-                break
+                for combo in itertools.product(*candidatos):
+                    cs = sorted({round(round(c / paso) * paso, 6) for c in combo})
+                    cs = [c for c in cs if distintos[0] <= c < distintos[-1]]
+                    cuentas = _cuentas_tramos(vals, cs) if cs else [0]
+                    if 0 in cuentas:
+                        continue
+                    nota = (-len(cs), max(cuentas))  # más tramos y, luego, el más lleno lo menos lleno posible
+                    if nota_mejor is None or nota < nota_mejor:
+                        mejor, nota_mejor = cs, nota
         cortes = mejor or [distintos[-2]]
     cortes = sorted(cortes)
+
+    def medio(a, b):
+        desde = next((v for v in vals if a < v <= b), a)
+        return con_unidad(num_es(b), unidad) if desde == b else f"De {num_es(desde)} a {con_unidad(num_es(b), unidad)}"
     etiquetas = ([f"Hasta {con_unidad(num_es(cortes[0]), unidad)}"]
-                 + [f"De {num_es(a)} a {con_unidad(num_es(b), unidad)}" for a, b in zip(cortes, cortes[1:])]
+                 + [medio(a, b) for a, b in zip(cortes, cortes[1:])]
                  + [f"Más de {con_unidad(num_es(cortes[-1]), unidad)}"])
     lims = [None] + cortes + [None]
     return [(et, lo, hi) for et, lo, hi in zip(etiquetas, lims, lims[1:])]
@@ -1722,8 +1731,14 @@ def arbol_categorias(sec, aps, actual=None):
 
 
 def campos_seccion(aps):
-    """En la página de una sección: un filtro por cada dato técnico de sus apartados, con los apartados
-    que lo tienen («aps»); las opciones salen de los productos de esos apartados (`filtro_campo`)."""
+    """Los datos técnicos en la página de una sección (salen al marcar apartados, lo hace app.js):
+    - con un solo apartado marcado, los mismos filtros que en su página: clave «<clave>@<apartado>», «solo»;
+    - con varios, los datos que tienen en común, con opciones sacadas de los productos de esos apartados."""
+    out = []
+    for ap, c, suyos in aps:
+        for fc in filtros_de(ap, c, suyos)[0]:
+            fc.update(clave=fc["clave"] + "@" + ap["id"], aps=[ap["id"]], solo=True)
+            out.append(fc)
     por_campo, orden = {}, []
     for ap, c, suyos in aps:
         campos = campos_de(c)
@@ -1738,12 +1753,11 @@ def campos_seccion(aps):
                 orden.append(k)
             por_campo[k][1].append(ap["id"])
             por_campo[k][2].extend(suyos)
-    out = []
     for k in orden:
         campo, ids, suyos = por_campo[k]
-        fc = filtro_campo(campo, suyos)
+        fc = filtro_campo(campo, suyos) if len(ids) >= 2 else None
         if fc:
-            fc["aps"] = ids
+            fc.update(aps=ids, solo=False)
             out.append(fc)
     return out
 
@@ -1872,7 +1886,8 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
             lis = casilla(fc["clave"], "Sí", "Sí", fc["opciones"][0][1])
         else:
             lis = "".join(casilla(fc["clave"], o, e(o), n) for o, n in fc["opciones"])
-        de_aps = f' data-aps="{e(" ".join(fc["aps"]))}" hidden' if "aps" in fc else ""
+        de_aps = (f' data-aps="{e(" ".join(fc["aps"]))}"{" data-solo" if fc.get("solo") else ""} hidden'
+                  if "aps" in fc else "")
         grupos.append(f'<details class="grupo-filtro" data-grupo-filtro data-nombre="{e(fc["etiqueta"])}"{de_aps}>'
                       f'<summary>{icono(ic)}<span>{e(fc["etiqueta"])}</span><b class="grupo-n" data-grupo-n hidden></b>'
                       f'{icono("abajo", "ico ico-flecha")}</summary><div class="grupo-cuerpo"><ul class="opciones">{lis}</ul></div></details>')
