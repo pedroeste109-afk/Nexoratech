@@ -2571,7 +2571,7 @@ def bloque_presupuesto(aps, marcado):
     return f"""
 <section class="intro presupuesto">
   <div class="envoltura">
-    <h1>¿Cuánto quieres gastar?</h1>
+    <h2>¿Cuánto quieres gastar?</h2>
     <p class="entradilla">Elige qué buscas y mueve la barra. Te enseñamos los que entran, ordenados por nota.</p>
     <nav class="chips" aria-label="Qué buscas">{botones}</nav>
     <div class="barra-precio" data-presupuesto hidden>
@@ -2582,25 +2582,48 @@ def bloque_presupuesto(aps, marcado):
         <a class="btn btn-prim" href="#" data-presupuesto-ver>Ver</a>
       </div>
     </div>
-    <form class="buscador" role="search" hidden>
-      {buscador("q", "O busca una marca o un modelo", 'enterkeyhint="search" maxlength="80" data-buscar', clase="busca-grande", enviar=True)}
-    </form>
   </div>
 </section>"""
 
 
-def bloque_que_buscas(aps):
-    """Bloque 1 con los precios apagados (4/12/2026): cada botón lleva a su apartado, ordenado por nota."""
-    botones = "".join(f'<a class="chip" href="{e(AP_URL[a["id"]])}">{e(a["nombre"])}</a>' for a, _sec, _suyos in aps)
+def cabeza_bloque(sello, titulo, texto, id_):
+    """Cabecera de los bloques de la portada nueva (5/12/2026): pastilla azul, título grande y una frase."""
+    return (f'<div class="cabeza-r"><p class="sello">{e(sello)}</p><h2 id="{e(id_)}">{e(titulo)}</h2>'
+            f'{f"<p>{e(texto)}</p>" if texto else ""}</div>')
+
+
+def bloque_hero(prods):
+    """Parte de arriba (5/12/2026, dibujo aprobado; idea de la receta «Reelmark hero» que trajo el propietario).
+    Titular, frase, el buscador y una fila curva con el mejor de cada sección. La fila la mueve app.js (safe("hero"));
+    sin JavaScript, las tarjetas van en una fila normal que se desliza a mano."""
+    cartas = []
+    for i, sec in enumerate(secciones_con_productos()):
+        top = con_nota([p for p in prods if seccion_de(p) is sec])[:1]
+        if not top:
+            continue
+        p = top[0]
+        nota = nota_txt(media(p["_punt"]))
+        cartas.append(
+            f'<a class="hero-carta" href="producto-{e(p["id"])}.html" style="{tinte_seccion(sec["id"], i)}" aria-label="{e(p["nombre"])}, nota {nota} de 10">'
+            f'<span class="hero-carta-dentro"><span class="hero-carta-sec">{e(sec["corto"])}</span>'
+            f'<img src="{e(img_tarjeta(p))}" alt="" width="800" height="600" draggable="false">'
+            f'<span class="hero-carta-pie"><span class="hero-carta-nombre">{e(p["nombre"])}</span><span class="hero-carta-nota">{nota}</span></span></span></a>')
+    form = (f'<form class="buscador" role="search" hidden>'
+            f'{buscador("q", "O busca una marca o un modelo", 'enterkeyhint="search" maxlength="80" data-buscar', clase="busca-grande", enviar=True)}</form>')
     return f"""
-<section class="intro presupuesto que-buscas">
-  <div class="envoltura">
-    <h1>¿Qué buscas?</h1>
-    <p class="entradilla">Elige un tipo de producto y te enseñamos todos, ordenados por nota.</p>
-    <nav class="chips" aria-label="Qué buscas">{botones}</nav>
-    <form class="buscador" role="search" hidden>
-      {buscador("q", "O busca una marca o un modelo", 'enterkeyhint="search" maxlength="80" data-buscar', clase="busca-grande", enviar=True)}
-    </form>
+<section class="hero" data-hero aria-labelledby="hero-titulo">
+  <div class="hero-marco">
+    <p class="hero-sello"><b>{CIFRAS.get("productos", 0)}</b> productos comparados · <b>{CIFRAS.get("marcas", 0)}</b> marcas</p>
+    <h1 class="hero-titulo" id="hero-titulo"><span>Tecnología comparada,</span><span>clara y sin humo</span></h1>
+    <p class="hero-sub">Cada producto, con los datos de su marca y una nota clara. <br>Mira cuál te conviene, compáralo con otros <br>y cómpralo en Amazon, sin pagar nada más.</p>
+    <svg class="hero-trazo hero-garabato" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M15 5 L7 35"/><path pathLength="1" d="M31 5 L23 35"/></svg>
+    <p class="hero-nota hero-nota-1" aria-hidden="true">Toca uno<br>y mira su ficha</p>
+    <svg class="hero-trazo hero-flecha-1" viewBox="0 0 200 170" aria-hidden="true"><path pathLength="1" d="M150 8 C 186 46, 176 112, 112 138 C 92 146, 70 150, 50 150"/><path pathLength="1" d="M66 136 L 48 150 L 68 162"/></svg>
+    <div class="hero-fila" data-hero-fila role="group" aria-roledescription="carrusel" aria-label="El mejor de cada sección">{"".join(cartas)}</div>
+    <button class="hero-pausa" type="button" aria-label="Pausar los productos" data-hero-pausa hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+    <div class="hero-busca">{form}</div>
+    <p class="hero-nota hero-nota-2" aria-hidden="true">Gratis para ti</p>
+    <svg class="hero-trazo hero-flecha-2" viewBox="0 0 62 40" aria-hidden="true"><path pathLength="1" d="M4 30 C 20 12, 38 10, 56 18"/><path pathLength="1" d="M44 10 L 57 18 L 45 28"/></svg>
   </div>
 </section>"""
 
@@ -2825,9 +2848,10 @@ def pag_inicio(prods, sitio, cats, guias):
     guias_html = (f'<section class="envoltura"><div class="titulo-seccion"><h2>Guías de compra</h2></div>'
                   f'<div class="guias">{g_html}</div></section>') if g_html else ""
     cuerpo = "".join([
-        bloque_presupuesto(aps, marcado) if PRECIOS else bloque_que_buscas(aps),
+        bloque_hero(prods),
         '\n<section class="envoltura" data-resultados hidden><h2>Resultados <small class="resultados-cuenta" data-resultados-cuenta aria-live="polite"></small></h2>'
         '<div class="rejilla" data-rejilla-busqueda></div></section>',
+        bloque_presupuesto(aps, marcado) if PRECIOS else "",
         bloque_video(video, prods, cats),
         bloque_mejor_nota(prods),
         bloque_secciones(aps, cats),

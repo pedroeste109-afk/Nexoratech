@@ -162,19 +162,31 @@ class Portada(unittest.TestCase):
         self.assertEqual(len(set(temas)), 7)
         self.assertRegex(html, r"<h1[^>]*>Contacto</h1>")
 
-    def test_titular(self):
-        titular = r"¿Cuánto quieres gastar\?" if b.PRECIOS else r"¿Qué buscas\?"
-        self.assertRegex(self.html, rf"<h1[^>]*>{titular}</h1>")
+    # 5/12/2026, dibujo aprobado: arriba, el titular, el buscador y una fila curva con el mejor de cada sección
+    def test_hero_titulo(self):
+        self.assertIn('<h1 class="hero-titulo" id="hero-titulo"><span>Tecnología comparada,</span><span>clara y sin humo</span></h1>', self.html)
+        self.assertEqual(self.html.count("<h1"), 1)
+        sello = re.search(r'<p class="hero-sello"><b>(\d+)</b> productos comparados · <b>(\d+)</b> marcas</p>', self.html)
+        self.assertEqual((int(sello[1]), int(sello[2])), (b.CIFRAS["productos"], b.CIFRAS["marcas"]))
+        self.assertNotIn("¿Qué buscas?", self.html)
 
-    def test_botones_apartado(self):
-        cuenta = collections.Counter(p["_ap"] for p in self.prods)
-        esperados = {b.AP_URL[ap] for ap, n in cuenta.items() if n >= 9}
-        chips = re.search(r'<nav class="chips"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
-        botones = re.findall(r'<a[^>]*href="([^"]+)"', chips)
-        self.assertEqual(set(botones), esperados)
-        self.assertEqual(len(botones), len(esperados))
-        for href in botones:
-            self.assertTrue((self.salida / href.split("#")[0]).exists(), href)
+    def test_hero_tarjetas(self):
+        fila = re.search(r'<div class="hero-fila"[^>]*data-hero-fila[^>]*>(.*?)</div>\s*<button class="hero-pausa"', self.html, re.S).group(1)
+        hrefs = re.findall(r'<a class="hero-carta" href="(producto-[^"]+\.html)" style="--tinte:[^"]+" aria-label="[^"]+, nota [\d,]+ de 10">', fila)
+        con_nota = {b.seccion_de(p)["id"] for p in self.prods if not p["_sv"]}
+        secs = [s for s in b.secciones_con_productos() if s["id"] in con_nota]
+        self.assertEqual(len(hrefs), len(secs))
+        self.assertEqual(len(hrefs), fila.count('class="hero-carta"'))
+        for h in hrefs:
+            self.assertTrue((self.salida / h).exists(), h)
+        self.assertIn("data-hero-pausa", self.html)
+        self.assertRegex(self.html, r'<div class="hero-busca"><form class="buscador" role="search" hidden>.*?id="q"')
+
+    def test_hero_sin_js(self):  # sin JavaScript, las tarjetas van en una fila que se desliza a mano
+        css = (self.salida / "assets" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".hero-fila.viva .hero-carta { position: absolute;", css)
+        self.assertNotRegex(css, r"\n\.hero-carta \{[^}]*position: absolute")
+        self.assertNotRegex(css, r"\n\.hero-fila \{[^}]*touch-action")
 
     def test_sin_palabras_de_precio(self):
         main = self.html[self.html.find("<main"):self.html.find("</main>")]
@@ -225,7 +237,7 @@ class Precios(unittest.TestCase):
     def test_apagados(self):
         tmp, salida, html = generar(precios=False)
         try:
-            self.assertRegex(html, r"<h1[^>]*>¿Qué buscas\?</h1>")
+            self.assertNotIn("¿Qué buscas?", html)
             for pag in salida.glob("*.html"):
                 m = self.HUELLAS.search(pag.read_text(encoding="utf-8"))
                 self.assertIsNone(m, f"{pag.name}: {m and m.group(0)}")
@@ -239,8 +251,12 @@ class Precios(unittest.TestCase):
     def test_encendidos(self):
         tmp, salida, html = generar(precios=True)
         try:
-            self.assertRegex(html, r"<h1[^>]*>¿Cuánto quieres gastar\?</h1>")
+            self.assertIn("<h2>¿Cuánto quieres gastar?</h2>", html)
+            self.assertEqual(html.count('id="q"'), 1)  # un solo buscador: el de arriba
             self.assertIn("data-precio-ap=", html)
+            chips = re.search(r'<nav class="chips"[^>]*>(.*?)</nav>', html, re.S).group(1)
+            for href in re.findall(r'<a[^>]*href="([^"]+)"', chips):
+                self.assertTrue((salida / href.split("#")[0]).exists(), href)
             self.assertIn('"precio": ', (salida / "assets" / "db.js").read_text(encoding="utf-8"))
         finally:
             tmp.cleanup()

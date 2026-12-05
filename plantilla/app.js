@@ -496,6 +496,158 @@
   /* --- buscadores (5/12/2026, dibujo aprobado): la ✕ borra y la lupa busca ------------------- */
   /* Lo demás (la etiqueta que sube, la lupa que entra) es CSS: styles.css > .busca. La ✕ avisa con un «input»
      a quien escucha el campo (portada, listados, filtros, marcas y comparador), como si se hubiera borrado a mano. */
+  // Portada · parte de arriba (5/12/2026, dibujo aprobado; idea de la receta «Reelmark hero»). Diez tarjetas altas que pasan
+  // solas de derecha a izquierda (50 unidades/s), se pueden arrastrar (siguen al dedo y siguen un poco al soltar) y se ven
+  // como el interior de un cilindro. Se paran con el ratón encima, con el foco dentro, con el botón de pausa y con
+  // «reducir movimiento». Con el teclado, la tarjeta con foco viene al centro.
+  safe("hero", function () {
+    var hero = document.querySelector("[data-hero]");
+    if (!hero) return;
+    var fila = hero.querySelector("[data-hero-fila]");
+    var cartas = Array.prototype.slice.call(fila.querySelectorAll(".hero-carta"));
+    if (!cartas.length) return;
+    fila.classList.add("viva");   // sin JavaScript, las tarjetas se quedan en una fila normal (styles.css)
+    var dentros = cartas.map(function (c) { return c.querySelector(".hero-carta-dentro"); });
+    var pausaBtn = hero.querySelector("[data-hero-pausa]");
+    var N = cartas.length, PASO = 196, LARGO = N * PASO, VEL = 50;
+    var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var s = 0, empuje = 0, objetivo = null, pausado = quieto, encima = false, foco = false, visible = true;
+    var arr = null, ultimo = 0, k = 1, W = 1440, C = 720, R = 706, Hc = 220, corriendo = false;
+
+    function medir() {
+      var movil = window.innerWidth <= 820;
+      W = movil ? 640 : 1440; C = W / 2; R = movil ? 306 : 706;
+      hero.style.setProperty("--arriba", Math.max(0, hero.getBoundingClientRect().top + window.scrollY) + "px");
+      k = fila.clientWidth / W;
+      Hc = fila.clientHeight / k / 2;
+      fila.style.setProperty("--k", k + "px");
+    }
+    function esquina(x, y) { return x.toFixed(1) + " " + y.toFixed(1); }
+    function dibujar() {
+      for (var i = 0; i < N; i++) {
+        var t = (((i * PASO - s) % LARGO) + LARGO) % LARGO - LARGO / 2;
+        var x = C + t * (1 + 0.083 * Math.pow(t / R, 2));
+        var d = Math.abs(x - C) / R;
+        var w = 170 + 48 * d * d;
+        var xl = x - w / 2, xr = x + w / 2;
+        var hl = 280 + 92 * Math.pow(Math.abs(xl - C) / R, 2.6);
+        var hr = 280 + 92 * Math.pow(Math.abs(xr - C) / R, 2.6);
+        var H = Math.max(hl, hr), hmin = Math.min(hl, hr);
+        var yc = Hc - 12 * d * d;
+        var c = cartas[i];
+        if (xr * k < -40 || xl * k > fila.clientWidth + 40) { c.style.visibility = "hidden"; continue; }
+        c.style.visibility = "";
+        var pw = w * k, ph = H * k, r = 15 * k;
+        var tl = (H - hl) / 2 * k, tr = (H - hr) / 2 * k, br = (H + hr) / 2 * k, bl = (H + hl) / 2 * k;
+        var st = (tr - tl) / pw, sb = (br - bl) / pw;
+        c.style.width = pw + "px";
+        c.style.height = ph + "px";
+        c.style.transform = "translate3d(" + (xl * k).toFixed(1) + "px," + ((yc - H / 2) * k).toFixed(1) + "px,0)";
+        c.style.clipPath = "path('M " + esquina(0, tl + r) + " Q " + esquina(0, tl) + " " + esquina(r, tl + st * r) +
+          " L " + esquina(pw - r, tr - st * r) + " Q " + esquina(pw, tr) + " " + esquina(pw, tr + r) +
+          " L " + esquina(pw, br - r) + " Q " + esquina(pw, br) + " " + esquina(pw - r, br - sb * r) +
+          " L " + esquina(r, bl + sb * r) + " Q " + esquina(0, bl) + " " + esquina(0, bl - r) + " Z')";
+        var dn = dentros[i];
+        dn.style.top = ((H - hmin) / 2 * k) + "px";
+        dn.style.height = (hmin * k) + "px";
+      }
+    }
+    function paso(ahora) {
+      if (!visible || document.hidden) { corriendo = false; return; }
+      var dt = Math.min((ahora - ultimo) / 1000, 0.05); ultimo = ahora;
+      if (!arr) {
+        if (objetivo !== null) {
+          var falta = ((objetivo - s) % LARGO + LARGO * 1.5) % LARGO - LARGO / 2;
+          if (Math.abs(falta) < 0.5) { s = objetivo; objetivo = null; } else s += falta * Math.min(1, dt * 8);
+        } else {
+          s += empuje * dt;
+          empuje *= Math.pow(0.05, dt);   // pierde un 95 % por segundo
+          if (Math.abs(empuje) < 1) empuje = 0;
+          if (!pausado && !encima && !foco) s += VEL * dt;
+        }
+      }
+      dibujar();
+      requestAnimationFrame(paso);
+    }
+    function arrancar() {
+      if (corriendo || !visible || document.hidden) return;
+      corriendo = true; ultimo = performance.now(); requestAnimationFrame(paso);
+    }
+
+    // Arrastrar: sigue al dedo 1:1 y, al soltar, sigue un poco con la velocidad que llevaba
+    var movido = false;
+    fila.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      arr = { x: e.clientX, y: e.clientY, s: s, t: performance.now(), vx: 0, lx: e.clientX, decidido: false, id: e.pointerId };
+      movido = false; objetivo = null; empuje = 0;
+    });
+    fila.addEventListener("pointermove", function (e) {
+      if (!arr || e.pointerId !== arr.id) return;
+      var dx = e.clientX - arr.x;
+      if (!arr.decidido) {
+        if (Math.abs(dx) < 8 && Math.abs(e.clientY - arr.y) < 8) return;
+        if (Math.abs(e.clientY - arr.y) > Math.abs(dx)) { arr = null; return; }   // es mover la página
+        arr.decidido = true; movido = true; fila.classList.add("arrastrando");
+        try { fila.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      var ahora = performance.now(), dtm = Math.max(ahora - arr.t, 1);
+      arr.vx = 0.7 * arr.vx + 0.3 * ((e.clientX - arr.lx) / dtm * 1000);
+      arr.t = ahora; arr.lx = e.clientX;
+      s = arr.s - dx / k;
+      if (!corriendo) dibujar();
+    });
+    function soltar(e) {
+      if (!arr) return;
+      if (arr.decidido) empuje = -arr.vx / k;
+      arr = null; fila.classList.remove("arrastrando");
+    }
+    fila.addEventListener("pointerup", soltar);
+    fila.addEventListener("pointercancel", soltar);
+    fila.addEventListener("click", function (e) { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
+    fila.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    // Ratón encima o foco dentro: se para; con el teclado, la tarjeta con foco viene al centro
+    fila.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") encima = true; });
+    fila.addEventListener("pointerleave", function () { encima = false; });
+    fila.addEventListener("focusin", function (e) {
+      foco = true;
+      var i = cartas.indexOf(e.target.closest(".hero-carta"));
+      if (i >= 0) { objetivo = ((i * PASO - LARGO / 2) % LARGO + LARGO) % LARGO; if (quieto) { s = objetivo; objetivo = null; dibujar(); } }
+      fila.scrollLeft = 0; hero.scrollLeft = 0;
+    });
+    fila.addEventListener("focusout", function () { foco = false; });
+    if (pausaBtn) pausaBtn.addEventListener("click", function () {
+      pausado = !pausado;
+      pausaBtn.setAttribute("aria-label", pausado ? "Pasar los productos solos" : "Pausar los productos");
+      pausaBtn.innerHTML = pausado
+        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+    });
+    if (pausaBtn) pausaBtn.hidden = quieto;   // sale oculto en el HTML: sin JavaScript no hace nada
+
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; arrancar(); }).observe(fila);
+    document.addEventListener("visibilitychange", arrancar);
+    if (window.ResizeObserver) new ResizeObserver(function () { medir(); dibujar(); }).observe(fila);
+    else window.addEventListener("resize", function () { medir(); dibujar(); });
+    s = -LARGO / 2 + 4.5 * PASO;   // al entrar, dos tarjetas a cada lado del centro
+    medir(); dibujar(); arrancar();
+
+    // Entrada, una vez: sello, las dos líneas del título (salen del desenfoque), la frase, la fila, el buscador, los trazos y las notas
+    if (quieto || !document.documentElement.animate) return;
+    function entra(sel, marcos, retraso, dur) {
+      Array.prototype.forEach.call(hero.querySelectorAll(sel), function (el, i) {
+        el.animate(marcos, { duration: dur || 700, delay: retraso + i * 120, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      });
+    }
+    entra(".hero-sello", [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "scale(1)" }], 80, 500);
+    entra(".hero-titulo span", [{ opacity: 0, transform: "translateY(28px)", filter: "blur(12px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], 200, 800);
+    entra(".hero-sub", [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], 520);
+    entra(".hero-fila", [{ opacity: 0, transform: "translateY(60px)" }, { opacity: 1, transform: "none" }], 640, 900);
+    entra(".hero-busca", [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "scale(1)" }], 900, 500);
+    entra(".hero-trazo path", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1100, 700);
+    entra(".hero-nota", [{ opacity: 0 }, { opacity: 1 }], 1250, 600);
+  });
+
   safe("buscadores", function () {
     $$(".busca").forEach(function (b) {
       var campo = $(".busca-campo", b), borrar = $(".busca-borrar", b), lupa = $(".busca-lupa", b);
