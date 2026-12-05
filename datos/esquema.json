@@ -38,95 +38,761 @@
  },
  "secciones": [
   {
-   "id": "moviles",
-   "nombre": "Móviles",
-   "corto": "Móviles",
-   "resumen": "Móviles de todos los precios",
-   "intro": "Móviles Android e iPhone de todos los precios, de los más baratos a los más potentes. Compara pantalla, cámara, batería, años de actualizaciones y precio.",
-   "categorias": [
-    "moviles"
+   "id": "informatica",
+   "nombre": "Informática",
+   "corto": "Informática",
+   "antes": [
+    "estudio"
+   ],
+   "resumen": "Portátiles, tablets, lectores y monitores",
+   "intro": "Portátiles, tablets, lectores de libros y monitores para estudiar y trabajar. Compara pantalla, batería, peso y potencia con datos.",
+   "apartados": [
+    "portatiles",
+    "tabletas",
+    "lectores",
+    "monitores",
+    {
+     "id": "pc-sobremesa",
+     "nombre": "PC sobremesa",
+     "proximamente": true
+    },
+    {
+     "id": "impresoras",
+     "nombre": "Impresoras",
+     "proximamente": true
+    },
+    {
+     "id": "escaneres",
+     "nombre": "Escáneres",
+     "proximamente": true
+    },
+    {
+     "id": "software",
+     "nombre": "Software (antivirus, Office)",
+     "proximamente": true
+    },
+    {
+     "id": "portatiles-por-marca",
+     "nombre": "Portátiles por marca",
+     "por": {
+      "apartado": "portatiles",
+      "dato": "marca"
+     }
+    },
+    {
+     "id": "zona-apple-informatica",
+     "nombre": "Zona Apple",
+     "intro": "Los MacBook, iPad y demás de Apple que hemos comparado.",
+     "zona": [
+      "ipad-air-11-m4",
+      "apple-ipad-11-a16",
+      "apple-ipad-mini-a20-pro",
+      "apple-macbook-air-13-m5-16gb-512gb",
+      "apple-macbook-pro-14-m6-16gb-1tb"
+     ]
+    },
+    {
+     "id": "zona-samsung-informatica",
+     "nombre": "Zona Samsung",
+     "intro": "Las tablets y monitores de Samsung que hemos comparado.",
+     "zona": [
+      "galaxy-tab-s11",
+      "samsung-odyssey-g5-g50d-27",
+      "samsung-smart-monitor-m7-m70f-32",
+      "samsung-galaxy-tab-a11",
+      "samsung-galaxy-tab-s10-lite"
+     ]
+    },
+    {
+     "id": "zona-intel",
+     "nombre": "Zona Intel",
+     "intro": "Los portátiles con procesador Intel que hemos comparado.",
+     "zona": [
+      "acer-chromebook-plus-514-cb514-6h-core3-n355-8gb",
+      "acer-aspire-go-15-ag15-72p-core5-120u-16gb-512gb",
+      "lenovo-thinkpad-e14-gen7-core-ultra5-225u-16gb",
+      "asus-vivobook-s14-s3407ca-core-ultra7-255h-16gb-1tb"
+     ]
+    },
+    {
+     "id": "marcas-menos-conocidas-informatica",
+     "nombre": "Marcas menos conocidas",
+     "intro": "Marcas no tan famosas que están en Amazon y merecen la pena.",
+     "zona": []
+    }
    ]
   },
   {
    "id": "gaming",
    "nombre": "Gaming",
    "corto": "Gaming",
-   "resumen": "Consolas, portátiles y periféricos",
-   "intro": "Consolas, consolas portátiles, mandos, portátiles y monitores gaming, ratones, teclados y sillas. Compara potencia, pantalla, comodidad y precio antes de elegir.",
-   "categorias": [
+   "resumen": "Consolas, mandos y todo para jugar",
+   "intro": "Consolas, mandos, auriculares, gafas de realidad virtual, monitores y sillas para jugar. Compara con datos lo que de verdad cambia al jugar.",
+   "apartados": [
     "consolas",
+    "consolas-portatiles",
     "mandos",
-    "portatiles-gaming",
+    "gaming",
+    "gafas-pantalla",
     "monitores-gaming",
-    "perifericos-gaming",
-    "sillas-gaming"
+    "portatiles-gaming",
+    "sillas-gaming",
+    {
+     "id": "pc-gaming",
+     "nombre": "PC gaming",
+     "proximamente": true
+    },
+    {
+     "id": "cockpits",
+     "nombre": "Cockpits y simuladores",
+     "proximamente": true
+    },
+    {
+     "id": "juegos-pc",
+     "nombre": "Juegos PC",
+     "proximamente": true
+    },
+    {
+     "id": "accesorios-gaming",
+     "nombre": "Accesorios gaming",
+     "intro": "Mandos, auriculares, ratones y teclados para jugar, todos juntos.",
+     "zona": [
+      "logitech-g321-lightspeed",
+      "razer-blackshark-v2-x",
+      "turtle-beach-stealth-500-xbox",
+      "steelseries-arctis-nova-5",
+      "sony-inzone-h5",
+      "logitech-g-pro-x-2-lightspeed",
+      "sony-inzone-h9-ii",
+      "hyperx-cloud-jet",
+      "razer-blackshark-v3-pro",
+      "sony-dualsense-ps5",
+      "sony-dualsense-edge-ps5",
+      "microsoft-xbox-wireless-controller",
+      "nintendo-switch-2-pro-controller",
+      "8bitdo-ultimate-2-wireless",
+      "gamesir-g7-se",
+      "powera-advantage-wired-switch-2",
+      "nacon-revolution-5-pro",
+      "razer-wolverine-v3-pro",
+      "turtle-beach-stealth-ultra",
+      "logitech-g203-lightsync",
+      "razer-cobra",
+      "logitech-g305-lightspeed",
+      "corsair-m75-air-wireless",
+      "zowie-ec2-cw",
+      "glorious-model-o-2-wireless",
+      "logitech-g-pro-x-superlight-2",
+      "razer-viper-v3-pro",
+      "logitech-g502-hero",
+      "logitech-g413-tkl-se",
+      "corsair-k70-core-rgb",
+      "razer-blackwidow-v4-x",
+      "steelseries-apex-9-mini",
+      "corsair-k65-plus-wireless",
+      "glorious-gmmk-2-65",
+      "steelseries-apex-9-tkl",
+      "razer-huntsman-v3-pro-tkl",
+      "wooting-60he-v2"
+     ]
+    },
+    {
+     "id": "portatiles-rtx50",
+     "nombre": "Portátiles NVIDIA RTX 50",
+     "intro": "Portátiles gaming con gráfica NVIDIA GeForce RTX de la serie 50.",
+     "zona": [
+      "lenovo-loq-15ahp10-ryzen7-250-rtx5050",
+      "hp-victus-15-fb3-ryzen5-240-rtx5050",
+      "msi-cyborg-15-b13wekg-i7-13620h-rtx5050",
+      "acer-nitro-v-16-ai-anv16-42-ryzen7-260-rtx5060",
+      "lenovo-legion-5-15irx10-i9-14900hx-rtx5070-oled",
+      "msi-vector-16-hx-ai-a2xwhg-rtx5070ti",
+      "hp-omen-max-16-ah0000ns-rtx5080",
+      "asus-rog-strix-g16-g615lw-u9-275hx-rtx5080",
+      "razer-blade-16-2026-rtx5080-oled"
+     ]
+    }
    ]
   },
   {
-   "id": "imagen",
-   "nombre": "Imagen y vídeo",
-   "corto": "Imagen y vídeo",
-   "resumen": "Cámaras, drones y micrófonos",
-   "intro": "Cámaras, drones, micrófonos y accesorios para grabar y crear contenido. Compara imagen, estabilización, autonomía y peso.",
-   "categorias": [
-    "camaras",
-    "drones",
-    "creadores"
+   "id": "accesorios-informatica",
+   "nombre": "Accesorios de informática",
+   "corto": "Accesorios de informática",
+   "resumen": "Teclados, ratones, memorias y micrófonos",
+   "intro": "Teclados, ratones, baterías, memorias, micrófonos y webcams para tu ordenador. Compara conexión, batería y peso con datos.",
+   "apartados": [
+    "teclados",
+    "energia",
+    "ratones-gaming",
+    "teclados-gaming",
+    "microfonos",
+    "webcams",
+    {
+     "id": "almacenamiento",
+     "nombre": "Almacenamiento",
+     "proximamente": true
+    },
+    {
+     "id": "redes",
+     "nombre": "Redes y conectividad",
+     "proximamente": true
+    },
+    {
+     "id": "fundas-maletines",
+     "nombre": "Fundas y maletines",
+     "proximamente": true
+    },
+    {
+     "id": "componentes",
+     "nombre": "Componentes",
+     "proximamente": true
+    },
+    {
+     "enlace": "accesorios-gaming"
+    },
+    {
+     "id": "marcas-menos-conocidas-accesorios",
+     "nombre": "Marcas menos conocidas",
+     "intro": "Marcas no tan famosas que están en Amazon y merecen la pena.",
+     "zona": []
+    }
    ]
   },
   {
-   "id": "audio",
-   "nombre": "Audio",
-   "corto": "Audio",
-   "resumen": "Auriculares y altavoces",
-   "intro": "Auriculares y altavoces para música, viajes y concentración. Compara sonido, cancelación de ruido, autonomía y comodidad.",
-   "categorias": [
-    "audio"
+   "id": "telefonia",
+   "nombre": "Telefonía",
+   "corto": "Telefonía",
+   "antes": [
+    "moviles"
+   ],
+   "resumen": "Móviles Android e iPhone",
+   "intro": "Móviles Android e iPhone, por marca y por lo que necesitas. Compara pantalla, cámara, batería y años de actualizaciones con datos.",
+   "apartados": [
+    {
+     "ap": "moviles",
+     "nombre": "Todos los smartphones"
+    },
+    {
+     "id": "zona-apple-moviles",
+     "nombre": "Zona Apple",
+     "intro": "Los iPhone que hemos comparado.",
+     "zona": [
+      "apple-iphone-17-256gb",
+      "apple-iphone-18-pro-256gb",
+      "apple-iphone-17e-256"
+     ]
+    },
+    {
+     "id": "zona-samsung-moviles",
+     "nombre": "Zona Samsung",
+     "intro": "Los móviles Samsung Galaxy que hemos comparado.",
+     "zona": [
+      "samsung-galaxy-a17-5g-8-256",
+      "samsung-galaxy-a26-5g-8-256",
+      "samsung-galaxy-s26-fe-128gb",
+      "samsung-galaxy-z-flip8-256gb",
+      "samsung-galaxy-s26-ultra-256gb",
+      "samsung-galaxy-z-fold8-256gb",
+      "samsung-galaxy-a37-5g-8-128",
+      "samsung-galaxy-a57-5g-8-128"
+     ]
+    },
+    {
+     "id": "zona-xiaomi-moviles",
+     "nombre": "Zona Xiaomi",
+     "intro": "Los móviles Xiaomi y Redmi que hemos comparado.",
+     "zona": [
+      "xiaomi-redmi-15c-4g",
+      "xiaomi-redmi-15-5g-8-256",
+      "xiaomi-18-pro-256gb",
+      "xiaomi-17-ultra-512gb",
+      "xiaomi-redmi-note-15-pro-plus-5g-8-256"
+     ]
+    },
+    {
+     "id": "zona-poco",
+     "nombre": "Zona Poco",
+     "intro": "Los móviles Poco que hemos comparado.",
+     "zona": [
+      "poco-m7-pro-5g-8-256"
+     ]
+    },
+    {
+     "id": "zona-google-moviles",
+     "nombre": "Zona Google",
+     "intro": "Los Google Pixel que hemos comparado.",
+     "zona": [
+      "google-pixel-11-pro-256gb",
+      "google-pixel-10a-128"
+     ]
+    },
+    {
+     "id": "zona-motorola",
+     "nombre": "Zona Motorola",
+     "intro": "Los móviles Motorola que hemos comparado.",
+     "zona": [
+      "motorola-moto-g56-5g-8-256",
+      "motorola-edge-70-fusion-8-256"
+     ]
+    },
+    {
+     "id": "zona-nothing-moviles",
+     "nombre": "Zona Nothing",
+     "intro": "Los móviles Nothing que hemos comparado.",
+     "zona": [
+      "nothing-phone-4a-12-256",
+      "nothing-phone-4a-pro-12-256"
+     ]
+    },
+    {
+     "id": "zona-realme",
+     "nombre": "Zona Realme",
+     "intro": "Los móviles Realme que hemos comparado.",
+     "zona": [
+      "realme-note-70t-8-256",
+      "realme-14t-5g-8-256"
+     ]
+    },
+    {
+     "id": "zona-honor",
+     "nombre": "Zona Honor",
+     "intro": "Los móviles Honor que hemos comparado.",
+     "zona": [
+      "honor-magic8-pro-512gb"
+     ]
+    },
+    {
+     "id": "zona-oppo",
+     "nombre": "Zona OPPO",
+     "intro": "Los móviles OPPO que hemos comparado.",
+     "zona": [
+      "oppo-a5-5g-4-128"
+     ]
+    },
+    {
+     "id": "accesorios-movil",
+     "nombre": "Accesorios para móvil",
+     "intro": "Baterías externas y cargadores para tu móvil.",
+     "zona": [
+      "anker-prime-27650-250w",
+      "anker-nano-10000-cable",
+      "belkin-boostcharge-10k-cable",
+      "xiaomi-67w-power-bank-20000",
+      "ugreen-nexode-145w-25000",
+      "belkin-ultracharge-slim-magnetica-10k",
+      "anker-prime-cargador-160w"
+     ]
+    },
+    {
+     "id": "moviles-basicos",
+     "nombre": "Móviles básicos",
+     "proximamente": true
+    },
+    {
+     "id": "fundas-protectores",
+     "nombre": "Fundas y protectores",
+     "proximamente": true
+    }
    ]
   },
   {
-   "id": "salud",
-   "nombre": "Salud y deporte",
-   "corto": "Salud y deporte",
-   "resumen": "Relojes, pulseras, anillos y básculas",
-   "intro": "Relojes, pulseras, anillos y básculas para medir tu salud y tu deporte. Compara sensores, GPS, batería y con qué móvil funcionan.",
-   "categorias": [
+   "id": "wearables",
+   "nombre": "Relojes inteligentes y wearables",
+   "corto": "Relojes y wearables",
+   "antes": [
+    "salud"
+   ],
+   "resumen": "Relojes, pulseras, anillos y gafas IA",
+   "intro": "Relojes, pulseras, anillos y gafas inteligentes para tu día a día y tu deporte. Compara sensores, batería y GPS con datos.",
+   "apartados": [
     "relojes",
-    "basculas"
+    "deportivos",
+    "pulseras",
+    "anillos",
+    "gafas-camara",
+    {
+     "id": "correas",
+     "nombre": "Correas y recambios",
+     "proximamente": true
+    },
+    {
+     "id": "zona-apple-watch",
+     "nombre": "Zona Apple Watch",
+     "intro": "Los Apple Watch que hemos comparado.",
+     "zona": [
+      "apple-watch-series-11",
+      "apple-watch-se-3",
+      "apple-watch-ultra-4"
+     ]
+    },
+    {
+     "id": "zona-samsung-watch",
+     "nombre": "Zona Samsung Watch",
+     "intro": "Los Galaxy Watch y Galaxy Ring que hemos comparado.",
+     "zona": [
+      "samsung-galaxy-watch8"
+     ]
+    },
+    {
+     "id": "zona-garmin",
+     "nombre": "Zona Garmin",
+     "intro": "Los relojes Garmin que hemos comparado.",
+     "zona": [
+      "garmin-forerunner-265",
+      "garmin-venu-3",
+      "garmin-instinct-3-amoled-45",
+      "garmin-forerunner-55",
+      "garmin-vivosmart-5",
+      "garmin-cirqa"
+     ]
+    },
+    {
+     "id": "zona-amazfit",
+     "nombre": "Zona Amazfit",
+     "intro": "Los relojes Amazfit que hemos comparado.",
+     "zona": [
+      "amazfit-active-max",
+      "amazfit-active-2-premium"
+     ]
+    },
+    {
+     "id": "zona-xiaomi-wearables",
+     "nombre": "Zona Xiaomi",
+     "intro": "Los relojes y pulseras de Xiaomi que hemos comparado.",
+     "zona": [
+      "xiaomi-smart-band-10",
+      "xiaomi-smart-band-11-active",
+      "xiaomi-smart-band-11",
+      "xiaomi-smart-band-10-pro",
+      "xiaomi-watch-s5-46"
+     ]
+    },
+    {
+     "id": "zona-polar",
+     "nombre": "Zona Polar",
+     "intro": "Los relojes Polar que hemos comparado.",
+     "zona": [
+      "polar-pacer",
+      "polar-vantage-v3",
+      "polar-loop"
+     ]
+    },
+    {
+     "id": "zona-huawei",
+     "nombre": "Zona Huawei",
+     "intro": "Los relojes y pulseras de Huawei que hemos comparado.",
+     "zona": [
+      "huawei-band-11",
+      "huawei-watch-gt-6-46",
+      "huawei-watch-gt-7-pro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "television",
+   "nombre": "Televisión",
+   "corto": "Televisión",
+   "antes": [
+    "ocio"
+   ],
+   "resumen": "Televisores, proyectores y barras de sonido",
+   "intro": "Televisores, proyectores, aparatos para ver series y barras de sonido. Compara imagen, sonido y conexiones con datos.",
+   "apartados": [
+    "televisores",
+    "proyectores",
+    "streaming",
+    "barras",
+    {
+     "id": "televisores-por-pulgada",
+     "nombre": "Televisores por pulgada",
+     "por": {
+      "apartado": "televisores",
+      "dato": "pulgadas"
+     }
+    },
+    {
+     "id": "televisores-por-tecnologia",
+     "nombre": "Televisores por tecnología",
+     "por": {
+      "apartado": "televisores",
+      "dato": "panel"
+     }
+    },
+    {
+     "id": "televisores-por-resolucion",
+     "nombre": "Televisores por resolución",
+     "por": {
+      "apartado": "televisores",
+      "dato": "resolucion"
+     }
+    },
+    {
+     "id": "soporte-tv",
+     "nombre": "Soporte TV",
+     "proximamente": true
+    },
+    {
+     "id": "tdt-satelite",
+     "nombre": "TDT y satélite",
+     "proximamente": true
+    },
+    {
+     "id": "accesorios-tv",
+     "nombre": "Accesorios TV",
+     "proximamente": true
+    }
+   ]
+  },
+  {
+   "id": "belleza-salud",
+   "nombre": "Belleza y salud",
+   "corto": "Belleza y salud",
+   "resumen": "Básculas inteligentes y cuidado personal",
+   "intro": "Básculas inteligentes y, muy pronto, cuidado personal: pelo, afeitado, piel y más. Compara con datos lo que mide cada una.",
+   "apartados": [
+    "basculas",
+    {
+     "id": "salud-bienestar",
+     "nombre": "Salud y bienestar",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-cabello",
+     "nombre": "Cuidado del cabello",
+     "proximamente": true
+    },
+    {
+     "id": "afeitado",
+     "nombre": "Afeitado",
+     "proximamente": true
+    },
+    {
+     "id": "depilacion",
+     "nombre": "Depilación",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-corporal",
+     "nombre": "Cuidado corporal",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-facial",
+     "nombre": "Cuidado facial",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-dental",
+     "nombre": "Cuidado dental",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-pies-manos",
+     "nombre": "Cuidado de pies y manos",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-aire",
+     "nombre": "Cuidado del aire",
+     "proximamente": true
+    },
+    {
+     "id": "cuidado-bebe",
+     "nombre": "Cuidado del bebé",
+     "proximamente": true
+    },
+    {
+     "id": "marcas-menos-conocidas-belleza",
+     "nombre": "Marcas menos conocidas",
+     "intro": "Marcas no tan famosas que están en Amazon y merecen la pena.",
+     "zona": []
+    }
    ]
   },
   {
    "id": "hogar",
-   "nombre": "Hogar inteligente",
-   "corto": "Hogar",
-   "resumen": "Robots, cámaras, luces y más",
-   "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Compara compatibilidad, privacidad y si necesita suscripción.",
-   "categorias": [
-    "hogar"
+   "nombre": "Hogar y decoración",
+   "corto": "Hogar y decoración",
+   "resumen": "Hogar inteligente, iluminación y casa",
+   "intro": "Robots aspiradores, cámaras, enchufes, altavoces inteligentes e iluminación; y pronto, todo para la casa. Compara compatibilidad y privacidad con datos.",
+   "apartados": [
+    {
+     "grupo": "Hogar inteligente"
+    },
+    "robots",
+    "camaras",
+    "asistentes",
+    "enchufes",
+    {
+     "grupo": "Casa"
+    },
+    "luces",
+    {
+     "id": "decoracion-navidad",
+     "nombre": "Decoración de Navidad",
+     "proximamente": true
+    },
+    {
+     "id": "muebles",
+     "nombre": "Muebles",
+     "proximamente": true
+    },
+    {
+     "id": "descanso",
+     "nombre": "Sueño y descanso",
+     "proximamente": true
+    },
+    {
+     "id": "jardin",
+     "nombre": "Jardín y exterior",
+     "proximamente": true
+    },
+    {
+     "id": "bricolaje",
+     "nombre": "Bricolaje",
+     "proximamente": true
+    },
+    {
+     "id": "camping",
+     "nombre": "Camping",
+     "proximamente": true
+    },
+    {
+     "id": "maletas",
+     "nombre": "Maletas de viaje y cabina",
+     "proximamente": true
+    }
    ]
   },
   {
-   "id": "ocio",
-   "nombre": "Ocio y TV",
-   "corto": "Ocio y TV",
-   "resumen": "Proyectores, TV y gafas",
-   "intro": "Proyectores, aparatos para la tele, barras de sonido y gafas con pantalla o con cámara, para ver series, jugar y escuchar en casa o de viaje.",
-   "categorias": [
-    "cine",
-    "gafas",
-    "televisores"
+   "id": "oficina",
+   "nombre": "Oficina",
+   "corto": "Oficina",
+   "resumen": "Todo para la oficina",
+   "intro": "Sillas, mesas, papelería y todo lo que hace falta en una oficina. Estamos preparando las primeras comparativas.",
+   "apartados": [
+    {
+     "id": "sillas-oficina",
+     "nombre": "Sillas de oficina",
+     "proximamente": true
+    },
+    {
+     "id": "mesas-oficina",
+     "nombre": "Mesas de oficina",
+     "proximamente": true
+    },
+    {
+     "id": "mostradores",
+     "nombre": "Mostradores",
+     "proximamente": true
+    },
+    {
+     "id": "auriculares-oficina",
+     "nombre": "Auriculares de oficina",
+     "proximamente": true
+    },
+    {
+     "id": "papeleria",
+     "nombre": "Papelería",
+     "proximamente": true
+    },
+    {
+     "id": "calculadoras",
+     "nombre": "Calculadoras",
+     "proximamente": true
+    },
+    {
+     "id": "plastificadoras",
+     "nombre": "Plastificadoras",
+     "proximamente": true
+    },
+    {
+     "id": "destructoras",
+     "nombre": "Destructoras",
+     "proximamente": true
+    },
+    {
+     "id": "ergonomia",
+     "nombre": "Ergonomía",
+     "proximamente": true
+    },
+    {
+     "id": "tpv",
+     "nombre": "TPV y datáfonos",
+     "proximamente": true
+    },
+    {
+     "id": "lector-dni",
+     "nombre": "Lector de DNI",
+     "proximamente": true
+    },
+    {
+     "id": "soportes-informatica",
+     "nombre": "Soportes de informática",
+     "proximamente": true
+    },
+    {
+     "id": "filtros-privacidad",
+     "nombre": "Filtros de privacidad",
+     "proximamente": true
+    }
    ]
   },
   {
-   "id": "estudio",
-   "nombre": "Estudio y oficina",
-   "corto": "Estudio y oficina",
-   "resumen": "Tabletas, lectores y teclados",
-   "intro": "Tabletas, lectores de libros, teclados, ratones, baterías y monitores para estudiar y trabajar mejor.",
-   "categorias": [
-    "estudio",
-    "portatiles"
+   "id": "sonido",
+   "nombre": "Sonido",
+   "corto": "Sonido",
+   "antes": [
+    "audio"
+   ],
+   "resumen": "Auriculares y altavoces",
+   "intro": "Auriculares y altavoces para música, viajes y concentración. Compara sonido, cancelación de ruido y batería con datos.",
+   "apartados": [
+    "diadema",
+    "boton",
+    "abiertos",
+    "altavoces"
    ]
+  },
+  {
+   "id": "fotografia",
+   "nombre": "Fotografía",
+   "corto": "Fotografía",
+   "antes": [
+    "imagen"
+   ],
+   "resumen": "Cámaras, drones y accesorios",
+   "intro": "Cámaras de acción, de fotos y vlog, drones y accesorios para grabar y crear contenido. Compara imagen, estabilización y batería con datos.",
+   "apartados": [
+    "accion",
+    "vlog",
+    "drones",
+    "accesorios",
+    {
+     "id": "telescopios",
+     "nombre": "Telescopios y prismáticos",
+     "proximamente": true
+    },
+    {
+     "id": "impresoras-fotos",
+     "nombre": "Impresoras fotográficas",
+     "proximamente": true
+    },
+    {
+     "id": "impresion-regalos",
+     "nombre": "Impresión de fotos y regalos personalizados",
+     "proximamente": true
+    }
+   ]
+  },
+  {
+   "id": "otras",
+   "nombre": "Otras categorías",
+   "corto": "Otras categorías",
+   "resumen": "Lo que no encaja en las demás",
+   "intro": "Aquí irá todo lo que no encaja en las demás categorías.",
+   "apartados": []
   }
  ],
  "categorias": [
@@ -305,7 +971,7 @@
    "subcategorias": [
     {
      "id": "gafas-pantalla",
-     "nombre": "Gafas con pantalla y realidad virtual",
+     "nombre": "Gafas y realidad virtual",
      "intro": "Gafas que ponen una pantalla grande delante de tus ojos, y visores de realidad virtual para jugar.",
      "gamas": [
       250,
@@ -314,7 +980,7 @@
     },
     {
      "id": "gafas-camara",
-     "nombre": "Gafas con cámara y audio",
+     "nombre": "Gafas IA",
      "intro": "Gafas con cámara, micrófonos o altavoces para grabar, escuchar música y hablar por teléfono.",
      "gamas": [
       100,
@@ -452,7 +1118,7 @@
     },
     {
      "id": "gaming",
-     "nombre": "Auriculares para jugar",
+     "nombre": "Auriculares gaming",
      "intro": "Cascos con micrófono para consola y ordenador. Mira la comodidad en partidas largas, el micrófono y si son inalámbricos.",
      "gamas": [
       50,
@@ -550,7 +1216,7 @@
    "subcategorias": [
     {
      "id": "tabletas",
-     "nombre": "Tabletas",
+     "nombre": "Tablets",
      "intro": "Tabletas para estudiar, tomar apuntes y ver series. Mira si admiten lápiz.",
      "gamas": [
       200,
@@ -740,7 +1406,7 @@
     },
     {
      "id": "luces",
-     "nombre": "Luces",
+     "nombre": "Iluminación",
      "intro": "Bombillas y lámparas que cambian de color y se encienden con la voz o a una hora.",
      "gamas": [
       20,
@@ -749,7 +1415,7 @@
     },
     {
      "id": "asistentes",
-     "nombre": "Altavoces y pantallas",
+     "nombre": "Altavoces y pantallas inteligentes",
      "intro": "Alexa o Google en casa: música, recordatorios y control del resto de aparatos con la voz.",
      "gamas": [
       50,
@@ -953,7 +1619,7 @@
    "subcategorias": [
     {
      "id": "relojes",
-     "nombre": "Relojes inteligentes",
+     "nombre": "Smartwatch",
      "intro": "Relojes con notificaciones, pagos y medidas de salud. Mira con qué móvil funcionan.",
      "gamas": [
       150,
@@ -971,7 +1637,7 @@
     },
     {
      "id": "pulseras",
-     "nombre": "Pulseras",
+     "nombre": "Pulseras de actividad",
      "intro": "Pulseras ligeras y baratas para contar pasos, sueño y pulso, con batería para días.",
      "gamas": [
       40,
@@ -980,7 +1646,7 @@
     },
     {
      "id": "anillos",
-     "nombre": "Anillos",
+     "nombre": "Anillos inteligentes",
      "intro": "Anillos que miden el sueño, el pulso y la actividad sin llevar nada en la muñeca.",
      "gamas": [
       150,
@@ -1202,7 +1868,7 @@
     },
     {
      "id": "accesorios",
-     "nombre": "Estabilizadores y accesorios",
+     "nombre": "Accesorios de fotografía",
      "intro": "Estabilizadores para el móvil, luces y mandos para grabar y emitir con menos esfuerzo.",
      "gamas": [
       60,
@@ -1308,7 +1974,7 @@
     },
     {
      "id": "streaming",
-     "nombre": "TV en streaming",
+     "nombre": "Reproductores multimedia",
      "intro": "Aparatos que se enchufan a la tele para ver Netflix, Prime Video y más, con mando y voz.",
      "gamas": [
       40,

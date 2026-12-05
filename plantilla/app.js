@@ -71,7 +71,8 @@
   function porId(id) { for (var i = 0; i < DB.productos.length; i++) if (DB.productos[i].id === id) return DB.productos[i]; return null; }
   function cat(id) { for (var i = 0; i < DB.categorias.length; i++) if (DB.categorias[i].id === id) return DB.categorias[i]; return null; }
   // Secciones del menú y sus apartados. El comparador compara dentro de un apartado.
-  function seccion(id) { var ss = DB.secciones || []; for (var i = 0; i < ss.length; i++) if (ss[i].id === id) return ss[i]; return null; }
+  // También con el id de antes del 5/12/2026 («antes»: #sec=moviles lleva a Telefonía).
+  function seccion(id) { var ss = DB.secciones || []; for (var i = 0; i < ss.length; i++) if (ss[i].id === id || (ss[i].antes || []).indexOf(id) !== -1) return ss[i]; return null; }
   function apartado(id) {
     var ss = DB.secciones || [];
     for (var i = 0; i < ss.length; i++) for (var j = 0; j < ss[i].apartados.length; j++)
@@ -253,21 +254,59 @@
     aviso.addEventListener("mouseleave", function () { avisoTimer = setTimeout(cerrarAviso, 3000); });
   });
 
-  /* --- menú móvil -------------------------------------------------------- */
+  /* --- menú de categorías (5/12/2026, opción 1 del dibujo aprobado) ---------- */
+  /* Ordenador: «Categorías» abre las 12 a la izquierda; al pasar por una, sus subcategorías a la derecha
+     (al pulsarla, lleva a su página). Móvil: «Menú» enseña las 12; al tocar una, sus subcategorías, con
+     «‹ Todas las categorías» para volver. Se cierra con Escape o al tocar fuera. */
   safe("menu", function () {
-    var btn = $("[data-menu]"), menu = $("#menu");
-    if (!btn || !menu) return;
-    function poner(abierto) {
-      menu.classList.toggle("abierto", abierto);
-      btn.setAttribute("aria-expanded", abierto ? "true" : "false");
+    var mega = $("[data-mega]");
+    if (!mega) return;
+    var botones = $$("[data-mega-btn], [data-menu]");
+    var movil = window.matchMedia("(max-width: 1100px)");
+    var cats = $$("[data-mega-cat]", mega);
+    function panel(id) {
+      $$("[data-mega-panel]", mega).forEach(function (p) { p.hidden = p.getAttribute("data-mega-panel") !== id; });
+      cats.forEach(function (a) { a.classList.toggle("activa", a.getAttribute("data-mega-cat") === id); });
     }
-    btn.addEventListener("click", function () { poner(!menu.classList.contains("abierto")); });
-    // Se cierra con Escape o al tocar fuera.
+    function poner(abierto) {
+      mega.classList.toggle("abierto", abierto);
+      mega.classList.remove("en-sub");
+      botones.forEach(function (b) { b.setAttribute("aria-expanded", abierto ? "true" : "false"); });
+      if (abierto && cats.length) {
+        var activa = mega.getAttribute("data-activa");
+        var hay = cats.some(function (a) { return a.getAttribute("data-mega-cat") === activa; });
+        panel(hay ? activa : cats[0].getAttribute("data-mega-cat"));
+      }
+    }
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () { poner(!mega.classList.contains("abierto")); });
+    });
+    cats.forEach(function (a) {
+      var id = a.getAttribute("data-mega-cat");
+      a.addEventListener("mouseenter", function () { if (!movil.matches) panel(id); });
+      a.addEventListener("focus", function () { if (!movil.matches) panel(id); });
+      a.addEventListener("click", function (ev) {
+        if (!movil.matches) return;
+        ev.preventDefault();
+        panel(id);
+        mega.classList.add("en-sub");
+        var der = $(".mega-dentro", mega);
+        if (der) der.scrollTop = 0;
+      });
+    });
+    $$("[data-mega-volver]", mega).forEach(function (b) {
+      b.addEventListener("click", function () { mega.classList.remove("en-sub"); });
+    });
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && menu.classList.contains("abierto")) { poner(false); btn.focus(); }
+      if (ev.key !== "Escape" || !mega.classList.contains("abierto")) return;
+      poner(false);
+      var b = $(movil.matches ? "[data-menu]" : "[data-mega-btn]");
+      if (b) b.focus();
     });
     document.addEventListener("click", function (ev) {
-      if (menu.classList.contains("abierto") && !menu.contains(ev.target) && !btn.contains(ev.target)) poner(false);
+      if (!mega.classList.contains("abierto") || mega.contains(ev.target)) return;
+      if (botones.some(function (b) { return b.contains(ev.target); })) return;
+      poner(false);
     });
   });
 
@@ -1403,7 +1442,7 @@
     } else if (h.ap && apartado(h.ap)) {
       elegirAp(h.ap, false);
     } else if (seccion(h.sec || h.cat)) {
-      elegirSeccion(h.sec || h.cat);
+      elegirSeccion(seccion(h.sec || h.cat).id);
     } else {
       // Enlace antiguo a una categoría: su primer apartado con productos.
       var deCat = null;

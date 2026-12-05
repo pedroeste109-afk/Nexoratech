@@ -95,6 +95,46 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .contador { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 6px; margin-left: 4px; border-radius: var(--pastilla); background: var(--acento); color: #fff; font-size: .75rem; font-weight: 600; }
 .menu-btn { display: none; margin-left: auto; background: none; border: 0; color: var(--texto); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: .9375rem; font-weight: 500; cursor: pointer; }
 .comparar-movil { display: none; }
+/* Menú de categorías (5/12/2026, opción 1 del dibujo .superpowers/brainstorm/categorias-2026-12-05/dibujo.html):
+   botón «Categorías»; panel con las 12 a la izquierda (sobre gris) y las subcategorías de la elegida a la derecha. */
+.btn-categorias { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 7px 16px; border: 0; border-radius: var(--pastilla);
+  background: var(--banda); color: var(--texto); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+.btn-categorias:hover { background: var(--banda-2); }
+.btn-categorias[aria-expanded="true"] { background: var(--texto); color: #fff; }
+.mega { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+.mega.abierto { display: block; }
+.cabecera:has(.mega.abierto) { z-index: 50; } /* abierto, por encima de la barra fija del móvil («Ordenar», «Filtrar») */
+.mega-dentro { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 420px; max-height: calc(100dvh - var(--cab) - 24px); }
+.mega-izq { list-style: none; margin: 0; padding: 12px; background: var(--banda); overflow-y: auto; }
+.mega-cat { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--texto-2); font-size: .875rem; }
+.mega-cat:hover, .mega-cat.activa { background: var(--fondo); color: var(--texto); text-decoration: none; }
+.mega-cat.activa { font-weight: 600; }
+.mega-punto { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--tinta, var(--texto-3)); }
+.mega-flecha { margin-left: auto; color: var(--texto-3); }
+.mega-der { padding: 24px 32px 28px; overflow-y: auto; }
+.mega-panel[hidden] { display: none; }
+.mega-titulo { display: flex; align-items: center; gap: 10px; margin: 0 0 2px; font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; }
+.mega-titulo .mega-punto { width: 14px; height: 14px; border-radius: 4px; }
+.mega-nada { margin: 0; color: var(--texto-3); font-size: .875rem; }
+.mega-subs { list-style: none; margin: 16px 0 0; padding: 0; columns: 3; column-gap: 32px; }
+.mega-subs li { break-inside: avoid; }
+.mega-subs a { display: block; padding: 6px 0; color: var(--texto); font-size: .875rem; }
+.mega-subs a.mega-pronto { color: var(--texto-3); }
+.mega-n { margin-left: 6px; color: var(--texto-3); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.mega-grupo { margin: 12px 0 4px; color: var(--texto-3); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.mega-grupo:first-child { margin-top: 0; }
+.mega-volver, .mega-extra { display: none; }
+.etq-pronto { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--pastilla); background: var(--banda); color: var(--texto-3);
+  font-size: .6875rem; font-weight: 600; vertical-align: 1px; }
+/* Pastillas de subcategorías (5/12/2026): las vacías, con borde de puntos y «Pronto». */
+.apartados .subcat { min-height: 36px; padding: 7px 14px; color: var(--texto); font-size: .875rem; }
+.apartados .subcat:hover { text-decoration: none; }
+.apartados .subcat[aria-current] { color: #fff; }
+.apartados .subcat-pronto { color: var(--texto-3); }
+.apartados .subcat-pronto, .cabeza-banda .apartados .subcat-pronto { background: transparent; border: 1px dashed var(--linea); }
+.cabeza-banda .apartados .subcat-pronto .etq-pronto { background: var(--fondo); }
+.por-bloques .gama-titulo { margin-top: 36px; }
+.por-bloques .rejilla { margin-bottom: 8px; }
 .pie { background: var(--banda); padding: 40px 0 96px; font-size: .8125rem; line-height: 1.55; color: var(--texto-3); }
 .pie strong { color: var(--texto-2); }
 /* Pie (5/12/2026, dibujo aprobado): logo, Contacto y redes; cifras y enlaces legales; avisos de Amazon */
@@ -696,6 +736,21 @@ legend.filtro-titulo + * { clear: both; }
   .comparar-movil svg { width: 18px; height: 18px; }
   .comparar-movil:not([hidden]) + .menu-btn { margin-left: 0; }
   .cabecera-fila { gap: 12px; }
+  /* Menú de categorías en el móvil: primero las 12; al tocar una, sus subcategorías (app.js). */
+  .btn-categorias { display: none; }
+  .mega-dentro { display: block; min-height: 0; max-height: calc(100dvh - var(--cab)); overflow-y: auto; padding: 0 max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left)); }
+  .mega-izq { padding: 4px 0 0; background: var(--fondo); overflow: visible; }
+  .mega-cat { padding: 14px 4px; border-radius: 0; border-bottom: 1px solid var(--linea-suave); color: var(--texto); font-size: 1.06rem; }
+  .mega-cat:hover, .mega-cat.activa { background: none; font-weight: 400; }
+  .mega-extra { display: block; }
+  .mega-extra a { display: block; padding: 14px 4px; border-bottom: 1px solid var(--linea-suave); color: var(--acento); font-size: 1.06rem; }
+  .mega-der { display: none; padding: 0; overflow: visible; }
+  .mega.en-sub .mega-izq { display: none; }
+  .mega.en-sub .mega-der { display: block; }
+  .mega-volver { display: block; margin: 0; padding: 16px 0 8px; border: 0; background: none; color: var(--acento); font: inherit; font-size: .9375rem; cursor: pointer; }
+  .mega-subs { columns: 1; }
+  .mega-subs a { padding: 13px 0; border-bottom: 1px solid var(--linea-suave); font-size: 1rem; }
+  .mega-grupo { margin: 18px 0 2px; }
 }
 @media (max-width: 900px) {
   .ficha-top { grid-template-columns: 1fr; gap: 28px; }

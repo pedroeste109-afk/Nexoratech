@@ -292,28 +292,69 @@ def subcat_de(p, cat):
 
 
 # --------------------------------------------------------------------------- #
-# Secciones: lo que sale en el menú. Cada sección junta una o varias categorías
-# (esquema.json > "secciones"); sus apartados son los de esas categorías.
-# Las categorías siguen teniendo sus datos técnicos y criterios propios.
+# Secciones: las categorías del menú (5/12/2026, 12; plan en 03-guia/plan-categorias-2026-12-05.md).
+# Cada sección lista sus subcategorías (esquema.json > secciones[].apartados), en orden:
+#   "moviles" o {"ap": "moviles", "nombre": "…"}  -> un apartado de verdad (con sus datos y filtros);
+#   {"id", "nombre", "proximamente": true}         -> vacía, con «Próximamente»;
+#   {"id", "nombre", "zona": [ids de producto]}    -> productos elegidos a mano (siguen en su apartado);
+#   {"id", "nombre", "por": {"apartado", "dato"}}  -> los de un apartado, en bloques por un dato o por marca;
+#   {"enlace": "id"}                               -> la misma subcategoría de otra sección;
+#   {"grupo": "Hogar inteligente"}                 -> un título dentro del menú.
+# Las categorías de datos (esquema.json > categorias) siguen con sus datos técnicos y criterios.
 # --------------------------------------------------------------------------- #
 SECCIONES = []
-SECCION_DE = {}  # id de categoría -> sección
+SECCION_DE = {}   # id de apartado de verdad -> sección
+SECCION_CAT = {}  # id de categoría de datos -> sección de su primer apartado (guías, direcciones viejas)
+APARTADO = {}     # id de apartado de verdad -> (apartado, categoría)
+EXTRAS = {}       # id de zona, «por X» o «Próximamente» -> (entrada, sección)
 
 
 def preparar_secciones(esquema, cats):
-    SECCIONES.clear(); SECCION_DE.clear()
+    for d in (SECCION_DE, SECCION_CAT, APARTADO, EXTRAS):
+        d.clear()
+    SECCIONES.clear()
+    for c in cats.values():
+        for a in apartados_de(c):
+            APARTADO[a["id"]] = (a, c)
     for s in esquema.get("secciones") or []:
-        for cid in s["categorias"]:
-            if cid not in cats:
-                sys.exit(f"ERROR: la sección {s['id']} nombra una categoría que no existe: {cid}")
-            if cid in SECCION_DE:
-                sys.exit(f"ERROR: la categoría {cid} está en dos secciones")
-            SECCION_DE[cid] = s
+        s["_entradas"] = []
+        for x in s.get("apartados") or []:
+            x = {"ap": x} if isinstance(x, str) else x
+            if "ap" in x:
+                if x["ap"] not in APARTADO:
+                    sys.exit(f"ERROR: la sección {s['id']} nombra un apartado que no existe: {x['ap']}")
+                if x["ap"] in SECCION_DE:
+                    sys.exit(f"ERROR: el apartado {x['ap']} está en dos secciones")
+                SECCION_DE[x["ap"]] = s
+            elif "id" in x:
+                if x["id"] in APARTADO or x["id"] in EXTRAS:
+                    sys.exit(f"ERROR: la subcategoría {x['id']} está repetida")
+                EXTRAS[x["id"]] = (x, s)
+            elif "enlace" not in x and "grupo" not in x:
+                sys.exit(f"ERROR: entrada sin id en la sección {s['id']}: {x}")
+            s["_entradas"].append(x)
         SECCIONES.append(s)
-    for c in cats.values():  # categorías sin sección: son su propia sección
-        if c["id"] not in SECCION_DE:
-            s = {"id": c["id"], "nombre": c["nombre"], "corto": c["corto"], "intro": c["intro"], "categorias": [c["id"]]}
-            SECCIONES.append(s); SECCION_DE[c["id"]] = s
+    sueltos = [a for a in APARTADO if a not in SECCION_DE]
+    if sueltos:  # que ningún producto se quede fuera del menú sin avisar
+        sys.exit(f"ERROR: apartados que no están en ninguna sección de esquema.json: {', '.join(sueltos)}")
+    for s in SECCIONES:
+        for x in s["_entradas"]:
+            if "enlace" in x and x["enlace"] not in APARTADO and x["enlace"] not in EXTRAS:
+                sys.exit(f"ERROR: la sección {s['id']} enlaza a una subcategoría que no existe: {x['enlace']}")
+            if "por" in x and x["por"].get("apartado") not in APARTADO:
+                sys.exit(f"ERROR: «{x['nombre']}» agrupa un apartado que no existe: {x['por'].get('apartado')}")
+    for c in cats.values():
+        SECCION_CAT[c["id"]] = SECCION_DE[apartados_de(c)[0]["id"]]
+
+
+def seccion_de(p):
+    """La sección (categoría del menú) de un producto: la de su apartado."""
+    return SECCION_DE.get(p.get("_ap") or p.get("subcategoria")) or SECCION_CAT[p["categoria"]]
+
+
+def entradas_ap(sec):
+    """[(apartado, categoría)] de verdad de una sección, en su orden."""
+    return [APARTADO[x["ap"]] for x in sec["_entradas"] if "ap" in x]
 
 
 def secciones_con_productos():
@@ -922,15 +963,16 @@ def pie_numeros():
 
 
 def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", jsonld=None, extra_head=""):
-    activo = SECCION_DE[activo]["id"] if activo in SECCION_DE else activo  # una categoría marca su sección
-    nav = "".join(
-        f'<a href="categoria-{s["id"]}.html"{" aria-current=page" if activo == s["id"] else ""}>{e(s["corto"])}</a>'
-        for s in secciones_con_productos()
-    )
+    activo = SECCION_CAT[activo]["id"] if activo in SECCION_CAT and activo not in {s["id"] for s in SECCIONES} else activo  # una categoría marca su sección
     actual = " aria-current=page" if activo == "ofertas" else ""
     ofertas = ("" if not PRECIOS  # sin precios no hay rebajas: el botón del menú no sale
                else f'<a class="menu-temporada" href="ofertas.html"{actual}>{e(TEMPORADA.get("menu") or "Rebajas")}</a>' if TEMPORADA
                else f'<a href="ofertas.html"{actual}>Ofertas</a>' if sitio.get("_hay_ofertas") else "")
+    # Menú de categorías: igual en todas las páginas; marca la categoría de la página y, en el móvil,
+    # lleva debajo Ofertas/Rebajas y el Comparador (la fila de arriba no sale en el móvil).
+    extra_movil = "".join(f'<li class="mega-extra">{x}</li>' for x in (
+        ofertas, f'<a href="comparador.html"{" aria-current=page" if activo == "comparador" else ""}>Comparador</a>') if x)
+    mega = MEGA[0].replace('data-activa=""', f'data-activa="{e(activo)}"', 1).replace("{extra}", extra_movil, 1)
     cuerpo_attr, cinta = "", ""
     if TEMPORADA:
         cuerpo_attr = f' class="{e(TEMPORADA.get("estilo") or "navidad")}" data-temporada-hasta="{e(TEMPORADA["hasta"])}"'
@@ -1004,14 +1046,15 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <header class="cabecera">
   <div class="envoltura cabecera-fila">
     <a class="logo" href="index.html">{ICONO_LOGO}<span>{e(sitio["nombre"])}</span></a>
+    <button class="btn-categorias" type="button" aria-expanded="false" aria-controls="categorias" data-mega-btn>{ICONO_MENU}Categorías</button>
     <a class="comparar-movil" href="comparador.html" data-comparar-movil hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg><span class="comparar-texto">Comparador</span> <span class="contador" data-contador hidden></span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menú</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="categorias" data-menu>Menú</button>
     <nav class="menu" id="menu" aria-label="Principal">
-      {nav}
       {ofertas}
       <a class="menu-comparar" href="comparador.html"{" aria-current=page" if activo == "comparador" else ""}>Comparador <span class="contador" data-contador hidden></span></a>
     </nav>
   </div>
+  {mega}
 </header>
 <main id="contenido">
 {cuerpo}
@@ -1361,7 +1404,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
     <p class="mini-aviso">Solo enlazamos a Amazon.es. El precio es orientativo: el válido es el que ves en Amazon al comprar. Enlace de afiliado.</p>
   </aside>"""
     cuerpo = f"""
-<nav class="migas envoltura" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{SECCION_DE[cat['id']]['id']}.html">{e(SECCION_DE[cat['id']]['corto'])}</a> › {migas_apartado(p, cat)}<span>{e(p['nombre'])}</span></nav>
+<nav class="migas envoltura" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{seccion_de(p)['id']}.html">{e(seccion_de(p)['corto'])}</a> › {migas_apartado(p, cat)}<span>{e(p['nombre'])}</span></nav>
 <article class="ficha envoltura" data-ficha="{e(p['id'])}">
   <div class="ficha-top">
     <section class="galeria" aria-label="Fotos">{galeria_main}{thumbs}</section>
@@ -1441,7 +1484,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
 """
     desc = f"{p['nombre']}: análisis, ficha técnica, gráfico de valoración, pros y contras. {p.get('resumen','')}"[:158]
     return pagina(f"{p['nombre']}: análisis y ficha técnica | {sitio['nombre']}", desc, cuerpo, sitio, cats,
-                  canonical=f"producto-{p['id']}.html", activo=cat["id"], jsonld=ld)
+                  canonical=f"producto-{p['id']}.html", activo=seccion_de(p)["id"], jsonld=ld)
 
 
 def alternativas(p, mismos, n=3):
@@ -1492,7 +1535,7 @@ def url_apartado(ap_id, sec):
 
 def migas_apartado(p, cat):
     s = subcat_de(p, cat)
-    sec = SECCION_DE[cat["id"]]
+    sec = seccion_de(p)
     # Si la sección es solo este apartado, no se repite en la ruta.
     if not s or AP_URL.get(s["id"]) == f"categoria-{sec['id']}.html":
         return ""
@@ -1507,15 +1550,15 @@ def por_nota(prods):
 def apartados_con_productos(sec, prods, cats):
     """[(apartado, categoría, sus productos)] en el orden de la sección; solo los que tienen productos."""
     out = []
-    for cid in sec["categorias"]:
-        cat = cats[cid]
-        for s in apartados_de(cat):
-            suyos = [p for p in prods if p["categoria"] == cid and subcat_de(p, cat) is s]
-            if suyos:
-                out.append((s, cat, suyos))
-        sueltos = [p for p in prods if p["categoria"] == cid and not subcat_de(p, cat)]
-        if sueltos:
-            out.append(({"id": f"{cid}-otros", "nombre": f"Otros de {cat['corto'].lower()}"}, cat, sueltos))
+    for s, cat in entradas_ap(sec):
+        suyos = [p for p in prods if p["categoria"] == cat["id"] and subcat_de(p, cat) is s]
+        if suyos:
+            out.append((s, cat, suyos))
+    for cid, cat in cats.items():
+        if SECCION_CAT.get(cid) is sec:
+            sueltos = [p for p in prods if p["categoria"] == cid and not subcat_de(p, cat)]
+            if sueltos:
+                out.append(({"id": f"{cid}-otros", "nombre": f"Otros de {cat['corto'].lower()}"}, cat, sueltos))
     return out
 
 
@@ -2121,6 +2164,7 @@ def pag_apartado(sec, s, cat, prods, aps, sitio, cats, guias):
     <h1>{e(s['nombre'])}</h1>
     <div class="cabeza-banda-texto"><p class="entradilla">{e(intro)}</p>{g_html}{consejo_amigo(s['id'])}</div>
   </div>
+  <div class="envoltura-ancha">{subcats_html(sec, url_apartado(s['id'], sec))}</div>
 </section>
 {listado_apartado(s, cat, prods, sec, otros=aps)}"""
     titulo = f"{s['nombre']}: comparativa con filtros | {sitio['nombre']}"
@@ -2131,16 +2175,20 @@ def pag_seccion(sec, prods, sitio, cats, guias):
     """Página de una sección del menú. Con un solo apartado, es directamente el listado con filtros;
     con varios, enseña cada apartado con sus mejores productos y un enlace a su página con filtros."""
     g_html = "".join(f'<a class="guia-enlace mas" href="guia-{e(g["slug"])}.html">Leer la guía: {e(g["titulo"])}</a>'
-                     for g in guias if g["categoria"] in sec["categorias"])
+                     for g in guias if SECCION_CAT.get(g["categoria"]) is sec)
     titulo = f"{sec['nombre']}: comparativa y análisis | {sitio['nombre']}"
+    url = f"categoria-{sec['id']}.html"
     if not prods:
         cuerpo = f"""
-<section class="cabeza-pagina envoltura">
-  <h1>{e(sec['nombre'])}</h1>
-  <p class="entradilla">{e(sec['intro'])}</p>
+<section class="cabeza-banda">
+  <div class="envoltura-ancha cabeza-banda-dentro">
+    <h1>{e(sec['nombre'])}</h1>
+    <div class="cabeza-banda-texto"><p class="entradilla">{e(sec['intro'])}</p></div>
+  </div>
+  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
 </section>
 <section class="envoltura">
-  <div class="vacia"><p>Estamos preparando esta sección. Muy pronto tendrás aquí las primeras comparativas.</p>{mientras_tanto(cats)}</div>
+  <div class="vacia"><p><strong>Próximamente.</strong> Estamos preparando esta categoría: muy pronto tendrás aquí las primeras comparativas.</p>{mientras_tanto(cats)}</div>
 </section>"""
         return pagina(titulo, sec["intro"][:158], cuerpo, sitio, cats, canonical=f"categoria-{sec['id']}.html",
                       activo=sec["id"], extra_head=NOINDEX)  # vacía: que Google no la muestre aún
@@ -2153,6 +2201,7 @@ def pag_seccion(sec, prods, sitio, cats, guias):
     <h1>{e(sec['nombre'])}</h1>
     <div class="cabeza-banda-texto"><p class="entradilla">{e(sec['intro'])}</p>{g_html}{consejo_amigo(sec['id'])}</div>
   </div>
+  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
 </section>
 {listado_apartado(s, cat, suyos, sec)}"""
         return pagina(titulo, sec["intro"][:158], cuerpo, sitio, cats, canonical=f"categoria-{sec['id']}.html", activo=sec["id"])
@@ -2163,18 +2212,172 @@ def pag_seccion(sec, prods, sitio, cats, guias):
     <h1>{e(sec['nombre'])}</h1>
     <div class="cabeza-banda-texto"><p class="entradilla">{e(sec['intro'])}</p>{g_html}{consejo_amigo(sec['id'])}</div>
   </div>
+  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
 </section>
 {listado_apartado(aps[0][0], aps[0][1], todos, sec, aps=aps)}"""
     return pagina(titulo, sec["intro"][:158], cuerpo, sitio, cats, canonical=f"categoria-{sec['id']}.html", activo=sec["id"])
 
 
-def pag_redireccion(cid, sec, sitio, cats):
-    """Las categorías que ahora viven dentro de otra sección: la dirección antigua lleva a la nueva."""
-    destino = url_apartado(apartados_de(cats[cid])[0]["id"], sec)
+def pag_redireccion(sec, destino, sitio, cats):
+    """Direcciones viejas (secciones de antes del 5/12/2026 y categorías de datos): llevan a la nueva."""
     cuerpo = f'<section class="envoltura texto"><h1>Esta sección se ha movido</h1><p><a class="btn btn-prim" href="{destino}">Ir a {e(sec["nombre"])}</a></p></section>'
     return pagina(f"{sec['nombre']} | {sitio['nombre']}", sec["intro"][:158], cuerpo, sitio, cats,
                   canonical=f"categoria-{sec['id']}.html", activo=sec["id"],
                   extra_head=NOINDEX + f'<meta http-equiv="refresh" content="0; url={destino}">\n')
+
+
+# --------------------------------------------------------------------------- #
+# Subcategorías de cada categoría del menú (5/12/2026): pastillas, menú grande,
+# «Próximamente», zonas y «por X». Plan: 03-guia/plan-categorias-2026-12-05.md.
+# --------------------------------------------------------------------------- #
+CUENTA = {}  # id de subcategoría -> productos visibles (la pone main())
+MEGA = [""]  # el menú de categorías, igual en todas las páginas (lo pone main())
+ICONO_MENU = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" '
+              'stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>')
+
+
+def id_entrada(x):
+    return x.get("ap") or x.get("id") or x.get("enlace")
+
+
+def nombre_entrada(x):
+    if "ap" in x:
+        return x.get("nombre") or APARTADO[x["ap"]][0]["nombre"]
+    if "enlace" in x:
+        t = x["enlace"]
+        return APARTADO[t][0]["nombre"] if t in APARTADO else EXTRAS[t][0]["nombre"]
+    return x["nombre"]
+
+
+def url_entrada(x):
+    return AP_URL.get(id_entrada(x)) or f"apartado-{id_entrada(x)}.html"
+
+
+def subcats_html(sec, url_actual=""):
+    """Fila de pastillas con todas las subcategorías de una categoría; las vacías, con «Pronto»."""
+    piezas = []
+    for x in sec["_entradas"]:
+        if "grupo" in x:
+            continue
+        n, url = CUENTA.get(id_entrada(x), 0), url_entrada(x)
+        actual = " aria-current=page" if url == url_actual else ""
+        if n:
+            piezas.append(f'<a class="chip subcat" href="{e(url)}"{actual}>{e(nombre_entrada(x))} <span class="cuenta">{n}</span></a>')
+        else:
+            piezas.append(f'<a class="chip subcat subcat-pronto" href="{e(url)}"{actual}>{e(nombre_entrada(x))} '
+                          f'<span class="etq-pronto">Pronto</span></a>')
+    if not piezas:
+        return ""
+    return f'<nav class="apartados" data-subcats aria-label="Subcategorías de {e(sec["corto"])}">{"".join(piezas)}</nav>'
+
+
+def mega_html():
+    """Menú de categorías (opción 1 del dibujo aprobado el 5/12/2026): las 12 a la izquierda y, al pasar por una,
+    sus subcategorías a la derecha. En el móvil, primero las 12 y luego las de la elegida (app.js, safe("menu"))."""
+    izq, der = [], []
+    for s in SECCIONES:
+        tinta = tinte_seccion(s["id"])
+        izq.append(f'<li><a class="mega-cat" href="categoria-{e(s["id"])}.html" data-mega-cat="{e(s["id"])}" style="{tinta}">'
+                   f'<span class="mega-punto" aria-hidden="true"></span><span>{e(s["corto"])}</span>'
+                   f'<span class="mega-flecha" aria-hidden="true">›</span></a></li>')
+        subs = []
+        for x in s["_entradas"]:
+            if "grupo" in x:
+                subs.append(f'<li class="mega-grupo">{e(x["grupo"])}</li>')
+                continue
+            n = CUENTA.get(id_entrada(x), 0)
+            if n:
+                subs.append(f'<li><a href="{e(url_entrada(x))}">{e(nombre_entrada(x))}<span class="mega-n">{n}</span></a></li>')
+            else:
+                subs.append(f'<li><a class="mega-pronto" href="{e(url_entrada(x))}">{e(nombre_entrada(x))}'
+                            f'<span class="etq-pronto">Pronto</span></a></li>')
+        n = s.get("_n", 0)
+        ver = (f'<a class="mas" href="categoria-{e(s["id"])}.html">Ver {"el producto" if n == 1 else f"los {n} productos"}'
+               f' de {e(minuscula(s["corto"]))}</a>' if n else '<p class="mega-nada">Próximamente</p>')
+        der.append(f'<div class="mega-panel" id="mega-{e(s["id"])}" data-mega-panel="{e(s["id"])}" style="{tinta}" hidden>'
+                   f'<button type="button" class="mega-volver" data-mega-volver>‹ Todas las categorías</button>'
+                   f'<p class="mega-titulo"><span class="mega-punto" aria-hidden="true"></span>{e(s["nombre"])}</p>{ver}'
+                   f'<ul class="mega-subs">{"".join(subs)}</ul></div>')
+    return (f'<div class="mega" id="categorias" data-mega data-activa="">'
+            f'<div class="envoltura mega-dentro"><ul class="mega-izq">{"".join(izq)}{{extra}}</ul>'
+            f'<div class="mega-der">{"".join(der)}</div></div></div>')
+
+
+def cabeza_sub(sec, nombre, intro, url):
+    """Cabecera gris de una subcategoría sin filtros (zona, «por X», «Próximamente»), con sus pastillas."""
+    return f"""
+<section class="cabeza-banda">
+  <nav class="migas envoltura-ancha" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{e(sec['id'])}.html">{e(sec['corto'])}</a> › <span>{e(nombre)}</span></nav>
+  <div class="envoltura-ancha cabeza-banda-dentro">
+    <h1>{e(nombre)}</h1>
+    <div class="cabeza-banda-texto"><p class="entradilla">{e(intro)}</p></div>
+  </div>
+  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
+</section>"""
+
+
+def pag_proximamente(sec, x, sitio, cats):
+    """Subcategoría sin productos todavía: sale en el menú, pero Google no la guarda (noindex)."""
+    nombre = nombre_entrada(x)
+    url = url_entrada(x)
+    intro = f"Próximamente. Estamos eligiendo {minuscula(nombre)} para comparar."
+    llenas = [y for y in sec["_entradas"] if "grupo" not in y and CUENTA.get(id_entrada(y))]
+    if llenas:
+        enlaces = " · ".join(f'<a href="{e(url_entrada(y))}">{e(nombre_entrada(y))}</a>' for y in llenas[:6])
+        mientras = f'<p>Mientras tanto, en {e(sec["corto"])}: {enlaces}.</p>'
+    else:
+        mientras = mientras_tanto(cats)
+    cuerpo = cabeza_sub(sec, nombre, intro, url) + f"""
+<section class="envoltura">
+  <div class="vacia"><p><strong>Próximamente</strong></p>{mientras}</div>
+</section>"""
+    return pagina(f"{nombre} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats, canonical=url,
+                  activo=sec["id"], extra_head=NOINDEX)
+
+
+def pag_zona(sec, x, prods, sitio, cats):
+    """Zona: productos elegidos a mano (esquema.json). Cada uno sigue en su apartado de siempre."""
+    intro = x.get("intro") or "Productos elegidos a mano."
+    tarjetas = "".join(tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]}) for p in por_nota(prods))
+    cuerpo = cabeza_sub(sec, x["nombre"], intro, url_entrada(x)) + f"""
+<section class="envoltura-ancha">
+  <h2 class="sr">Productos de {e(x['nombre'])}</h2>
+  <p class="nota-pie">{len(prods)} producto{"s" if len(prods) != 1 else ""}, de mejor a peor nota.</p>
+  <div class="rejilla">{tarjetas}</div>
+</section>"""
+    return pagina(f"{x['nombre']} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats, canonical=url_entrada(x), activo=sec["id"])
+
+
+def valor_bloque(p, dato):
+    """El valor con que se agrupa un producto en «por X»: su marca o su dato, sin lo que va entre paréntesis."""
+    v = p.get("marca") if dato == "marca" else (p.get("specs") or {}).get(dato)
+    if v is None or v == "":
+        return None
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return v
+    return re.sub(r"\s*\(.*\)\s*$", "", str(v)).strip() or None
+
+
+def pag_por(sec, x, prods, sitio, cats):
+    """«Por X»: los productos de un apartado en bloques por un dato (pulgadas, tecnología…) o por marca."""
+    dato = x["por"]["dato"]
+    bloques = {}
+    for p in prods:
+        bloques.setdefault(valor_bloque(p, dato), []).append(p)
+    numeros = all(isinstance(k, (int, float)) for k in bloques if k is not None)
+    orden = sorted((k for k in bloques if k is not None),
+                   key=(lambda k: k) if numeros else (lambda k: (-len(bloques[k]), str(k).lower())))
+    if None in bloques:
+        orden.append(None)
+    titulo = lambda k: "Sin este dato" if k is None else (f"{k:g}″" if numeros and dato == "pulgadas" else f"{k:g}" if numeros else k)
+    partes = "".join(
+        f'<h2 class="gama-titulo">{e(titulo(k))}<span>{len(bloques[k])} producto{"s" if len(bloques[k]) != 1 else ""}</span></h2>'
+        f'<div class="rejilla">{"".join(tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]}) for p in por_nota(bloques[k]))}</div>'
+        for k in orden)
+    a, _cat = APARTADO[x["por"]["apartado"]]
+    intro = x.get("intro") or f"Todos los {minuscula(a['nombre'])} que hemos comparado, en bloques."
+    cuerpo = cabeza_sub(sec, x["nombre"], intro, url_entrada(x)) + f'\n<section class="envoltura-ancha por-bloques">{partes}</section>'
+    return pagina(f"{x['nombre']} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats, canonical=url_entrada(x), activo=sec["id"])
 
 
 # Atajos de búsqueda por uso: cada botón escribe su palabra en el buscador.
@@ -2188,11 +2391,14 @@ ACTUAL = ' aria-current="true"'
 # Color de la portada (4/12/2026, petición del propietario: «un poco de color, manteniendo lo minimalista»).
 # Cada sección tiene un tinte plano muy claro (fondo de sus tarjetas) y una tinta (su punto de color).
 # No son colores de acción: lo que se pulsa sigue siendo azul. Explicado en DESIGN.md > Tintes de la portada.
+# Las 12 categorías del 5/12/2026 (dibujo aprobado); las 8 que ya estaban conservan su color.
 TINTES_SECCION = {
-    "moviles": ("#eef1fe", "#3b4cca"), "gaming": ("#f4eefc", "#7b3fc4"),
-    "imagen": ("#edf4ff", "#1f5fbf"), "audio": ("#f3effe", "#6b3fd4"),
-    "salud": ("#ebf7f0", "#1a7f37"), "hogar": ("#fff4e6", "#b35c00"),
-    "ocio": ("#fdeef1", "#c2185b"), "estudio": ("#e9f7f8", "#0b7285"),
+    "informatica": ("#e9f7f8", "#0b7285"), "gaming": ("#f4eefc", "#7b3fc4"),
+    "accesorios-informatica": ("#eef2f6", "#475569"), "telefonia": ("#eef1fe", "#3b4cca"),
+    "wearables": ("#ebf7f0", "#1a7f37"), "television": ("#fdeef1", "#c2185b"),
+    "belleza-salud": ("#fbeefa", "#a21caf"), "hogar": ("#fff4e6", "#b35c00"),
+    "oficina": ("#f7f5e4", "#7c6a0a"), "sonido": ("#f3effe", "#6b3fd4"),
+    "fotografia": ("#edf4ff", "#1f5fbf"), "otras": ("#f2f2f4", "#6e6e73"),
 }
 TINTES_OTROS = [("#edf4ff", "#1f5fbf"), ("#ebf7f0", "#1a7f37"), ("#fff4e6", "#b35c00"), ("#f3effe", "#6b3fd4")]
 
@@ -2216,7 +2422,7 @@ def apartados_portada(prods, cats):
     """[(apartado, sección, sus productos)] con MIN_PORTADA o más productos, en el orden del menú."""
     out = []
     for sec in secciones_con_productos():
-        lista = [p for p in prods if p["categoria"] in sec["categorias"]]
+        lista = [p for p in prods if seccion_de(p) is sec]
         for a, _cat, suyos in apartados_con_productos(sec, lista, cats):
             # «Otros de…» no tiene página propia de filtros: no se ofrece.
             if len(suyos) >= MIN_PORTADA and suyos[0]["_ap"] == a["id"] and a["id"] in AP_URL:
@@ -2321,7 +2527,7 @@ def bloque_video(video, prods, cats):
     nombre_ap = ap["nombre"] if ap else cat["corto"]
     n_ap = sum(1 for p in prods if p["_ap"] == p0["_ap"])
     botones = [f'<a class="btn btn-prim" href="comparador.html#c={",".join(e(p["id"]) for p in suyos)}">Ver los {len(suyos)} comparados</a>',
-               f'<a class="btn btn-sec" href="{e(url_apartado(p0["_ap"], SECCION_DE[cat["id"]]))}">Ver los {n_ap} de {e(minuscula(nombre_ap))}</a>']
+               f'<a class="btn btn-sec" href="{e(url_apartado(p0["_ap"], seccion_de(p0)))}">Ver los {n_ap} de {e(minuscula(nombre_ap))}</a>']
     enlace = v.get("enlace") or ""
     if enlace.startswith(("https://", "http://")):
         botones.append(f'<a class="btn btn-sec" href="{e(enlace)}" target="_blank" rel="noopener">Ver el vídeo</a>')
@@ -2618,7 +2824,7 @@ def pag_guia(g, cat, prods, sitio, cats):
   {f'<section class="bloque faq"><h2>Preguntas frecuentes</h2>{faq}</section>' if faq else ''}
 </article>"""
     return pagina(f"{g['titulo']} | {sitio['nombre']}", g["intro"][:158], cuerpo, sitio, cats,
-                  canonical=f"guia-{g['slug']}.html", activo=cat["id"], jsonld=ld)
+                  canonical=f"guia-{g['slug']}.html", activo=SECCION_CAT[cat["id"]]["id"], jsonld=ld)
 
 
 def listado_rebajas(lista, cats, rebajas):
@@ -2628,7 +2834,7 @@ def listado_rebajas(lista, cats, rebajas):
     datos, secs, aps, marcas = {}, {}, {}, {}
     for p in lista:
         c = cats[p["categoria"]]
-        sec, ap = SECCION_DE[p["categoria"]], subcat_de(p, c)
+        sec, ap = seccion_de(p), subcat_de(p, c)
         sid, aid = sec["id"], (ap or {}).get("id") or p["_ap"]
         secs.setdefault(sid, [sec["nombre"], 0])[1] += 1
         aps.setdefault(aid, [(ap or {}).get("nombre") or aid, 0, sec["corto"]])[1] += 1
@@ -2919,7 +3125,7 @@ def main():
     for c in cats.values():
         c["_n"] = sum(1 for p in productos if p["categoria"] == c["id"])
     for s in SECCIONES:
-        s["_n"] = sum(cats[cid]["_n"] for cid in s["categorias"])
+        s["_n"] = sum(1 for p in productos if seccion_de(p) is s)
     sitio["_n_ofertas"] = sum(1 for p in productos if en_oferta(p))
     sitio["_hay_ofertas"] = sitio["_n_ofertas"] > 0
     caducadas = [p["id"] for p in productos if p.get("precio_antes") and not en_oferta(p)]
@@ -2930,8 +3136,9 @@ def main():
 
     # Página de cada apartado. Si la sección tiene un solo apartado, su página es la de la sección.
     paginas_ap = []
+    AP_URL.clear()
     for s in SECCIONES:
-        lista = [p for p in productos if p["categoria"] in s["categorias"]]
+        lista = [p for p in productos if seccion_de(p) is s]
         aps = apartados_con_productos(s, lista, cats)
         for a, cat, suyos in aps:
             if len(aps) == 1:
@@ -2939,6 +3146,20 @@ def main():
             else:
                 AP_URL[a["id"]] = f"apartado-{a['id']}.html"
                 paginas_ap.append((s, a, cat, suyos, aps))
+    # Las demás subcategorías (apartados sin productos visibles, zonas, «por X», «Próximamente») tienen su página,
+    # y cada una, cuántos productos visibles tiene (menú y pastillas).
+    por_id = {p["id"]: p for p in productos}
+    CUENTA.clear()
+    for p in productos:
+        CUENTA[p["_ap"]] = CUENTA.get(p["_ap"], 0) + 1
+    for xid, (x, _s) in EXTRAS.items():
+        if "zona" in x:
+            CUENTA[xid] = sum(1 for i in x["zona"] if i in por_id)
+        elif "por" in x:
+            CUENTA[xid] = CUENTA.get(x["por"]["apartado"], 0)
+    for xid in list(APARTADO) + list(EXTRAS):
+        AP_URL.setdefault(xid, f"apartado-{xid}.html")
+    MEGA[0] = mega_html()
 
     for p in productos:
         cat = cats[p["categoria"]]
@@ -2950,16 +3171,31 @@ def main():
         escribir(f"producto-{p['id']}.html", pag_producto(p, cat, sitio, cats, alternativas(p, mismos),
                                                             [s for s in mismos if s.get("subcategoria") == p.get("subcategoria")]))
 
-    for s in SECCIONES:
-        lista = [p for p in productos if p["categoria"] in s["categorias"]]
-        if lista:  # una sección sin productos publicados no tiene página (sale en «Próximamente»)
-            escribir(f"categoria-{s['id']}.html", pag_seccion(s, lista, sitio, cats, guias))
+    for s in SECCIONES:  # todas salen; una sin productos, con «Próximamente» (decisión del propietario, 5/12/2026)
+        lista = [p for p in productos if seccion_de(p) is s]
+        escribir(f"categoria-{s['id']}.html", pag_seccion(s, lista, sitio, cats, guias))
     for s, a, cat, suyos, aps in paginas_ap:
         escribir(AP_URL[a["id"]], pag_apartado(s, a, cat, suyos, aps, sitio, cats, guias))
+    for s in SECCIONES:  # subcategorías sin filtros: zonas, «por X» y «Próximamente»
+        for x in s["_entradas"]:
+            xid = x.get("ap") or x.get("id")
+            if not xid or (xid in APARTADO and CUENTA.get(xid)):
+                continue  # títulos, enlaces y apartados con productos (ya tienen su página)
+            if "zona" in x and CUENTA.get(xid):
+                html = pag_zona(s, x, [por_id[i] for i in x["zona"] if i in por_id], sitio, cats)
+            elif "por" in x and CUENTA.get(xid):
+                html = pag_por(s, x, [p for p in productos if p["_ap"] == x["por"]["apartado"]], sitio, cats)
+            else:
+                html = pag_proximamente(s, x, sitio, cats)
+            escribir(AP_URL[xid], html)
+    # Direcciones viejas: primero las secciones de antes del 5/12/2026 («antes»), luego las categorías de datos.
     ids_sec = {s["id"] for s in SECCIONES}
-    for cid, s in SECCION_DE.items():
-        if cid not in ids_sec and s.get("_n"):  # dirección antigua de una categoría que ahora está dentro de una sección
-            escribir(f"categoria-{cid}.html", pag_redireccion(cid, s, sitio, cats))
+    antes = {v: s for s in SECCIONES for v in s.get("antes") or [] if v not in ids_sec}
+    for v, s in antes.items():
+        escribir(f"categoria-{v}.html", pag_redireccion(s, f"categoria-{s['id']}.html", sitio, cats))
+    for cid, s in SECCION_CAT.items():
+        if cid not in ids_sec and cid not in antes and s.get("_n"):
+            escribir(f"categoria-{cid}.html", pag_redireccion(s, url_apartado(apartados_de(cats[cid])[0]["id"], s), sitio, cats))
 
     for g in guias:
         escribir(f"guia-{g['slug']}.html", pag_guia(g, cats[g["categoria"]], productos, sitio, cats))
@@ -2979,9 +3215,10 @@ def main():
         "version": VER,
         "categorias": [{"id": c["id"], "nombre": c["nombre"], "corto": c["corto"], "grupos": c["grupos"], "ejes": [{"id": x["id"], "etiqueta": x["etiqueta"]} for x in c["ejes"]]} for c in cats.values()],
         # Secciones y apartados con productos: el comparador compara dentro de un apartado.
-        "secciones": [{"id": s["id"], "corto": s["corto"], "apartados": [
-            {"id": a["id"], "nombre": a["nombre"], "cat": cid, **({"grupos": a["grupos"]} if a.get("grupos") else {})}
-            for cid in s["categorias"] for a in apartados_de(cats[cid])
+        # «antes»: ids viejos de la sección (enlaces viejos del comparador, #sec=moviles).
+        "secciones": [{"id": s["id"], "corto": s["corto"], "antes": s.get("antes") or [], "apartados": [
+            {"id": a["id"], "nombre": a["nombre"], "cat": c["id"], **({"grupos": a["grupos"]} if a.get("grupos") else {})}
+            for a, c in entradas_ap(s)
             if any(p["_ap"] == a["id"] for p in productos)]} for s in secciones_con_productos()],
         "precios": PRECIOS,
         "productos": [{

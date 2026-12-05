@@ -9,8 +9,20 @@ Web de afiliados de Amazon.es hecha a partir de datos: cada producto es una fich
 - `plantilla/`: diseño (estilos, comportamiento, icono).
 - `tools/build_site.py`: genera la web en `sitio/`.
 
-## Secciones del menú
-`esquema.json > secciones` define 8 secciones (4/12/2026): Móviles, Gaming, Imagen y vídeo, Audio, Salud y deporte, Hogar, Ocio y TV, y Estudio y oficina. Solo tienen página las que tienen productos visibles; las demás salen en «Próximamente» (hoy, Gaming). Cada sección junta una o varias categorías (por ejemplo, Imagen y vídeo = `camaras` + `drones` + `creadores`). Las categorías siguen existiendo por dentro, con sus datos técnicos y criterios propios. El comparador tiene dos filas de botones: secciones y, debajo, sus apartados; solo compara productos del mismo apartado (enlaces: `comparador.html#sec=hogar`, `#ap=robots`, `#c=id1,id2`; los antiguos `#cat=` siguen funcionando). Por eso el `id` de cada apartado no se puede repetir en toda la web. La página de una sección es `categoria-<id de la sección>.html`. Las direcciones antiguas (`categoria-relojes.html`, `categoria-camaras.html`…) llevan solas a la sección nueva.
+## Categorías del menú (5/12/2026)
+`esquema.json > secciones` define 12 categorías, en este orden: Informática, Gaming, Accesorios de informática, Telefonía, Relojes inteligentes y wearables, Televisión, Belleza y salud, Hogar y decoración, Oficina, Sonido, Fotografía y Otras categorías (plan y decisiones del propietario: `03-guia/plan-categorias-2026-12-05.md`). Cada una lista sus **subcategorías** en `apartados`, en el orden en que salen:
+- `"moviles"`: un apartado de verdad (una `subcategoria` de una categoría de datos), con sus datos y sus filtros. `{"ap": "moviles", "nombre": "Todos los smartphones"}` cambia solo el nombre que se enseña. Cada apartado de verdad va en una sola categoría del menú; si falta o se repite, la web no se genera (así ningún producto se pierde sin avisar).
+- `{"id": "impresoras", "nombre": "Impresoras", "proximamente": true}`: vacía. Sale con «Pronto» en el menú y tiene una página «Próximamente» (sin indexar y fuera del sitemap). Un apartado de verdad sin productos visibles sale igual.
+- `{"id": "zona-apple-moviles", "nombre": "Zona Apple", "intro": "…", "zona": ["id1", "id2"]}`: productos elegidos a mano, de cualquier apartado. Los ocultos no salen hasta que se confirman. Para cambiar una zona, se cambia esta lista (de momento, a mano o pidiéndoselo a la IA).
+- `{"id": "televisores-por-pulgada", "nombre": "…", "por": {"apartado": "televisores", "dato": "pulgadas"}}`: todos los productos de ese apartado, en bloques por ese dato (`marca` o un dato técnico).
+- `{"enlace": "accesorios-gaming"}`: la misma subcategoría, también en esta categoría.
+- `{"grupo": "Hogar inteligente"}`: un título dentro de la lista.
+
+Las categorías de datos (`esquema.json > categorias`, con sus datos técnicos y criterios) no cambian, y una misma puede repartirse entre varias del menú (los auriculares van a Sonido y los de gaming, a Gaming). Las 12 tienen página aunque estén vacías (Oficina y Otras, de momento, con «Próximamente»).
+- **Menú:** botón «Categorías» con las 12 a la izquierda y las subcategorías de la elegida a la derecha; en el móvil, «Menú» enseña las 12 y, al tocar una, sus subcategorías (`mega_html()` en `tools/build_site.py`; `safe("menu")` en `plantilla/app.js`). Bajo el título de cada categoría y subcategoría salen todas las de esa categoría en pastillas (`subcats_html()`).
+- **Páginas:** la de una categoría es `categoria-<id>.html`; la de una subcategoría, `apartado-<id>.html` (`pag_zona()`, `pag_por()`, `pag_proximamente()`). Por eso el `id` de cada subcategoría no se puede repetir en toda la web.
+- **Comparador:** dos filas de botones: categorías y, debajo, sus apartados; solo compara productos del mismo apartado (enlaces: `comparador.html#sec=hogar`, `#ap=robots`, `#c=id1,id2`; los antiguos `#cat=` y `#sec=moviles` siguen funcionando).
+- **Direcciones antiguas:** llevan solas a la nueva. Las de las secciones de antes, con `antes` (`categoria-moviles.html` → Telefonía, `imagen` → Fotografía, `audio` → Sonido, `salud` → Relojes y wearables, `ocio` → Televisión, `estudio` → Informática), y las de las categorías de datos (`categoria-relojes.html`, `categoria-camaras.html`…).
 
 ## Apartados
 Cada categoría se divide en apartados. En `esquema.json`, dentro de la categoría:

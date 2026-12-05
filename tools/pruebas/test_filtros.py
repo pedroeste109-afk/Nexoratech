@@ -106,14 +106,14 @@ class Paginas(unittest.TestCase):
         return (self.salida / nombre).read_text(encoding="utf-8")
 
     def test_moviles_sin_modelo(self):
-        h = self.pagina("categoria-moviles.html")
+        h = self.pagina("categoria-telefonia.html")
         self.assertNotIn('data-f="modelo"', h)
         self.assertNotIn("data-depende", h)
         self.assertIn('data-f="marca"', h)
         self.assertIn('data-f="t:sistema"', h)
 
     def test_atajos_moviles(self):
-        h = self.pagina("categoria-moviles.html")
+        h = self.pagina("categoria-telefonia.html")
         self.assertRegex(h, r"data-atajo='[^']*Android[^']*'[^>]*>\s*Android")
         self.assertRegex(h, r"data-atajo='[^']*iOS \(iPhone\)[^']*'[^>]*>\s*iPhone")
         self.assertNotRegex(self.pagina("categoria-gaming.html"), r"data-atajo='\{\"")
@@ -122,7 +122,9 @@ class Paginas(unittest.TestCase):
         h = self.pagina("categoria-gaming.html")
         self.assertIn("data-arbol", h)
         self.assertIn('data-f="ap" value="mandos"', h)
-        self.assertRegex(h, r'data-hijos="[^"]*ratones-gaming[^"]*teclados-gaming[^"]*"')
+        # 5/12/2026: ratones y teclados gaming viven en Accesorios de informática, con su padre en el árbol
+        acc = self.pagina("categoria-accesorios-informatica.html")
+        self.assertRegex(acc, r'data-hijos="[^"]*ratones-gaming[^"]*teclados-gaming[^"]*"')
 
     def test_marca_sigue(self):
         h = self.pagina("categoria-gaming.html")
@@ -150,14 +152,14 @@ class Paginas(unittest.TestCase):
         self.assertTrue(en_ap)
         self.assertEqual(en_sec, en_ap)
 
-    def test_comun_con_nombre_comun(self):  # Ocio: «Sistema» de Cine y Teles juntos, no «Sistema y apps» (el de Cine)
-        h = self.pagina("categoria-ocio.html")
+    def test_comun_con_nombre_comun(self):  # Televisión: «Sistema» de Cine y Teles juntos, no «Sistema y apps» (el de Cine)
+        h = self.pagina("categoria-television.html")
         comunes = re.findall(r'data-nombre="([^"]+)" data-aps="[^"]*\btelevisores\b[^"]*" hidden', h)
         self.assertIn("Sistema", comunes)
         self.assertNotIn("Sistema y apps", comunes)
 
     def test_hueco_de_la_barra(self):  # el hueco para la barra del móvil, solo donde hay barra
-        self.assertIn('class="envoltura-ancha listado con-barra"', self.pagina("categoria-moviles.html"))
+        self.assertIn('class="envoltura-ancha listado con-barra"', self.pagina("categoria-telefonia.html"))
         h = self.pagina("ofertas.html")
         self.assertIn("data-listado", h)
         self.assertNotIn("con-barra", h)
