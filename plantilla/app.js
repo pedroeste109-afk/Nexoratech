@@ -310,32 +310,235 @@
     });
   });
 
-  /* --- marcas de la portada que se pasan de lado (5/12/2026): flechas -------- */
-  /* Sin JS se pasan con el dedo o la barra; en el móvil las flechas no salen (styles.css). */
+  /* --- marcas de la portada: carrusel centrado (5/12/2026, dibujo A aprobado) --- */
+  /* La del centro entera, las de al lado a 0,5 y el resto a 0,2 (styles.css, .centrado). Sin fin: tres copias de la fila
+     (las de fuera, aria-hidden) y, al salir de la del medio, salto sin animación a la misma marca del medio.
+     Mandos: flechas, puntos, teclado (← → Inicio Fin Intro), arrastre y pinchar una de al lado (viene al centro; la del
+     centro abre su búsqueda). Pasa sola cada 3 s; se para con el ratón o el foco encima, fuera de la pantalla y con «Pausar».
+     Con «reducir movimiento», sin animaciones ni paso solo. Un paso pedido durante el movimiento se guarda (el último). */
   safe("carrusel", function () {
-    var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var PASO_SOLO = 3000;
+    var quieto = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var PAUSA = '<path d="M9 6v12M15 6v12"/>', SEGUIR = '<path d="M8 5.5v13l10.5-6.5z"/>';
     $$("[data-carrusel]").forEach(function (c) {
-      var pista = $(".marcas", c), izq = $('[data-flecha="-1"]', c), der = $('[data-flecha="1"]', c);
-      if (!pista || !izq || !der) return;
-      function ver() {
-        var max = pista.scrollWidth - pista.clientWidth;
-        izq.disabled = pista.scrollLeft < 4;
-        der.disabled = pista.scrollLeft > max - 4;
-        // Si la flecha con el foco se apaga, el foco pasa a la otra (no se pierde).
-        if (izq.disabled && document.activeElement === izq && !der.disabled) der.focus();
-        if (der.disabled && document.activeElement === der && !izq.disabled) izq.focus();
-      }
-      [izq, der].forEach(function (b) {
-        b.hidden = false;
-        b.addEventListener("click", function () {
-          pista.scrollBy({ left: Number(b.getAttribute("data-flecha")) * pista.clientWidth * 0.8, behavior: suave ? "smooth" : "auto" });
+      var ventana = $(".marcas-ventana", c), pista = $(".marcas", c), mandos = $(".carrusel-mandos", c), vivo = $("[data-carrusel-vivo]", c);
+      var reales = pista ? $$(".marca", pista) : [], N = reales.length;
+      if (!ventana || !mandos || !vivo || N < 2) return;
+      var nombres = reales.map(function (a) { return a.getAttribute("title") || a.textContent.trim(); });
+      var antes = document.createDocumentFragment(), despues = document.createDocumentFragment();
+      reales.forEach(function (a) {
+        [antes, despues].forEach(function (f) {
+          var copia = a.cloneNode(true);
+          copia.setAttribute("aria-hidden", "true");
+          f.appendChild(copia);
         });
       });
-      c.classList.add("con-flechas");
-      pista.addEventListener("scroll", ver, { passive: true });
-      window.addEventListener("resize", ver);
-      ver();
+      pista.insertBefore(antes, pista.firstChild);
+      pista.appendChild(despues);
+      var items = $$(".marca", pista);
+      items.forEach(function (a) { a.tabIndex = -1; a.draggable = false; });
+      // Las que están fuera de la ventana también, ya cargadas: si no, entrarían en blanco.
+      $$("img", pista).forEach(function (img) { img.loading = "eager"; img.draggable = false; });
+      ventana.tabIndex = 0;
+      ventana.setAttribute("role", "group");
+      ventana.setAttribute("aria-roledescription", "carrusel");
+      ventana.setAttribute("aria-label", "Marcas: cambia con las flechas y abre la del centro con Intro");
+      var izq = $('[data-flecha="-1"]', mandos), der = $('[data-flecha="1"]', mandos), puntos = $$("[data-punto]", mandos), pausa = $("[data-pausa]", mandos);
+      mandos.hidden = false;
+      c.classList.add("centrado");
+
+      var idx = N, moviendo = false, pendiente = null, x = 0, relojFin = null, relojSolo = null;
+      var parado = quieto, encima = false, dentro = false, visible = true, arr = null, ignorarClic = false;
+      function real(i) { return ((i % N) + N) % N; }
+      function cercano(k) { // de las tres copias, la más cercana a la actual
+        var mejor = k;
+        [k + N, k + 2 * N].forEach(function (cand) { if (Math.abs(cand - idx) < Math.abs(mejor - idx)) mejor = cand; });
+        return mejor;
+      }
+      function resolver(p) { return p.real != null ? cercano(p.real) - idx : p.paso; }
+      function pintar() {
+        items.forEach(function (el, i) {
+          var d = Math.abs(i - idx);
+          el.classList.toggle("activa", d === 0);
+          el.classList.toggle("vecina", d === 1);
+        });
+        puntos.forEach(function (b, k) {
+          if (k === real(idx)) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+        });
+      }
+      function colocar() {
+        var el = items[idx];
+        x = ventana.clientWidth / 2 - el.offsetLeft - el.offsetWidth / 2;
+        pista.style.transform = "translate3d(" + x + "px,0,0)";
+      }
+      function sinAnim(fn) { c.classList.add("sin-anim"); fn(); void pista.offsetWidth; c.classList.remove("sin-anim"); }
+      function corre() { return !parado && !encima && !dentro && visible && !arr && !document.hidden; }
+      function programar() {
+        clearTimeout(relojSolo);
+        if (corre()) relojSolo = setTimeout(function () { pedir({ paso: 1 }, false); }, PASO_SOLO);
+      }
+      // usuario: lo pidió alguien (se anuncia a los lectores de pantalla); el paso solo no se anuncia.
+      function pedir(p, usuario) {
+        if (moviendo) { pendiente = { p: p, usuario: usuario }; return; }
+        mover(resolver(p), usuario);
+      }
+      function mover(paso, usuario) {
+        if (!paso) { colocar(); programar(); return; }
+        idx = Math.max(0, Math.min(3 * N - 1, idx + paso));
+        pintar();
+        if (usuario) vivo.textContent = "Marca " + (real(idx) + 1) + " de " + N + ": " + nombres[real(idx)];
+        if (quieto) { colocar(); asentar(); return; }
+        moviendo = true;
+        colocar();
+        clearTimeout(relojFin);
+        relojFin = setTimeout(asentar, 650); // por si no llega transitionend
+      }
+      function asentar() {
+        clearTimeout(relojFin);
+        moviendo = false;
+        if (idx < N || idx >= 2 * N) { // salió de la copia del medio
+          idx = N + real(idx);
+          sinAnim(function () { pintar(); colocar(); });
+        }
+        if (pendiente) { var q = pendiente; pendiente = null; mover(resolver(q.p), q.usuario); return; }
+        programar();
+      }
+      pista.addEventListener("transitionend", function (ev) {
+        if (ev.target === pista && ev.propertyName === "transform" && moviendo) asentar();
+      });
+
+      izq.addEventListener("click", function () { pedir({ paso: -1 }, true); });
+      der.addEventListener("click", function () { pedir({ paso: 1 }, true); });
+      puntos.forEach(function (b, k) { b.addEventListener("click", function () { pedir({ real: k }, true); }); });
+      function pintarPausa() {
+        pausa.setAttribute("aria-label", parado ? "Pasar las marcas solas" : "Pausar las marcas");
+        $("svg", pausa).innerHTML = parado ? SEGUIR : PAUSA;
+      }
+      if (quieto) pausa.hidden = true;
+      pausa.addEventListener("click", function () { parado = !parado; pintarPausa(); programar(); });
+
+      // Pinchar: la de al lado viene al centro; la del centro abre su búsqueda (el enlace, sin tocar).
+      ventana.addEventListener("click", function (ev) {
+        if (ignorarClic) { ignorarClic = false; ev.preventDefault(); ev.stopPropagation(); return; }
+        var a = ev.target.closest ? ev.target.closest(".marca") : null;
+        if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        var i = items.indexOf(a);
+        if (i !== idx) { ev.preventDefault(); pedir({ paso: i - idx }, true); }
+      }, true);
+      ventana.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") { ev.preventDefault(); items[idx].click(); return; }
+        var p = ev.key === "ArrowRight" ? { paso: 1 } : ev.key === "ArrowLeft" ? { paso: -1 } :
+          ev.key === "Home" ? { real: 0 } : ev.key === "End" ? { real: N - 1 } : null;
+        if (!p) return;
+        ev.preventDefault();
+        pedir(p, true);
+      });
+
+      // Arrastre (ratón y dedo). touch-action: pan-y deja subir y bajar la página.
+      ventana.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
+      ventana.addEventListener("pointerdown", function (ev) {
+        ignorarClic = false;
+        if (moviendo || ev.button > 0) return;
+        arr = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, base: x, activo: false };
+      });
+      ventana.addEventListener("pointermove", function (ev) {
+        if (!arr || ev.pointerId !== arr.id) return;
+        var dx = ev.clientX - arr.x0, dy = ev.clientY - arr.y0;
+        if (!arr.activo) {
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+            arr.activo = true;
+            clearTimeout(relojSolo);
+            try { ventana.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
+            c.classList.add("arrastrando");
+          } else if (Math.abs(dy) > 8) { arr = null; programar(); return; } else return;
+        }
+        pista.style.transform = "translate3d(" + (arr.base + dx) + "px,0,0)";
+      });
+      function soltar(ev, cancelado) {
+        if (!arr || ev.pointerId !== arr.id) return;
+        var a = arr;
+        arr = null;
+        if (!a.activo) { programar(); return; }
+        c.classList.remove("arrastrando");
+        ignorarClic = !cancelado;
+        var dx = ev.clientX - a.x0;
+        if (!cancelado && Math.abs(dx) > ventana.clientWidth / 5) mover(dx < 0 ? 1 : -1, true);
+        else { colocar(); programar(); } // vuelve al centro
+      }
+      ventana.addEventListener("pointerup", function (ev) { soltar(ev, false); });
+      ventana.addEventListener("pointercancel", function (ev) { soltar(ev, true); });
+      ventana.addEventListener("scroll", function () { ventana.scrollLeft = 0; }); // el foco no debe correr la fila
+
+      // El paso solo se para con el ratón encima de las marcas, con el foco en ellas, fuera de la pantalla y con la pestaña oculta.
+      ventana.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse") { encima = true; programar(); } });
+      ventana.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") { encima = false; programar(); } });
+      ventana.addEventListener("focusin", function () { dentro = true; programar(); });
+      ventana.addEventListener("focusout", function () { dentro = false; programar(); });
+      document.addEventListener("visibilitychange", programar);
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; programar(); }).observe(c);
+      }
+
+      // Siempre centrado: al cambiar el tamaño y al cargar la letra y los logos.
+      function recolocar() { if (!arr) sinAnim(colocar); }
+      if (window.ResizeObserver) new ResizeObserver(recolocar).observe(ventana);
+      else window.addEventListener("resize", recolocar);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(recolocar);
+      $$("img", pista).forEach(function (img) { if (!img.complete) img.addEventListener("load", recolocar); });
+
+      pintar();
+      pintarPausa();
+      sinAnim(colocar);
+      programar();
     });
+  });
+
+  /* --- buscadores (5/12/2026, dibujo aprobado): la ✕ borra y la lupa busca ------------------- */
+  /* Lo demás (la etiqueta que sube, la lupa que entra) es CSS: styles.css > .busca. La ✕ avisa con un «input»
+     a quien escucha el campo (portada, listados, filtros, marcas y comparador), como si se hubiera borrado a mano. */
+  safe("buscadores", function () {
+    $$(".busca").forEach(function (b) {
+      var campo = $(".busca-campo", b), borrar = $(".busca-borrar", b), lupa = $(".busca-lupa", b);
+      if (!campo) return;
+      if (borrar) borrar.addEventListener("click", function () {
+        campo.value = "";
+        campo.dispatchEvent(new Event("input", { bubbles: true }));
+        campo.focus();
+      });
+      if (lupa && lupa.type === "button") lupa.addEventListener("click", function () {
+        campo.focus();
+        campo.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+    });
+  });
+
+  /* --- pie oscuro (5/12/2026, dibujo aprobado) ------------------------------------------------ */
+  /* Las filas aparecen una tras otra al llegar (0,1 s entre fila y fila). El botón de metal (assets/metal.js, WebGL2)
+     se carga solo cuando el pie se acerca: quien no baja hasta el final no lo descarga. */
+  var VERSION_JS = ((document.currentScript && document.currentScript.src) || "").split("?v=")[1] || "";
+  safe("pie", function () {
+    var pie = $(".pie");
+    if (!pie || !window.IntersectionObserver) return;
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!quieto) {
+      $$("[data-sube]", pie).forEach(function (f, i) { f.style.transitionDelay = (i * 0.1) + "s"; });
+      pie.classList.add("pie-anima");
+      new IntersectionObserver(function (es, o) {
+        if (!es.some(function (x) { return x.isIntersecting; })) return;
+        pie.classList.add("pie-visto");
+        o.disconnect();
+      }, { threshold: 0.1 }).observe(pie);
+    }
+    var metal = $("[data-metal]", pie);
+    if (metal && window.WebGL2RenderingContext) {
+      new IntersectionObserver(function (es, o) {
+        if (!es.some(function (x) { return x.isIntersecting; })) return;
+        o.disconnect();
+        var s = document.createElement("script");
+        s.src = "assets/metal.js" + (VERSION_JS ? "?v=" + VERSION_JS : "");
+        document.head.appendChild(s);
+      }, { rootMargin: "400px 0px" }).observe(metal);
+    }
   });
 
   /* --- galería de la ficha ---------------------------------------------- */

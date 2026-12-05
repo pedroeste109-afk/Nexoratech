@@ -224,7 +224,7 @@ Paleta casi monocroma de grises fríos con un único azul de acción; el verde y
 
 ### Neutral
 - **Blanco Escaparate** (fondo): fondo general, cabecera fija y bandas alternas.
-- **Gris Vitrina** (banda): bandas del escaparate, tarjetas, pie, botón secundario, buscador y chips.
+- **Gris Vitrina** (banda): bandas del escaparate, tarjetas, botón secundario y chips.
 - **Gris Vitrina Pulsado** (banda-2): el mismo elemento gris al pasar el ratón.
 - **Casi Negro** (texto): titulares y texto principal; también el relleno del botón o pestaña seleccionada.
 - **Grafito** (texto-2): entradillas, menú, etiquetas de tablas.
@@ -246,7 +246,12 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 
 **Logos de las marcas (5/12/2026, el propietario eligió la opción B del dibujo `.superpowers/brainstorm/marcas-2026-12-05/dibujo-marcas.html`).** Solo en el bloque «Marcas» de la portada: cada botón lleva el logo de la marca con su color (Sony, en Casi Negro porque viene en blanco). Segunda vuelta (5/12/2026, captura del propietario: «quita los números y hazlo todo de un tamaño, un poco más grandes los logos»): sin número, botones iguales en rejilla de 6 (3 en el móvil), de 76px de alto (64px en el móvil); logo de 32px de alto, 28px si es algo ancho y 20px si es muy ancho, para que pesen igual. El nombre va en el `alt` de la imagen y en el `title`. Sabido y aceptado: TP-Link (azul clarito) y Razer (verde chillón) contrastan poco con el gris de la pastilla. Una marca sin logo sale con su nombre.
 
-**Marcas que se pasan de lado, pie nuevo y Contacto (5/12/2026, dibujo aprobado: `.superpowers/brainstorm/pie-y-carrusel-2026-12-05/dibujo.html`, sacado de capturas del propietario).** Marcas: tarjetas de Gris Vitrina de 170×110 (130×90 en el móvil) en una fila que se pasa de lado; flechas redondas blancas con borde, que se apagan al llegar al final; en el móvil, sin flechas y asomando la siguiente. Pie: arriba, logo grande a la izquierda y, a la derecha, «Contacto», «Cómo elegimos» y los iconos de redes (dibujo de línea, en gris oscuro); en medio, entre dos rayas finas, las cifras y los enlaces legales; abajo, los avisos de Amazon. Contacto: rejilla de tarjetas de Gris Vitrina con un dibujo de línea de 56px y el tema debajo (2 por fila en el móvil). Ojo: `.temas`/`.tema` son los grupos de datos de la ficha; los de Contacto se llaman `.contacto-temas`/`.contacto-tema`.
+**Marcas que se pasan de lado, pie nuevo y Contacto (5/12/2026, dibujo aprobado: `.superpowers/brainstorm/pie-y-carrusel-2026-12-05/dibujo.html`, sacado de capturas del propietario).** Marcas: tarjetas de Gris Vitrina de 170×110 (130×90 en el móvil). **Desde el 5/12/2026, carrusel centrado** (dibujo A aprobado: `.superpowers/brainstorm/marcas-carrusel-2026-12-05/dibujo.html`): la del centro entera, las de al lado a 0,5 y el resto a 0,2, sin agrandar ninguna; movimiento de 500 ms y opacidad de 300 ms; sin fin; los dos bordes se funden con el blanco (máscara, no un degradado de adorno: aprobado con el dibujo). Debajo, centrados: flecha redonda blanca con borde, un punto por marca (gris claro; el actual, alargado y gris oscuro), otra flecha y un botón de pausa sin borde; en el móvil, sin flechas. Pasa sola cada 3 s (lo pidió el propietario) y se para con el ratón o el foco encima. Pie: arriba, logo grande a la izquierda y, a la derecha, «Contacto», «Cómo elegimos» y los iconos de redes (dibujo de línea, en gris oscuro); en medio, entre dos rayas finas, las cifras y los enlaces legales; abajo, los avisos de Amazon. Contacto: rejilla de tarjetas de Gris Vitrina con un dibujo de línea de 56px y el tema debajo (2 por fila en el móvil). Ojo: `.temas`/`.tema` son los grupos de datos de la ficha; los de Contacto se llaman `.contacto-temas`/`.contacto-tema`.
+
+**Buscador, botones especiales, redes y pie oscuro (5/12/2026, dibujo aprobado: `.superpowers/brainstorm/componentes-2026-12-05/dibujo.html`; detalle y licencias en `03-guia/diseno-componentes-2026-12-05.md`).** Ideas de recetas MIT que pegó el propietario, pasadas a nuestro aspecto. Tres excepciones aprobadas con el dibujo, solo en su pieza: el degradado de Instagram (es su color), el brillo del botón de gotas y las sombras y el brillo del botón de metal.
+- **Pie oscuro** (#080706) en todas las páginas: frase blanca de 36px y botón de metal «Síguenos en TikTok» (WebGL2, `assets/metal.js`, se carga al acercarse; sin WebGL2, pastilla negra con borde fino); filete #1f1f1f; logo en blanco, lema y redes; columnas Categorías (en dos), Nexora y Legal; cifras y ©; avisos de Amazon. Texto #a3a3a3 y #94a3b8. Las filas suben y aparecen una tras otra (0,5 s, 0,1 s entre filas; sin movimiento si el sistema lo pide).
+- **Redes:** círculos blancos de 50px con el dibujo gris; al pasar el ratón se llenan desde abajo del color de la red (TikTok negro, Instagram su degradado, YouTube rojo) y sale su nombre encima en una pastilla del mismo color.
+- **Gotas:** solo «Ver precio en Amazon» de la ficha. Al pasar el ratón (o con el foco), brillo azul claro desde abajo y dos gotas que caen y se apagan.
 
 **Tintes de la portada (4/12/2026, petición del propietario: «un poco de color manteniendo lo minimalista»).** Solo en la portada y siempre planos, sin degradados ni sombras:
 - Parte de arriba («¿Cuánto quieres gastar?») sobre **Cielo** (#eef4fd; #dfeafa al pasar el ratón), con botones, barra de precio y buscador en blanco.
@@ -297,7 +302,6 @@ Sistema plano. La profundidad se da con tono: blanco frente a gris #f5f5f7, y gr
 
 ### Shadow Vocabulary
 - **Aviso flotante** (`box-shadow: 0 8px 24px rgba(0, 0, 0, .18)`): solo el aviso oscuro que aparece abajo al añadir un producto al comparador, porque flota sobre la página.
-- **Halo de foco del buscador** (`box-shadow: 0 0 0 3px` acento-suave): anillo de foco, no sombra de adorno.
 
 ### Named Rules
 **La Regla del Tono, no el Marco.** Una tarjeta o caja se separa del fondo cambiando de gris, nunca con borde ni sombra. La única sombra del sistema es la del aviso flotante.
@@ -335,14 +339,13 @@ Sobrios y redondos, como los de una tienda de tecnología.
 - **Contenido de la tarjeta de producto:** imagen 4:3 a sangre (solo si hay foto propia; sin foto la tarjeta es solo texto, sin hueco gris), nombre, nota «X,X/10», marca, «para qué sirve» (en lenguaje llano; el resumen técnico queda en la ficha), precio con «Orientativo · fecha» o «Precio sin confirmar» en gris, y los botones Amazon + Comparar. En móvil la foto pasa a una miniatura cuadrada de 92px a la derecha.
 
 ### Inputs / Fields
-- **Style:** buscador en pastilla gris banda, 50px de alto, sin borde visible.
-- **Focus:** fondo blanco, borde azul de 1px y halo acento-suave de 3px.
+- **Buscadores (todos, 5/12/2026):** pastilla blanca con borde linea de 1,5px (44px; 58px el de la portada). El texto de ayuda va dentro como etiqueta; al escribir o con el foco, sube al borde en una pastilla azul con letra blanca, el borde se pone azul, entra una lupa redonda azul y sale la ✕ girando. En la caja «Comparar» de la ficha, sin borde propio.
 - **Selector de orden:** pastilla gris banda de 40px sin borde.
 - **Interruptor «Solo con precio confirmado»:** casilla nativa teñida de Casi Negro, 44px de zona táctil, junto al selector de orden en las categorías.
 
 ### Filtros (4/12/2026, ideas de phantom-node y PcComponentes con nuestro aspecto)
-- **Barra de arriba del listado:** botón «Filtros» en pastilla blanca con borde Casi Negro y contador azul; buscador «Buscar en…» en pastilla blanca con borde linea y lupa; atajos en pastillas blancas con borde linea (el elegido, fondo Casi Negro y letra blanca); «Ordenar:» a la derecha con el selector gris banda. En el móvil, en columna y sin el botón ni el selector (los sustituye la barra de abajo).
-- **Panel:** buscador de filtros con lupa (esquinas de 12px); grupos separados por filetes.
+- **Barra de arriba del listado:** botón «Filtros» en pastilla blanca con borde Casi Negro y contador azul; buscador «Buscar en…» (el de todos, arriba); atajos en pastillas blancas con borde linea (el elegido, fondo Casi Negro y letra blanca); «Ordenar:» a la derecha con el selector gris banda. En el móvil, en columna y sin el botón ni el selector (los sustituye la barra de abajo).
+- **Panel:** buscador de filtros (el de todos); grupos separados por filetes.
 - **Casillas en lista:** casilla nativa azul a la izquierda y el número en Gris Nota a la derecha. Las vacías desaparecen.
 - **Árbol de categorías:** sangría de 22px por nivel; el padre a medias muestra la casilla azul con «–». En la página de un apartado las filas son enlaces con una casilla dibujada (azul con ✓ el actual, azul con «–» su categoría).
 - **Nota Nexora en pastillas:** blancas con borde linea; la elegida, fondo acento-suave, borde y letra azules (es un filtro, no una nota: por eso no va en verde).
@@ -354,7 +357,7 @@ Sobrios y redondos, como los de una tienda de tecnología.
 - **Menú de categorías (5/12/2026, opción 1 elegida por el propietario):** panel blanco a todo el ancho bajo la cabecera. A la izquierda, sobre gris banda, las 12 categorías con el cuadradito de su tinta (la de la página actual, en blanco y 600). A la derecha, el título de la elegida, «Ver los N productos de …» y sus subcategorías en 3 columnas, con su número en Gris Nota; las vacías, en gris con la pastilla «Pronto»; los títulos de grupo, en mayúsculas pequeñas Gris Nota. Se abre al pulsar; en ordenador cambia de categoría al pasar el ratón; se cierra con Escape o pulsando fuera.
 - **Móvil (≤1100px):** botón de texto «Menú» que abre el mismo panel a pantalla completa: primero las 12 en filas con filete; al tocar una, «‹ Todas las categorías» y sus subcategorías en filas. Al final, Rebajas (si las hay) y Comparador. Abierto, tapa la barra fija de abajo. Enlace Comparar con dibujo de columnas.
 - **Pastillas de subcategorías:** bajo el título de cada categoría y subcategoría, todas las de esa categoría (la actual en Casi Negro); las vacías, con borde de puntos, texto gris y «Pronto».
-- **Pie:** fondo gris banda, texto Gris Nota a 0.8125rem, aviso de afiliados separado por un filete.
+- **Pie:** oscuro desde el 5/12/2026 (ver «Buscador, botones especiales, redes y pie oscuro»).
 
 ### Banda del escaparate (componente propio)
 Un producto a todo el ancho y centrado: nombre en Display, «para qué sirve», línea con nota del editor y precio («Orientativo · fecha»), «Ideal para» y «No es para ti si», botones «Ver el análisis» (principal) + «Ver en Amazon» (secundario), y debajo la foto (16:9, máx. 720px) o, si no hay foto propia, la caja de valoración: barras finas de 4px por criterio (relleno acento sobre linea-suave) con su número, «No aplica» en gris cuando el criterio no tiene sentido para ese producto, y una nota con enlace a «Qué mide cada criterio». Las bandas alternan gris y blanco; la caja interior y el botón secundario toman el tono contrario.

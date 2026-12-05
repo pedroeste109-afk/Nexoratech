@@ -81,12 +81,29 @@ class Portada(unittest.TestCase):
         self.assertNotIn("<small>", bloque[:bloque.index("</div>")])
         self.assertTrue((self.salida / "assets" / "logos" / "samsung.svg").is_file())
 
-    def test_marcas_se_pasan_de_lado(self):  # 5/12/2026: carrusel con flechas (ocultas hasta que carga app.js)
+    def test_marcas_carrusel_centrado(self):  # 5/12/2026, dibujo A aprobado: la del centro resaltada, puntos y paso solo con pausa
         trozo = self.html[self.html.index("data-carrusel"):]
         trozo = trozo[:trozo.index("</section>")]
-        self.assertRegex(trozo, r'<button class="flecha flecha-izq" type="button" aria-label="[^"]+" data-flecha="-1" hidden>')
-        self.assertRegex(trozo, r'<button class="flecha flecha-der" type="button" aria-label="[^"]+" data-flecha="1" hidden>')
-        self.assertEqual(trozo.count('<a class="marca'), 12)
+        self.assertIn('<div class="marcas-ventana"><div class="marcas">', trozo)
+        marcas = re.findall(r'<a class="marca[^"]*" href="index\.html\?q=([^"]+)"', trozo)
+        self.assertEqual(len(marcas), 12)
+        # Los mandos salen escondidos: los enseña app.js (sin JS, la fila se pasa con el dedo, como antes)
+        mandos = trozo[trozo.index('<div class="carrusel-mandos" hidden>'):]
+        self.assertRegex(mandos, r'<button class="flecha" type="button" aria-label="[^"]+" data-flecha="-1">')
+        self.assertRegex(mandos, r'<button class="flecha" type="button" aria-label="[^"]+" data-flecha="1">')
+        puntos = re.findall(r'<button class="punto" type="button" aria-label="([^"]+)" data-punto="(\d+)">', mandos)
+        self.assertEqual([b.quote(n) for n, _ in puntos], marcas)  # un punto por marca, en el mismo orden
+        self.assertEqual([int(i) for _, i in puntos], list(range(12)))
+        self.assertRegex(mandos, r'<button class="pausa" type="button" aria-label="[^"]+" data-pausa>')
+        self.assertIn('<p class="sr" data-carrusel-vivo aria-live="polite"></p>', trozo)
+        self.assertNotIn("data-flecha", trozo[:trozo.index('<div class="carrusel-mandos"')])  # ya no hay flechas a los lados
+
+    def test_marcas_carrusel_app_js(self):  # el comportamiento vive en app.js; aquí, solo que está y respeta «reducir movimiento»
+        js = (self.salida / "assets" / "app.js").read_text(encoding="utf-8")
+        trozo = js[js.index('safe("carrusel"'):]
+        trozo = trozo[:trozo.index("safe(", 10)]
+        for clave in ("[data-carrusel]", "prefers-reduced-motion", "ResizeObserver", "pointercancel", "PASO_SOLO = 3000", "aria-hidden"):
+            self.assertIn(clave, trozo)
 
     def test_pie_nuevo(self):  # 5/12/2026: logo, Contacto, redes, cifras y avisos, en todas las páginas
         self.assertNotIn('class="pie-cifras"', self.html)  # la banda de cifras de la portada pasa al pie
@@ -99,6 +116,44 @@ class Portada(unittest.TestCase):
             self.assertIn("Amazon y el logotipo de Amazon son marcas registradas", pie)
             for red in ("tiktok.com/@", "instagram.com/", "youtube.com/@"):
                 self.assertIn(red, pie, pag)
+
+    def test_pie_oscuro(self):  # 5/12/2026, dibujo aprobado: botón de metal (TikTok), redes en círculos y 3 columnas
+        pie = self.html.split('<footer class="pie">')[1]
+        self.assertRegex(pie, r'<div class="metal" data-metal>.*?<a class="metal-btn" href="https://www\.tiktok\.com/@[^"]+" '
+                              r'target="_blank" rel="me noopener">')
+        redes = re.findall(r'<a class="red-circulo" href="https://[^"]+" target="_blank" rel="me noopener" data-red="(\w+)"', pie)
+        self.assertEqual(redes, ["tiktok", "instagram", "youtube"])
+        for titulo in ("Categorías", "Nexora", "Legal"):
+            self.assertIn(f"<h4>{titulo}</h4>", pie)
+        self.assertIn('<a href="categoria-', pie)
+        self.assertRegex(pie, r"© 20\d\d ")
+        self.assertGreaterEqual(pie.count("data-sube"), 4)  # las filas aparecen una tras otra (app.js)
+        js = (self.salida / "assets" / "metal.js").read_text(encoding="utf-8")
+        self.assertIn("ThreeUI", js)
+        self.assertIn("MIT", js)
+
+    def test_ficha_boton_gotas(self):  # 5/12/2026, dibujo aprobado: gotas solo en «Ver precio en Amazon» de la ficha
+        ficha = (self.salida / "producto-8bitdo-ultimate-2-wireless.html").read_text(encoding="utf-8")
+        self.assertRegex(ficha, r'<span class="gotas-env"><a class="btn btn-amazon btn-grande btn-gotas" href="https://www\.amazon\.es/')
+        self.assertIn('<span class="gotas" aria-hidden="true"><i></i><i></i><i></i></span></span>', ficha)
+        self.assertEqual(ficha.count('<filter id="gotas-liquido"'), 1)
+        self.assertNotIn("btn-gotas", self.html)
+
+    def test_buscadores_nuevos(self):  # 5/12/2026, dibujo aprobado: la etiqueta sube, entra la lupa y sale la ✕; en todos
+        campo = r'<input class="busca-campo" id="([^"]+)" type="search" placeholder=" "[^>]*{}'
+        paginas = {"index.html": ["data-buscar"],
+                   "categoria-gaming.html": ["data-buscar-lista", "data-buscar-filtro", "data-marca-buscar"],
+                   "producto-8bitdo-ultimate-2-wireless.html": ["data-comparar-buscar"]}
+        for pag, datos_ in paginas.items():
+            html = self.html if pag == "index.html" else (self.salida / pag).read_text(encoding="utf-8")
+            for dato in datos_:
+                m = re.search(campo.format(re.escape(dato) + r"\b"), html)
+                self.assertTrue(m, f"{pag}: {dato}")
+                self.assertIn(f'<label class="busca-etiqueta" for="{m.group(1)}">', html, f"{pag}: {dato}")
+            self.assertEqual(html.count('class="busca-campo"'), html.count('class="busca-borrar"'), pag)
+            self.assertEqual(html.count('class="busca-campo"'), html.count('class="busca-lupa"'), pag)
+            self.assertNotIn('class="caja-buscar', html, pag)
+        self.assertIn('id="q"', self.html)  # el buscador de la portada sigue siendo #q (enlaces ?q=)
 
     def test_contacto(self):  # 5/12/2026: página con tarjetas por tema; cada una abre el correo con el asunto puesto
         html = (self.salida / "contacto.html").read_text(encoding="utf-8")

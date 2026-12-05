@@ -926,31 +926,123 @@ def ids_redes(sitio):
 
 CIFRAS = {}  # la rellena main(): productos, marcas y apartados, para el pie de todas las páginas
 
-# Iconos de redes del pie (dibujo aprobado el 5/12/2026). Enlaces en esquema.json > sitio > redes.
+# Redes del pie oscuro (5/12/2026, dibujo aprobado): círculos blancos que se llenan del color de cada red y su nombre encima.
+# Idea: Uiverse.io, wilsondesouza (MIT; aviso en styles.css). Dibujos: Bootstrap Icons (MIT). Enlaces: esquema.json > sitio > redes.
 REDES = {
-    "tiktok": ("TikTok", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-                         'aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.3 4.4 5 4.6"/></svg>'),
-    "instagram": ("Instagram", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
-                               '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/>'
-                               '<circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>'),
-    "youtube": ("YouTube", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" '
-                           'fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="var(--banda)"/></svg>'),
+    "tiktok": ("TikTok", '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 0h1.98c.144.715.54 1.617 '
+                         '1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg>'),
+    "instagram": ("Instagram", '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 '
+                               '3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 '
+                               '5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445'
+                               '.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 '
+                               '1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 '
+                               '10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24'
+                               '.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78'
+                               '.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 '
+                               '3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28'
+                               '.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 '
+                               '2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-'
+                               '2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 '
+                               '1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 '
+                               '4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>'),
+    "youtube": ("YouTube", '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 '
+                           '6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 '
+                           '1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 '
+                           '1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c'
+                           '-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 '
+                           '31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023'
+                           '.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 '
+                           '1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>'),
 }
 
 
+def url_red(redes, red):
+    """Enlace https de una red, o "" (las vacías no salen; las que no son https avisan)."""
+    url = ((redes or {}).get(red) or "").strip()
+    if url and not url.startswith("https://"):
+        avisar(f"redes.{red}: «{url}» no empieza por https://; no sale en el pie.")
+        return ""
+    return url
+
+
 def redes_html(redes, nombre):
-    """Iconos de las redes que tienen enlace https (las vacías no salen)."""
-    enlaces = []
-    for red, (titulo, icono) in REDES.items():
-        url = ((redes or {}).get(red) or "").strip()
-        if not url:
-            continue
-        if not url.startswith("https://"):
-            avisar(f"redes.{red}: «{url}» no empieza por https://; no sale en el pie.")
-            continue
-        enlaces.append(f'<a href="{e(url)}" target="_blank" rel="me noopener" '
-                       f'aria-label="{titulo} de {e(nombre)} (se abre en otra pestaña)">{icono}</a>')
-    return f'<nav class="redes" aria-label="Redes sociales">{"".join(enlaces)}</nav>' if enlaces else ""
+    """Las redes del pie, en círculos (las vacías no salen)."""
+    items = []
+    for red, (titulo, icono_red) in REDES.items():
+        url = url_red(redes, red)
+        if url:
+            items.append(f'<li><a class="red-circulo" href="{e(url)}" target="_blank" rel="me noopener" data-red="{red}" '
+                         f'aria-label="{titulo} de {e(nombre)} (se abre en otra pestaña)"><span class="red-lleno"></span>{icono_red}</a>'
+                         f'<span class="red-globo" aria-hidden="true">{titulo}</span></li>')
+    return f'<ul class="redes-circulos" aria-label="Redes sociales">{"".join(items)}</ul>' if items else ""
+
+
+def metal_html(redes):
+    """Botón de metal líquido del pie (5/12/2026, dibujo aprobado: «uno para cada cosa»): solo aquí, «Síguenos en TikTok».
+    Lo enciende assets/metal.js (WebGL2; ThreeUI, MIT), que app.js carga al acercarse al pie. Sin él, es un botón negro normal."""
+    url = url_red(redes, "tiktok")
+    if not url:
+        return ""
+    return ('<div class="metal" data-metal><span class="metal-placa" aria-hidden="true"></span>'
+            '<canvas class="metal-luz" aria-hidden="true"></canvas>'
+            f'<a class="metal-btn" href="{e(url)}" target="_blank" rel="me noopener">'
+            '<span>Síguenos en TikTok</span><span class="sr"> (se abre en otra pestaña)</span></a></div>')
+
+
+def pie_html(sitio):
+    """Pie oscuro de todas las páginas (5/12/2026, dibujo aprobado; idea de la receta «Footer» del propietario):
+    frase y botón de metal; logo, lema y redes; Categorías, Nexora y Legal; cifras y ©; avisos de Amazon.
+    data-sube: las filas aparecen una tras otra al llegar (app.js, safe("pie"))."""
+    nombre = e(sitio["nombre"])
+    redes = sitio.get("redes")
+    metal = metal_html(redes)
+    arriba = (f'<div class="pie-arriba" data-sube><p class="pie-frase">Las comparativas, también en vídeo'
+              f'<small>Síguenos para no perderte ninguna.</small></p>{metal}</div>\n    <div class="pie-raya" data-sube></div>') if metal else ""
+    cats_pie = "".join(f'<li><a href="categoria-{e(s["id"])}.html">{e(s["nombre"])}</a></li>' for s in secciones_con_productos())
+    aviso_precios = " Precios orientativos: el precio válido es el que muestra Amazon en el momento de la compra." if PRECIOS else ""
+    return f"""<footer class="pie">
+  <div class="envoltura">
+    {arriba}
+    <div class="pie-medio" data-sube>
+      <div class="pie-marca-col">
+        <a class="logo pie-logo" href="index.html">{ICONO_LOGO}<span>{nombre}</span></a>
+        <p class="pie-lema">{e(sitio.get("lema", ""))}</p>
+        {redes_html(redes, sitio["nombre"])}
+      </div>
+      <nav class="pie-cols" aria-label="Más de {nombre}">
+        <div><h4>Categorías</h4><ul class="pie-lista pie-lista-dos">{cats_pie}</ul></div>
+        <div><h4>Nexora</h4><ul class="pie-lista"><li><a href="comparador.html">Comparador</a></li><li><a href="como-elegimos.html">Cómo elegimos</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+        <div><h4>Legal</h4><ul class="pie-lista"><li><a href="aviso-legal.html">Aviso legal y afiliados</a></li><li><a href="privacidad.html">Privacidad y cookies</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="pie-raya pie-raya-corta" data-sube></div>
+    <div class="pie-abajo" data-sube>
+      <p class="pie-numeros">{pie_numeros()}</p>
+      <span class="pie-copy">© {_dt.date.today().year} {nombre}</span>
+    </div>
+    <div class="pie-avisos" data-sube>
+      <p class="aviso-afiliados"><strong>Aviso de afiliados:</strong> como Afiliado de Amazon, {nombre} obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los botones «Ver en Amazon» son enlaces de afiliado: a ti no te cuesta nada más.</p>
+      <p class="pie-marca">Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.{aviso_precios}</p>
+    </div>
+  </div>
+</footer>"""
+
+
+# Buscador con etiqueta que sube (5/12/2026, dibujo aprobado; idea de Uiverse.io, Li-Deheng, MIT; aviso en styles.css).
+LUPA_BUSCA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">'
+              '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>')
+CRUZ_BUSCA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">'
+              '<path d="M6 6l12 12M18 6L6 18"/></svg>')
+
+
+def buscador(id_, etiqueta, atributos, clase="", enviar=False):
+    """Buscador de la web (todos, 5/12/2026): al escribir, la etiqueta sube en una pastilla azul, entra la lupa y sale la ✕.
+    placeholder=" " hace falta para :placeholder-shown (styles.css). La ✕ borra y avisa a quien escucha el campo (app.js)."""
+    return (f'<div class="busca{" " + clase if clase else ""}">'
+            f'<input class="busca-campo" id="{id_}" type="search" placeholder=" " autocomplete="off" {atributos}>'
+            f'<label class="busca-etiqueta" for="{id_}">{e(etiqueta)}</label>'
+            f'<button class="busca-lupa" type="{"submit" if enviar else "button"}" aria-label="Buscar" tabindex="-1">{LUPA_BUSCA}</button>'
+            f'<button class="busca-borrar" type="button" aria-label="Borrar la búsqueda">{CRUZ_BUSCA}</button></div>')
 
 
 def pie_numeros():
@@ -1059,23 +1151,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <main id="contenido">
 {cuerpo}
 </main>
-<footer class="pie">
-  <div class="envoltura">
-    <div class="pie-fila">
-      <a class="logo pie-logo" href="index.html">{ICONO_LOGO}<span>{e(sitio["nombre"])}</span></a>
-      <div class="pie-nav">
-        <nav class="pie-enlaces" aria-label="Sobre la web"><a href="contacto.html">Contacto</a><a href="como-elegimos.html">Cómo elegimos</a></nav>
-        {redes_html(sitio.get("redes"), sitio["nombre"])}
-      </div>
-    </div>
-    <div class="pie-fila pie-fila-2">
-      <p class="pie-numeros">{pie_numeros()}</p>
-      <nav class="pie-legal" aria-label="Legal"><a href="aviso-legal.html">Aviso legal y afiliados</a><a href="privacidad.html">Privacidad y cookies</a></nav>
-    </div>
-    <p class="aviso-afiliados"><strong>Aviso de afiliados:</strong> como Afiliado de Amazon, {e(sitio["nombre"])} obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los botones «Ver en Amazon» son enlaces de afiliado: a ti no te cuesta nada más.</p>
-    <p class="pie-marca">Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.{' Precios orientativos: el precio válido es el que muestra Amazon en el momento de la compra.' if PRECIOS else ''}</p>
-  </div>
-</footer>
+{pie_html(sitio)}
 <script defer src="assets/db.js?v={VER}"></script>
 <script defer src="assets/app.js?v={VER}"></script>
 {contador}</body>
@@ -1090,6 +1166,20 @@ def boton_amazon(p, clase="btn btn-amazon", texto=None):
         return f'<span class="{clase} btn-off" aria-disabled="true">Enlace pendiente</span>'
     return (f'<a class="{clase}" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">'
             f'{e(texto)}{ICONO_EXT}</a>')
+
+
+def boton_amazon_gotas(p):
+    """«Ver precio en Amazon» de la ficha con gotas al pasar el ratón (5/12/2026, dibujo aprobado: «uno para cada cosa»;
+    idea de Uiverse.io, Spacious74, MIT; aviso en styles.css). El filtro que funde las gotas va una vez por ficha (FILTRO_GOTAS)."""
+    b = boton_amazon(p, "btn btn-amazon btn-grande btn-gotas")
+    if "btn-off" in b:
+        return boton_amazon(p, "btn btn-amazon btn-grande")
+    return f'<span class="gotas-env">{b}<span class="gotas" aria-hidden="true"><i></i><i></i><i></i></span></span>'
+
+
+FILTRO_GOTAS = ('<svg class="filtro-gotas" width="0" height="0" aria-hidden="true" focusable="false"><filter id="gotas-liquido">'
+                '<feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/><feColorMatrix in="blur" mode="matrix" '
+                'values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"/></filter></svg>')
 
 
 def bloque_versiones(p):
@@ -1325,7 +1415,7 @@ def comparar_con_html(p, hermanos):
         <div class="comparar-con-caja">
           <span class="chip chip-fijo">{e(p['nombre'])}</span>
           <span class="comparar-con-elegidos" data-comparar-elegidos></span>
-          <input type="search" placeholder="Escribe para añadir…" autocomplete="off" data-comparar-buscar aria-label="Buscar otro producto para comparar">
+          {buscador("busca-comparar", "Escribe para añadir", "data-comparar-buscar", clase="busca-en-caja")}
           <a class="btn btn-prim btn-peq" href="comparador.html#c={e(p['id'])}" data-comparar-ir aria-disabled="true">Comparar</a>
         </div>
         <ul class="comparar-con-lista" data-comparar-lista>{sug}</ul>
@@ -1399,7 +1489,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
     lateral = f"""<aside class="precio-lateral" aria-label="Precio en Amazon">
     {f'<p class="precio-lateral-titulo">{icono("euro")}Precio en Amazon</p>' if PRECIOS else ""}
     {bloque_precio(p, grande=True)}
-    {boton_amazon(p, "btn btn-amazon btn-grande")}
+    {boton_amazon_gotas(p)}
     <a class="btn btn-sec" href="comparador.html#c={e(p['id'])}" data-comparar="{e(p['id'])}" data-cat="{e(cat['id'])}">Añadir al comparador</a>
     <p class="mini-aviso">Solo enlazamos a Amazon.es. El precio es orientativo: el válido es el que ves en Amazon al comprar. Enlace de afiliado.</p>
   </aside>"""
@@ -1418,7 +1508,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
       {f'<div class="ficha-nota"><span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span></div>' if nota is not None else f'<div class="ficha-nota"><span class="nota nota-grande sin-dato">—</span><span>{SIN_VALORAR}</span></div>'}
       {bloque_precio(p, grande=True)}
       <div class="ficha-acciones">
-        {boton_amazon(p, "btn btn-amazon btn-grande")}
+        {boton_amazon_gotas(p)}
         <a class="btn btn-sec" href="comparador.html#c={e(p['id'])}" data-comparar="{e(p['id'])}" data-cat="{e(cat['id'])}">+ Añadir al comparador</a>
       </div>
       {bloque_versiones(p)}
@@ -1473,8 +1563,9 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
 
     <div class="cta-final">
       <div><strong>{e(p['nombre'])}</strong>{bloque_precio(p)}</div>
-      {boton_amazon(p, "btn btn-amazon btn-grande")}
+      {boton_amazon_gotas(p)}
     </div>
+    {FILTRO_GOTAS}
   </div>
   {lateral}
   </div>
@@ -1950,8 +2041,7 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
         plegar = len(marcas) > MARCAS_VISTAS
         ops = "".join(casilla("marca", m, e(m), n).replace("<li>", '<li class="marca-extra">', 1) if plegar and i >= MARCAS_VISTAS
                       else casilla("marca", m, e(m), n) for i, (m, n) in enumerate(orden_m))
-        buscar = ('<label class="marca-buscar"><span class="sr">Buscar marcas</span>'
-                  '<input type="search" placeholder="Buscar marca…" autocomplete="off" data-marca-buscar></label>') if plegar else ""
+        buscar = buscador("busca-marca", "Buscar marca", "data-marca-buscar", clase="marca-buscar") if plegar else ""
         mas = (f'<button type="button" class="enlace-boton marca-mas" data-marca-mas aria-expanded="false">'
                f'Ver {len(marcas) - MARCAS_VISTAS} más</button>') if plegar else ""
         sigue = ' data-sigue="ap"' if aps else ""
@@ -2039,7 +2129,7 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None):
     <button type="button" class="filtros-cerrar" data-filtros-cerrar aria-label="Cerrar filtros">{icono("cerrar")}</button>
   </div>
   <div class="filtros-cuerpo">
-    <div class="filtros-busca"><label class="caja-buscar">{icono("lupa")}<span class="sr">Buscar un filtro</span><input type="search" placeholder="Buscar un filtro…" autocomplete="off" data-buscar-filtro></label>
+    <div class="filtros-busca">{buscador("busca-filtro", "Buscar un filtro", "data-buscar-filtro")}
       <p class="filtro-pista" data-filtro-nada hidden>Ningún filtro se llama así.</p></div>
     {"".join(bloques)}
   </div>
@@ -2113,7 +2203,7 @@ def listado_apartado(s, cat, prods, sec, aps=None, otros=None):
 <div class="envoltura-ancha listado con-barra" data-listado{dato_ap}>
   <div class="listado-herramientas">
     <button type="button" class="btn-filtros" data-filtros-abrir aria-controls="filtros" aria-expanded="true">{icono("filtros")}Filtros <span class="contador" data-filtros-n hidden></span></button>
-    <label class="caja-buscar buscar-lista">{icono("lupa")}<span class="sr">Buscar en {e(nombre)}</span><input type="search" placeholder="Buscar en {e(nombre)}…" autocomplete="off" data-buscar-lista></label>
+    {buscador("busca-lista", "Buscar en " + nombre, "data-buscar-lista", clase="buscar-lista")}
     {atajos}
     <label class="orden-arriba" for="orden"><span>Ordenar:</span><select id="orden" data-f-orden>{ops_orden}</select></label>
   </div>
@@ -2493,8 +2583,7 @@ def bloque_presupuesto(aps, marcado):
       </div>
     </div>
     <form class="buscador" role="search" hidden>
-      <label class="sr" for="q">Buscar productos</label>
-      <input id="q" type="search" placeholder="O busca una marca o un modelo…" autocomplete="off" enterkeyhint="search" maxlength="80" data-buscar>
+      {buscador("q", "O busca una marca o un modelo", 'enterkeyhint="search" maxlength="80" data-buscar', clase="busca-grande", enviar=True)}
     </form>
   </div>
 </section>"""
@@ -2510,8 +2599,7 @@ def bloque_que_buscas(aps):
     <p class="entradilla">Elige un tipo de producto y te enseñamos todos, ordenados por nota.</p>
     <nav class="chips" aria-label="Qué buscas">{botones}</nav>
     <form class="buscador" role="search" hidden>
-      <label class="sr" for="q">Buscar productos</label>
-      <input id="q" type="search" placeholder="O busca una marca o un modelo…" autocomplete="off" enterkeyhint="search" maxlength="80" data-buscar>
+      {buscador("q", "O busca una marca o un modelo", 'enterkeyhint="search" maxlength="80" data-buscar', clase="busca-grande", enviar=True)}
     </form>
   </div>
 </section>"""
@@ -2685,8 +2773,11 @@ def logo_marca(marca):
 
 
 def bloque_marcas(prods):
-    """Las 12 marcas con más productos, en tarjetas iguales que se pasan de lado, sin número (5/12/2026, capturas del propietario):
-    cada una con su logo y sus colores; la que no tenga logo, con su nombre."""
+    """Las 12 marcas con más productos, en tarjetas iguales, sin número (5/12/2026, capturas del propietario):
+    cada una con su logo y sus colores; la que no tenga logo, con su nombre.
+    Carrusel centrado (5/12/2026, dibujo A aprobado: .superpowers/brainstorm/marcas-carrusel-2026-12-05/dibujo.html):
+    app.js deja la del centro entera, las de al lado a medias y el resto flojas; sin fin, con flechas, puntos, teclado,
+    arrastre y paso solo cada 3 s con botón de pausa. Sin JS, la fila se pasa con el dedo y los mandos no salen."""
     cuenta = {}
     for p in prods:
         if p.get("marca"):
@@ -2701,17 +2792,26 @@ def bloque_marcas(prods):
             return f'<a class="marca con-logo" href="index.html?q={quote(m)}" title="{e(m)}">{logo}</a>'
         return f'<a class="marca" href="index.html?q={quote(m)}">{e(m)}</a>'
     enlaces = "".join(enlace(m, n) for m, n in top)
-    # Se pasan de lado (5/12/2026, dibujo aprobado): con el dedo, o con las flechas, que enseña app.js.
-    flecha = ('<button class="flecha flecha-{lado}" type="button" aria-label="{texto}" data-flecha="{paso}" hidden>'
-              '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
-              'stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg></button>')
+    icono = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
+             'stroke-linecap="round" stroke-linejoin="round">{}</svg>')
+    flecha = '<button class="flecha" type="button" aria-label="{texto}" data-flecha="{paso}">' + icono + '</button>'
+    puntos = "".join(f'<button class="punto" type="button" aria-label="{e(m)}" data-punto="{i}"></button>'
+                     for i, (m, _n) in enumerate(top))
+    # Pausa: el paso solo dura más de 5 s, así que hay que poder pararlo (WCAG 2.2.2). app.js cambia su texto y su dibujo.
+    pausa = ('<button class="pausa" type="button" aria-label="Pausar las marcas" data-pausa>'
+             + icono.format('<path d="M9 6v12M15 6v12"/>') + '</button>')
     return f"""
 <section class="envoltura">
   <div class="titulo-seccion"><h2>Marcas</h2><p class="sub">Toca una para buscarla</p></div>
   <div class="carrusel" data-carrusel>
-    {flecha.format(lado="izq", texto="Marcas anteriores", paso="-1", d="M15 5l-7 7 7 7")}
-    <div class="marcas">{enlaces}</div>
-    {flecha.format(lado="der", texto="Más marcas", paso="1", d="M9 5l7 7-7 7")}
+    <div class="marcas-ventana"><div class="marcas">{enlaces}</div></div>
+    <div class="carrusel-mandos" hidden>
+      {flecha.format('<path d="M15 5l-7 7 7 7"/>', texto="Marca anterior", paso="-1")}
+      <div class="puntos">{puntos}</div>
+      {flecha.format('<path d="M9 5l7 7-7 7"/>', texto="Marca siguiente", paso="1")}
+      {pausa}
+    </div>
+    <p class="sr" data-carrusel-vivo aria-live="polite"></p>
   </div>
 </section>"""
 
