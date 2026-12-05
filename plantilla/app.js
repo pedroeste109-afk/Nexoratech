@@ -535,8 +535,9 @@
         var H = Math.max(hl, hr), hmin = Math.min(hl, hr);
         var yc = Hc - 12 * d * d;
         var c = cartas[i];
-        if (xr * k < -40 || xl * k > fila.clientWidth + 40) { c.style.visibility = "hidden"; continue; }
-        c.style.visibility = "";
+        // Fuera de la pantalla: transparente, pero se puede alcanzar con el teclado (al tener el foco, viene al centro)
+        if (xr * k < -40 || xl * k > fila.clientWidth + 40) { c.style.opacity = "0"; c.style.pointerEvents = "none"; continue; }
+        c.style.opacity = ""; c.style.pointerEvents = "";
         var pw = w * k, ph = H * k, r = 15 * k;
         var tl = (H - hl) / 2 * k, tr = (H - hr) / 2 * k, br = (H + hr) / 2 * k, bl = (H + hl) / 2 * k;
         var st = (tr - tl) / pw, sb = (br - bl) / pw;
@@ -646,6 +647,86 @@
     entra(".hero-busca", [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "scale(1)" }], 900, 500);
     entra(".hero-trazo path", [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 1100, 700);
     entra(".hero-nota", [{ opacity: 0 }, { opacity: 1 }], 1250, 600);
+  });
+
+  // Portada · «Cómo funciona» (5/12/2026, boceto aprobado; receta «How it Works 03 Kelo»): pestañas de verdad
+  // (clic, flechas, Inicio y Fin) y «Buscar ahora», que lleva al buscador de arriba.
+  safe("pasos", function () {
+    var tabs = $$(".paso-tab");
+    if (!tabs.length) return;
+    var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function elegir(tab, foco) {
+      tabs.forEach(function (t) {
+        var si = t === tab, panel = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", String(si)); t.tabIndex = si ? 0 : -1;
+        if (!panel) return;
+        panel.hidden = !si;
+        if (si && !quieto) { panel.classList.remove("entra"); void panel.offsetWidth; panel.classList.add("entra"); }
+      });
+      if (foco) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { elegir(t); });
+      t.addEventListener("keydown", function (ev) {
+        var j = ev.key === "ArrowRight" ? i + 1 : ev.key === "ArrowLeft" ? i - 1 : ev.key === "Home" ? 0 : ev.key === "End" ? tabs.length - 1 : null;
+        if (j === null) return;
+        ev.preventDefault(); elegir(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    $$("[data-ir-buscar]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var q = document.getElementById("q");
+        if (!q) return;
+        q.scrollIntoView({ block: "center", behavior: quieto ? "auto" : "smooth" });
+        setTimeout(function () { q.focus({ preventScroll: true }); }, quieto ? 0 : 450);
+      });
+    });
+  });
+
+  // Portada · cifras (5/12/2026, receta «Stats & Metrics Vendo»): cuentan desde 0 al llegar, una sola vez.
+  // Sin IntersectionObserver o con «reducir movimiento», se quedan con su valor (ya viene escrito en el HTML).
+  safe("cifras", function () {
+    var nums = $$("[data-cuenta]");
+    if (!nums.length || !window.IntersectionObserver) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function contar(el) {
+      var fin = Number(el.dataset.cuenta), t0 = null;
+      function paso(t) {
+        if (!t0) t0 = t;
+        var k = Math.min((t - t0) / 1600, 1);
+        el.textContent = String(Math.round(fin * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(paso);
+      }
+      requestAnimationFrame(paso);
+    }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); contar(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    nums.forEach(function (n) { if (Number(n.dataset.cuenta) > 0) { n.textContent = "0"; io.observe(n); } });
+  });
+
+  // Portada · los bloques nuevos suben al llegar, uno tras otro (5/12/2026, boceto aprobado). Al terminar se quitan las
+  // clases, para que cada pieza recupere sus propias transiciones. Nada con «reducir movimiento» ni sin IntersectionObserver.
+  safe("sube", function () {
+    if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var piezas = $$(".cabeza-r, .mosaico > *, .pasos-r, .cifras-r, .notas-r > *, .ranking > li");
+    if (!piezas.length) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add("visto");
+        setTimeout(function () { el.classList.remove("sube", "visto"); el.style.transitionDelay = ""; },
+          900 + (parseFloat(el.style.transitionDelay) || 0) * 1000 + 100);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    piezas.forEach(function (el) {
+      var i = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.classList.add("sube");
+      el.style.transitionDelay = Math.min(i, 9) * 0.12 + "s";
+      io.observe(el);
+    });
   });
 
   safe("buscadores", function () {

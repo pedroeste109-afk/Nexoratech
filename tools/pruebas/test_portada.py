@@ -182,6 +182,106 @@ class Portada(unittest.TestCase):
         self.assertIn("data-hero-pausa", self.html)
         self.assertRegex(self.html, r'<div class="hero-busca"><form class="buscador" role="search" hidden>.*?id="q"')
 
+    def test_mosaico(self):  # 5/12/2026, receta «Kinetic»: en vez de «¿Qué buscas?» y «Lo mejor de cada sección»
+        m = bloque(self.html, 'class="mosaico"')
+        piezas = re.findall(r'<a class="mosaico-pieza ?(grande|ancha|)" href="(categoria-[^"]+\.html)" style="--tinte', m)
+        self.assertEqual(len(piezas), len(b.secciones_con_productos()))
+        self.assertEqual([t for t, _ in piezas].count("grande"), 1)
+        self.assertEqual([t for t, _ in piezas].count("ancha"), 2)
+        cuentas = [int(n) for n in re.findall(r'<span class="mosaico-cuenta">(\d+) productos</span>', m)]
+        self.assertEqual(cuentas, sorted(cuentas, reverse=True))
+        self.assertEqual(sum(cuentas), b.CIFRAS["productos"])
+        for _, h in piezas:
+            self.assertTrue((self.salida / h).exists(), h)
+        self.assertIn('<h2 id="r-cats">Elige por categoría</h2>', self.html)
+        self.assertNotIn('class="sec-panel"', self.html)
+
+    def test_como_funciona(self):  # 5/12/2026, receta «How it Works 03 Kelo»: 4 pestañas con una tarjeta de cristal
+        tabs = re.findall(r'<button class="paso-tab" type="button" role="tab" id="tab-(\w+)" aria-controls="panel-\1" aria-selected="(true|false)"', self.html)
+        self.assertEqual([t for t, _ in tabs], ["busca", "nota", "compara", "compra"])
+        self.assertEqual([s for _, s in tabs], ["true", "false", "false", "false"])
+        for t, _ in tabs:
+            self.assertRegex(self.html, rf'<div class="paso-panel" role="tabpanel" id="panel-{t}" aria-labelledby="tab-{t}"')
+        self.assertEqual(len(re.findall(r'role="tabpanel" id="panel-\w+" aria-labelledby="tab-\w+" hidden>', self.html)), 3)
+        self.assertIn('<h2 id="r-como">Cómo funciona Nexora</h2>', self.html)
+        self.assertIn('href="como-elegimos.html"', self.html)
+        self.assertIn("La nota es su media; si faltan datos, no hay nota.", self.html)
+        # Revisión final: lo que sale al buscar no va ordenado por nota; lo de cada categoría, sí
+        self.assertIn("Escribe una marca o un modelo, o entra en una categoría: allí los verás todos, ordenados por nota.", self.html)
+        barras = re.search(r'<ul class="cr-barras">(.*?)</ul>', self.html).group(1)
+        self.assertGreaterEqual(barras.count("<li>"), 5)  # el ejemplo, con 5 o 6 criterios de verdad, como dice el texto
+        self.assertNotIn("btn-gotas", self.html)  # las gotas, solo en la ficha
+
+    def test_cifras(self):  # 5/12/2026, receta «Stats & Metrics Vendo»: números de verdad, sin caras ni cifras inventadas
+        c = bloque(self.html, 'class="cifras-r"')
+        for n in (b.CIFRAS["productos"], b.CIFRAS["marcas"]):
+            self.assertIn(f'<p class="cifra-num" data-cuenta="{n}">{n}</p>', c)
+        self.assertIn('<p class="cifra-num">0 €</p>', c)
+        self.assertIn(f'en <b>{len(b.secciones_con_productos())} categorías</b>', c)
+        self.assertNotRegex(c, r"randomuser|millones|M\+|con nota")  # no todos tienen nota: «comparados»
+        for src in re.findall(r'<img[^>]+src="([^"]+)"', c):
+            self.assertTrue((self.salida / src).exists(), src)
+
+    def test_guias_y_comparativas(self):  # 5/12/2026, receta «Blog 01 Orbit»: la guía y 5 comparativas en tarjetas
+        n = bloque(self.html, 'class="notas-r"')
+        tarjetas = re.findall(r'<a class="nota-r" href="([^"]+)"', n)
+        self.assertTrue(tarjetas and tarjetas[0].startswith("guia-"), tarjetas)
+        self.assertTrue((self.salida / tarjetas[0]).exists(), tarjetas[0])
+        comps = [h for h in tarjetas if h.startswith("comparador.html#c=")]
+        self.assertEqual(len(comps), 5)
+        for h in comps:
+            self.assertEqual(len(h.split("#c=")[1].split(",")), 2)
+        self.assertIn('<h2 id="r-notas">Para elegir bien</h2>', self.html)
+        self.assertNotIn('class="parejas"', self.html)
+        self.assertNotIn('class="guia-card"', self.html)
+
+    def test_orden_portada(self):  # 5/12/2026, boceto aprobado: de arriba abajo
+        marcas = ['class="hero"', 'class="mosaico"', 'id="r-como"', "data-mejor-nota", 'class="cifras-r"', 'class="notas-r"', 'id="r-marcas"']
+        pos = [self.html.find(m) for m in marcas]
+        self.assertTrue(all(p > 0 for p in pos), dict(zip(marcas, pos)))
+        self.assertEqual(pos, sorted(pos))
+        self.assertIn('<h2 id="r-marcas">Marcas</h2>', self.html)
+
+    def test_ids_unicos(self):  # un id repetido rompe las etiquetas, las pestañas y los saltos
+        ids = re.findall(r'\bid="([^"]+)"', self.html)
+        self.assertEqual(sorted(i for i in set(ids) if ids.count(i) > 1), [])
+
+    def test_portada_js(self):  # el movimiento vive en app.js; aquí, solo que está y que respeta «reducir movimiento»
+        js = (self.salida / "assets" / "app.js").read_text(encoding="utf-8")
+        for s in ('safe("hero"', 'safe("pasos"', 'safe("cifras"', 'safe("sube"', "prefers-reduced-motion", "ArrowRight", "focusin"):
+            self.assertIn(s, js)
+        css = (self.salida / "assets" / "styles.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"@media \(prefers-reduced-motion: reduce\) \{ \.sube \{")
+        # Revisión final (5/12/2026): las tarjetas de fuera de la pantalla no se esconden del teclado ni del lector de pantalla
+        self.assertNotIn('style.visibility = "hidden"', js)
+
+    def test_css_sin_restos(self):  # revisión final (5/12/2026): un trozo suelto hace que el navegador tire la regla siguiente
+        css = re.sub(r"/\*.*?\*/", "", (self.salida / "assets" / "styles.css").read_text(encoding="utf-8"), flags=re.S)
+        nivel, previo, malos = 0, "", []
+        for c in css:
+            if c == "{":
+                if ";" in previo and not previo.strip().startswith("@"):
+                    malos.append(previo.strip()[:80])
+                nivel += 1
+                previo = ""
+            elif c == "}":
+                nivel -= 1
+                if nivel < 0:
+                    malos.append("} de más")
+                    nivel = 0
+                previo = ""
+            elif c == ";" and previo.strip().startswith("@"):
+                previo = ""  # @import, @charset…
+            else:
+                previo += c
+        self.assertEqual(malos, [])
+
+    def test_nieve_en_la_entrada(self):  # revisión final (5/12/2026): la nieve y las bolas iban en «¿Qué buscas?», que ya no está
+        css = (self.salida / "assets" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(".navidad .hero { background-image:", css)
+        self.assertNotIn(".navidad .intro", css)
+        self.assertIn('class="hero"', self.html)
+
     def test_hero_sin_js(self):  # sin JavaScript, las tarjetas van en una fila que se desliza a mano
         css = (self.salida / "assets" / "styles.css").read_text(encoding="utf-8")
         self.assertIn(".hero-fila.viva .hero-carta { position: absolute;", css)
@@ -202,6 +302,8 @@ class Portada(unittest.TestCase):
             self.assertIn(pid, validos)
         notas = [float(n) for _, n in filas]
         self.assertEqual(notas, sorted(notas, reverse=True))
+        self.assertIn('<h2 id="r-mejor">Mejor nota</h2>', trozo)  # 5/12/2026: cabecera nueva
+        self.assertNotIn("nota-explica", self.html)  # la explicación de la nota pasa a «Cómo funciona», paso 2
 
     def test_bloques_viejos_fuera(self):
         for viejo in ("cat-card", "data-usos", "escaparate", "antetitulo"):

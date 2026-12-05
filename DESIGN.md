@@ -109,6 +109,11 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.3
+  hand-note:
+    fontFamily: "Caveat, Ink Free, Segoe Print, Bradley Hand, cursive"
+    fontSize: "calc(30 * var(--u))"
+    fontWeight: 600
+    lineHeight: 1.05
 rounded:
   mark: "4px"
   foco: "8px"
@@ -254,10 +259,10 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 - **Gotas:** solo «Ver precio en Amazon» de la ficha. Al pasar el ratón (o con el foco), brillo azul claro desde abajo y dos gotas que caen y se apagan.
 
 **Tintes de la portada (4/12/2026, petición del propietario: «un poco de color manteniendo lo minimalista»).** Solo en la portada y siempre planos, sin degradados ni sombras:
-- Parte de arriba («¿Cuánto quieres gastar?») sobre **Cielo** (#eef4fd; #dfeafa al pasar el ratón), con botones, barra de precio y buscador en blanco.
+- «¿Cuánto quieres gastar?» (solo con precios) sobre **Cielo** (#eef4fd; #dfeafa al pasar el ratón), con botones y barra de precio en blanco.
 - La **nota** va en pastilla Verde Mejor (verde-suave con texto verde) en la lista, las tarjetas y las comparativas.
-- «Mejor nota» va sobre banda gris a todo el ancho, en dos columnas (1-5 y 6-10), con la nota bajo el nombre y el primero en blanco. Al lado, el recuadro «¿Qué es la nota Nexora?», verde lleno con texto blanco y, asomando por arriba, tres fichas apiladas en verdes (las 3 primeras notas de verdad; la de delante con su nota y su forma de valoración en pequeño).
-- «Lo mejor de cada sección»: un panel por sección (3 por fila; 2 en tableta; deslizables en el móvil) con su tinte claro de fondo, un cuadradito de su tinta junto al título y sus 3 productos en filas cortas (foto, nombre, nota y precio) (`TINTES_SECCION` en `tools/build_site.py`; 12 desde el 5/12/2026): informática #e9f7f8/#0b7285, gaming #f4eefc/#7b3fc4, accesorios de informática #eef2f6/#475569, telefonía #eef1fe/#3b4cca, relojes y wearables #ebf7f0/#1a7f37, televisión #fdeef1/#c2185b, belleza y salud #fbeefa/#a21caf, hogar #fff4e6/#b35c00, oficina #f7f5e4/#7c6a0a, sonido #f3effe/#6b3fd4, fotografía #edf4ff/#1f5fbf, otras #f2f2f4/#6e6e73. La misma tinta marca cada categoría en el menú (cuadradito).
+- «Mejor nota» va sobre banda gris a todo el ancho, en dos columnas (1-5 y 6-10), con la nota bajo el nombre y el primero en blanco. Desde el 5/12/2026 sin el recuadro verde de la nota: la explicación está en «Cómo funciona», paso 2.
+- Cada sección tiene su tinte claro y su tinta (`TINTES_SECCION` en `tools/build_site.py`; 12 desde el 5/12/2026): informática #e9f7f8/#0b7285, gaming #f4eefc/#7b3fc4, accesorios de informática #eef2f6/#475569, telefonía #eef1fe/#3b4cca, relojes y wearables #ebf7f0/#1a7f37, televisión #fdeef1/#c2185b, belleza y salud #fbeefa/#a21caf, hogar #fff4e6/#b35c00, oficina #f7f5e4/#7c6a0a, sonido #f3effe/#6b3fd4, fotografía #edf4ff/#1f5fbf, otras #f2f2f4/#6e6e73. Se usan en la fila de arriba, el mosaico de categorías y las tarjetas de guías y comparativas; la misma tinta marca cada categoría en el menú (cuadradito). Las fotos de fondo blanco se funden con `mix-blend-mode: multiply`; si algo las aísla (un `filter`), el tinte va también detrás de ellas.
 - Los tintes no son colores de acción: lo que se pulsa sigue siendo azul (Tinta Única), incluido el círculo «vs» de las comparativas.
 
 **Escala de la nota en los filtros (4/12/2026).** Las barras de «Notas por criterio» van en cinco tramos de color plano, de 0 a 10: #e5534b, #f0883e, #e3b341, #8cc152, #2f9e57. La parte que queda por debajo del mínimo elegido se apaga con un velo blanco. Solo se usan en esas barras.
@@ -280,6 +285,7 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 - **Body** (400, 17px; 16px en móvil; 1.5): texto general. Texto de análisis a 1.06rem, 1.6, máx. 68ch.
 - **Label** (400–500, 0.8125–0.9375rem): fechas, notas al pie, meta de tarjeta, migas, pie.
 - **Score** (500, 3.25rem, -0.04em): nota grande del editor en la ficha, siempre «X,X/10» con el «/10» pequeño y gris.
+- **Nota a mano** (600, en azul, inclinada): solo las 2 notas de la parte de arriba de la portada («Toca uno y mira su ficha», «Gratis para ti»). La eligió el propietario el 5/12/2026 («A mano»). Caveat (licencia OFL) cuando esté `plantilla/caveat.woff2`; mientras, la letra a mano del ordenador (Ink Free, Segoe Print, Bradley Hand). La única excepción a «una sola familia».
 
 ### Named Rules
 **La Regla de las Cifras Tabulares.** Precios, notas y celdas de tablas usan cifras tabulares para que los números queden alineados en columna.
@@ -290,7 +296,7 @@ Los productos en el radar y el comparador se distinguen con la lista COLORES de 
 
 Contenedor central de 1120px de ancho máximo con 20px de margen a cada lado (16px en móvil). Textos largos (avisos, «cómo elegimos») a 720px.
 
-La portada es una columna de bandas a todo el ancho: introducción centrada en blanco (titular, entradilla, buscador, 4 botones de uso y la línea de confianza), luego las 9 categorías (3 columnas; 2 compactas en móvil), luego 3 bandas del escaparate de categorías distintas que alternan gris y blanco (72px arriba, 64px abajo; 52/40px en móvil), luego «Destacados de cada categoría» (una tarjeta por cada categoría restante, 3 columnas), guías y «Cómo elegimos», con 88px de separación entre secciones (64px en móvil). Rejillas automáticas: tarjetas de producto desde 260px, categorías desde 230px, guías desde 300px, con 12–16px de hueco.
+La portada (5/12/2026, boceto aprobado con las recetas del propietario) es una columna de bloques: parte de arriba en un marco de 1440×940 que cabe en la pantalla (titular de 88, notas a mano en azul, fila curva de tarjetas y el buscador en un aro de rayas azul); luego el mosaico de categorías (5 columnas, filas de 200px, piezas de 24px de radio; 2 columnas en móvil), «Cómo funciona» (pestañas en una caja de 32px de radio y, al lado, una tarjeta de cristal flotando: blanco al 62 %, desenfoque de 24px), «Mejor nota» sobre gris, las cifras (3 columnas en una caja blanca de 32px de radio) y las tarjetas de guías y comparativas (3 columnas; 2 en tableta; 1 en móvil). Todos con la misma cabecera centrada: pastilla azul suave, título de 2,1–3rem en 700 y una frase en gris. Bloques con 88px de aire arriba y abajo. Nada se mueve con «reducir movimiento».
 
 La ficha usa dos columnas (1.15fr / 1fr, 56px de hueco) con la imagen fija al hacer scroll; a menos de 900px pasa a una columna. El cuerpo del análisis va a 820px centrado, con bloques separados 72px por un filete.
 

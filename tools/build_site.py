@@ -2628,6 +2628,131 @@ def bloque_hero(prods):
 </section>"""
 
 
+ICO_PASOS = {
+    "busca": '<path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"/>',
+    "nota": '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    "compara": '<path d="M4 6h7v12H4zM13 6h7v12h-7z"/>',
+    "compra": '<path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/>',
+}
+
+
+OCULTO = ' aria-hidden="true"'
+
+
+def icono_paso(k):
+    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true">{ICO_PASOS[k]}</svg>')
+
+
+def num_corto(v):
+    """8.0 -> «8»; 8.5 -> «8,5»."""
+    return f"{v:g}".replace(".", ",")
+
+
+def bloque_como_funciona(prods, cats):
+    """Cómo funciona Nexora (5/12/2026, boceto aprobado; idea de la receta «How it Works 03 Kelo» que trajo el propietario).
+    4 pestañas; en cada una, el texto y una tarjeta de cristal con una pieza de la web en pequeño y datos de verdad:
+    el producto con mejor nota que tenga otro en su apartado (A) y el segundo de ese apartado (B).
+    Aquí vive ahora la explicación de la nota (antes, en «Mejor nota»). Las pestañas las mueve app.js (safe("pasos"))."""
+    todos = con_nota(prods)
+    por_ap = {}
+    for p in todos:
+        por_ap.setdefault(p["_ap"], []).append(p)
+    # El ejemplo: el de mejor nota que tenga otro en su apartado y 5 criterios o más (lo que dice el texto del paso 2).
+    a = (next((p for p in todos if len(por_ap[p["_ap"]]) > 1 and sum(v is not None for v in p["_punt"].values()) >= 5), None)
+         or next((p for p in todos if len(por_ap[p["_ap"]]) > 1), None))
+    if a is None:
+        return ""
+    b_ = next(p for p in por_ap[a["_ap"]] if p is not a)
+    ejes = cats[a["categoria"]]["ejes"]
+    pa, pb = a["_punt"], b_["_punt"]
+    nota_a = nota_txt(media(pa))
+    marca = (a.get("marca") or a["nombre"].split()[0]).strip()
+    de_marca = [p for p in todos if (p.get("marca") or "").strip() == marca][:3] or [a]
+    foto = lambda p: f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
+    cabeza_a = (f'<div class="cr-cabeza">{foto(a)}<div><b>{e(a["nombre"])}</b><small>Nota del editor</small></div>'
+                f'<span class="cr-grande">{nota_a}<small>/10</small></span></div>')
+    filas = "".join(f'<li class="cr-fila">{foto(p)}<span>{e(p["nombre"])}</span><b class="cr-nota">{nota_txt(media(p["_punt"]))}</b></li>'
+                    for p in de_marca)
+    barras = "".join(f'<li><span>{e(ej["etiqueta"])}</span><i style="--v:{pa[ej["id"]] * 10:.0f}%"></i><b>{num_corto(pa[ej["id"]])}</b></li>'
+                     for ej in ejes if pa.get(ej["id"]) is not None)
+    duelo = [ej for ej in ejes if pa.get(ej["id"]) is not None and pb.get(ej["id"]) is not None][:4]
+    tabla = "".join(
+        f'<li><b{" class=gana" if pa[ej["id"]] > pb[ej["id"]] else ""}>{num_corto(pa[ej["id"]])}</b><span>{e(ej["etiqueta"])}</span>'
+        f'<b{" class=gana" if pb[ej["id"]] > pa[ej["id"]] else ""}>{num_corto(pb[ej["id"]])}</b></li>' for ej in duelo)
+    ir = f'<i>{FLECHA_VER}</i>'
+    pasos = [
+        ("busca", "1. Busca o elige", "Paso 01 · Busca", "Encuentra lo que buscas en segundos.",
+         "Escribe una marca o un modelo, o entra en una categoría: allí los verás todos, ordenados por nota.",
+         f'<button class="paso-boton" type="button" data-ir-buscar>Buscar ahora {ir}</button>',
+         f'<div class="cr-busca">{icono_paso("busca")}{e(marca.lower())}<span class="cursor"></span></div><ul class="cr-lista">{filas}</ul>',
+         "#edf4ff", True),
+        ("nota", "2. Mira la nota", "Paso 02 · La nota", "Una nota clara, hecha con datos.",
+         "Cada producto tiene 5 o 6 criterios puntuados de 0 a 10. Algunos salen de un dato oficial, como el peso o la batería. "
+         "La nota es su media; si faltan datos, no hay nota.",
+         f'<a class="paso-boton" href="como-elegimos.html">Cómo elegimos {ir}</a>',
+         f'{cabeza_a}<ul class="cr-barras">{barras}</ul>', "#f3effe", True),
+        ("compara", "3. Compara", "Paso 03 · Compara", "Ponlos lado a lado.",
+         "Añade hasta 3 productos del mismo apartado al comparador y mira en qué gana cada uno, dato a dato.",
+         f'<a class="paso-boton" href="comparador.html#c={e(a["id"])},{e(b_["id"])}">Abrir el comparador {ir}</a>',
+         f'<div class="cr-duelo"><div>{foto(a)}{e(a["nombre"])}</div><span class="cr-vs">vs</span><div>{foto(b_)}{e(b_["nombre"])}</div></div>'
+         f'<ul class="cr-tabla">{tabla}</ul>', "#ebf7f0", True),
+        ("compra", "4. Compra en Amazon", "Paso 04 · Compra", "Cómpralo en Amazon, al mismo precio.",
+         "El botón te lleva a Amazon.es. Si compras, Amazon nos da una pequeña comisión; a ti no te cuesta nada más.",
+         f'<a class="paso-boton" href="producto-{e(a["id"])}.html">Ver un ejemplo {ir}</a>',
+         f'<div class="cr-compra"><div class="cr-cabeza">{foto(a)}<div><b>{e(a["nombre"])}</b><small>Nota {nota_a}/10</small></div></div>'
+         f'{boton_amazon(a, "btn btn-amazon btn-grande")}<p class="cr-aviso">Enlace de afiliado · sin coste extra para ti</p></div>',
+         "#fff4e6", False),
+    ]
+    tabs = "".join(
+        f'<button class="paso-tab" type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" aria-selected="{str(i == 0).lower()}" '
+        f'tabindex="{0 if i == 0 else -1}"><span class="paso-ico">{icono_paso(k)}</span>{e(et)}</button>'
+        for i, (k, et, *_r) in enumerate(pasos))
+    paneles = "".join(
+        f'<div class="paso-panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>'
+        f'<div class="paso-texto"><span class="paso-sello">{e(sello)}</span><h3>{e(h3)}</h3><p>{e(texto)}</p>{boton}</div>'
+        f'<div class="paso-vista" style="--tinte:{tinte}"{OCULTO if adorno else ""}><div class="cristal">{vista}</div></div></div>'
+        for i, (k, _et, sello, h3, texto, boton, vista, tinte, adorno) in enumerate(pasos))
+    return f"""
+<section class="envoltura bloque-r" aria-labelledby="r-como">
+  {cabeza_bloque("Así de fácil", "Cómo funciona Nexora", "De la duda a la compra en cuatro pasos, sin registrarte y sin pagar nada más.", "r-como")}
+  <div class="pasos-r"><div class="pasos-pestanas" role="tablist" aria-label="Pasos">{tabs}</div>{paneles}</div>
+</section>"""
+
+
+def bloque_cifras(prods):
+    """Nexora en cifras (5/12/2026, boceto aprobado; idea de la receta «Stats & Metrics Vendo» que trajo el propietario).
+    Solo números de verdad (CIFRAS); en vez de las caras de la receta, fotos de productos y logos de marcas.
+    Los números van ya escritos: app.js (safe("cifras")) los cuenta desde 0 al llegar, una vez, si no hay «reducir movimiento»."""
+    if not CIFRAS:
+        return ""
+    fotos = "".join(f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">' for p in con_nota(prods)[:3])
+    cuenta = {}
+    for p in prods:
+        if p.get("marca"):
+            cuenta[p["marca"]] = cuenta.get(p["marca"], 0) + 1
+    logos = []
+    for m in sorted(cuenta, key=lambda m: -cuenta[m]):
+        slug = re.sub(r"[^a-z0-9]", "", m.lower())
+        if (LOGOS / f"{slug}.svg").is_file():
+            logos.append(f'<img class="logo-r" src="assets/logos/{slug}.svg" alt="" loading="lazy" width="48" height="48">')
+        if len(logos) == 3:
+            break
+    n_secs = len(secciones_con_productos())
+    P, M = CIFRAS["productos"], CIFRAS["marcas"]
+    return f"""
+<section class="envoltura bloque-r" aria-label="Nexora en cifras">
+  <div class="cifras-r">
+    <div class="cifra"><div class="cifra-dibujo" aria-hidden="true">{fotos}</div><p class="cifra-num" data-cuenta="{P}">{P}</p>
+      <p>productos comparados,<br>en <b>{n_secs} categorías</b></p></div>
+    <div class="cifra"><div class="cifra-dibujo" aria-hidden="true">{"".join(logos)}</div><p class="cifra-num" data-cuenta="{M}">{M}</p>
+      <p>marcas, comparadas<br>con <b>los mismos datos</b></p></div>
+    <div class="cifra"><div class="cifra-dibujo" aria-hidden="true"><span class="interruptor-r"><span>€</span></span></div><p class="cifra-num">0 €</p>
+      <p>más por comprar desde aquí:<br><b>el mismo precio</b></p></div>
+  </div>
+</section>"""
+
+
 def bloque_video(video, prods, cats):
     if not video:
         return ""
@@ -2664,21 +2789,6 @@ def bloque_mejor_nota(prods):
         f'<span class="mn-nombre"><span>{e(p["nombre"])}</span>{nota_html(p)}</span></a>'
         + (f'<b class="mn-precio">{euros(p.get("precio")) or "—"}</b>' if PRECIOS else "") + '</li>'
         for p in top)
-    # Recuadro de la nota: las 3 primeras notas de verdad, como fichas apiladas (nada inventado).
-    def forma(p):
-        """Su dibujo de valoración en pequeño: un vértice por criterio, más lejos del centro cuanto mejor."""
-        vals = [v for v in p["_punt"].values() if v is not None]
-        if len(vals) < 3:
-            return ""
-        def pts(rad):
-            return " ".join(f"{30 + r * math.sin(2 * math.pi * k / len(rad)):.1f},{30 - r * math.cos(2 * math.pi * k / len(rad)):.1f}"
-                            for k, r in enumerate(rad))
-        return (f'<svg viewBox="0 0 60 60" class="nx-forma"><polygon class="nx-malla" points="{pts([27] * len(vals))}"/>'
-                f'<polygon points="{pts([27 * v / 10 for v in vals])}"/></svg>')
-    fichas = "".join(
-        f'<div class="nx-ficha nx-ficha-{i}"><span class="nx-texto"><i></i><i></i><b>{nota_txt(media(p["_punt"]))}</b>'
-        f'<small>{"La mejor nota de la web" if i == 0 else ""}</small></span>{forma(p)}</div>'
-        for i, p in reversed(list(enumerate(top[:3]))))
     fechas = sorted(p["precio_fecha"] for p in top if p.get("precio") is not None and p.get("precio_fecha"))
     if not fechas:
         cuando = ""
@@ -2687,92 +2797,106 @@ def bloque_mejor_nota(prods):
     else:
         cuando = f"Precios orientativos del {fecha_es(fechas[0])} al {fecha_es(fechas[-1])}."
     return f"""
-<section class="mejor-nota-banda" data-mejor-nota>
+<section class="mejor-nota-banda" data-mejor-nota aria-labelledby="r-mejor">
  <div class="envoltura mejor-nota">
   <div class="mejor-nota-lista">
-    <div class="titulo-seccion"><h2>Mejor nota</h2><p class="sub">Los 10 con mejor nota de toda la web</p></div>
+    {cabeza_bloque("Top 10", "Mejor nota", "Los 10 con mejor nota de toda la web.", "r-mejor")}
     <ol class="ranking">{filas}</ol>
     {f'<p class="nota-pie">{cuando}</p>' if cuando else ''}
   </div>
-  <aside class="nota-explica">
-    <div class="fichas-nota" aria-hidden="true">{fichas}</div>
-    <h3>¿Qué es la nota Nexora?</h3>
-    <p>Cada apartado tiene 5 o 6 criterios puntuados de 0 a 10; algunos salen directamente de un dato técnico, como el peso o la autonomía. La nota es su media. Si faltan datos, no hay nota.</p>
-    <a class="mas" href="como-elegimos.html">Cómo elegimos</a>
-  </aside>
  </div>
 </section>"""
 
 
-def bloque_secciones(aps, cats):
-    # Compacto (4/12/2026, el propietario: «ocupa mucho»): un panel con el tinte de cada sección y sus 3 en filas cortas.
-    grupos, fechas = [], []
+FLECHA_VER = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" '
+              'aria-hidden="true" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
+
+
+def bloque_categorias(prods):
+    """Categorías en mosaico (5/12/2026, boceto aprobado; idea de la receta «Features - Kinetic» que trajo el propietario).
+    Sustituye a «¿Qué buscas?» y a «Lo mejor de cada sección»: una pieza por sección, de más a menos productos;
+    la primera, grande, y la 2.ª y la 7.ª, anchas. Cada una con su color y las fotos de sus 3 con mejor nota."""
+    secs = []
     for i, sec in enumerate(secciones_con_productos()):
-        suyos = [p for _a, s, lista in aps if s is sec for p in lista]
-        top = con_nota(suyos)[:3]
-        if top:
-            fechas += [p["precio_fecha"] for p in top if p.get("precio") is not None and p.get("precio_fecha")]
-            filas = "".join(
-                f'<li><a href="producto-{e(p["id"])}.html"><img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
-                f'<span class="sp-nombre"><span>{e(p["nombre"])}</span>{nota_html(p)}</span></a>'
-                + (f'<b class="sp-precio">{euros(p.get("precio")) or "—"}</b>' if PRECIOS else "") + '</li>' for p in top)
-            grupos.append(f"""<div class="sec-panel" style="{tinte_seccion(sec["id"], i)}">
-    <div class="titulo-mini"><h3>{e(sec["corto"])}</h3><a class="mas" href="categoria-{e(sec["id"])}.html" aria-label="Ver {e(minuscula(sec["corto"]))}">Ver</a></div>
-    <ol class="sec-filas">{filas}</ol>
-  </div>""")
-    fechas.sort()
-    if not fechas:
-        cuando = ""
-    elif fechas[0] == fechas[-1]:
-        cuando = f"Precios orientativos del {fecha_es(fechas[0])}."
-    else:
-        cuando = f"Precios orientativos del {fecha_es(fechas[0])} al {fecha_es(fechas[-1])}."
+        suyos = [p for p in prods if seccion_de(p) is sec]
+        if suyos:
+            secs.append((sec, i, suyos))
+    if not secs:
+        return ""
+    secs.sort(key=lambda x: -len(x[2]))  # estable: a igual número, el orden del menú
+    piezas = []
+    for k, (sec, i, suyos) in enumerate(secs):
+        top = con_nota(suyos)[:3] or suyos[:3]
+        tam = " grande" if k == 0 else " ancha" if k in (1, 6) else ""
+        fotos = "".join(f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">' for p in top)
+        nota = media(top[0]["_punt"]) if top and not top[0].get("_sin_valorar") else None
+        dato = f'<span class="mosaico-dato">Mejor nota <b>{nota_txt(nota)}</b></span>' if k == 0 and nota is not None else ""
+        piezas.append(
+            f'<a class="mosaico-pieza{tam}" href="categoria-{e(sec["id"])}.html" style="{tinte_seccion(sec["id"], i)}">{dato}'
+            f'<span class="mosaico-fotos" aria-hidden="true">{fotos}</span>'
+            f'<span class="mosaico-nombre">{e(sec["corto"])}</span><span class="mosaico-cuenta">{len(suyos)} productos</span>'
+            f'<span class="mosaico-ver" aria-hidden="true">Ver todos {FLECHA_VER}</span></a>')
     futuras = [s["corto"].lower() for s in SECCIONES if not s.get("_n")]
     lista_futuras = futuras[0] if len(futuras) == 1 else ", ".join(futuras[:-1]) + " y " + futuras[-1] if futuras else ""
-    proximamente = f'Próximamente: {e(lista_futuras)}.' if futuras else ""
-    if not grupos:
-        return ""
     return f"""
-<section class="envoltura">
-  <div class="titulo-seccion"><h2>Lo mejor de cada sección</h2><p class="sub">Los 3 con mejor nota de cada sección</p></div>
-  <div class="sec-paneles">{"".join(grupos)}</div>
-  {f'<p class="nota-pie">{cuando} {proximamente}</p>' if cuando or proximamente else ''}
+<section class="envoltura bloque-r" aria-labelledby="r-cats">
+  {cabeza_bloque(f"{len(secs)} categorías", "Elige por categoría", "Entra en una y verás todos sus productos, ordenados por nota.", "r-cats")}
+  <div class="mosaico">{"".join(piezas)}</div>
+  {f'<p class="nota-pie">Próximamente: {e(lista_futuras)}.</p>' if futuras else ''}
 </section>"""
 
 
-def bloque_comparativas(aps):
-    """Hasta 6 parejas: los 2 de mejor nota de un apartado, una sección cada vez para que salgan variadas."""
+def parejas_portada(aps, cuantas=6):
+    """[(apartado, (p, q))]: los 2 de mejor nota de un apartado, una sección cada vez para que salgan variadas."""
     por_sec = {}
     for a, sec, suyos in aps:
         por_sec.setdefault(sec["id"], []).append((a, suyos))
     pares, turno = [], 0
-    while len(pares) < 6 and any(len(x) > turno for x in por_sec.values()):
+    while len(pares) < cuantas and any(len(x) > turno for x in por_sec.values()):
         for lista in por_sec.values():
-            if len(lista) > turno and len(pares) < 6:
+            if len(lista) > turno and len(pares) < cuantas:
                 a, suyos = lista[turno]
                 dos = con_nota(suyos)[:2]
                 if len(dos) == 2:
-                    pares.append((a, dos))
+                    pares.append((a, tuple(dos)))
         turno += 1
-    if not pares:
-        return ""
-    def lado(p, cual):
-        return (f'<span class="par-lado par-{cual}"><b>{e(p["nombre"])}</b>'
-                f'<span class="par-datos">{nota_html(p)}{f'<span class="par-precio">{euros(p.get("precio")) or "—"}</span>' if PRECIOS else ""}</span></span>')
+    return pares
 
+
+def bloque_notas(aps, guias, prods, cats):
+    """Guías y comparativas (5/12/2026, boceto aprobado; idea de la receta «Blog 01 Orbit» que trajo el propietario).
+    Junta los bloques «Comparativas» y «Guías de compra»: primero una tarjeta por guía y luego 5 comparativas.
+    Al pasar el ratón sube «Leer la guía» o «Comparar». Sin autores ni fechas: solo datos de la web."""
     def foto(p):
-        img = img_tarjeta(p)
-        clase = ' class="foto-pendiente"' if img.endswith("pendiente-mini.svg") else ""
-        return f'<img src="{e(img)}" alt="" loading="lazy" width="800" height="600"{clase}>'
+        return f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
 
-    filas = "".join(
-        f'<li><a href="comparador.html#c={e(x["id"])},{e(y["id"])}" aria-label="Comparar {e(x["nombre"])} con {e(y["nombre"])}">'
-        f'{lado(x, "izq")}<span class="par-fotos" aria-hidden="true">{foto(x)}<span class="vs">vs</span>{foto(y)}</span>{lado(y, "der")}</a>'
-        f'<small>{e(a["nombre"])}</small></li>' for a, (x, y) in pares)
+    def tarjeta(href, tinte, medio, titulo, tipo, dato, leer):
+        return (f'<a class="nota-r" href="{href}" style="{tinte}"><span class="nota-r-foto">{medio}'
+                f'<span class="nota-r-leer" aria-hidden="true"><span>{leer}</span></span></span>'
+                f'<h3>{titulo}</h3><hr><span class="nota-r-meta"><span>{ICONO_LOGO}{tipo}</span><small>{dato}</small></span></a>')
+
+    cartas = []
+    for g in guias:
+        cat = cats.get(g.get("categoria"))
+        lista = productos_guia(g, cat, prods) if cat else []
+        if not lista:
+            continue
+        sec = seccion_de(lista[0])
+        cartas.append(tarjeta(f'guia-{e(g["slug"])}.html', tinte_seccion(sec["id"]), "".join(foto(p) for p in lista[:3]),
+                              e(g["titulo"]), "Guía de compra", f"{len(lista)} productos", "Leer la guía"))
+    for a, (x, y) in parejas_portada(aps, 5):
+        sec = seccion_de(x)
+        cartas.append(tarjeta(f'comparador.html#c={e(x["id"])},{e(y["id"])}', tinte_seccion(sec["id"]),
+                              f'{foto(x)}<span class="cr-vs">vs</span>{foto(y)}',
+                              f'{e(x["nombre"])} <span class="nota-r-vs">vs</span> {e(y["nombre"])}',
+                              f'Comparativa · {e(a["nombre"])}',
+                              f'{nota_txt(media(x["_punt"]))} vs {nota_txt(media(y["_punt"]))}', "Comparar"))
+    if not cartas:
+        return ""
     return f"""
-<section class="envoltura">
-  <div class="titulo-seccion"><h2>Comparativas</h2><p class="sub">Los 2 con mejor nota de cada apartado, frente a frente en el comparador</p></div>
-  <ul class="parejas">{filas}</ul>
+<section class="envoltura bloque-r" aria-labelledby="r-notas">
+  {cabeza_bloque("Guías y comparativas", "Para elegir bien", "Una guía para cada duda y los duelos más reñidos de cada apartado, frente a frente.", "r-notas")}
+  <div class="notas-r">{"".join(cartas)}</div>
 </section>"""
 
 
@@ -2824,8 +2948,8 @@ def bloque_marcas(prods):
     pausa = ('<button class="pausa" type="button" aria-label="Pausar las marcas" data-pausa>'
              + icono.format('<path d="M9 6v12M15 6v12"/>') + '</button>')
     return f"""
-<section class="envoltura">
-  <div class="titulo-seccion"><h2>Marcas</h2><p class="sub">Toca una para buscarla</p></div>
+<section class="envoltura" aria-labelledby="r-marcas">
+  {cabeza_bloque(f"{CIFRAS.get('marcas', 0)} marcas", "Marcas", "Toca una para ver todo lo suyo.", "r-marcas")}
   <div class="carrusel" data-carrusel>
     <div class="marcas-ventana"><div class="marcas">{enlaces}</div></div>
     <div class="carrusel-mandos" hidden>
@@ -2844,19 +2968,17 @@ def pag_inicio(prods, sitio, cats, guias):
     video = ultimo_video(sitio, prods)
     ids_aps = [a["id"] for a, _s, _l in aps]
     marcado = video[1][0]["_ap"] if video and video[1][0]["_ap"] in ids_aps else (ids_aps[0] if ids_aps else None)
-    g_html = "".join(f'<a class="guia-card" href="guia-{e(g["slug"])}.html"><b>{e(g["titulo"])}</b><span class="mas">Leer la guía</span></a>' for g in guias)
-    guias_html = (f'<section class="envoltura"><div class="titulo-seccion"><h2>Guías de compra</h2></div>'
-                  f'<div class="guias">{g_html}</div></section>') if g_html else ""
     cuerpo = "".join([
         bloque_hero(prods),
         '\n<section class="envoltura" data-resultados hidden><h2>Resultados <small class="resultados-cuenta" data-resultados-cuenta aria-live="polite"></small></h2>'
         '<div class="rejilla" data-rejilla-busqueda></div></section>',
         bloque_presupuesto(aps, marcado) if PRECIOS else "",
+        bloque_categorias(prods),
+        bloque_como_funciona(prods, cats),
         bloque_video(video, prods, cats),
         bloque_mejor_nota(prods),
-        bloque_secciones(aps, cats),
-        bloque_comparativas(aps),
-        guias_html,
+        bloque_cifras(prods),
+        bloque_notas(aps, guias, prods, cats),
         bloque_marcas(prods),
     ])
     return pagina(f"{sitio['nombre']} · {sitio['lema']}",
@@ -2890,8 +3012,9 @@ def pag_comparador(sitio, cats):
                   cuerpo, sitio, cats, canonical="comparador.html", activo="comparador")
 
 
-def pag_guia(g, cat, prods, sitio, cats):
-    # «seleccion»: [{"apartado": id, "max": n}, ...] en el orden en que se quieren. Sin ella, toda la categoría.
+def productos_guia(g, cat, prods):
+    """Los productos de una guía, en su orden. «seleccion»: [{"apartado": id, "max": n}, ...] en el orden en que se quieren.
+    Sin ella, toda la categoría."""
     candidatos = [p for p in prods if p["categoria"] == cat["id"] and not p.get("_sin_valorar")]
     if g.get("seleccion"):
         lista = []
@@ -2899,8 +3022,12 @@ def pag_guia(g, cat, prods, sitio, cats):
             del_ap = [p for p in candidatos if (subcat_de(p, cat) or {}).get("id") == sel["apartado"]]
             del_ap.sort(key=lambda p: media(p["_punt"]) or 0, reverse=True)
             lista += del_ap[:sel.get("max", 3)]
-    else:
-        lista = sorted(candidatos, key=lambda p: media(p["_punt"]) or 0, reverse=True)
+        return lista
+    return sorted(candidatos, key=lambda p: media(p["_punt"]) or 0, reverse=True)
+
+
+def pag_guia(g, cat, prods, sitio, cats):
+    lista = productos_guia(g, cat, prods)
     items = []
     for i, p in enumerate(lista, 1):
         items.append(f"""<li class="guia-item">
