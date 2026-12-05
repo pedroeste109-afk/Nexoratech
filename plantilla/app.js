@@ -271,6 +271,34 @@
     });
   });
 
+  /* --- marcas de la portada que se pasan de lado (5/12/2026): flechas -------- */
+  /* Sin JS se pasan con el dedo o la barra; en el móvil las flechas no salen (styles.css). */
+  safe("carrusel", function () {
+    var suave = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    $$("[data-carrusel]").forEach(function (c) {
+      var pista = $(".marcas", c), izq = $('[data-flecha="-1"]', c), der = $('[data-flecha="1"]', c);
+      if (!pista || !izq || !der) return;
+      function ver() {
+        var max = pista.scrollWidth - pista.clientWidth;
+        izq.disabled = pista.scrollLeft < 4;
+        der.disabled = pista.scrollLeft > max - 4;
+        // Si la flecha con el foco se apaga, el foco pasa a la otra (no se pierde).
+        if (izq.disabled && document.activeElement === izq && !der.disabled) der.focus();
+        if (der.disabled && document.activeElement === der && !izq.disabled) izq.focus();
+      }
+      [izq, der].forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener("click", function () {
+          pista.scrollBy({ left: Number(b.getAttribute("data-flecha")) * pista.clientWidth * 0.8, behavior: suave ? "smooth" : "auto" });
+        });
+      });
+      c.classList.add("con-flechas");
+      pista.addEventListener("scroll", ver, { passive: true });
+      window.addEventListener("resize", ver);
+      ver();
+    });
+  });
+
   /* --- galería de la ficha ---------------------------------------------- */
   /* --- «Vistos hace poco»: las últimas fichas abiertas, guardadas solo en este navegador --- */
   safe("vistos", function () {
@@ -485,6 +513,8 @@
     var pantallaMovil = window.matchMedia ? window.matchMedia("(max-width: 900px)") : { matches: false };
 
     function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(ACENTOS, ""); }
+    // Lo que dice una opción, sin su número: si no, buscar «5» dejaría las opciones que tienen 5 productos
+    function textoOpcion(li) { return $$(".opcion-texto", li).map(function (t) { return t.textContent; }).join(" "); }
 
     // Marca: buscador y «Ver N más» (las de más productos salen primero)
     var MARCAS_VISTAS = 9;
@@ -513,7 +543,7 @@
       var q = sinAcentos(buscaM.value.trim());
       listaM.classList.toggle("buscando", !!q);
       $$("li", listaM).forEach(function (li) {
-        li.classList.toggle("no-coincide", !!q && sinAcentos(li.textContent).indexOf(q) === -1);
+        li.classList.toggle("no-coincide", !!q && sinAcentos(textoOpcion(li)).indexOf(q) === -1);
       });
       plegarMarcas();
     });
@@ -524,6 +554,7 @@
     // Barra sencilla (nota mínima de un criterio)
     function inicio(r) { return r.getAttribute("data-modo") === "min" ? 0 : +r.max; }
     function rangoActivo(r) { return +r.value !== inicio(r); }
+    function llevaAlgo(g) { return $$("input:checked", g).length > 0 || $$('input[type="range"][data-f]', g).some(rangoActivo); }
     function textoRango(r) {
       if (!rangoActivo(r)) return "Cualquiera";
       return (r.getAttribute("data-modo") === "min" ? "Al menos " : "Como mucho ") + conUnidad(valores(r)[+r.value], r.getAttribute("data-unidad"));
@@ -832,7 +863,8 @@
     });
 
     // Buscador de filtros: solo quedan los grupos y opciones que coinciden (sin acentos ni mayúsculas).
-    // Los grupos plegados que coinciden se abren; al vaciarlo, todo vuelve a como estaba. No cambia los filtros.
+    // Los grupos plegados que coinciden se abren; al vaciarlo, vuelven a como estaban (abiertos si les
+    // marcaste algo mientras buscabas). No cambia los filtros.
     if (buscaFiltro) buscaFiltro.addEventListener("input", function () {
       var q = sinAcentos(buscaFiltro.value.trim()), alguno = false;
       panel.classList.toggle("buscando-filtro", !!q);
@@ -841,12 +873,12 @@
         if (!q) {
           bl.classList.remove("no-coincide");
           lis.forEach(function (li) { li.classList.remove("no-coincide-op"); });
-          if (bl.tagName === "DETAILS" && bl._antes != null) { bl.open = bl._antes; bl._antes = null; }
+          if (bl.tagName === "DETAILS" && bl._antes != null) { bl.open = bl._antes || llevaAlgo(bl); bl._antes = null; }
           return;
         }
         var porNombre = sinAcentos(bl.getAttribute("data-nombre")).indexOf(q) !== -1, porOpcion = false;
         lis.forEach(function (li) {
-          var si = porNombre || sinAcentos(li.textContent).indexOf(q) !== -1;
+          var si = porNombre || sinAcentos(textoOpcion(li)).indexOf(q) !== -1;
           li.classList.toggle("no-coincide-op", !si);
           if (si && !porNombre) porOpcion = true;
         });
@@ -883,7 +915,8 @@
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && panel.classList.contains("abierto")) poner(false); });
 
     // Los filtros se guardan en la dirección (#marca=Sony&nota=8&q=mando…): el enlace se puede compartir
-    // y al volver atrás desde una ficha siguen puestos. Lo que ya no existe (#modelo=, #n:…) se ignora.
+    // y al volver atrás desde una ficha siguen puestos. Los enlaces viejos se traducen: #c:_nota= pasa a
+    // «Nota Nexora» y #modelo= (Móviles) a «Buscar en…»; lo demás que ya no existe (#n:…) se ignora.
     function aURL() {
       var partes = [], grupos = {};
       if (orden && orden.value !== ordenInicial) partes.push("orden=" + encodeURIComponent(orden.value));
@@ -925,8 +958,10 @@
       if (pmax) pmax.value = q.hasta && !isNaN(+q.hasta) ? q.hasta : "";
       if (sinDato) sinDato.checked = q.sindato !== "0";
       var nota = q.nota === "7" || q.nota === "8" ? q.nota : "0";
+      if (nota === "0" && q["c:_nota"]) { var vieja = parseFloat(q["c:_nota"]); nota = vieja >= 8 ? "8" : vieja >= 7 ? "7" : "0"; }
       notas.forEach(function (x) { x.checked = x.value === nota; });
-      if (buscaLista) { try { buscaLista.value = q.q ? decodeURIComponent(q.q) : ""; } catch (e) { buscaLista.value = ""; } }
+      var texto = q.q || (q.modelo ? q.modelo.split(",")[0] : "");
+      if (buscaLista) { try { buscaLista.value = texto ? decodeURIComponent(texto) : ""; } catch (e) { buscaLista.value = ""; } }
       casillas.forEach(function (c) {
         var v = q[c.getAttribute("data-f")], lista = [];
         if (v) v.split(",").forEach(function (x) { try { lista.push(decodeURIComponent(x)); } catch (e) { /* nada */ } });
@@ -935,7 +970,7 @@
       rangos.forEach(function (r) { r.value = cercano(valores(r), parseFloat(q[r.getAttribute("data-f")]), inicio(r)); });
       // Abre los grupos que llevan algo marcado
       $$("[data-grupo-filtro]", panel).forEach(function (g) {
-        if ($$("input:checked", g).length || $$('input[type="range"][data-f]', g).some(rangoActivo)) g.open = true;
+        if (llevaAlgo(g)) g.open = true;
       });
       return true;
     }
@@ -1128,6 +1163,7 @@
   function valorTexto(campo, v) {
     if (v == null || v === "") return "—";
     if (v === false) return "No tiene";
+    if (v === true) return "Sí";
     if (campo.tipo === "numero") return num(v) + (campo.unidad === '"' ? '"' : " " + (campo.unidad || ""));
     return String(v);
   }
@@ -1242,6 +1278,8 @@
       escribirHash();
       contarPestanas();
       var info = apartado(apActual), c = info ? cat(info.a.cat) : null;
+      // Un apartado con datos propios (Robots aspiradores, Barras de sonido) compara esos, no los de su categoría
+      if (c && info.a.grupos) c = { id: c.id, nombre: c.nombre, corto: c.corto, ejes: c.ejes, grupos: info.a.grupos };
       var prods = elegidos.map(porId).filter(Boolean);
       if (!c) { res.innerHTML = '<p class="vacia">Aún no hay productos para comparar.</p>'; return; }
       if (prods.length < 2) { res.innerHTML = '<p class="vacia">Marca al menos dos productos para ver la comparación.</p>'; return; }

@@ -8,6 +8,7 @@
   "etiqueta_afiliado": "nexoratech0c-21",
   "analitica": {"_que_es": "Contador de visitas sin cookies. Pega aquí el código (token) que te da Cloudflare Web Analytics; vacío = sin contador. No es una contraseña: es público y sale en la web.", "cloudflare": ""},
   "ids_seguimiento": {"_que_es": "IDs de seguimiento de Amazon por red (se crean en Afiliados > Administrar ID de seguimiento; terminan en -21). Quien entra con ...?de=tiktok compra con el ID de TikTok. Vacío = se usa nexoratech0c-21.", "tiktok": "", "instagram": "", "youtube": ""},
+  "redes": {"_que_es": "Tus perfiles en redes (enlaces que empiezan por https://). Salen como iconos en el pie de todas las páginas; vacío = ese icono no sale.", "tiktok": "https://www.tiktok.com/@nexoratech.shop", "instagram": "https://www.instagram.com/nexoratech.shop/", "youtube": "https://www.youtube.com/@Nexoratech_shop"},
   "mercado": "Amazon.es",
   "moneda": "EUR",
   "temporada": {
@@ -708,6 +709,24 @@
      "gamas": [
       250,
       500
+     ],
+     "_grupos": "Datos propios de este apartado: sustituyen a los de su categoría (build_site.py > grupos_de).",
+     "grupos": [
+      {"nombre": "Lo básico", "campos": [
+        {"id": "tipo", "etiqueta": "Tipo", "tipo": "texto"},
+        {"id": "succion_pa", "etiqueta": "Succión", "tipo": "numero", "unidad": "Pa", "mejor": "max"},
+        {"id": "vaciado_auto", "etiqueta": "Vaciado automático", "tipo": "si_no"},
+        {"id": "lavado_mopas", "etiqueta": "Lava las mopas", "tipo": "si_no"},
+        {"id": "secado_mopas", "etiqueta": "Seca las mopas", "tipo": "si_no"}
+      ]},
+      {"nombre": "Tamaño y batería", "campos": [
+        {"id": "altura_cm", "etiqueta": "Altura", "tipo": "numero", "unidad": "cm", "mejor": "min"},
+        {"id": "autonomia_min", "etiqueta": "Autonomía", "tipo": "numero", "unidad": "min", "mejor": "max"}
+      ]},
+      {"nombre": "Conexión", "campos": [
+        {"id": "protocolo", "etiqueta": "Conexión", "tipo": "texto"},
+        {"id": "asistentes", "etiqueta": "Asistentes compatibles", "tipo": "texto"}
+      ]}
      ]
     },
     {
@@ -1303,6 +1322,25 @@
      "gamas": [
       150,
       350
+     ],
+     "_grupos": "Datos propios de este apartado: sustituyen a los de su categoría (build_site.py > grupos_de).",
+     "grupos": [
+      {"nombre": "Lo básico", "campos": [
+        {"id": "tipo", "etiqueta": "Tipo", "tipo": "texto"},
+        {"id": "canales", "etiqueta": "Canales", "tipo": "texto"},
+        {"id": "subwoofer", "etiqueta": "Subwoofer", "tipo": "texto"},
+        {"id": "dolby_atmos", "etiqueta": "Dolby Atmos", "tipo": "si_no"},
+        {"id": "potencia_audio_w", "etiqueta": "Potencia de sonido", "tipo": "numero", "unidad": "W", "mejor": "max"},
+        {"id": "sonido", "etiqueta": "Sonido", "tipo": "texto"}
+      ]},
+      {"nombre": "Conexiones y control", "campos": [
+        {"id": "hdmi_earc", "etiqueta": "HDMI eARC", "tipo": "si_no"},
+        {"id": "conexiones", "etiqueta": "Conexiones", "tipo": "texto"},
+        {"id": "sistema", "etiqueta": "Control y apps", "tipo": "texto"}
+      ]},
+      {"nombre": "Diseño", "campos": [
+        {"id": "peso_g", "etiqueta": "Peso", "tipo": "numero", "unidad": "g", "mejor": "min"}
+      ]}
      ]
     }
    ],

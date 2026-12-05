@@ -72,6 +72,41 @@ class Portada(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
+    def test_marcas_con_logo(self):  # 5/12/2026: logo (archivo en plantilla/logos), sin números, todos del mismo tamaño
+        self.assertRegex(self.html, r'<a class="marca con-logo" href="index.html\?q=Samsung" title="Samsung">'
+                                    r'<img class="marca-logo[^"]*" src="assets/logos/samsung.svg" alt="Samsung"')
+        for marca in ("amazon", "logitech", "soundcore"):
+            self.assertIn(f'src="assets/logos/{marca}.svg"', self.html)
+        bloque = self.html[self.html.index('<div class="marcas">'):]
+        self.assertNotIn("<small>", bloque[:bloque.index("</div>")])
+        self.assertTrue((self.salida / "assets" / "logos" / "samsung.svg").is_file())
+
+    def test_marcas_se_pasan_de_lado(self):  # 5/12/2026: carrusel con flechas (ocultas hasta que carga app.js)
+        trozo = self.html[self.html.index("data-carrusel"):]
+        trozo = trozo[:trozo.index("</section>")]
+        self.assertRegex(trozo, r'<button class="flecha flecha-izq" type="button" aria-label="[^"]+" data-flecha="-1" hidden>')
+        self.assertRegex(trozo, r'<button class="flecha flecha-der" type="button" aria-label="[^"]+" data-flecha="1" hidden>')
+        self.assertEqual(trozo.count('<a class="marca'), 12)
+
+    def test_pie_nuevo(self):  # 5/12/2026: logo, Contacto, redes, cifras y avisos, en todas las páginas
+        self.assertNotIn('class="pie-cifras"', self.html)  # la banda de cifras de la portada pasa al pie
+        for pag in ("index.html", "comparador.html", "privacidad.html"):
+            pie = (self.salida / pag).read_text(encoding="utf-8").split('<footer class="pie">')[1]
+            self.assertIn('class="logo pie-logo" href="index.html"', pie, pag)
+            self.assertIn('<a href="contacto.html">Contacto</a>', pie, pag)
+            self.assertRegex(pie, r"<b>\d+</b> productos")
+            self.assertIn("Aviso de afiliados:", pie)
+            self.assertIn("Amazon y el logotipo de Amazon son marcas registradas", pie)
+            for red in ("tiktok.com/@", "instagram.com/", "youtube.com/@"):
+                self.assertIn(red, pie, pag)
+
+    def test_contacto(self):  # 5/12/2026: página con tarjetas por tema; cada una abre el correo con el asunto puesto
+        html = (self.salida / "contacto.html").read_text(encoding="utf-8")
+        temas = re.findall(r'<a class="contacto-tema" href="mailto:[^"?]+@[^"?]+\?subject=([^"&]+)', html)
+        self.assertEqual(len(temas), 7)
+        self.assertEqual(len(set(temas)), 7)
+        self.assertRegex(html, r"<h1[^>]*>Contacto</h1>")
+
     def test_titular(self):
         titular = r"¿Cuánto quieres gastar\?" if b.PRECIOS else r"¿Qué buscas\?"
         self.assertRegex(self.html, rf"<h1[^>]*>{titular}</h1>")
@@ -111,6 +146,18 @@ class Portada(unittest.TestCase):
 
     def test_sin_videos_no_sale(self):
         self.assertNotIn("data-ultimo-video", self.html)
+
+
+class Redes(unittest.TestCase):
+    """Iconos de redes del pie (esquema.json > sitio > redes): solo las que tienen un enlace https."""
+
+    def test_solo_las_que_tienen_enlace(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            html = b.redes_html({"tiktok": "https://www.tiktok.com/@x", "instagram": "", "youtube": "http://inseguro"}, "Web")
+        self.assertEqual(html.count("<a "), 1)
+        self.assertIn('href="https://www.tiktok.com/@x"', html)
+        self.assertIn('aria-label="TikTok de Web (se abre en otra pestaña)"', html)
+        self.assertEqual(b.redes_html({}, "Web"), "")
 
 
 class Precios(unittest.TestCase):

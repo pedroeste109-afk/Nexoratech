@@ -3580,15 +3580,15 @@
   "destacado_editorial": "El mejor robot aspirador y friegasuelos",
   "specs": {
    "tipo": "Robot aspirador y friegasuelos",
-   "protocolo": "Wi-Fi, Matter",
-   "asistentes": "Asistente propio «Hello Rocky»",
-   "necesita_hub": "No",
-   "suscripcion": "No",
-   "guardado_local": null
+   "protocolo": "Wi-Fi; Matter llegará con una actualización",
+   "asistentes": "Alexa, Siri y Google Home; asistente propio «Hello Rocky»",
+   "vaciado_auto": true,
+   "lavado_mopas": true,
+   "secado_mopas": true,
+   "altura_cm": 7.98
   },
   "specs_extra": {
    "Base": "Dock 4.0 10 en 1, hasta 70 días sin vaciar",
-   "Altura": "7,98 cm",
    "Obstáculos": "Reconoce 108 tipos de objetos"
   },
   "puntuaciones_editor": {
@@ -3621,6 +3621,14 @@
    {
     "titulo": "RTINGS · análisis",
     "url": "https://www.rtings.com/robot-vacuum/reviews/roborock/saros-10r"
+   },
+   {
+    "titulo": "Roborock España · Saros 10R, página oficial",
+    "url": "https://es.roborock.com/pages/roborock-saros-10r"
+   },
+   {
+    "titulo": "Roborock España · Saros 10R, tienda oficial (especificaciones)",
+    "url": "https://es.roborock.com/products/roborock-saros-10r"
    }
   ],
   "no_ideal_para": "Necesita mantenimiento, consumibles y espacio para la base. El resultado depende del suelo y los obstáculos.",
@@ -5017,9 +5025,6 @@
   "destacado_editorial": "La mejor barra compacta para la tele",
   "specs": {
    "tipo": "Barra de sonido",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "Dolby Atmos; 5 amplificadores clase D, tweeter central, 4 medios-graves elípticos y 3 radiadores pasivos",
    "sistema": "App Sonos; compatible con Amazon Alexa y Google Assistant",
    "conexiones": "HDMI eARC (adaptador óptico incluido), Wi-Fi 2,4 GHz, Ethernet 10/100, AirPlay 2",
@@ -5079,9 +5084,6 @@
   "destacado_editorial": "La forma más barata de entrar en Sonos",
   "specs": {
    "tipo": "Barra de sonido compacta",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "Estéreo PCM, Dolby Digital y DTS; 4 amplificadores clase D, 2 tweeters y 2 medios-graves",
    "sistema": "App Sonos; sin micrófonos (control por voz mediante otro altavoz compatible)",
    "conexiones": "Óptica (cable incluido), Ethernet 10/100, Wi-Fi 2,4 GHz, AirPlay 2, receptor IR",
@@ -5141,16 +5143,15 @@
   "destacado_editorial": "Graves de verdad por poco dinero",
   "specs": {
    "tipo": "Barra de sonido 2.1 con subwoofer inalámbrico",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "2.1 canales; Dolby Audio y modo DTS Virtual:X; refuerzo de graves",
    "sistema": "Mando propio; también se maneja con el mando de las teles Samsung. Sin Wi-Fi ni asistentes de voz",
    "conexiones": "HDMI ARC, óptica, Bluetooth 4.2 y USB para música",
-   "peso_g": 1800
+   "peso_g": 1800,
+   "canales": "2.1",
+   "subwoofer": "Aparte, inalámbrico",
+   "hdmi_earc": false
   },
   "specs_extra": {
-   "Subwoofer": "Inalámbrico, 4,9 kg",
    "Medidas de la barra": "858,8 × 59 × 75 mm"
   },
   "puntuaciones_editor": {
@@ -5206,16 +5207,17 @@
   "destacado_editorial": "La 2.1 más barata que merece la pena",
   "specs": {
    "tipo": "Barra de sonido 2.1 con subwoofer inalámbrico",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "2.1 canales, 240 W; Dolby Audio y DTS Virtual:X; modo noche",
    "sistema": "Mando a distancia. Sin Wi-Fi ni asistentes de voz",
    "conexiones": "HDMI ARC, óptica, AUX 3,5 mm, USB y Bluetooth",
-   "peso_g": 1500
+   "peso_g": 1500,
+   "canales": "2.1",
+   "dolby_atmos": false,
+   "subwoofer": "Aparte, inalámbrico",
+   "potencia_audio_w": 240,
+   "hdmi_earc": false
   },
   "specs_extra": {
-   "Potencia total": "240 W",
    "Medidas de la barra": "800 × 60 × 90 mm"
   },
   "puntuaciones_editor": {
@@ -5245,6 +5247,18 @@
    {
     "titulo": "SoundGuys · ficha técnica",
     "url": "https://www.soundguys.com/product/hisense-hs2100/"
+   },
+   {
+    "titulo": "Hisense España · Barra de sonido HS2100",
+    "url": "https://www.hisense.es/barras-de-sonido/serie-hs/soundbar-hs2100/"
+   },
+   {
+    "titulo": "Hisense España · ficha técnica HS2100 (PDF)",
+    "url": "https://www.hisense.es/wp-content/uploads/2023/10/Ficha-tecnica-HS2100-ES.pdf"
+   },
+   {
+    "titulo": "Hisense Reino Unido · HS2100 (subwoofer inalámbrico)",
+    "url": "https://uk.hisense.com/products/audio/home-audio/SOUNDBAR-SYSTEM-HS2100-HSN/p/000000000020012730"
    }
   ],
   "para_que": "Tener graves en la tele gastando lo mínimo",
@@ -5270,13 +5284,14 @@
   "destacado_editorial": "Pequeña, con Atmos y Alexa",
   "specs": {
    "tipo": "Barra de sonido compacta todo en uno 5.0 (sin subwoofer aparte)",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "5.0 canales con 7 altavoces; Dolby Atmos y DTS Virtual:X",
    "sistema": "Alexa integrada; funciona con Google; AirPlay",
    "conexiones": "HDMI eARC, óptica, Wi-Fi, Bluetooth 5.2 y AirPlay",
-   "peso_g": 2700
+   "peso_g": 2700,
+   "canales": "5.0",
+   "dolby_atmos": true,
+   "subwoofer": "No tiene",
+   "hdmi_earc": true
   },
   "specs_extra": {
    "Altavoces": "7, con canal central",
@@ -5334,17 +5349,18 @@
   "destacado_editorial": "Mucha potencia en una sola barra",
   "specs": {
    "tipo": "Barra de sonido todo en uno 5.0 (sin subwoofer aparte)",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "5.0 canales, 9 altavoces y 450 W máx.; Dolby Atmos y DTS Virtual:X, sin altavoces hacia el techo",
    "sistema": "Wi-Fi; funciona con Google Assistant y Siri desde el móvil; calibración de sala",
    "conexiones": "HDMI eARC, 1 entrada HDMI, óptica, USB, Wi-Fi y Bluetooth",
-   "peso_g": 2900
+   "peso_g": 2900,
+   "canales": "5.0",
+   "dolby_atmos": true,
+   "subwoofer": "No tiene",
+   "potencia_audio_w": 450,
+   "hdmi_earc": true
   },
   "specs_extra": {
-   "Potencia máxima": "450 W",
-   "Medidas": "940 × 50 × 100 mm"
+   "Medidas": "940 × 50,5 × 104 mm"
   },
   "puntuaciones_editor": {
    "imagen": 0,
@@ -5373,6 +5389,14 @@
    {
     "titulo": "SoundGuys · ficha técnica",
     "url": "https://www.soundguys.com/product/jbl-bar-300mk2/"
+   },
+   {
+    "titulo": "JBL España · JBL Bar 300MK2",
+    "url": "https://www.jbl.es/BAR-300MK2.html"
+   },
+   {
+    "titulo": "JBL · ficha técnica oficial Bar 300MK2 (PDF)",
+    "url": "https://www.jbl.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw57f29c81/pdfs/JBL_BAR_300MK2_Black_Specsheet_EN.pdf"
    }
   ],
   "para_que": "Un sonido potente en el salón con una sola barra",
@@ -5397,17 +5421,16 @@
   "resumen": "Barra compacta con Dolby Atmos, dos altavoces hacia el techo y control por voz con Alexa o Google.",
   "destacado_editorial": "Atmos de verdad en tamaño compacto",
   "specs": {
-   "tipo": "Barra de sonido inteligente 3.0.2",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
+   "tipo": "Barra de sonido inteligente",
    "sonido": "Dolby Atmos con 5 altavoces, 2 de ellos hacia el techo",
    "sistema": "Compatible con Alexa y Google Assistant; app Bose",
    "conexiones": "HDMI eARC, óptica, AUX 3,5 mm, Wi-Fi y Bluetooth 5.0",
-   "peso_g": 3133
+   "peso_g": 3133,
+   "dolby_atmos": true,
+   "subwoofer": "No tiene",
+   "hdmi_earc": true
   },
   "specs_extra": {
-   "Canales": "3.0.2",
    "Medidas": "694 × 56 × 102 mm"
   },
   "puntuaciones_editor": {
@@ -5437,6 +5460,18 @@
    {
     "titulo": "SoundGuys · ficha técnica",
     "url": "https://www.soundguys.com/product/bose-smart-soundbar/"
+   },
+   {
+    "titulo": "Bose Reino Unido · Bose Smart Soundbar",
+    "url": "https://www.bose.co.uk/p/home-theater/bose-smart-soundbar/SSB-SOUNDBAR.html"
+   },
+   {
+    "titulo": "Bose soporte · especificaciones Bose Smart Soundbar (a la venta desde 2024)",
+    "url": "https://support.bose.com/article/smart-soundbar-specifications?language=en_US"
+   },
+   {
+    "titulo": "Bose EE. UU. · Bose Smart Soundbar (especificaciones técnicas)",
+    "url": "https://www.bose.com/p/home-theater/bose-smart-soundbar/SSB-SOUNDBAR.html"
    }
   ],
   "para_que": "Sonido de cine con Atmos sin llenar el mueble de la tele",
@@ -5462,16 +5497,16 @@
   "destacado_editorial": "Cine en casa con subwoofer incluido",
   "specs": {
    "tipo": "Barra de sonido 5.1.2 con subwoofer inalámbrico",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "5.1.2 canales con 11 altavoces; Dolby Atmos y Dolby TrueHD",
    "sistema": "Compatible con Alexa; funciona con Google; AirPlay",
    "conexiones": "HDMI eARC, 1 entrada HDMI, óptica, Wi-Fi, Bluetooth 5.3 y AirPlay",
-   "peso_g": 5100
+   "peso_g": 5100,
+   "canales": "5.1.2",
+   "dolby_atmos": true,
+   "subwoofer": "Aparte, inalámbrico",
+   "hdmi_earc": true
   },
   "specs_extra": {
-   "Subwoofer": "Inalámbrico, 7,2 kg",
    "Medidas de la barra": "1110,7 × 60,4 × 120 mm"
   },
   "puntuaciones_editor": {
@@ -5526,13 +5561,13 @@
   "destacado_editorial": "La barra de una pieza más completa",
   "specs": {
    "tipo": "Barra de sonido premium 9.1.4",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "Dolby Atmos 9.1.4 con 14 altavoces y 15 amplificadores; woofer Sound Motion",
    "sistema": "App Sonos; Sonos Voice Control y Alexa (según país); micrófonos con interruptor",
    "conexiones": "HDMI eARC (cable incluido), Wi-Fi 6, Bluetooth 5.3 y AirPlay 2; óptica con adaptador aparte",
-   "peso_g": 5900
+   "peso_g": 5900,
+   "canales": "9.1.4",
+   "dolby_atmos": true,
+   "hdmi_earc": true
   },
   "specs_extra": {
    "Altavoces": "14, 2 de ellos hacia el techo",
@@ -5566,6 +5601,10 @@
    {
     "titulo": "Sonos España · página oficial",
     "url": "https://www.sonos.com/es-es/shop/arc-ultra"
+   },
+   {
+    "titulo": "Sonos · ficha de prensa Arc Ultra (PDF)",
+    "url": "https://assets.sonos.com/media-kits/hardware/sonos-arc-ultra/sonos-arc-ultrafactsheet.pdf"
    }
   ],
   "para_que": "El mejor sonido de cine posible con una sola barra",
@@ -5591,17 +5630,15 @@
   "destacado_editorial": "La 2.1 sencilla de LG",
   "specs": {
    "tipo": "Barra de sonido 2.1 con subwoofer",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "2.1 canales, 300 W; Dolby Digital y DTS Digital Surround; modo AI Sound Pro",
    "sistema": "Mando a distancia; se integra con teles LG compatibles (2023 y 2024). Sin Wi-Fi ni asistentes",
    "conexiones": "HDMI ARC, óptica, USB y Bluetooth 5.3",
-   "peso_g": 1650
+   "peso_g": 1650,
+   "canales": "2.1",
+   "potencia_audio_w": 300
   },
   "specs_extra": {
    "Potencia": "300 W",
-   "Subwoofer": "4,2 kg",
    "Medidas de la barra": "720 × 63 × 87 mm"
   },
   "puntuaciones_editor": {
@@ -5656,13 +5693,14 @@
   "destacado_editorial": "Voces claras y graves sin caja aparte",
   "specs": {
    "tipo": "Barra de sonido 2.1 con subwoofers integrados",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "2.1 con 6 altavoces (2 subwoofers integrados); Dolby Atmos, Dolby TrueHD y Dolby Digital Plus",
    "sistema": "Mando a distancia; mejora de diálogos en 3 niveles. Sin Wi-Fi ni asistentes",
    "conexiones": "HDMI eARC con entrada HDMI 4K, óptica, entrada analógica, salida de subwoofer y Bluetooth",
-   "peso_g": 3600
+   "peso_g": 3600,
+   "canales": "2.1",
+   "dolby_atmos": true,
+   "subwoofer": "Integrado en la barra",
+   "hdmi_earc": true
   },
   "specs_extra": {
    "Altavoces": "2 tweeters, 2 medios y 2 subwoofers",
@@ -5696,6 +5734,14 @@
    {
     "titulo": "Denon España · ficha oficial",
     "url": "https://www.denon.com/es-es/product/sound-bars/dht-s218/DHTS218BKE2.html"
+   },
+   {
+    "titulo": "Denon Reino Unido · DHT-S218",
+    "url": "https://www.denon.com/en-gb/product/sound-bars/dht-s218/DHTS218GB.html"
+   },
+   {
+    "titulo": "Denon Europa · hoja informativa DHT-S218 (PDF)",
+    "url": "https://www.denon.com/on/demandware.static/-/Library-Sites-denon_europe_shared/default/dw92f3bb49/downloads/626766_Denon_DHT-S218_Infosheet_021524.pdf"
    }
   ],
   "para_que": "Oír claras las voces de series y películas con una sola barra",
@@ -5721,17 +5767,18 @@
   "destacado_editorial": "Con canal central y subwoofer",
   "specs": {
    "tipo": "Barra de sonido 3.1 con subwoofer inalámbrico",
-   "resolucion": null,
-   "brillo": null,
-   "hdr": null,
    "sonido": "3.1 canales con canal central; compatible con Dolby Atmos y DTS:X (efecto de altura simulado)",
    "sistema": "App Sony BRAVIA Connect para configurarla. Sin Wi-Fi, AirPlay ni Google Cast",
    "conexiones": "HDMI eARC y Bluetooth 5.3",
-   "peso_g": null
+   "peso_g": 3000,
+   "canales": "3.1",
+   "dolby_atmos": true,
+   "subwoofer": "Aparte, inalámbrico",
+   "potencia_audio_w": 250,
+   "hdmi_earc": true
   },
   "specs_extra": {
-   "Ancho de la barra": "Unos 90 cm",
-   "Subwoofer": "Inalámbrico, incluido"
+   "Ancho de la barra": "Unos 90 cm"
   },
   "puntuaciones_editor": {
    "imagen": 0,
@@ -5761,6 +5808,18 @@
    {
     "titulo": "Engadget · análisis",
     "url": "https://engadget.com/audio/speakers/sony-bravia-theater-bar-5-review-a-basic-tv-sound-booster-140000192.html"
+   },
+   {
+    "titulo": "Sony España · HT-B500 / BRAVIA Theatre Bar 5, especificaciones",
+    "url": "https://www.sony.es/electronics/support/sound-bars-home-theater-systems-sound-bars-surround-speakers/ht-b500/specifications"
+   },
+   {
+    "titulo": "Sony · guía de ayuda BRAVIA Theatre Bar 5, especificaciones",
+    "url": "https://helpguide.sony.net/ht/2104/v1/en/contents/070_Specifications_2104.html"
+   },
+   {
+    "titulo": "Sony · guía de ayuda BRAVIA Theatre Bar 5, formatos de audio",
+    "url": "https://helpguide.sony.net/ht/2104/v1/en/contents/071_Supported_Audio_Formats_2104.html"
    }
   ],
   "para_que": "Oír mejor las voces y los graves de la tele sin complicarse",
@@ -10681,10 +10740,7 @@
   "specs": {
    "tipo": "Robot aspirador y friegasuelos con base de vaciado",
    "protocolo": null,
-   "asistentes": "Alexa, Siri y Asistente de Google",
-   "necesita_hub": "No (se controla con la app iRobot Home)",
-   "suscripcion": null,
-   "guardado_local": null
+   "asistentes": "Alexa, Siri y Asistente de Google"
   },
   "specs_extra": {
    "Succión": "3 niveles y Carpet Boost (la web no da cifra en Pa)",
@@ -10745,10 +10801,7 @@
   "specs": {
    "tipo": "Robot aspirador y friegasuelos con estación todo en uno",
    "protocolo": null,
-   "asistentes": "Alexa, Siri (requiere la app Dreamehome) y Asistente de Google",
-   "necesita_hub": "No",
-   "suscripcion": null,
-   "guardado_local": null
+   "asistentes": "Alexa, Siri (requiere la app Dreamehome) y Asistente de Google"
   },
   "specs_extra": {
    "Succión (Pa)": 11000,
@@ -10809,14 +10862,14 @@
   "specs": {
    "tipo": "Robot aspirador y friegasuelos con mini estación",
    "protocolo": null,
-   "asistentes": "Asistente de voz YIKO integrado",
-   "necesita_hub": "No",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 11000,
+   "vaciado_auto": true,
+   "lavado_mopas": true,
+   "secado_mopas": true,
+   "altura_cm": 9.9,
+   "autonomia_min": 290
   },
   "specs_extra": {
-   "Succión (Pa)": 11000,
-   "Vaciado automático": "Sí",
    "Mopas": "Se lavan en la estación (la web no indica temperatura)",
    "Relleno y desagüe": "Solo con el módulo de agua opcional"
   },
@@ -10848,6 +10901,10 @@
    {
     "titulo": "Ecovacs · Deebot T30 Omni (página oficial)",
     "url": "https://www.ecovacs.com/es/deebot-robotic-vacuum-cleaner/deebot-t30-omni-white"
+   },
+   {
+    "titulo": "Ecovacs Reino Unido · DEEBOT T30 OMNI, tabla técnica oficial",
+    "url": "https://www.ecovacs.com/uk/shop/deebot-robotic-vacuum-cleaner/deebot-t30-omni"
    }
   ],
   "no_ideal_para": "Quien quiera control por Alexa o Google confirmado por la marca.",
@@ -10871,16 +10928,16 @@
   "destacado_editorial": "El de mayor succión de la lista",
   "specs": {
    "tipo": "Robot aspirador y friegasuelos con base multifunción",
-   "protocolo": null,
+   "protocolo": "Wi-Fi y Matter",
    "asistentes": "Alexa, Atajos de Siri y Google Home; asistente de voz integrado «Hello, Rocky»",
-   "necesita_hub": "No",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 18500,
+   "vaciado_auto": true,
+   "lavado_mopas": true,
+   "secado_mopas": true,
+   "altura_cm": 10.3
   },
   "specs_extra": {
-   "Succión (Pa)": 18500,
-   "Mopas": "Lavado con agua a 75 °C",
-   "Vaciado automático": "No confirmado en la página oficial consultada"
+   "Mopas": "Lavado con agua a 75 °C"
   },
   "puntuaciones_editor": {
    "facilidad": 8,
@@ -10912,6 +10969,10 @@
    {
     "titulo": "Roborock España · Qrevo Curv",
     "url": "https://es.roborock.com/products/roborock-qrevo-curv"
+   },
+   {
+    "titulo": "Roborock EE. UU. · Qrevo Curv, página oficial",
+    "url": "https://us.roborock.com/pages/roborock-qrevo-curv"
    }
   ],
   "no_ideal_para": "Quien busque el robot más barato con base.",
@@ -12766,12 +12827,10 @@
    "tipo": "Robot aspirador y friegasuelos",
    "protocolo": null,
    "asistentes": "Alexa y Asistente de Google",
-   "necesita_hub": "No (se controla con la app Xiaomi Home)",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 5000,
+   "altura_cm": 9.7
   },
   "specs_extra": {
-   "Succión (Pa)": 5000,
    "Navegación": "Láser LDS con mapas",
    "Depósitos": "Polvo 520 ml, agua 260 ml",
    "Escalones": "Sube hasta 20 mm"
@@ -12833,15 +12892,14 @@
    "tipo": "Robot aspirador y friegasuelos con base de vaciado",
    "protocolo": null,
    "asistentes": "Alexa y Google Home",
-   "necesita_hub": "No (se controla con la app Roborock)",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 8000,
+   "vaciado_auto": true,
+   "altura_cm": 9.9,
+   "autonomia_min": 150
   },
   "specs_extra": {
-   "Succión (Pa)": 8000,
    "Navegación": "Láser (LiDAR PreciSense) con mapas de varias plantas",
-   "Vaciado automático": "Sí, hasta 7-9 semanas",
-   "Altura": "9,9 cm"
+   "Autovaciado": "Hasta 7-9 semanas sin vaciar"
   },
   "puntuaciones_editor": {
    "facilidad": 9,
@@ -12871,6 +12929,10 @@
    {
     "titulo": "Roborock España · serie Q7 (página oficial)",
     "url": "https://es.roborock.com/pages/roborock-q7-series"
+   },
+   {
+    "titulo": "Roborock España · Q7 L5+, tienda oficial (especificaciones)",
+    "url": "https://es.roborock.com/products/roborock-q7-l5-plus"
    }
   ],
   "para_que": "Aspirar y fregar sin acordarte de vaciar el depósito"
@@ -12895,13 +12957,15 @@
    "tipo": "Robot aspirador y friegasuelos con base de vaciado",
    "protocolo": null,
    "asistentes": "Alexa, Siri y Asistente de Google",
-   "necesita_hub": "No",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 6000,
+   "vaciado_auto": true,
+   "lavado_mopas": false,
+   "secado_mopas": false,
+   "altura_cm": 9.63,
+   "autonomia_min": 285
   },
   "specs_extra": {
-   "Succión (Pa)": 6000,
-   "Vaciado automático": "Bolsa de 4 l, hasta 90 días",
+   "Autovaciado": "Bolsa de 4 l, hasta 90 días",
    "Batería": "5200 mAh, hasta 285 min",
    "Depósito de agua": "150 ml"
   },
@@ -12938,6 +13002,14 @@
    {
     "titulo": "Tom's Guide · análisis",
     "url": "https://www.tomsguide.com/home/dreame-d10-plus-gen-2-review"
+   },
+   {
+    "titulo": "Dreame España · Robot Aspirador D10 Plus Gen 2, tienda oficial (especificaciones)",
+    "url": "https://es.dreametech.com/products/robot-aspirador-d10-plus-gen-2"
+   },
+   {
+    "titulo": "Dreame EE. UU. · comparativa oficial D10 Plus Gen 2 / L40 Ultra / X60 Ultra",
+    "url": "https://www.dreametech.com/pages/robot-vacuum-and-mop-comparison/d10-plus-gen2-robot-vacuum-vs-l40ultra-robot-vacuum-vs-x60-ultra-robot-vacuum"
    }
   ],
   "para_que": "Aspirar a diario sin vaciar el depósito durante meses"
@@ -12962,15 +13034,16 @@
    "tipo": "Robot aspirador y friegasuelos con base AutoWash",
    "protocolo": null,
    "asistentes": "Alexa, Siri y Asistente de Google",
-   "necesita_hub": "No (se controla con la app Roomba Home)",
-   "suscripcion": null,
-   "guardado_local": null
+   "vaciado_auto": true,
+   "lavado_mopas": true,
+   "secado_mopas": true,
+   "altura_cm": 8.35,
+   "autonomia_min": 200
   },
   "specs_extra": {
    "Navegación": "Láser (ClearView LiDAR) con mapas",
    "Base": "Vacía el polvo hasta 3 meses, lava las mopas y las seca con calor a 45 °C",
-   "Mopas": "DualClean; se levantan 10 mm en alfombras",
-   "Altura": "8,4 cm (3,29 pulgadas)"
+   "Mopas": "DualClean; se levantan 10 mm en alfombras"
   },
   "puntuaciones_editor": {
    "facilidad": 8,
@@ -13001,6 +13074,14 @@
    {
     "titulo": "iRobot España · Roomba Plus 415 Combo (página oficial)",
     "url": "https://www.irobot.es/es/roomba-plus-415-combo-robot-plus-autowash-dock/G285020.html"
+   },
+   {
+    "titulo": "iRobot Reino Unido · Roomba Plus 415 Combo (dimensiones en cm)",
+    "url": "https://www.irobot.co.uk/en_GB/roomba-plus-415-combo/G285242.html"
+   },
+   {
+    "titulo": "iRobot · soporte oficial, «All Roomba Features and Compatible Parts» (autonomía)",
+    "url": "https://homesupport.irobot.com/s/article/163"
    }
   ],
   "para_que": "Aspirar y fregar sin lavar mopas a mano"
@@ -13025,15 +13106,15 @@
    "tipo": "Robot aspirador y friegasuelos con base multifunción",
    "protocolo": "Matter (llegará con una actualización)",
    "asistentes": "Alexa, Siri y Google Home",
-   "necesita_hub": "No",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 18500,
+   "vaciado_auto": true,
+   "lavado_mopas": true,
+   "secado_mopas": true,
+   "altura_cm": 9.65
   },
   "specs_extra": {
-   "Succión (Pa)": 18500,
    "Base": "Lava las mopas hasta 75 °C, las seca con aire a 45 °C y vacía el polvo hasta 65 días",
-   "Mopas": "Dos giratorias; se levantan 10 mm en alfombras",
-   "Altura": "9,65 cm"
+   "Mopas": "Dos giratorias; se levantan 10 mm en alfombras"
   },
   "puntuaciones_editor": {
    "facilidad": 8,
@@ -13064,6 +13145,10 @@
    {
     "titulo": "Roborock España · Qrevo S Pro (página oficial)",
     "url": "https://es.roborock.com/pages/roborock-qrevo-s-pro"
+   },
+   {
+    "titulo": "Roborock España · Qrevo S Pro, tienda oficial (especificaciones)",
+    "url": "https://es.roborock.com/products/roborock-qrevo-s-pro"
    }
   ],
   "para_que": "Aspirar y fregar casi sin tocar nada: la base se ocupa del resto"
@@ -13088,13 +13173,14 @@
    "tipo": "Robot aspirador y friegasuelos con estación Omni",
    "protocolo": null,
    "asistentes": null,
-   "necesita_hub": "No",
-   "suscripcion": null,
-   "guardado_local": null
+   "succion_pa": 25000,
+   "vaciado_auto": true,
+   "lavado_mopas": true,
+   "secado_mopas": true,
+   "altura_cm": 8.1,
+   "autonomia_min": 210
   },
   "specs_extra": {
-   "Succión (Pa)": 25000,
-   "Altura": "8,1 cm (láser integrado en el cuerpo)",
    "Base": "Vacía el polvo, lava las mopas a 75 °C y las seca con aire a 45 °C",
    "Mopa": "Se levanta hasta 9 mm en alfombras"
   },
@@ -13127,6 +13213,14 @@
    {
     "titulo": "Ecovacs · Deebot T50 Pro Omni Gen3 (página oficial)",
     "url": "https://www.ecovacs.com/global/deebot-robotic-vacuum-cleaner/t50-pro-omni-gen-3"
+   },
+   {
+    "titulo": "Ecovacs Francia · DEEBOT T50 PRO OMNI Gen3 Blanc, tabla técnica oficial",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t50-pro-omni-gen3-white"
+   },
+   {
+    "titulo": "Ecovacs Reino Unido · DEEBOT T50 PRO OMNI Gen3 (pack), tabla técnica oficial",
+    "url": "https://www.ecovacs.com/uk/shop/deebot-robotic-vacuum-cleaner/bundle-deebot-t50-pro-omni-gen3-accessories"
    }
   ],
   "para_que": "Aspirar y fregar debajo de sofás y camas bajas"

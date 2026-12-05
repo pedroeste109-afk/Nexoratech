@@ -62,6 +62,34 @@ class Piezas(unittest.TestCase):
         self.assertEqual(f["clave"], "r:bateria_mah")
         self.assertIn(len(f["opciones"]), (3, 4))
 
+    def test_nombre_comun(self):  # un dato común a varias categorías: el nombre que vale para todas
+        self.assertEqual(b.nombre_comun(["Sistema y apps", "Sistema"]), "Sistema")
+        self.assertEqual(b.nombre_comun(["Tamaño de pantalla", "Tamaño"]), "Tamaño")
+        self.assertEqual(b.nombre_comun(["Batería", "Batería"]), "Batería")
+        self.assertEqual(b.nombre_comun(["Masa", "Peso"]), "Masa")  # sin palabras en común: el más corto
+
+    def test_datos_propios_del_apartado(self):  # un apartado con "grupos" propios no usa los de su categoría
+        de_cat = [{"nombre": "A", "campos": [{"id": "x", "etiqueta": "X", "tipo": "texto"}]}]
+        propios = [{"nombre": "B", "campos": [{"id": "y", "etiqueta": "Y", "tipo": "texto"}]}]
+        cat = {"id": "c", "grupos": de_cat, "subcategorias": [{"id": "uno", "nombre": "Uno", "grupos": propios},
+                                                              {"id": "dos", "nombre": "Dos"}]}
+        self.assertEqual(list(b.campos_de(cat, {"subcategoria": "uno"})), ["y"])
+        self.assertEqual(list(b.campos_de(cat, {"subcategoria": "dos"})), ["x"])
+        self.assertEqual(list(b.campos_de(cat)), ["x"])
+
+    def test_si_no_en_palabras(self):  # true/false de los datos oficiales: «Sí» / «No tiene», nunca «True»
+        self.assertEqual(b.valor_campo({"tipo": "si_no"}, True), "Sí")
+        self.assertEqual(b.valor_campo({"tipo": "si_no"}, False), "No tiene")
+
+    def test_atajo_de_marca(self):  # «marca» no va en «f», y un atajo puede llevar varias
+        datos = {"a": {"marca": "Sony", "f": {}}, "b": {"marca": "Apple", "f": {"t:sistema": "iOS"}}}
+        h = b.atajos_html({"id": "x", "atajos": [{"nombre": "Sony", "filtro": {"marca": "Sony"}},
+                                                 {"nombre": "Las dos", "filtro": {"marca": ["Sony", "Apple"]}},
+                                                 {"nombre": "Nadie", "filtro": {"marca": "Nokia"}}]}, datos)
+        self.assertIn(">Sony</button>", h)
+        self.assertIn(">Las dos</button>", h)
+        self.assertNotIn("Nadie", h)
+
 
 class Paginas(unittest.TestCase):
     """El panel nuevo en las páginas generadas (una sola generación para todas)."""
@@ -121,6 +149,33 @@ class Paginas(unittest.TestCase):
         en_sec = set(re.findall(r'data-nombre="([^"]+)" data-aps="mandos" data-solo', sec))
         self.assertTrue(en_ap)
         self.assertEqual(en_sec, en_ap)
+
+    def test_comun_con_nombre_comun(self):  # Ocio: «Sistema» de Cine y Teles juntos, no «Sistema y apps» (el de Cine)
+        h = self.pagina("categoria-ocio.html")
+        comunes = re.findall(r'data-nombre="([^"]+)" data-aps="[^"]*\btelevisores\b[^"]*" hidden', h)
+        self.assertIn("Sistema", comunes)
+        self.assertNotIn("Sistema y apps", comunes)
+
+    def test_hueco_de_la_barra(self):  # el hueco para la barra del móvil, solo donde hay barra
+        self.assertIn('class="envoltura-ancha listado con-barra"', self.pagina("categoria-moviles.html"))
+        h = self.pagina("ofertas.html")
+        self.assertIn("data-listado", h)
+        self.assertNotIn("con-barra", h)
+
+    def test_robots_con_sus_datos(self):  # antes, los de domótica («Necesita centralita»…)
+        h = self.pagina("producto-roborock-saros-10r.html")
+        self.assertIn(">Vaciado automático<", h)
+        self.assertNotIn("Necesita centralita", h)
+
+    def test_barras_con_sus_datos(self):  # antes, los de las teles (resolución, brillo, HDR)
+        h = self.pagina("producto-samsung-hw-b450f.html")
+        self.assertIn(">Canales<", h)
+        self.assertNotIn(">Brillo<", h)
+
+    def test_comparador_con_datos_del_apartado(self):
+        db = (self.salida / "assets" / "db.js").read_text(encoding="utf-8")
+        self.assertIn('"vaciado_auto"', db)
+        self.assertIn('"hdmi_earc"', db)
 
     def test_sin_barras_dobles(self):
         for f in self.salida.glob("*.html"):

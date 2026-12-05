@@ -102,6 +102,8 @@ def valor_campo(campo, valor):
         return "—"
     if valor is False:  # confirmado que no lo tiene
         return "No tiene"
+    if valor is True:  # dato sí/no (p. ej. «Vaciado automático»)
+        return "Sí"
     if campo.get("tipo") == "numero":
         u = campo.get("unidad", "")
         sep = "" if u in ('"',) else " "
@@ -131,7 +133,7 @@ def cargar():
         elif "amzn.to/" not in url and tag and f"tag={tag}" not in url:
             avisar(f"{p['id']}: el enlace NO lleva la etiqueta {tag} -> no genera comision")
         # Campos tecnicos desconocidos
-        conocidos = {c["id"] for g in cats[p["categoria"]]["grupos"] for c in g["campos"]}
+        conocidos = set(campos_de(cats[p["categoria"]], p))  # los de su apartado, si los tiene
         for k in (p.get("specs") or {}):
             if k not in conocidos:
                 avisar(f"{p['id']}: dato tecnico '{k}' no esta en el esquema (muevelo a specs_extra)")
@@ -602,6 +604,11 @@ CAMPOS_INFO = {
     "iluminacion": ("sol", "diseno"), "material": ("tipo", "diseno"), "carga_max_kg": ("peso", "diseno"),
     "altura_usuario": ("personas", "diseno"), "reclinable": ("tipo", "diseno"), "reposabrazos": ("tipo", "diseno"),
     "soporte_lumbar": ("salud", "diseno"), "juegos": ("velocidad", "imagen"),
+    # Robots aspiradores y barras de sonido: datos propios del apartado (4/12/2026)
+    "succion_pa": ("velocidad", "basico"), "vaciado_auto": ("hub", "basico"), "lavado_mopas": ("agua", "basico"),
+    "secado_mopas": ("sol", "basico"), "altura_cm": ("barras", "diseno"), "autonomia_min": ("bateria", "energia"),
+    "canales": ("altavoz", "sonido"), "dolby_atmos": ("onda", "sonido"), "subwoofer": ("altavoz", "sonido"),
+    "potencia_audio_w": ("rayo", "sonido"), "hdmi_earc": ("cable", "conexion"),
 }
 
 # Nombre corto de un dato en las tarjetas (si el del esquema es largo o es una pregunta).
@@ -615,6 +622,9 @@ ETIQUETA_CORTA = {
     "bateria_mah": "Batería", "ram_gb": "RAM", "frecuencia_hz": "Frecuencia", "tiempo_respuesta_ms": "Respuesta",
     "carga_max_kg": "Peso máx.", "soporte_lumbar": "Lumbar", "cinco_g": "5G", "lector_discos": "Discos", "pulgadas": "Tamaño",
     "compatibilidad": "Para", "grafica": "Gráfica",
+    "succion_pa": "Succión", "vaciado_auto": "Vaciado", "lavado_mopas": "Lava mopas", "secado_mopas": "Seca mopas",
+    "altura_cm": "Altura", "autonomia_min": "Autonomía", "dolby_atmos": "Atmos", "potencia_audio_w": "Potencia",
+    "hdmi_earc": "eARC",
 }
 
 # Datos clave de la tarjeta (3 o 4), por apartado; si no hay, por categoría; si no, los 4 primeros datos.
@@ -635,7 +645,8 @@ DATOS_CLAVE = {
     "energia": ["capacidad_mah", "potencia_w", "conexion", "peso_g"],
     "monitores": ["pantalla", "conexion", "tipo", "peso_g"],
     "hogar": ["tipo", "protocolo", "asistentes", "necesita_hub"],
-    "robots": ["tipo", "protocolo", "asistentes", "suscripcion"],
+    "robots": ["succion_pa", "vaciado_auto", "lavado_mopas", "altura_cm"],
+    "barras": ["canales", "dolby_atmos", "subwoofer", "potencia_audio_w"],
     "camaras": ["video_max", "sumergible_m", "bateria_min", "peso_g"],
     "drones": ["camara", "video_max", "tiempo_vuelo_min", "peso_g"],
     "relojes": ["pantalla", "bateria_dias", "gps", "resistencia"],
@@ -651,14 +662,21 @@ DATOS_CLAVE = {
 DATOS_CLAVE_HOGAR_CAMARAS = ["tipo", "guardado_local", "suscripcion", "protocolo"]
 
 
-def campos_de(cat):
-    return {c["id"]: c for g in cat["grupos"] for c in g["campos"]}
+def grupos_de(cat, p=None):
+    """Los grupos de datos técnicos de un producto: los de su apartado si los tiene (esquema.json >
+    subcategorias > "grupos", p. ej. Robots aspiradores dentro de Hogar); si no, los de su categoría."""
+    s = subcat_de(p, cat) if p is not None else None
+    return (s or {}).get("grupos") or cat["grupos"]
+
+
+def campos_de(cat, p=None):
+    return {c["id"]: c for g in grupos_de(cat, p) for c in g["campos"]}
 
 
 def claves_de(p, cat):
     """Ids de los datos clave para la tarjeta de este producto."""
     s = subcat_de(p, cat)
-    campos = campos_de(cat)
+    campos = campos_de(cat, p)
     lista = (s or {}).get("datos_clave") or cat.get("datos_clave")
     if not lista:
         if cat["id"] == "hogar" and s and s["id"] == "camaras":
@@ -682,7 +700,7 @@ def valor_corto(texto, largo=20):
 
 def datos_clave(p, cat):
     """[(icono, etiqueta corta, valor corto, valor entero)] para la tarjeta. Sin dato: «—»."""
-    campos = campos_de(cat)
+    campos = campos_de(cat, p)
     specs = p.get("specs") or {}
     out = []
     for cid in claves_de(p, cat):
@@ -865,6 +883,44 @@ def ids_redes(sitio):
     return out
 
 
+CIFRAS = {}  # la rellena main(): productos, marcas y apartados, para el pie de todas las páginas
+
+# Iconos de redes del pie (dibujo aprobado el 5/12/2026). Enlaces en esquema.json > sitio > redes.
+REDES = {
+    "tiktok": ("TikTok", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+                         'aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.3 4.4 5 4.6"/></svg>'),
+    "instagram": ("Instagram", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+                               '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/>'
+                               '<circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>'),
+    "youtube": ("YouTube", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" '
+                           'fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="var(--banda)"/></svg>'),
+}
+
+
+def redes_html(redes, nombre):
+    """Iconos de las redes que tienen enlace https (las vacías no salen)."""
+    enlaces = []
+    for red, (titulo, icono) in REDES.items():
+        url = ((redes or {}).get(red) or "").strip()
+        if not url:
+            continue
+        if not url.startswith("https://"):
+            avisar(f"redes.{red}: «{url}» no empieza por https://; no sale en el pie.")
+            continue
+        enlaces.append(f'<a href="{e(url)}" target="_blank" rel="me noopener" '
+                       f'aria-label="{titulo} de {e(nombre)} (se abre en otra pestaña)">{icono}</a>')
+    return f'<nav class="redes" aria-label="Redes sociales">{"".join(enlaces)}</nav>' if enlaces else ""
+
+
+def pie_numeros():
+    """Cifras del pie: antes eran una banda propia en la portada (pie_cifras); desde el 5/12/2026, en el pie de todas."""
+    if not CIFRAS:
+        return ""
+    return (f'<span><b>{CIFRAS["productos"]}</b> productos</span><span><b>{CIFRAS["marcas"]}</b> marcas</span>'
+            f'<span><b>{CIFRAS["apartados"]}</b> apartados</span>{"<span>Precios con fecha</span>" if PRECIOS else ""}'
+            '<span>Comisión de Amazon, sin coste para ti</span>')
+
+
 def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", jsonld=None, extra_head=""):
     activo = SECCION_DE[activo]["id"] if activo in SECCION_DE else activo  # una categoría marca su sección
     nav = "".join(
@@ -962,12 +1018,18 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 </main>
 <footer class="pie">
   <div class="envoltura">
+    <div class="pie-fila">
+      <a class="logo pie-logo" href="index.html">{ICONO_LOGO}<span>{e(sitio["nombre"])}</span></a>
+      <div class="pie-nav">
+        <nav class="pie-enlaces" aria-label="Sobre la web"><a href="contacto.html">Contacto</a><a href="como-elegimos.html">Cómo elegimos</a></nav>
+        {redes_html(sitio.get("redes"), sitio["nombre"])}
+      </div>
+    </div>
+    <div class="pie-fila pie-fila-2">
+      <p class="pie-numeros">{pie_numeros()}</p>
+      <nav class="pie-legal" aria-label="Legal"><a href="aviso-legal.html">Aviso legal y afiliados</a><a href="privacidad.html">Privacidad y cookies</a></nav>
+    </div>
     <p class="aviso-afiliados"><strong>Aviso de afiliados:</strong> como Afiliado de Amazon, {e(sitio["nombre"])} obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los botones «Ver en Amazon» son enlaces de afiliado: a ti no te cuesta nada más.</p>
-    <nav class="pie-enlaces" aria-label="Legal">
-      <a href="como-elegimos.html">Cómo elegimos</a>
-      <a href="aviso-legal.html">Aviso legal y afiliados</a>
-      <a href="privacidad.html">Privacidad y cookies</a>
-    </nav>
     <p class="pie-marca">Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.{' Precios orientativos: el precio válido es el que muestra Amazon en el momento de la compra.' if PRECIOS else ''}</p>
   </div>
 </footer>
@@ -1065,7 +1127,7 @@ def temas_html(p, cat):
     si su texto usa una palabra técnica del glosario, la explicación corta debajo."""
     specs = p.get("specs") or {}
     por_tema = {}
-    for g in cat["grupos"]:
+    for g in grupos_de(cat, p):
         for c in g["campos"]:
             ic, tema = CAMPOS_INFO.get(c["id"], ("info", "otros"))
             por_tema.setdefault(tema, []).append((c, ic))
@@ -1192,7 +1254,7 @@ def tarjeta(p, cat, extra=None):
 
 def resumen_datos(p, cat, n=8):
     """Celdas del resumen: los datos clave y, detrás, otros datos confirmados (hasta n). Sin dato: «—»."""
-    campos = campos_de(cat)
+    campos = campos_de(cat, p)
     specs = p.get("specs") or {}
     ids = claves_de(p, cat)
     ids += [c for c in campos if c not in ids and valor_campo(campos[c], specs.get(c)) != "—"]
@@ -1283,7 +1345,7 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
     ld = {k: v for k, v in ld.items() if v is not None}
     # Menú de partes de la ficha (fijo arriba al bajar), resumen y columna de precio
     temas_pres = [(t, n) for t, n, _ in TEMAS
-                  if any(CAMPOS_INFO.get(c["id"], ("info", "otros"))[1] == t for g in cat["grupos"] for c in g["campos"])]
+                  if any(CAMPOS_INFO.get(c["id"], ("info", "otros"))[1] == t for g in grupos_de(cat, p) for c in g["campos"])]
     partes = ([("resumen", "Resumen")] + [("tema-" + t, n) for t, n in temas_pres] + [("analisis", "Análisis")]
               + ([("comparar", "Comparar")] if hermanos else []))
     ficha_nav = ('<nav class="ficha-nav" aria-label="Partes de la ficha" data-ficha-nav><div class="ficha-nav-dentro envoltura">'
@@ -1644,7 +1706,7 @@ def filtro_campo(c, prods):
 def filtros_de(s, cat, prods):
     """Qué filtros tiene sentido ofrecer en este apartado y los datos de cada producto para filtrar.
     Devuelve (filtros de datos técnicos —ver `filtro_campo`—, criterios, datos). Solo datos de productos.json."""
-    campos = campos_de(cat)
+    campos = campos_de(cat, prods[0])  # los del apartado, si tiene propios
     orden = claves_de(prods[0], cat) + [c for c in campos if c not in claves_de(prods[0], cat)]
     filtros = [f for f in (filtro_campo(campos[cid], prods) for cid in orden) if f]
     criterios = [ej for ej in cat["ejes"] if sum(1 for p in prods if p["_punt"].get(ej["id"]) is not None) >= 2]
@@ -1730,6 +1792,18 @@ def arbol_categorias(sec, aps, actual=None):
             f'<ul class="opciones arbol-hijos">{filas}</ul></li></ul></nav>')
 
 
+def nombre_comun(etiquetas):
+    """Nombre de un dato común a varias categorías que se llama distinto en cada una: las palabras con que
+    empiezan todos («Sistema y apps» + «Sistema» → «Sistema»); si no comparten ninguna, el más corto."""
+    trozos = [t.split() for t in etiquetas]
+    comun = []
+    for palabras in zip(*trozos):
+        if any(p != palabras[0] for p in palabras):
+            break
+        comun.append(palabras[0])
+    return " ".join(comun) or min(etiquetas, key=len)
+
+
 def campos_seccion(aps):
     """Los datos técnicos en la página de una sección (salen al marcar apartados, lo hace app.js):
     - con un solo apartado marcado, los mismos filtros que en su página: clave «<clave>@<apartado>», «solo»;
@@ -1741,7 +1815,7 @@ def campos_seccion(aps):
             out.append(fc)
     por_campo, orden = {}, []
     for ap, c, suyos in aps:
-        campos = campos_de(c)
+        campos = campos_de(c, suyos[0])
         claves = claves_de(suyos[0], c)
         for cid in claves + [x for x in campos if x not in claves]:
             campo = campos[cid]
@@ -1749,12 +1823,14 @@ def campos_seccion(aps):
                 continue
             k = (cid, campo.get("tipo"))
             if k not in por_campo:
-                por_campo[k] = (campo, [], [])
+                por_campo[k] = (campo, [], [], [])
                 orden.append(k)
             por_campo[k][1].append(ap["id"])
             por_campo[k][2].extend(suyos)
+            por_campo[k][3].append(campo["etiqueta"])
     for k in orden:
-        campo, ids, suyos = por_campo[k]
+        campo, ids, suyos, etiquetas = por_campo[k]
+        campo = {**campo, "etiqueta": nombre_comun(etiquetas)}  # el de una categoría no vale para las demás
         fc = filtro_campo(campo, suyos) if len(ids) >= 2 else None
         if fc:
             fc.update(aps=ids, solo=False)
@@ -1956,11 +2032,15 @@ def columna_ofertas(prods):
 
 def atajos_html(s, datos):
     """Atajos de un toque encima del listado (esquema.json > apartado > "atajos": [{"nombre", "filtro"}]).
-    «Todos» los quita. Un atajo cuyo filtro no tiene ningún producto no sale. Sin atajos, no hay fila."""
+    «Todos» los quita. Un atajo cuyo filtro no tiene ningún producto no sale. Sin atajos, no hay fila.
+    Un filtro puede ser de marca ({"marca": "Sony"}) y llevar varios valores ({"marca": ["Sony", "Apple"]})."""
+    def tiene(d, k, v):
+        valor = d.get("marca") if k == "marca" else d["f"].get(k)
+        return valor in (v if isinstance(v, list) else [v])
     validos = []
     for a in (s or {}).get("atajos") or []:
         filtro = a.get("filtro") or {}
-        if a.get("nombre") and filtro and all(any(d["f"].get(k) == v for d in datos.values()) for k, v in filtro.items()):
+        if a.get("nombre") and filtro and all(any(tiene(d, k, v) for d in datos.values()) for k, v in filtro.items()):
             validos.append(a)
         else:
             avisar(f"Atajo «{a.get('nombre')}» de {s['id']}: ningún producto tiene ese filtro; no sale")
@@ -1987,7 +2067,7 @@ def listado_apartado(s, cat, prods, sec, aps=None, otros=None):
     nombre = sec["corto"] if aps else s["nombre"]
     atajos = "" if aps else atajos_html(s, datos)
     return f"""
-<div class="envoltura-ancha listado" data-listado{dato_ap}>
+<div class="envoltura-ancha listado con-barra" data-listado{dato_ap}>
   <div class="listado-herramientas">
     <button type="button" class="btn-filtros" data-filtros-abrir aria-controls="filtros" aria-expanded="true">{icono("filtros")}Filtros <span class="contador" data-filtros-n hidden></span></button>
     <label class="caja-buscar buscar-lista">{icono("lupa")}<span class="sr">Buscar en {e(nombre)}</span><input type="search" placeholder="Buscar en {e(nombre)}…" autocomplete="off" data-buscar-lista></label>
@@ -2379,7 +2459,28 @@ def bloque_comparativas(aps):
 </section>"""
 
 
+LOGOS = PLANTILLA / "logos"  # se copian a assets/logos/ (origen y reglas en plantilla/logos/LEEME.md)
+
+
+def logo_marca(marca):
+    """Logo de la marca como imagen (con sus colores), o "" si no hay archivo.
+    Archivo: plantilla/logos/<marca en minúsculas, sin espacios ni guiones>.svg, recortado a su dibujo (viewBox).
+    Los logos con letras, más bajos, para que todos pesen lo mismo a la vista."""
+    slug = re.sub(r"[^a-z0-9]", "", marca.lower())
+    f = LOGOS / f"{slug}.svg"
+    if not f.is_file():
+        return ""
+    vb = re.search(r'viewBox="([^"]+)"', f.read_text(encoding="utf-8"))
+    ancho, alto = (float(x) for x in vb.group(1).split()[2:]) if vb else (1.0, 1.0)
+    r = ancho / alto
+    clase, h = (" ancho", 26) if r > 5 else ((" medio", 34) if r > 1.5 else ("", 40))
+    return (f'<img class="marca-logo{clase}" src="assets/logos/{slug}.svg" alt="{e(marca)}" '
+            f'width="{round(h * r)}" height="{h}" loading="lazy" decoding="async">')
+
+
 def bloque_marcas(prods):
+    """Las 12 marcas con más productos, en tarjetas iguales que se pasan de lado, sin número (5/12/2026, capturas del propietario):
+    cada una con su logo y sus colores; la que no tenga logo, con su nombre."""
     cuenta = {}
     for p in prods:
         if p.get("marca"):
@@ -2387,22 +2488,24 @@ def bloque_marcas(prods):
     top = sorted(cuenta.items(), key=lambda x: (-x[1], x[0].lower()))[:12]
     if not top:
         return ""
-    enlaces = "".join(f'<a class="marca" href="index.html?q={quote(m)}">{e(m)}<small>{n}</small></a>' for m, n in top)
+
+    def enlace(m, n):
+        logo = logo_marca(m)
+        if logo:
+            return f'<a class="marca con-logo" href="index.html?q={quote(m)}" title="{e(m)}">{logo}</a>'
+        return f'<a class="marca" href="index.html?q={quote(m)}">{e(m)}</a>'
+    enlaces = "".join(enlace(m, n) for m, n in top)
+    # Se pasan de lado (5/12/2026, dibujo aprobado): con el dedo, o con las flechas, que enseña app.js.
+    flecha = ('<button class="flecha flecha-{lado}" type="button" aria-label="{texto}" data-flecha="{paso}" hidden>'
+              '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" '
+              'stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg></button>')
     return f"""
 <section class="envoltura">
   <div class="titulo-seccion"><h2>Marcas</h2><p class="sub">Toca una para buscarla</p></div>
-  <div class="marcas">{enlaces}</div>
-</section>"""
-
-
-def pie_cifras(prods):
-    n_marcas = len({p["marca"] for p in prods if p.get("marca")})
-    n_aps = len({p["_ap"] for p in prods})
-    return f"""
-<section class="pie-cifras">
-  <div class="envoltura">
-    <p><b>{len(prods)} productos</b><span>{n_marcas} marcas</span><span>{n_aps} apartados</span>{"<span>Precios con fecha</span>" if PRECIOS else ""}
-    <span>Comisión de Amazon, sin coste para ti</span><a class="mas" href="como-elegimos.html">Cómo elegimos</a></p>
+  <div class="carrusel" data-carrusel>
+    {flecha.format(lado="izq", texto="Marcas anteriores", paso="-1", d="M15 5l-7 7 7 7")}
+    <div class="marcas">{enlaces}</div>
+    {flecha.format(lado="der", texto="Más marcas", paso="1", d="M9 5l7 7-7 7")}
   </div>
 </section>"""
 
@@ -2425,7 +2528,6 @@ def pag_inicio(prods, sitio, cats, guias):
         bloque_comparativas(aps),
         guias_html,
         bloque_marcas(prods),
-        pie_cifras(prods),
     ])
     return pagina(f"{sitio['nombre']} · {sitio['lema']}",
                   "Comparativas de tecnología para Amazon España: elige cuánto quieres gastar y mira los productos con mejor nota, con datos oficiales y precio con fecha."
@@ -2655,6 +2757,54 @@ def pag_ofertas(prods, sitio, cats):
 PRODUCTOS_TODOS = []
 
 
+# Temas de la página de Contacto: (asunto del correo, texto de la tarjeta, dibujo 48×48, preguntas que se escriben solas)
+TEMAS_CONTACTO = [
+    ("Ayuda para elegir", "Quiero ayuda para elegir",
+     '<path d="M6 9h5l4 22h22l4-15H13"/><circle cx="18" cy="38" r="2.5"/><circle cx="33" cy="38" r="2.5"/>',
+     "Qué buscas:\nPara qué lo vas a usar:\n"),
+    ("Dato incorrecto", "He visto un dato incorrecto",
+     '<path d="M30 9l9 9-20 20H10v-9z"/><path d="M26 13l9 9"/>',
+     "Producto (nombre o enlace):\nQué dato está mal:\nDónde lo has visto bien (enlace oficial, si lo tienes):\n"),
+    ("Algo no funciona", "Algo no funciona en la web",
+     '<rect x="15" y="14" width="18" height="24" rx="9"/><path d="M24 20v18M19 9l3 5M29 9l-3 5M15 23H8M33 23h7M15 32H9M33 32h6"/>',
+     "Página (enlace):\nQué ha pasado:\nMóvil u ordenador:\n"),
+    ("Idea para mejorar", "Tengo una idea para mejorar",
+     '<path d="M18 31c-3-2.5-5-6-5-10a11 11 0 0 1 22 0c0 4-2 7.5-5 10v3H18z"/><path d="M19 39h10M21 43h6"/>', ""),
+    ("Producto que falta", "Echo en falta un producto",
+     '<path d="M8 15l16-7 16 7v18l-16 7-16-7z"/><path d="M8 15l16 7 16-7M24 22v18"/>',
+     "Producto:\nPara qué apartado:\n"),
+    ("Privacidad", "Privacidad y mis datos",
+     '<path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/><path d="M18 24l4 4 8-8"/>', ""),
+    ("Otro tema", "Otro tema",
+     '<circle cx="13" cy="24" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="35" cy="24" r="3"/>', ""),
+]
+
+
+def pag_contacto(sitio, cats):
+    """Contacto (5/12/2026, captura del propietario): una tarjeta por tema que abre el correo con el asunto ya puesto
+    (y unas preguntas, si ayudan). Sin formularios: la web sigue sin recoger datos (ver Privacidad)."""
+    correo = ((sitio.get("titular") or {}).get("email") or "").strip()
+    if not correo:
+        avisar("Contacto: falta 'email' en datos/esquema.json > sitio > titular; las tarjetas no abren el correo.")
+
+    def tarjeta(asunto, texto, dibujo, preguntas):
+        href = f"mailto:{correo}?subject={quote(sitio['nombre'] + ' · ' + asunto, safe='')}"
+        if preguntas:
+            href += f"&body={quote(preguntas, safe='')}"
+        return (f'<a class="contacto-tema" href="{e(href)}"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" '
+                f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{dibujo}</svg><span>{e(texto)}</span></a>')
+    cuerpo = f"""
+<section class="envoltura contacto">
+  <h1>Contacto</h1>
+  <p class="contacto-intro">¿De qué quieres hablar? Elige un tema y se abrirá tu correo con el asunto ya escrito. Leemos todos los mensajes.</p>
+  <div class="contacto-temas">{"".join(tarjeta(*t) for t in TEMAS_CONTACTO)}</div>
+  {f'<p class="contacto-nota">¿No se abre tu correo? Escríbenos a <a href="mailto:{e(correo)}">{e(correo)}</a>.</p>' if correo else ""}
+</section>"""
+    return pagina(f"Contacto | {sitio['nombre']}",
+                  "Escríbenos: ayuda para elegir, un dato incorrecto, algo que no funciona o una idea para mejorar la web.",
+                  cuerpo, sitio, cats, canonical="contacto.html")
+
+
 def pag_texto(slug, titulo, html_cuerpo, sitio, cats, desc):
     cuerpo = f'<article class="envoltura texto"><h1>{e(titulo)}</h1>{html_cuerpo}</article>'
     return pagina(f"{titulo} | {sitio['nombre']}", desc, cuerpo, sitio, cats, canonical=f"{slug}.html")
@@ -2761,6 +2911,9 @@ def main():
     for p in productos:
         s = subcat_de(p, cats[p["categoria"]])
         p["_ap"] = s["id"] if s else p["categoria"]
+    CIFRAS.clear()
+    CIFRAS.update(productos=len(productos), marcas=len({p["marca"] for p in productos if p.get("marca")}),
+                  apartados=len({p["_ap"] for p in productos}))
 
     # Cuántos productos tiene cada categoría y si hay ofertas: decide qué sale en el menú.
     for c in cats.values():
@@ -2816,6 +2969,7 @@ def main():
     escribir("ofertas.html", pag_ofertas(productos, sitio, cats))
     for slug, titulo, cuerpo, desc in legales(sitio, cats):
         escribir(f"{slug}.html", pag_texto(slug, titulo, cuerpo, sitio, cats, desc))
+    escribir("contacto.html", pag_contacto(sitio, cats))
     escribir("404.html", pagina(f"Página no encontrada | {sitio['nombre']}", "Página no encontrada",
                                 '<section class="envoltura texto"><h1>Esta página no existe</h1><p><a class="btn btn-prim" href="index.html">Volver al inicio</a></p></section>',
                                 sitio, cats))
@@ -2826,7 +2980,7 @@ def main():
         "categorias": [{"id": c["id"], "nombre": c["nombre"], "corto": c["corto"], "grupos": c["grupos"], "ejes": [{"id": x["id"], "etiqueta": x["etiqueta"]} for x in c["ejes"]]} for c in cats.values()],
         # Secciones y apartados con productos: el comparador compara dentro de un apartado.
         "secciones": [{"id": s["id"], "corto": s["corto"], "apartados": [
-            {"id": a["id"], "nombre": a["nombre"], "cat": cid}
+            {"id": a["id"], "nombre": a["nombre"], "cat": cid, **({"grupos": a["grupos"]} if a.get("grupos") else {})}
             for cid in s["categorias"] for a in apartados_de(cats[cid])
             if any(p["_ap"] == a["id"] for p in productos)]} for s in secciones_con_productos()],
         "precios": PRECIOS,
@@ -2845,6 +2999,9 @@ def main():
     for f in PLANTILLA.iterdir():
         if f.is_file():
             shutil.copyfile(f, SALIDA / "assets" / f.name)
+    (SALIDA / "assets" / "logos").mkdir(exist_ok=True)
+    for f in LOGOS.glob("*.svg"):  # logos de las marcas de la portada
+        shutil.copyfile(f, SALIDA / "assets" / "logos" / f.name)
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
     imagen_compartir(sitio)
 
