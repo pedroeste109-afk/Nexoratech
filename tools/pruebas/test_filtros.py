@@ -2,10 +2,12 @@
 Se lanzan desde la raíz con: python -I -m unittest discover -s 01-web/tools/pruebas
 Generan la web en una carpeta temporal: nunca tocan 01-web/sitio.
 """
+import inspect
 import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_portada as tp  # noqa: E402  (generar() y datos(); sus pruebas no se repiten aquí)
@@ -91,12 +93,138 @@ class Piezas(unittest.TestCase):
         self.assertNotIn("Nadie", h)
 
 
+def producto(**extra):
+    p = {"id": "a", "nombre": "Producto A", "marca": "Marca", "_punt": {"x": 8, "y": 7}}
+    p.update(extra)
+    return p
+
+
+class Receta(unittest.TestCase):
+    """Mejora 2 de la revisión de organización (5/12/2026): los filtros, con una sola receta para todos los
+    listados (apartado, sección y rebajas). Pruebas rápidas: no generan la web."""
+
+    def test_descuento_una_sola_vez(self):
+        hoy = b.HOY.isoformat()
+        self.assertEqual(b.descuento(producto(precio=75, precio_antes=100, precio_fecha=hoy)), 0.25)
+        self.assertEqual(b.descuento(producto(precio=75, precio_antes=100, precio_fecha="2000-01-01")), 0)  # caducada
+        self.assertEqual(b.descuento(producto(precio=75)), 0)
+
+    def test_ordenar_reglas_del_propietario(self):
+        sin = b.opciones_orden([producto()], precios=False)
+        self.assertTrue(sin.startswith('<option value="nota">Mejor nota</option>'))
+        self.assertNotIn("Más vendidos", sin)  # nunca (propietario, 4/12/2026)
+        self.assertNotIn("precio-asc", sin)  # «Más baratos» y «Más caros», solo con precios
+        self.assertIn("<option disabled>Más deseados (aún no disponible)</option>", sin)
+        self.assertIn("<option disabled>Fecha de lanzamiento (aún no disponible)</option>", sin)
+        con = b.opciones_orden([producto()], precios=True)
+        self.assertIn('<option value="precio-asc">Más baratos</option>', con)
+        self.assertIn('<option value="precio-desc">Más caros</option>', con)
+        self.assertIn("<option disabled>Más rebajados (ninguno rebajado ahora)</option>", con)
+        movil = b.opciones_orden([producto()], precios=False, es_movil=True)
+        self.assertIn("AnTuTu (aún no disponible)", movil)
+
+    def test_ordenar_rebajas_primero(self):
+        p = producto(precio=75, precio_antes=100, precio_fecha=b.HOY.isoformat())
+        h = b.opciones_orden([p], precios=True, primero="descuento")
+        self.assertTrue(h.startswith('<option value="descuento">Más rebajados</option>'), h[:80])
+        self.assertEqual(h.count('value="descuento"'), 1)
+
+    def test_ficha_de_cada_producto(self):
+        d = b.ficha_filtro(producto(), {"ap": "x"})
+        self.assertEqual(list(d), ["precio", "nota", "marca", "nuevo", "f", "nombre", "desc"])
+        self.assertEqual(d["f"], {"ap": "x", "c:_nota": 7.5})
+        self.assertNotIn("c:_nota", b.ficha_filtro(producto(_sin_valorar=True), {})["f"])  # «Sin valorar»: sin nota
+        # Revisión del 5/12: la fecha va siempre que el producto la tenga. Antes dependía de que quien llamaba lo
+        # pidiera, y Rebajas no lo pedía: «Fecha de lanzamiento» habría salido activa sin ordenar nada.
+        self.assertEqual(b.ficha_filtro(producto(lanzamiento="2026-01-01"), {})["lanz"], "2026-01-01")
+        self.assertNotIn("lanz", b.ficha_filtro(producto(), {}))  # sin fecha, app.js la toma por vacía
+
+    def test_rebaja_en_numero_redondo(self):  # revisión del 5/12: la columna y la tarjeta, el mismo «−N %»
+        p = producto(precio_antes=199.99, precio=173.0, precio_fecha=b.HOY.isoformat())  # 13,4957 %
+        self.assertEqual(b.pct_rebaja(p), 13)  # redondeando dos veces salía 14
+        self.assertEqual(b.pct_rebaja(producto(precio_antes=100, precio=100, precio_fecha=b.HOY.isoformat())), 0)
+        # Un ,5 justo sube, como Math.round del comparador y del panel (2.ª revisión del 5/12: Python lo bajaba a 12).
+        self.assertEqual(b.pct_rebaja(producto(precio_antes=40, precio=35, precio_fecha=b.HOY.isoformat())), 13)
+
+    def test_rebaja_igual_en_la_tarjeta_y_en_rebajas_ahora(self):  # 2.ª revisión del 5/12: se probaba la cuenta, no su uso
+        p = producto(precio_antes=199.99, precio=173.0, precio_fecha=b.HOY.isoformat(), _imgs=["assets/img/x-pendiente.svg"])
+        with mock.patch.object(b, "PRECIOS", True):
+            self.assertIn("−13 %", b.bloque_precio(p))
+        self.assertIn("−13 %", b.columna_ofertas([p]))  # con el doble redondeo salía −14 %
+
+    def test_tarjeta_compacta_sin_tocar_los_espacios_fijos(self):
+        # Prevención (revisión del 5/12): compactar() no cambia los espacios fijos que lleguen en los textos de los
+        # productos (pegados de Amazon). Hoy no hay ninguno: «−N %» de las tarjetas lleva un espacio normal.
+        self.assertEqual(b.compactar('<p>\n  <b>−13 %</b>  </p>\n'), "<p> <b>−13 %</b> </p>")
+        self.assertIn("compactar(tarjeta(", inspect.getsource(b.main))  # y es lo que usa tarjetas.js
+
+    def test_un_solo_marco(self):
+        h = b.marco_filtros(["<div>bloque</div>"], 5)
+        self.assertEqual(h.count(">Limpiar todo</button>"), 2)  # arriba y en el pie
+        self.assertIn("data-filtros-puestos", h)
+        self.assertIn('Ver <span data-filtros-total>5</span> productos', h)
+        self.assertNotIn("Borrar todo", h)
+
+
+class Marcas(unittest.TestCase):
+    """5/12/2026, captura del propietario: la lista de marcas se baja con la rueda o el dedo (caja con barra,
+    7 a la vista en el ordenador; entera en el móvil), sin «Ver N más». Igual que la de Rebajas."""
+
+    def marcas(self, n):
+        return [producto(id=f"p{i}", marca=f"Marca {i:02d}") for i in range(n)]
+
+    def test_muchas_en_caja_con_barra(self):
+        h = b.filtro_marca(self.marcas(b.OPCIONES_A_LA_VISTA + 1))
+        self.assertIn('<ul class="opciones opciones-marcas opciones-largas">', h)
+        self.assertIn("data-marca-buscar", h)  # el buscador de marcas se queda
+        for viejo in ("Ver ", "marca-extra", "data-marca-mas", "data-vistas"):
+            self.assertNotIn(viejo, h)
+
+    def test_pocas_sin_caja(self):
+        h = b.filtro_marca(self.marcas(b.OPCIONES_A_LA_VISTA))
+        self.assertIn('<ul class="opciones opciones-marcas">', h)
+        self.assertNotIn("data-marca-buscar", h)
+
+    def test_sigue_a_la_categoria(self):
+        self.assertIn(' data-sigue="ap"', b.filtro_marca(self.marcas(3), sigue=True))
+        self.assertNotIn("data-sigue", b.filtro_marca(self.marcas(3)))
+        self.assertEqual(b.filtro_marca(self.marcas(1)), "")  # con una sola marca no hay nada que elegir
+
+    def test_sin_ver_mas_en_el_navegador(self):
+        js = (b.PLANTILLA / "app.js").read_text(encoding="utf-8")
+        css = (b.PLANTILLA / "styles.css").read_text(encoding="utf-8")
+        for viejo in ("plegarMarcas", "data-marca-mas", "data-vistas", "MARCAS_VISTAS"):
+            self.assertFalse(viejo in js, f"app.js aún tiene {viejo}")
+        for viejo in ("marca-extra", ".marca-mas"):
+            self.assertFalse(viejo in css, f"styles.css aún tiene {viejo}")
+        self.assertFalse(hasattr(b, "MARCAS_VISTAS"))
+
+    def test_foco_entero_en_la_caja(self):  # 2.ª revisión del 5/12: el cuadro azul del foco salía cortado
+        css = (b.PLANTILLA / "styles.css").read_text(encoding="utf-8")
+        movil = re.search(r"\.opciones-largas \{ max-height: none;[^}]*\}", css)
+        self.assertTrue(movil and "overflow: visible" in movil.group(0), "en el móvil la lista entera aún recorta el foco")
+        self.assertTrue(re.search(r"\.opciones-largas input \{[^}]*scroll-margin-block: 6px", css),
+                        "en el ordenador, la marca que asoma se enfoca con el cuadro cortado")
+
+    def test_la_caja_vuelve_arriba_si_cambian_las_marcas(self):  # 2.ª revisión del 5/12
+        js = (b.PLANTILLA / "app.js").read_text(encoding="utf-8")
+        i = js.index("function aplicar() {")
+        self.assertTrue("listaM.scrollTop = 0" in js[i:js.index("\n    }\n", i)],
+                        "al elegir un apartado u otro filtro, la caja de marcas no vuelve arriba")
+        j = js.index("if (buscaFiltro) buscaFiltro.addEventListener")
+        self.assertTrue("listaM.scrollTop = 0" in js[j:js.index("\n    });", j)],
+                        "el buscador de filtros no vuelve arriba la caja de marcas")
+
+
 class Paginas(unittest.TestCase):
     """El panel nuevo en las páginas generadas (una sola generación para todas)."""
 
     @classmethod
     def setUpClass(cls):
-        cls.tmp, cls.salida, _ = tp.generar()
+        # Con temporada siempre y sin precios (revisiones del 5/12): sin temporada y sin rebajas, Rebajas es una página
+        # vacía sin filtros; con los precios encendidos, lo que sale en Rebajas depende de las rebajas de ese día. En los
+        # dos casos, las pruebas de esa página fallarían sin que nada estuviera roto.
+        cls.tmp, cls.salida, _ = tp.generar(temporada=True, precios=False)
 
     @classmethod
     def tearDownClass(cls):
@@ -182,6 +310,23 @@ class Paginas(unittest.TestCase):
     def test_sin_barras_dobles(self):
         for f in self.salida.glob("*.html"):
             self.assertNotIn("data-doble=", f.read_text(encoding="utf-8"), f.name)
+
+    def test_rebajas_con_la_misma_receta(self):  # mejora 2 (5/12/2026): mismo marco y mismo «Ordenar por»
+        h = (self.salida / "ofertas.html").read_text(encoding="utf-8")
+        self.assertNotIn("Borrar todo", h)
+        self.assertEqual(h.count(">Limpiar todo</button>"), 2)
+        self.assertIn("data-filtros-puestos", h)
+        self.assertIn("<option disabled>Más deseados (aún no disponible)</option>", h)
+
+    def test_marcas_en_caja_con_barra(self):  # 5/12/2026: sin «Ver N más» en ninguna página
+        gaming = self.pagina("categoria-gaming.html")
+        self.assertIn('<ul class="opciones opciones-marcas opciones-largas">', gaming)
+        rebajas = self.pagina("ofertas.html")
+        self.assertIn("opciones-largas", rebajas)  # la de Rebajas ya era así
+        for f in self.salida.glob("*.html"):
+            h = f.read_text(encoding="utf-8")
+            self.assertNotIn("data-marca-mas", h, f.name)
+            self.assertNotIn("marca-extra", h, f.name)
 
 
 class Script(unittest.TestCase):

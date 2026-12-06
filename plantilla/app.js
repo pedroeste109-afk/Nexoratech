@@ -31,25 +31,25 @@
     });
   })();
 
-  // Temporada (Navidad): pasada la fecha de fin se quita sola, aunque la web no se haya vuelto a generar.
-  (function () {
-    var hasta = document.body && document.body.getAttribute("data-temporada-hasta");
-    if (!hasta) return;
-    var d = new Date(), dos = function (n) { return (n < 10 ? "0" : "") + n; };
-    if (d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()) <= hasta) return;
-    document.body.className = "";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-temporada]"), function (x) { x.hidden = true; });
-  })();
-
-  // Rebajas con fecha de fin: al día siguiente se quita el tachado, aunque la web no se haya vuelto a generar.
+  // Temporada (Navidad) y rebajas con fecha de fin: pasada la fecha se quitan solas (la decoración y el tachado),
+  // aunque la web no se haya vuelto a generar. Al cargar, en toda la página; después, también en las tarjetas que
+  // pinta el buscador, que llegan más tarde (quitarCaducado(rej), revisión del 5/12/2026).
   function hoyISO() {
     var d = new Date(), dos = function (n) { return (n < 10 ? "0" : "") + n; };
     return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
   }
-  Array.prototype.forEach.call(document.querySelectorAll("[data-oferta-hasta]"), function (x) {
-    if (x.getAttribute("data-oferta-hasta") >= hoyISO()) return;
-    Array.prototype.forEach.call(x.querySelectorAll(".precio-antes, .chapa-oferta, .oferta-hasta"), function (y) { y.remove(); });
-  });
+  function quitarCaducado(raiz) {
+    var hasta = document.body && document.body.getAttribute("data-temporada-hasta");
+    if (hasta && hoyISO() > hasta) {
+      if (raiz === document) document.body.className = "";
+      Array.prototype.forEach.call(raiz.querySelectorAll("[data-temporada]"), function (x) { x.hidden = true; });
+    }
+    Array.prototype.forEach.call(raiz.querySelectorAll("[data-oferta-hasta]"), function (x) {
+      if (x.getAttribute("data-oferta-hasta") >= hoyISO()) return;
+      Array.prototype.forEach.call(x.querySelectorAll(".precio-antes, .chapa-oferta, .oferta-hasta"), function (y) { y.remove(); });
+    });
+  }
+  quitarCaducado(document);
 
   var DB = window.__DB__ || { productos: [], categorias: [] };
   // Precios apagados (esquema.json > sitio > mostrar_precios: false): db.js no los trae y no se enseñan.
@@ -90,7 +90,7 @@
   function notaTxt(v) { return v == null ? "—" : Number(v).toFixed(1).replace(".", ","); } // nota general: siempre un decimal
   function fechaES(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
   var ICONO_EXT = '<svg class="icono-ext" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg>';
-  // Misma tarjeta que genera build_site.py, para productos que no salen en la página.
+  // Precio con la misma forma que bloque_precio() de build_site.py (lo usa el comparador).
   function precioHTML(p) {
     if (SIN_PRECIOS) return "";
     if (p.precio == null) return '<p class="precio precio-sin">Precio sin confirmar</p>';
@@ -101,30 +101,6 @@
         Math.round(100 * (p.precio_antes - p.precio) / p.precio_antes) + " %</span>" +
         (p.oferta_hasta ? '<span class="oferta-hasta">Oferta hasta el ' + fechaES(p.oferta_hasta) + "</span>" : "") : "") +
       '<span class="precio-nota">Orientativo · ' + fechaES(p.precio_fecha) + "</span></p>";
-  }
-  function tarjetaHTML(p) {
-    var url = "producto-" + esc(p.id) + ".html";
-    var sinFoto = /pendiente(-mini)?\.svg$/.test(p.img || "");
-    var marca = p.marca && p.nombre.toLowerCase().indexOf(p.marca.toLowerCase()) === -1 ? "<span>" + esc(p.marca) + "</span>" : "";
-    var chapas = (p.ejemplo ? '<span class="chapa chapa-ejemplo">Ejemplo</span>' : "") +
-      (p.nver >= 2 ? '<span class="chapa chapa-versiones">' + p.nver + " versiones</span>" : "");
-    // Datos clave con su icono (el mismo dibujo que en las tarjetas generadas: #i-nombre)
-    var datos = (p.clave || []).map(function (d) {
-      return '<li title="' + esc(d[4] + ": " + d[3]) + '"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-' + esc(d[0]) + '"/></svg>' +
-        "<span><b" + (d[3] === "—" ? ' class="sin-dato"' : "") + ">" + esc(d[2]) + "</b><small>" + esc(d[1]) + "</small></span></li>";
-    }).join("");
-    return '<article class="tarjeta' + (sinFoto ? " sin-foto" : "") + '" data-producto="' + esc(p.id) + '">' +
-      '<a class="tarjeta-img' + (sinFoto ? " foto-pendiente" : "") + '" href="' + url + '" tabindex="-1" aria-hidden="true"><img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy" width="800" height="600"></a>' +
-      '<div class="tarjeta-cuerpo"><div class="tarjeta-cabeza"><h3 class="tarjeta-titulo"><a href="' + url + '">' + esc(p.nombre) + "</a></h3>" +
-      (p.nota != null ? '<span class="nota tarjeta-nota" title="Nota media del editor">' + notaTxt(p.nota) + "<small>/10</small></span>"
-                      : '<span class="nota tarjeta-nota sin-dato" title="Sin nota todavía">—</span>') + "</div>" +
-      (marca || chapas ? '<p class="tarjeta-meta">' + marca + chapas + "</p>" : "") +
-      (datos ? '<ul class="tarjeta-datos">' + datos + "</ul>" : "") + precioHTML(p) +
-      '<div class="tarjeta-acciones">' +
-      '<a class="btn btn-sec btn-peq" href="comparador.html#c=' + esc(p.id) + '" data-comparar="' + esc(p.id) + '" data-cat="' + esc(p.categoria) + '">Comparar</a>' +
-      (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">' + TXT_AMAZON + ICONO_EXT + "</a>"
-             : '<span class="btn btn-amazon btn-peq btn-off" aria-disabled="true">Enlace pendiente</span>') +
-      "</div></div></article>";
   }
   // Para buscar sin importar tildes ni mayúsculas («camara» encuentra «Cámara»).
   // Marcas de acento (U+0300 a U+036F), escritas con números: así el código no lleva letras raras
@@ -504,6 +480,7 @@
     var hero = document.querySelector("[data-hero]");
     if (!hero) return;
     var fila = hero.querySelector("[data-hero-fila]");
+    if (!fila) return;   // 6/12/2026: una marca con menos de 3 productos con nota y foto no lleva fila
     var cartas = Array.prototype.slice.call(fila.querySelectorAll(".hero-carta"));
     if (!cartas.length) return;
     fila.classList.add("viva");   // sin JavaScript, las tarjetas se quedan en una fila normal (styles.css)
@@ -528,13 +505,16 @@
         var t = (((i * PASO - s) % LARGO) + LARGO) % LARGO - LARGO / 2;
         var x = C + t * (1 + 0.083 * Math.pow(t / R, 2));
         var d = Math.abs(x - C) / R;
+        var c = cartas[i];
+        // Muy lejos del centro no se dibuja (6/12/2026, páginas de marca): con 14 tarjetas o más, la de detrás volvía enorme
+        // por el otro lado en el móvil. En la portada (10 tarjetas) esas ya quedan fuera de la pantalla: no cambia nada.
+        if (d > 3) { c.style.opacity = "0"; c.style.pointerEvents = "none"; continue; }
         var w = 170 + 48 * d * d;
         var xl = x - w / 2, xr = x + w / 2;
         var hl = 280 + 92 * Math.pow(Math.abs(xl - C) / R, 2.6);
         var hr = 280 + 92 * Math.pow(Math.abs(xr - C) / R, 2.6);
         var H = Math.max(hl, hr), hmin = Math.min(hl, hr);
         var yc = Hc - 12 * d * d;
-        var c = cartas[i];
         // Fuera de la pantalla: transparente, pero se puede alcanzar con el teclado (al tener el foco, viene al centro)
         if (xr * k < -40 || xl * k > fila.clientWidth + 40) { c.style.opacity = "0"; c.style.pointerEvents = "none"; continue; }
         c.style.opacity = ""; c.style.pointerEvents = "";
@@ -634,7 +614,8 @@
     medir(); dibujar(); arrancar();
 
     // Entrada, una vez: sello, las dos líneas del título (salen del desenfoque), la frase, la fila, el buscador, los trazos y las notas
-    if (quieto || !document.documentElement.animate) return;
+    // Las páginas de marca (data-sin-entrada, 6/12/2026) salen quietas, con todo a la vista.
+    if (quieto || !document.documentElement.animate || hero.hasAttribute("data-sin-entrada")) return;
     function entra(sel, marcos, retraso, dur) {
       Array.prototype.forEach.call(hero.querySelectorAll(sel), function (el, i) {
         el.animate(marcos, { duration: dur || 700, delay: retraso + i * 120, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
@@ -777,6 +758,7 @@
   /* --- galería de la ficha ---------------------------------------------- */
   /* --- «Vistos hace poco»: las últimas fichas abiertas, guardadas solo en este navegador --- */
   safe("vistos", function () {
+    if ($("[data-pagina-marca]")) return;   // 6/12/2026: las páginas de marca no llevan «Vistos hace poco»
     var CLAVE_V = "nexora-vistos", MAX_V = 8, lista = [];
     try { lista = JSON.parse(localStorage.getItem(CLAVE_V) || "[]"); } catch (e) { lista = []; }
     if (!Array.isArray(lista)) lista = [];
@@ -991,36 +973,15 @@
     // Lo que dice una opción, sin su número: si no, buscar «5» dejaría las opciones que tienen 5 productos
     function textoOpcion(li) { return $$(".opcion-texto", li).map(function (t) { return t.textContent; }).join(" "); }
 
-    // Marca: buscador y «Ver N más» (las de más productos salen primero)
-    var MARCAS_VISTAS = 9;
+    // Marca: con muchas, buscador y caja con barra para bajar (las de más productos salen primero; lo hace build_site.py)
     var cajaMarcas = $("[data-marcas]", panel);
-    var listaM = cajaMarcas ? $(".opciones", cajaMarcas) : null;
-    var masM = cajaMarcas ? $("[data-marca-mas]", cajaMarcas) : null, buscaM = cajaMarcas ? $("[data-marca-buscar]", cajaMarcas) : null;
-    function plegarMarcas() {
-      // Las 9 primeras de las que se ven (siguen a la categoría y tienen productos); el resto, tras «Ver N más».
-      if (!listaM || !masM) return;
-      var vistas = $$("li", listaM).filter(function (li) {
-        var op = $(".opcion", li);
-        return !li.hidden && !(op && op.classList.contains("opcion-vacia"));
-      });
-      $$("li", listaM).forEach(function (li) { li.classList.remove("marca-extra"); });
-      vistas.forEach(function (li, i) { if (i >= MARCAS_VISTAS) li.classList.add("marca-extra"); });
-      var extra = vistas.length - MARCAS_VISTAS, todas = listaM.classList.contains("todas");
-      masM.hidden = extra <= 0 || !!(buscaM && buscaM.value.trim());
-      masM.textContent = todas ? "Ver menos" : "Ver " + extra + " más";
-    }
-    if (masM) masM.addEventListener("click", function () {
-      var todas = listaM.classList.toggle("todas");
-      masM.setAttribute("aria-expanded", todas ? "true" : "false");
-      plegarMarcas();
-    });
+    var listaM = cajaMarcas ? $(".opciones", cajaMarcas) : null, buscaM = cajaMarcas ? $("[data-marca-buscar]", cajaMarcas) : null;
     if (buscaM) buscaM.addEventListener("input", function () {
       var q = sinAcentos(buscaM.value.trim());
-      listaM.classList.toggle("buscando", !!q);
       $$("li", listaM).forEach(function (li) {
         li.classList.toggle("no-coincide", !!q && sinAcentos(textoOpcion(li)).indexOf(q) === -1);
       });
-      plegarMarcas();
+      listaM.scrollTop = 0; // lo que encuentra, arriba de la caja
     });
 
     function numES(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
@@ -1247,8 +1208,14 @@
         if (cuenta) cuenta.textContent = n;
         op.classList.toggle("opcion-vacia", n === 0 && !c.checked);
       });
+      // Si cambian las marcas que se ven (al elegir un apartado u otro filtro), la caja de marcas vuelve arriba, donde
+      // están las de más productos (2.ª revisión del 5/12/2026). Al marcar una marca no cambian, y la caja no se mueve.
+      if (listaM) {
+        var firmaM = $$("li", listaM).map(function (li) { return li.hidden || $(".opcion-vacia", li) ? 0 : 1; }).join("");
+        if (listaM._firma != null && firmaM !== listaM._firma) listaM.scrollTop = 0;
+        listaM._firma = firmaM;
+      }
       pintarArbol();
-      plegarMarcas();
       pintarAtajos(st);
       // Un bloque de casillas sin ninguna opción con productos: fuera entero
       $$("fieldset.filtro, [data-grupo-filtro]", panel).forEach(function (f) {
@@ -1365,6 +1332,7 @@
         }
         if (coincide && !bl.hidden) alguno = true;
       });
+      if (listaM) listaM.scrollTop = 0; // las marcas que coinciden, arriba de la caja
       if (filtroNada) filtroNada.hidden = !q || alguno;
     });
 
@@ -1386,7 +1354,17 @@
         b.setAttribute("aria-expanded", cerrado ? "false" : "true");
       });
     });
-    $$("[data-filtros-cerrar]", panel).forEach(function (b) { b.addEventListener("click", function () { poner(false); }); });
+    // Páginas de marca, móvil (6/12/2026): al cerrar el panel («Ver N productos» o la X), la página baja sola a los resultados
+    var bajarAlCerrar = !!(raiz.hasAttribute("data-pagina-marca") && window.matchMedia);
+    var resultados = bajarAlCerrar ? $(".listado-resultados", raiz) : null;
+    $$("[data-filtros-cerrar]", panel).forEach(function (b) {
+      b.addEventListener("click", function () {
+        poner(false);
+        if (!bajarAlCerrar || !resultados || !window.matchMedia("(max-width: 900px)").matches) return;
+        var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(function () { resultados.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }); }, 20);
+      });
+    });
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && panel.classList.contains("abierto")) poner(false); });
 
     // Los filtros se guardan en la dirección (#marca=Sony&nota=8&q=mando…): el enlace se puede compartir
@@ -1435,6 +1413,8 @@
       var nota = q.nota === "7" || q.nota === "8" ? q.nota : "0";
       if (nota === "0" && q["c:_nota"]) { var vieja = parseFloat(q["c:_nota"]); nota = vieja >= 8 ? "8" : vieja >= 7 ? "7" : "0"; }
       notas.forEach(function (x) { x.checked = x.value === nota; });
+      // Un enlace con #nota=8 en una marca sin «8 o más» (Garmin, Soundcore): queda «Todas», sin filtro fantasma (6/12/2026)
+      if (notas.length && !notas.some(function (x) { return x.checked; })) notas.forEach(function (x) { x.checked = x.value === "0"; });
       var texto = q.q || (q.modelo ? q.modelo.split(",")[0] : "");
       if (buscaLista) { try { buscaLista.value = texto ? decodeURIComponent(texto) : ""; } catch (e) { buscaLista.value = ""; } }
       casillas.forEach(function (c) {
@@ -1481,9 +1461,33 @@
     $$(".tarjeta").forEach(function (t) { if (!originales[t.dataset.producto]) originales[t.dataset.producto] = t; });
     // Secciones que ya tienen productos, para proponer algo si no hay resultados.
     var conProductos = DB.secciones || [];
+    // Un solo molde (5/12/2026): las tarjetas las hace build_site.py y llegan en assets/tarjetas.js.
+    // Se piden al tocar el buscador, no al abrir la página: quien no busca no las descarga. Mientras llegan, los
+    // resultados esperan sin pintarse (un momento; con la página ya pedida, al pulsar una marca de la portada).
+    // Si no llegan (sin conexión), cada resultado es su nombre con el enlace a la ficha, hasta volver al buscador.
+    // Si tardan más de 4 s (red lenta o colgada), también, y al llegar salen las tarjetas (2.ª revisión del 5/12/2026).
+    var pidiendo = false, sinTarjetas = false, tarda = false;
+    function pedirTarjetas() {
+      if (pidiendo || window.__TARJETAS__) return;
+      pidiendo = true;
+      tarda = false;
+      var s = document.createElement("script");
+      var reloj = setTimeout(function () { tarda = true; repintar(); }, 4000);
+      s.src = "assets/tarjetas.js?v=" + encodeURIComponent(DB.version || "");
+      s.onload = function () { clearTimeout(reloj); pidiendo = false; sinTarjetas = !window.__TARJETAS__; repintar(); };
+      s.onerror = function () { clearTimeout(reloj); pidiendo = false; sinTarjetas = true; s.remove(); repintar(); };
+      document.head.appendChild(s);
+    }
+    // Solo se vuelve a pintar lo que espera (o enseña nombres de reserva): «Sin resultados» o unas tarjetas ya
+    // completas se quedan como están y no se pierde el foco.
+    function repintar() {
+      if (input.value.trim().length >= 2 && (rej.hasAttribute("aria-busy") || rej.querySelector(".tarjeta-espera"))) buscar();
+    }
+    input.addEventListener("focus", function () { sinTarjetas = false; pedirTarjetas(); }); // otro intento
     function buscar() {
       var original = input.value.trim(), q = plano(original);
       rej.innerHTML = "";
+      rej.removeAttribute("aria-busy");
       if (q.length < 2) { caja.hidden = true; if (cuenta) cuenta.textContent = ""; return []; }
       var palabras = q.split(/\s+/);
       var hits = DB.productos.filter(function (p) {
@@ -1492,7 +1496,8 @@
         return palabras.every(function (w) { return texto.indexOf(w) !== -1; });
       });
       caja.hidden = false;
-      if (cuenta) cuenta.textContent = hits.length ? hits.length + (hits.length === 1 ? " resultado" : " resultados") : "Sin resultados";
+      var dice = hits.length ? hits.length + (hits.length === 1 ? " resultado" : " resultados") : "Sin resultados";
+      if (cuenta && cuenta.textContent !== dice) cuenta.textContent = dice; // igual: que el lector no lo repita
       if (!hits.length) {
         // Con pocas categorías se enlazan todas; con muchas, basta con una pista.
         // Sin resultados: siempre una salida a cada categoría.
@@ -1504,11 +1509,17 @@
           '<div class="vacia-cats">' + cats + "</div></div>";
         return hits;
       }
-      // Todos los resultados: si la tarjeta no está en la portada, se crea desde los datos.
+      // Todos los resultados, con la tarjeta de la página o la de tarjetas.js. Mientras llega, nada (al llegar se
+      // vuelve a pintar); si no llega o tarda más de 4 s, el nombre con su enlace.
+      if (!sinTarjetas) pedirTarjetas();
+      var hechas = window.__TARJETAS__ || {}, espera = pidiendo && !tarda;
+      if (espera && hits.some(function (p) { return !originales[p.id] && !hechas[p.id]; })) rej.setAttribute("aria-busy", "true");
       hits.forEach(function (p) {
         if (originales[p.id]) rej.appendChild(originales[p.id].cloneNode(true));
-        else rej.insertAdjacentHTML("beforeend", tarjetaHTML(p));
+        else if (hechas[p.id]) rej.insertAdjacentHTML("beforeend", hechas[p.id]);
+        else if (!espera) rej.insertAdjacentHTML("beforeend", '<p class="tarjeta-espera"><a href="producto-' + esc(p.id) + '.html">' + esc(p.nombre) + "</a></p>");
       });
+      quitarCaducado(rej);
       pintarContador(leerSel());
       return hits;
     }
@@ -1530,7 +1541,8 @@
       buscar();
       verResultados();
     });
-    // index.html?q=Sony (botones de Marcas de la portada): llega con la búsqueda hecha.
+    // index.html?q=Sony: llega con la búsqueda hecha. Hasta el 6/12/2026 lo usaban los botones de Marcas de la portada
+    // (ahora llevan a marca-<slug>.html); se queda para los enlaces viejos y para quien enlace una búsqueda.
     var qURL = /[?&]q=([^&#]*)/.exec(location.search);
     if (qURL) {
       try { input.value = decodeURIComponent(qURL[1].replace(/\+/g, " ")).slice(0, 80); } catch (e) { /* dirección rota */ }

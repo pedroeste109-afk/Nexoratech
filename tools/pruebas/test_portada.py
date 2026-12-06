@@ -5,7 +5,9 @@ Generan la web con los datos reales en una carpeta temporal: nunca tocan 01-web/
 """
 import collections
 import contextlib
+import datetime as dt
 import io
+import json
 import re
 import sys
 import tempfile
@@ -18,9 +20,15 @@ import build_site as b  # noqa: E402
 PROHIBIDAS = re.compile(r"\b(barat\w*|car[oa]s?|económic\w*|gama (alta|media|baja))\b", re.I)
 
 
-def generar(videos=None, precios=None):
+TEMPORADA_DE_PRUEBA = {"estilo": "navidad", "nombre": "Especial de prueba", "titulo": "Rebajas de prueba", "menu": "Rebajas",
+                       "regalo": "Idea de regalo"}  # por si esquema.json ya no tiene temporada
+
+
+def generar(videos=None, precios=None, temporada=None):
     """Genera la web en una carpeta temporal y devuelve (carpeta, sitio, index.html).
-    precios: None = lo que diga esquema.json; True/False = fuerza sitio.mostrar_precios."""
+    precios: None = lo que diga esquema.json; True/False = fuerza sitio.mostrar_precios.
+    temporada: None = lo que diga esquema.json; True = una temporada que dura hoy (la de esquema.json con las fechas
+    movidas, o una de prueba), para que el resultado no dependa del día en que se pasan las pruebas; False = ninguna."""
     tmp = tempfile.TemporaryDirectory()
     original_cargar, original_salida = b.cargar, b.SALIDA
 
@@ -30,6 +38,13 @@ def generar(videos=None, precios=None):
             esquema["sitio"]["videos"] = videos
         if precios is not None:
             esquema["sitio"]["mostrar_precios"] = precios
+        if temporada is True:
+            t = dict(esquema["sitio"].get("temporada") or TEMPORADA_DE_PRUEBA)
+            t["desde"] = (b.HOY - dt.timedelta(days=1)).isoformat()
+            t["hasta"] = (b.HOY + dt.timedelta(days=30)).isoformat()
+            esquema["sitio"]["temporada"] = t
+        elif temporada is False:
+            esquema["sitio"].pop("temporada", None)
         return esquema, productos, cats
 
     b.cargar, b.SALIDA = cargar, Path(tmp.name) / "sitio"
@@ -48,8 +63,7 @@ def datos():
         _, prods, cats = b.cargar()
     for p in prods:
         c = cats[p["categoria"]]
-        s = b.subcat_de(p, c)
-        p["_ap"] = s["id"] if s else p["categoria"]
+        p["_ap"] = b.ap_de(p, c)  # como main()
         p["_sv"] = b.faltan_datos(p, c)
     return prods
 
@@ -73,7 +87,7 @@ class Portada(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_marcas_con_logo(self):  # 5/12/2026: logo (archivo en plantilla/logos), sin números, todos del mismo tamaño
-        self.assertRegex(self.html, r'<a class="marca con-logo" href="index.html\?q=Samsung" title="Samsung">'
+        self.assertRegex(self.html, r'<a class="marca con-logo" href="marca-samsung\.html" title="Samsung">'
                                     r'<img class="marca-logo[^"]*" src="assets/logos/samsung.svg" alt="Samsung"')
         for marca in ("amazon", "logitech", "soundcore"):
             self.assertIn(f'src="assets/logos/{marca}.svg"', self.html)
@@ -85,14 +99,14 @@ class Portada(unittest.TestCase):
         trozo = self.html[self.html.index("data-carrusel"):]
         trozo = trozo[:trozo.index("</section>")]
         self.assertIn('<div class="marcas-ventana"><div class="marcas">', trozo)
-        marcas = re.findall(r'<a class="marca[^"]*" href="index\.html\?q=([^"]+)"', trozo)
+        marcas = re.findall(r'<a class="marca[^"]*" href="marca-([a-z0-9]+)\.html"', trozo)  # 6/12/2026: su página
         self.assertEqual(len(marcas), 12)
         # Los mandos salen escondidos: los enseña app.js (sin JS, la fila se pasa con el dedo, como antes)
         mandos = trozo[trozo.index('<div class="carrusel-mandos" hidden>'):]
         self.assertRegex(mandos, r'<button class="flecha" type="button" aria-label="[^"]+" data-flecha="-1">')
         self.assertRegex(mandos, r'<button class="flecha" type="button" aria-label="[^"]+" data-flecha="1">')
         puntos = re.findall(r'<button class="punto" type="button" aria-label="([^"]+)" data-punto="(\d+)">', mandos)
-        self.assertEqual([b.quote(n) for n, _ in puntos], marcas)  # un punto por marca, en el mismo orden
+        self.assertEqual([b.slug_marca(n) for n, _ in puntos], marcas)  # un punto por marca, en el mismo orden
         self.assertEqual([int(i) for _, i in puntos], list(range(12)))
         self.assertRegex(mandos, r'<button class="pausa" type="button" aria-label="[^"]+" data-pausa>')
         self.assertIn('<p class="sr" data-carrusel-vivo aria-live="polite"></p>', trozo)
@@ -315,6 +329,78 @@ class Portada(unittest.TestCase):
 
     def test_sin_videos_no_sale(self):
         self.assertNotIn("data-ultimo-video", self.html)
+
+    # 5/12/2026, mejora 1 de la revisión de organización (el propietario: «vamos con la primera»):
+    # un solo molde para la tarjeta. El buscador usa la tarjeta que hace build_site.py, no una copia en app.js.
+    def test_buscador_misma_tarjeta(self):
+        tarjetas = leer_js(self.salida / "assets" / "tarjetas.js")
+        db = leer_js(self.salida / "assets" / "db.js")
+        self.assertEqual(set(tarjetas), {p["id"] for p in db["productos"]}, "una tarjeta por producto visible")
+        vistas = 0
+        for pag in self.salida.glob("apartado-*.html"):
+            for html, pid in re.findall(r'(<article class="tarjeta[^"]*" data-producto="([^"]+)".*?</article>)',
+                                        pag.read_text(encoding="utf-8"), re.S):
+                self.assertEqual(plano(tarjetas[pid]), plano(html), f"{pid} en {pag.name}")
+                vistas += 1
+        self.assertGreater(vistas, 100)
+        con_regalo = [k for k, v in tarjetas.items() if "chapa-regalo" in v]
+        self.assertEqual(bool(con_regalo), "data-temporada-hasta=" in self.html, "«Idea de regalo» solo en temporada")
+
+    def test_buscador_sin_copia_del_molde(self):
+        js = (self.salida / "assets" / "app.js").read_text(encoding="utf-8")
+        self.assertFalse("function tarjetaHTML" in js, "la copia del molde sigue en app.js")
+        self.assertTrue("tarjetas.js" in js, "app.js no pide tarjetas.js")  # se pide al empezar a buscar
+        self.assertFalse("tarjetas.js" in self.html, "la portada no debe cargar tarjetas.js")
+        db = leer_js(self.salida / "assets" / "db.js")
+        for k in ("clave", "nver", "ejemplo"):  # solo los usaba la copia
+            self.assertNotIn(k, db["productos"][0], k)
+
+
+class BuscadorScript(unittest.TestCase):
+    """El buscador de app.js tras la revisión del 5/12. Rápidas: leen plantilla/app.js, no generan la web."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = (b.PLANTILLA / "app.js").read_text(encoding="utf-8")
+        i = cls.js.index('safe("buscar"')
+        cls.buscar = cls.js[i:cls.js.index("\n  });", i)]
+
+    def test_quita_lo_caducado_tambien_en_los_resultados(self):
+        # Navidad acabada o «Oferta hasta» ya pasada: lo mismo en la página que en las tarjetas del buscador,
+        # que llegan después de cargar (antes se quedaban con la chapa de regalo o el tachado).
+        self.assertTrue("function quitarCaducado(raiz)" in self.js, "falta quitarCaducado")
+        self.assertTrue("quitarCaducado(document);" in self.js, "no se limpia la página al cargar")
+        self.assertTrue("quitarCaducado(rej);" in self.buscar, "el buscador no limpia sus tarjetas")
+
+    def test_sin_nombres_sueltos_mientras_llegan_las_tarjetas(self):
+        # Mientras llega tarjetas.js no se pinta nada (antes, nombres azules sin diseño, siempre al pulsar una marca
+        # de la portada); el nombre con su enlace solo si no llega o tarda más de 4 s, para poder entrar en la ficha.
+        self.assertTrue(re.search(r"else if \(!espera\) rej\.insertAdjacentHTML\([^\n]*tarjeta-espera", self.buscar),
+                        "se pintan nombres sueltos mientras llegan las tarjetas")
+        self.assertTrue("espera = pidiendo && !tarda" in self.buscar, "la espera no tiene tope")
+        self.assertTrue('rej.setAttribute("aria-busy", "true")' in self.buscar, "sin aviso de espera para lectores de pantalla")
+        self.assertTrue("s.remove()" in self.buscar, "un intento fallido deja su <script> en la página")
+
+    def test_espera_con_tope(self):  # 2.ª revisión del 5/12: con la red colgada, la rejilla se quedaba vacía para siempre
+        self.assertTrue(re.search(r"setTimeout\(function \(\) \{ tarda = true; repintar\(\); \}, 4000\)", self.buscar),
+                        "la espera de las tarjetas no tiene tope de 4 s")
+        self.assertEqual(self.buscar.count("clearTimeout(reloj)"), 2, "el tope sigue corriendo al llegar o al fallar")
+
+    def test_solo_repinta_lo_que_espera(self):  # 2.ª revisión del 5/12: «Sin resultados» se repintaba y perdía el foco
+        m = re.search(r"function repintar\(\) \{(.*?)buscar\(\)", self.buscar, re.S)
+        self.assertTrue(m and "aria-busy" in m.group(1) and "tarjeta-espera" in m.group(1),
+                        "al llegar tarjetas.js se repinta también lo que no esperaba")
+
+
+def leer_js(ruta):
+    """Los datos de un archivo «window.__X__={...};» de assets."""
+    s = ruta.read_text(encoding="utf-8")
+    return json.loads(s[s.index("=") + 1:s.rstrip().rindex(";")].removesuffix("})()").rstrip(";"))
+
+
+def plano(html):
+    """La tarjeta sin espacios de sangría, para comparar la de la página con la del buscador."""
+    return re.sub(r"\s+", " ", re.sub(r">\s+<", "><", html)).strip()
 
 
 class Redes(unittest.TestCase):

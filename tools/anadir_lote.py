@@ -14,6 +14,9 @@ import shutil
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # con «python -I» no se mira la carpeta del script
+import catalogo  # noqa: E402  (las mismas reglas que build_site.py y el panel)
+
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
 OBLIGATORIOS = ("id", "categoria", "subcategoria", "nombre", "marca", "resumen", "specs", "puntuaciones_editor",
@@ -44,7 +47,7 @@ def revisar(p, cats, tag, ids_usados, nombres_usados):
         return err, avi
     if p.get("subcategoria") not in {s["id"] for s in cat.get("subcategorias", [])}:
         err.append(f"apartado desconocido: {p.get('subcategoria')}")
-    campos = {c["id"]: c for g in cat["grupos"] for c in g["campos"]}
+    campos = catalogo.campos_de(cat, p)  # los de su apartado, si tiene propios (Robots, Barras…)
     for k, v in (p.get("specs") or {}).items():
         c = campos.get(k)
         if not c:
@@ -68,8 +71,8 @@ def revisar(p, cats, tag, ids_usados, nombres_usados):
     if asin:
         if not re.fullmatch(r"[A-Z0-9]{10}", asin):
             err.append(f"ASIN no válido: {asin}")
-        elif p.get("affiliate_url") != f"https://www.amazon.es/dp/{asin}?tag={tag}":
-            p["affiliate_url"] = f"https://www.amazon.es/dp/{asin}?tag={tag}"
+        else:
+            p["affiliate_url"] = catalogo.enlace_amazon(asin, tag)
     else:
         p["asin"], p["affiliate_url"] = None, None
     bloques = p.get("cuerpo_editorial") or []
