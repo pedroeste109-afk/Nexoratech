@@ -157,5 +157,91 @@ class Reglas(unittest.TestCase):
         self.assertTrue(any(c["etiqueta"] in a for a in nuevos), nuevos)
 
 
+class Seguridad(unittest.TestCase):
+    """Revisión de seguridad (6/12/2026): un texto mal copiado no puede meter código en la web."""
+
+    def test_ids(self):
+        for bueno in ("xiaomi-14", "a1", "sony-wh-1000xm6"):
+            self.assertTrue(catalogo.id_valido(bueno), bueno)
+        for malo in ("../x", "a/b", "a\\b", "A", "a_b", "", None, 5, "a-", "a..b", "x\n"):
+            self.assertFalse(catalogo.id_valido(malo), malo)
+
+    def test_asin(self):
+        self.assertTrue(catalogo.asin_valido("B0AAAAAAA1"))
+        for malo in ("b0aaaaaaa1", "B0AAAAAAA", '"><script>', None, 1234567890):
+            self.assertFalse(catalogo.asin_valido(malo), malo)
+
+    def test_enlaces(self):
+        self.assertTrue(catalogo.es_amazon("https://www.amazon.es/dp/B0AAAAAAA1?tag=x-21"))
+        self.assertTrue(catalogo.es_amazon("https://amzn.to/abc"))
+        for malo in ("javascript:alert(1)//https://www.amazon.es/", "http://www.amazon.es/dp/X", "https://www.amazon.es.evil.com/x",
+                     "https://www.amazon.es@evil.com/x", "data:text/html,x", " https://www.amazon.es/", "https://", None, 3):
+            self.assertFalse(catalogo.es_amazon(malo), malo)
+        self.assertTrue(catalogo.es_https("https://www.sony.es/x"))
+        for malo in ("JavaScript:alert(1)", "http://www.sony.es/", "https://", "//evil.com/x", None):
+            self.assertFalse(catalogo.es_https(malo), malo)
+
+    def test_enlaces_raros_no_se_publican(self):
+        p = {"id": "x", "affiliate_url": "javascript:alert(1)//tag=nexoratech0c-21", "video_url": "javascript:x",
+             "fuentes": [{"url": "javascript:x", "titulo": "a"}, {"url": "https://www.sony.es/", "titulo": "b"}],
+             "versiones": [{"nombre": "a", "asin": "B0AAAAAAA1"}, {"nombre": "b", "asin": '"><script>'}]}
+        with mock.patch.object(b, "AVISOS", []):
+            b.revisar_enlaces(p)
+            self.assertEqual(len(b.AVISOS), 4)
+        self.assertIsNone(p["affiliate_url"])
+        self.assertIsNone(p["video_url"])
+        self.assertEqual([f["titulo"] for f in p["fuentes"]], ["b"])
+        self.assertEqual(p["versiones"], [])
+        bueno = {"id": "y", "affiliate_url": "https://www.amazon.es/dp/B0AAAAAAA1?tag=nexoratech0c-21", "fuentes": []}
+        with mock.patch.object(b, "AVISOS", []):
+            b.revisar_enlaces(bueno)
+            self.assertEqual(b.AVISOS, [])
+        self.assertTrue(bueno["affiliate_url"])
+
+    def test_json_dentro_de_script(self):
+        dato = {"n": "</script><script>alert(1)</script><!--"}
+        t = b.json_en_script(dato)
+        self.assertNotIn("<", t)
+        self.assertEqual(json.loads(t), dato)
+
+    def test_svg_con_codigo_para_la_web(self):
+        with tempfile.TemporaryDirectory() as d:
+            for i, malo in enumerate(('<svg><script>alert(1)</script></svg>', '<svg onload="x()"></svg>',
+                                      '<svg><image href="https://evil.example/a.png"/></svg>')):
+                f = Path(d) / f"malo{i}.svg"
+                f.write_text(malo, encoding="utf-8")
+                with self.assertRaises(SystemExit, msg=malo):
+                    b.revisar_svg(f)
+            bien = Path(d) / "bien.svg"
+            bien.write_text('<svg xmlns="http://www.w3.org/2000/svg"><use xlink:href="#a"/></svg>', encoding="utf-8")
+            b.revisar_svg(bien)
+        for f in (TOOLS.parent / "plantilla").rglob("*.svg"):  # los logos y el favicon de verdad pasan
+            b.revisar_svg(f)
+
+    def test_ids_del_esquema(self):
+        with self.assertRaises(SystemExit):
+            b.revisar_seguridad_esquema({"categorias": [{"id": "../x", "subcategorias": []}]})
+        with self.assertRaises(SystemExit):
+            b.revisar_seguridad_esquema({"guias": [{"slug": "a/b"}]})
+        esquema = json.loads(json.dumps(ESQUEMA))
+        with mock.patch.object(b, "AVISOS", []):
+            b.revisar_seguridad_esquema(esquema)  # el de verdad pasa y no avisa
+            self.assertEqual(b.AVISOS, [])
+        raro = {"sitio": {"temporada": {"enlace_amazon": "javascript:alert(1)"}}}
+        with mock.patch.object(b, "AVISOS", []):
+            b.revisar_seguridad_esquema(raro)
+        self.assertIsNone(raro["sitio"]["temporada"]["enlace_amazon"])
+
+    def test_lote_rechaza_enlaces_raros(self):
+        cat = next(c for c in ESQUEMA["categorias"] if c.get("subcategorias"))
+        p = {"id": "../x", "categoria": cat["id"], "subcategoria": cat["subcategorias"][0]["id"], "asin": 1234567890,
+             "video_url": "javascript:alert(1)", "versiones": [{"nombre": "a", "asin": "<x>"}],
+             "fuentes": [{"url": "javascript:x"}, "texto"]}
+        err, _ = anadir_lote.revisar(p, CATS, "nexoratech0c-21", set(), {})
+        texto = " | ".join(err)
+        for trozo in ("id con caracteres no válidos", "ASIN no válido", "versión no válida", "video_url no válido", "fuente no válida"):
+            self.assertIn(trozo, texto)
+
+
 if __name__ == "__main__":
     unittest.main()

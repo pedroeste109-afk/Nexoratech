@@ -25,7 +25,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      # Versión fija (6/12/2026, revisión de seguridad): la misma que genera la web en el ordenador del propietario.
+      # Así no entra sola una versión nueva (o una falsa) sin que nadie la haya probado. Se cambia a mano.
+      - run: pip install pillow==12.3.0
       - run: python tools/build_site.py
         env:
           TZ: Europe/Madrid   # «hoy» es el día de España, no el de Londres

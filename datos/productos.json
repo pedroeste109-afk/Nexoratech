@@ -31188,5 +31188,4736 @@
    }
   ],
   "para_que": "Silla gaming premium con lumbar adaptativo."
+ },
+ {
+  "categoria": "consolas",
+  "subcategoria": "consolas-portatiles",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "lenovo-legion-go-s-steamos-z2-go-16gb-512gb",
+  "nombre": "Lenovo Legion Go S SteamOS",
+  "marca": "Lenovo",
+  "variante": "Ryzen Z2 Go, 16 GB de RAM, 512 GB, SteamOS",
+  "asin": "B0GS1ZSV7J",
+  "affiliate_url": "https://www.amazon.es/dp/B0GS1ZSV7J?tag=nexoratech0c-21",
+  "alt": "Consola portátil Lenovo Legion Go S con pantalla de 8 pulgadas y mandos integrados",
+  "resumen": "Lenovo Legion Go S con SteamOS: pantalla IPS de 8 pulgadas a 120 Hz, chip AMD Ryzen Z2 Go, 16 GB de RAM y 512 GB, en un cuerpo de una sola pieza.",
+  "destacado_editorial": "SteamOS y pantalla de 8\"",
+  "specs": {
+   "tipo": "Portátil PC",
+   "procesador": "AMD Ryzen Z2 Go",
+   "resolucion": "1920 x 1200",
+   "pantalla": "IPS 8\", 1200p, 120 Hz",
+   "almacenamiento_gb": 512,
+   "bateria_h": null,
+   "sistema": "SteamOS (Linux)",
+   "conexiones": null,
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Memoria RAM": "16 GB LPDDR5X",
+   "Batería": "55,5 Wh con carga rápida",
+   "Brillo de pantalla": "500 nits",
+   "Procesador": "4 núcleos y 8 hilos, hasta 4,3 GHz",
+   "Dimensiones": "298,5 x 127,55 mm",
+   "Peso": "Entre 730 y 740 g según la ficha oficial de Lenovo",
+   "Pantalla": "IPS táctil, 48 a 120 Hz variables"
+  },
+  "puntuaciones_editor": {
+   "potencia": 5,
+   "juegos": 8,
+   "comodidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una portátil de PC con pantalla grande y un sistema pensado para jugar con mando, como el de la Steam Deck.",
+  "no_ideal_para": "Quien busque la máxima potencia: la Legion Go 2 lleva un chip Z2 Extreme y 32 GB de RAM.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Qué es",
+    "texto": "Es la portátil de Lenovo con los mandos integrados en el cuerpo, sin piezas que se quiten. En esta versión arranca con SteamOS, un sistema hecho para jugar con mando y con tu biblioteca de Steam."
+   },
+   {
+    "emoji": "📱",
+    "titulo": "Pantalla",
+    "texto": "IPS de 8 pulgadas con resolución 1920 x 1200 y 120 Hz: es más grande que la de 7 pulgadas de otras portátiles y todo se mueve con suavidad. Llega a 500 nits de brillo y es táctil."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "Lleva el chip AMD Ryzen Z2 Go (4 núcleos, 8 hilos) con 16 GB de RAM. Es suficiente para juegos ligeros y medios; los muy exigentes piden bajar los ajustes."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería",
+    "texto": "Monta una batería de 55,5 Wh con carga rápida. Cuánto dura depende del juego y de la potencia que le dejes usar."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Espacio",
+    "texto": "Trae un SSD de 512 GB tipo M.2 2242, que se puede cambiar por otro del mismo tamaño si algún día necesitas más."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y tamaño",
+    "texto": "Mide 298,5 mm de ancho y pesa entre 730 y 740 g según la ficha oficial, algo menos que los 795 g de la MSI Claw 8 AI+."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente a la ROG Xbox Ally, que usa Windows con interfaz Xbox y pantalla de 7 pulgadas, esta tiene pantalla de 8 pulgadas y SteamOS. Frente a la Legion Go 2, tiene menos potencia y menos RAM."
+   }
+  ],
+  "pros": [
+   "Pantalla de 8 pulgadas a 120 Hz",
+   "SteamOS pensado para mando",
+   "SSD M.2 cambiable",
+   "Carga rápida"
+  ],
+  "contras": [
+   "Chip Z2 Go de 4 núcleos",
+   "Solo 16 GB de RAM",
+   "Mandos no extraíbles"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Lenovo PSREF · Legion Go S 8ARP1",
+    "url": "https://psref.lenovo.com/Product/Legion/Legion_Go_S_8ARP1"
+   }
+  ],
+  "para_que": "Jugar a Steam y juegos de PC en mano con una pantalla grande"
+ },
+ {
+  "categoria": "consolas",
+  "subcategoria": "consolas-portatiles",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "lenovo-legion-go-2-z2-extreme-32gb-1tb",
+  "nombre": "Lenovo Legion Go 2",
+  "marca": "Lenovo",
+  "variante": "Ryzen Z2 Extreme, 32 GB de RAM, 1 TB, Windows 11",
+  "asin": "B0GS2QDPV7",
+  "affiliate_url": "https://www.amazon.es/dp/B0GS2QDPV7?tag=nexoratech0c-21",
+  "alt": "Consola portátil Lenovo Legion Go 2 con pantalla OLED de 8,8 pulgadas y mandos desmontables",
+  "resumen": "Lenovo Legion Go 2 (Legion Go Gen 2): pantalla OLED de 8,8 pulgadas a 144 Hz, chip AMD Ryzen Z2 Extreme, 32 GB de RAM, 1 TB y batería de 74 Wh.",
+  "destacado_editorial": "OLED 8,8\" a 144 Hz",
+  "specs": {
+   "tipo": "Portátil PC",
+   "procesador": "AMD Ryzen Z2 Extreme",
+   "resolucion": "1920 x 1200",
+   "pantalla": "OLED 8,8\", 1200p, 144 Hz",
+   "almacenamiento_gb": 1000,
+   "bateria_h": null,
+   "sistema": "Windows 11",
+   "conexiones": null,
+   "peso_g": 920
+  },
+  "specs_extra": {
+   "Memoria RAM": "32 GB LPDDR5X-8000",
+   "Batería": "74 Wh con carga rápida",
+   "Brillo de pantalla": "500 nits típicos",
+   "Procesador": "8 núcleos y 16 hilos, hasta 5,0 GHz",
+   "Mandos": "TrueStrike desmontables con joysticks Hall",
+   "Peso": "Unos 920 g con los mandos puestos (aproximado, según Lenovo)"
+  },
+  "puntuaciones_editor": {
+   "potencia": 8,
+   "juegos": 8,
+   "comodidad": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere la portátil de PC más potente con pantalla OLED grande y mandos desmontables.",
+  "no_ideal_para": "Quien busque una portátil ligera para llevar siempre: con 8,8 pulgadas, unos 920 g y batería de 74 Wh es voluminosa. Mira la Legion Go S o la Switch 2.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Qué es",
+    "texto": "Es la segunda generación de la Legion Go, una portátil con Windows 11 y mandos que se quitan de los lados. Se pueden usar sueltos, en un soporte o con el mando derecho en modo FPS, que lo convierte en un ratón vertical."
+   },
+   {
+    "emoji": "📱",
+    "titulo": "Pantalla",
+    "texto": "OLED de 8,8 pulgadas, 1920 x 1200 y 144 Hz. El OLED da negros profundos y colores vivos, y los 144 Hz hacen que el movimiento se vea muy fluido. Es táctil."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "Monta el chip AMD Ryzen Z2 Extreme (8 núcleos y 16 hilos) con 32 GB de RAM. Es de las portátiles de PC con más margen: mueve bien juegos exigentes bajando algo los ajustes."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería",
+    "texto": "La batería es de 74 Wh y admite carga rápida. Es grande entre las portátiles de PC, aunque lo que dure depende del juego."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Espacio",
+    "texto": "Esta versión trae 1 TB de SSD, espacio de sobra para una buena biblioteca."
+   },
+   {
+    "emoji": "🕹️",
+    "titulo": "Mandos",
+    "texto": "Los mandos TrueStrike llevan joysticks de efecto Hall, que usan sensores magnéticos para evitar el desgaste y la deriva. Se pueden quitar y usar sueltos o en el soporte."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Si prefieres pantalla de 8 pulgadas, SteamOS y un cuerpo más ligero, la Legion Go S es la alternativa. Si quieres más potencia, RAM y OLED, es esta."
+   }
+  ],
+  "pros": [
+   "Pantalla OLED a 144 Hz",
+   "Chip Z2 Extreme y 32 GB de RAM",
+   "Batería de 74 Wh",
+   "Mandos desmontables"
+  ],
+  "contras": [
+   "Grande y de bastante volumen",
+   "Windows pide ajustes",
+   "Unos 920 g con los mandos"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Lenovo PSREF · Legion Go 8ASP2 (Gen 2)",
+    "url": "https://psref.lenovo.com/Product/Legion/Legion_Go_8ASP2"
+   }
+  ],
+  "para_que": "Jugar a juegos de PC exigentes en mano con pantalla OLED"
+ },
+ {
+  "categoria": "consolas",
+  "subcategoria": "consolas-portatiles",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "switch-2-mario-kart-world-pack",
+  "nombre": "Nintendo Switch 2 + Mario Kart World",
+  "marca": "Nintendo",
+  "variante": "Pack: consola de 256 GB con Mario Kart World",
+  "asin": "B0F2JCL3NZ",
+  "affiliate_url": "https://www.amazon.es/dp/B0F2JCL3NZ?tag=nexoratech0c-21",
+  "alt": "Pack de Nintendo Switch 2 con el juego Mario Kart World",
+  "resumen": "Pack de la Nintendo Switch 2 con Mario Kart World: la misma consola de 256 GB con pantalla de 7,9 pulgadas a 120 Hz y el juego de carreras incluido.",
+  "destacado_editorial": "Switch 2 con juego incluido",
+  "specs": {
+   "tipo": "Híbrida",
+   "procesador": "Chip NVIDIA a medida",
+   "resolucion": "1080p en mano, 4K en tele (con base)",
+   "pantalla": "LCD táctil de 7,9\", 1080p, 120 Hz, HDR10",
+   "almacenamiento_gb": 256,
+   "bateria_h": 6.5,
+   "sistema": "Nintendo Switch 2",
+   "conexiones": "Wi-Fi, Bluetooth, 2 USB-C, microSD Express",
+   "peso_g": 534
+  },
+  "specs_extra": {
+   "Peso": "Unos 401 o 441 g solo consola y 534 o 548 g con los Joy-Con 2, según el modelo de batería",
+   "Batería": "Unos 5220 mAh (o 5172 mAh en el modelo con batería extraíble)",
+   "Incluye": "Consola, Joy-Con 2 y Mario Kart World"
+  },
+  "puntuaciones_editor": {
+   "potencia": 6,
+   "juegos": 9,
+   "comodidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere empezar con la Switch 2 y ya tiene claro que quiere jugar a Mario Kart World.",
+  "no_ideal_para": "Quien prefiera elegir otro juego o ya tenga Mario Kart World: la consola sola es igual.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Qué es",
+    "texto": "Es la Nintendo Switch 2 de siempre con Mario Kart World incluido. La consola es idéntica a la versión sin juego; solo cambia lo que viene en el pack."
+   },
+   {
+    "emoji": "📱",
+    "titulo": "Pantalla",
+    "texto": "LCD táctil de 7,9 pulgadas, 1080p, HDR10 y hasta 120 Hz variables. En la tele sale hasta 4K con la base."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Espacio",
+    "texto": "Tiene 256 GB internos y ranura microSD Express para ampliar. Una parte la usa el sistema."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de unos 5200 mAh, con 2 a 6,5 horas de juego según el título. La consola sola pesa entre 401 y 441 g y con los Joy-Con 2, entre 534 y 548 g, según el modelo de batería."
+   },
+   {
+    "emoji": "🏁",
+    "titulo": "El juego",
+    "texto": "Mario Kart World es el juego de carreras de Nintendo para la Switch 2. Solo funciona en esta consola, no en la Switch original."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente a la Switch 2 sola, este pack da la misma máquina con un juego de salida. Frente a la Switch OLED, de 7 pulgadas, ofrece pantalla mayor, más espacio y 120 Hz."
+   }
+  ],
+  "pros": [
+   "Juego de salida incluido",
+   "Pantalla de 7,9\" a 120 Hz",
+   "256 GB de espacio",
+   "4K en la tele con base"
+  ],
+  "contras": [
+   "Autonomía de 2 a 6,5 horas",
+   "Mario Kart World solo en Switch 2"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Nintendo España · Switch 2, especificaciones técnicas",
+    "url": "https://www.nintendo.com/es-es/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Especificaciones-tecnicas-2785627.html"
+   },
+   {
+    "titulo": "Nintendo Store España · Switch 2 + Mario Kart World",
+    "url": "https://store.nintendo.com/es-es/nintendo-switch-2-mario-kart-world-P00212"
+   }
+  ],
+  "para_que": "Jugar a Nintendo en casa y fuera con Mario Kart incluido"
+ },
+ {
+  "categoria": "consolas",
+  "subcategoria": "consolas-portatiles",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "msi-claw-8-ai-plus-a2vm-32gb-1tb",
+  "nombre": "MSI Claw 8 AI+",
+  "marca": "MSI",
+  "variante": "Core Ultra 7 258V, 32 GB de RAM, 1 TB, Windows 11",
+  "asin": null,
+  "affiliate_url": null,
+  "alt": "Consola portátil MSI Claw 8 AI+ con pantalla de 8 pulgadas",
+  "resumen": "MSI Claw 8 AI+ (A2VM): portátil con Windows 11, chip Intel Core Ultra 7 258V, 32 GB de RAM, pantalla de 8 pulgadas a 120 Hz y batería de 80 Wh.",
+  "destacado_editorial": "Batería de 80 Wh",
+  "specs": {
+   "tipo": "Portátil PC",
+   "procesador": "Intel Core Ultra 7 258V",
+   "resolucion": "1920 x 1200",
+   "pantalla": "IPS 8\", 1200p, 120 Hz",
+   "almacenamiento_gb": 1000,
+   "bateria_h": null,
+   "sistema": "Windows 11",
+   "conexiones": null,
+   "peso_g": 795
+  },
+  "specs_extra": {
+   "Memoria RAM": "32 GB LPDDR5X-8533",
+   "Batería": "80 Wh",
+   "Gráficos": "Intel Arc 140V",
+   "Conexiones": "2 puertos Thunderbolt 4",
+   "Cargador": "USB-C de 65 W",
+   "Pantalla": "IPS táctil, 100 % sRGB, 500 nits"
+  },
+  "puntuaciones_editor": {
+   "potencia": 7,
+   "juegos": 8,
+   "comodidad": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una portátil de PC con la batería más grande y un chip Intel con buen rendimiento gráfico.",
+  "no_ideal_para": "Quien busque una portátil ligera: con unos 795 g pesa más que la Legion Go S. Mira esa o la Switch 2.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Qué es",
+    "texto": "Es la portátil de MSI con Windows 11 y chip de Intel en vez de AMD. Instalas Steam, Xbox y otras tiendas como en cualquier PC."
+   },
+   {
+    "emoji": "📱",
+    "titulo": "Pantalla",
+    "texto": "IPS táctil de 8 pulgadas, resolución 1920 x 1200 y 120 Hz, con cobertura sRGB del 100 % y 500 nits de brillo típico."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "Lleva el Intel Core Ultra 7 258V con gráficos Intel Arc 140V y 32 GB de RAM integrada. Ofrece buen rendimiento con consumo contenido y admite XeSS para ganar fluidez."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería",
+    "texto": "Su batería de 80 Wh es de las mayores entre las portátiles de PC. Se carga con un cargador USB-C de 65 W."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Trae dos puertos Thunderbolt 4, útiles para conectar un monitor o una gráfica externa, y se carga por USB-C con un cargador de 65 W."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente a la Legion Go S, pesa unos 795 g y es más grande, pero tiene mucha más batería. Frente a la Legion Go 2, no tiene OLED ni mandos desmontables."
+   }
+  ],
+  "pros": [
+   "Batería de 80 Wh",
+   "32 GB de RAM",
+   "Dos puertos Thunderbolt 4",
+   "Pantalla táctil a 120 Hz"
+  ],
+  "contras": [
+   "Unos 795 g de peso",
+   "Windows pide ajustes",
+   "Panel IPS, sin OLED"
+  ],
+  "fuentes": [
+   {
+    "titulo": "MSI · Claw 8 AI+ A2VM, especificaciones",
+    "url": "https://www.msi.com/Handheld/Claw-8-AI-Plus-A2VMX"
+   },
+   {
+    "titulo": "MSI España · Claw 8 AI+ A2VM-023ES",
+    "url": "https://es-store.msi.com/products/claw-8-ai-a2vm-023es-consolas-portatiles"
+   }
+  ],
+  "para_que": "Jugar a juegos de PC en mano con mucha batería"
+ },
+ {
+  "categoria": "consolas",
+  "subcategoria": "consolas-portatiles",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "lenovo-legion-go-s-windows-z2-go-16gb-512gb",
+  "nombre": "Lenovo Legion Go S Windows",
+  "marca": "Lenovo",
+  "variante": "Ryzen Z2 Go, 16 GB de RAM, 512 GB, Windows 11",
+  "asin": "B0DSQ7D9XQ",
+  "affiliate_url": "https://www.amazon.es/dp/B0DSQ7D9XQ?tag=nexoratech0c-21",
+  "alt": "Consola portátil Lenovo Legion Go S blanca con pantalla de 8 pulgadas",
+  "resumen": "Lenovo Legion Go S con Windows 11: pantalla IPS de 8 pulgadas a 120 Hz, chip AMD Ryzen Z2 Go, 16 GB de RAM y 512 GB.",
+  "destacado_editorial": "Versión con Windows 11",
+  "specs": {
+   "tipo": "Portátil PC",
+   "procesador": "AMD Ryzen Z2 Go",
+   "resolucion": "1920 x 1200",
+   "pantalla": "IPS 8\", 1200p, 120 Hz",
+   "almacenamiento_gb": 512,
+   "bateria_h": null,
+   "sistema": "Windows 11",
+   "conexiones": null,
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Memoria RAM": "16 GB LPDDR5X",
+   "Batería": "55,5 Wh con carga rápida",
+   "Brillo de pantalla": "500 nits",
+   "Peso": "Entre 730 y 740 g según la ficha oficial de Lenovo",
+   "Pantalla": "IPS táctil, 48 a 120 Hz variables"
+  },
+  "puntuaciones_editor": {
+   "potencia": 5,
+   "juegos": 8,
+   "comodidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere la Legion Go S con Windows para usar cualquier tienda de juegos y programas.",
+  "no_ideal_para": "Quien prefiera un sistema pensado solo para mando: la versión SteamOS es más directa.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Qué es",
+    "texto": "Es la misma Legion Go S con Windows 11 de fábrica. Puedes instalar Steam, Xbox, Epic y cualquier programa de PC."
+   },
+   {
+    "emoji": "📱",
+    "titulo": "Pantalla",
+    "texto": "IPS táctil de 8 pulgadas, 1920 x 1200 y 120 Hz, con hasta 500 nits de brillo."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "Chip AMD Ryzen Z2 Go de 4 núcleos y 8 hilos con 16 GB de RAM: va bien en juegos ligeros y medios."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería",
+    "texto": "Batería de 55,5 Wh con carga rápida. La duración cambia con el juego y el modo de potencia."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Espacio",
+    "texto": "SSD de 512 GB tipo M.2 2242, intercambiable."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Hardware igual que la versión SteamOS; cambia el sistema. Windows da más compatibilidad con tiendas y programas; SteamOS arranca más directo para jugar con mando."
+   }
+  ],
+  "pros": [
+   "Windows 11 con cualquier tienda",
+   "Pantalla de 8 pulgadas a 120 Hz",
+   "SSD M.2 cambiable",
+   "Carga rápida"
+  ],
+  "contras": [
+   "Chip Z2 Go de 4 núcleos",
+   "Windows pide ajustes",
+   "16 GB de RAM"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Lenovo PSREF · Legion Go S 8ARP1",
+    "url": "https://psref.lenovo.com/Product/Legion/Legion_Go_S_8ARP1"
+   }
+  ],
+  "para_que": "Jugar a juegos de PC en mano con Windows"
+ },
+ {
+  "id": "atari-2600-plus",
+  "categoria": "consolas",
+  "subcategoria": "consolas",
+  "nombre": "Atari 2600+",
+  "marca": "Atari",
+  "variante": "Consola retro con cartucho de 10 juegos y joystick CX40+",
+  "asin": null,
+  "affiliate_url": null,
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Consola retro Atari 2600+ con carcasa de imitación madera, interruptores y joystick clásico",
+  "resumen": "La Atari 2600+ es la consola clásica de Atari rehecha con salida HDMI y alimentación por USB. Lee cartuchos originales de Atari 2600 y 7800 y trae un cartucho con 10 juegos.",
+  "destacado_editorial": "Cartuchos originales en la tele",
+  "specs": {
+   "tipo": "Retro",
+   "resolucion": "HDMI (varias resoluciones)",
+   "lector_discos": "No",
+   "sistema": "Atari",
+   "conexiones": "HDMI, alimentación por USB"
+  },
+  "specs_extra": {
+   "Juegos incluidos": "Cartucho 10 en 1",
+   "Mando incluido": "Joystick CX40+",
+   "Compatibilidad": "Cartuchos de Atari 2600 y 7800",
+   "Fabricante": "Plaion, con licencia de Atari"
+  },
+  "puntuaciones_editor": {
+   "potencia": 3,
+   "juegos": 6,
+   "comodidad": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien creció con la Atari o quiere enseñar a los peques cómo eran los juegos de antes, y le hace ilusión enchufar un cartucho de verdad.",
+  "no_ideal_para": "Quien busca una consola para estrenar juegos modernos o gráficos actuales: aquí mira una consola de sobremesa de las de este apartado.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🕹️",
+    "titulo": "Qué es",
+    "texto": "Es una recreación de la Atari 2600 hecha por Plaion con licencia de Atari. Mantiene el aspecto clásico, con sus interruptores y su ranura de cartuchos, pero por dentro está pensada para conectarse a una tele de hoy."
+   },
+   {
+    "emoji": "📺",
+    "titulo": "Imagen y conexión",
+    "texto": "Se conecta por HDMI, así que no hace falta ningún adaptador raro de antena. Se alimenta por USB y ofrece varias resoluciones de pantalla para que la imagen se adapte a tu tele."
+   },
+   {
+    "emoji": "📼",
+    "titulo": "Cartuchos",
+    "texto": "La ranura admite cientos de cartuchos originales de Atari 2600 y de Atari 7800. Es decir, si tienes juegos viejos en casa, los puedes usar directamente."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Juegos y mando",
+    "texto": "Trae un cartucho con 10 juegos en 1, entre ellos Adventure, Combat, Missile Command y Yars' Revenge. El mando incluido es una réplica fiel del joystick CX40+ original."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es una consola de coleccionista y de nostalgia. Si quieres algo parecido pero con más aire de ordenador antiguo, mira la THEC64 Mini; si quieres cartuchos de muchas épocas distintas, la Evercade VS-R."
+   }
+  ],
+  "pros": [
+   "Cartuchos originales",
+   "Salida HDMI",
+   "10 juegos incluidos",
+   "Diseño fiel al original"
+  ],
+  "contras": [
+   "Juegos muy sencillos",
+   "Adaptador de corriente aparte",
+   "Sin juegos modernos"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Atari · Atari 2600+",
+    "url": "https://atari.com/products/atari-2600-plus"
+   },
+   {
+    "titulo": "Plaion · anuncio oficial de la Atari 2600+",
+    "url": "https://press.plaion.com/AN-ICON-RETURNS-ATARI-AND-PLAION-ANNOUNCE-FAITHFUL-RECREATION-OF-THE-A"
+   }
+  ],
+  "para_que": "Jugar a clásicos de Atari con cartuchos reales en una tele actual"
+ },
+ {
+  "id": "atari-2600-plus-pac-man-edition",
+  "categoria": "consolas",
+  "subcategoria": "consolas",
+  "nombre": "Atari 2600+ Pac-Man Edition",
+  "marca": "Atari",
+  "variante": "Edición Pac-Man con mando inalámbrico CX40+",
+  "asin": "B0FJM9562P",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJM9562P?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Consola retro Atari 2600+ en edición Pac-Man, amarilla, con mando inalámbrico",
+  "resumen": "La Atari 2600+ Pac-Man Edition es la versión amarilla de la consola retro, con HDMI, mando inalámbrico CX40+ y un cartucho con dos juegos de Pac-Man.",
+  "destacado_editorial": "Edición Pac-Man con mando inalámbrico",
+  "specs": {
+   "tipo": "Retro",
+   "resolucion": "HDMI (varias resoluciones)",
+   "lector_discos": "No",
+   "sistema": "Atari",
+   "conexiones": "HDMI, alimentación por USB"
+  },
+  "specs_extra": {
+   "Juegos incluidos": "Cartucho PAC-MAN: Double Feature (2 juegos)",
+   "Mando incluido": "CX40+ inalámbrico",
+   "Compatibilidad": "Cartuchos de Atari 2600 y 7800",
+   "Fabricante": "Plaion, con licencia de Atari"
+  },
+  "puntuaciones_editor": {
+   "potencia": 3,
+   "juegos": 5,
+   "comodidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Fans de Pac-Man y de lo retro que quieren jugar sin cable de mando hasta la tele.",
+  "no_ideal_para": "Quien quiera muchos juegos de serie: esta edición solo trae un cartucho con dos títulos. La 2600+ normal trae un cartucho con 10.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🟡",
+    "titulo": "Qué es",
+    "texto": "Es la Atari 2600+ en color amarillo Pac-Man, con iconos iluminados del personaje en el frontal. Por dentro es la misma consola retro de Atari y Plaion."
+   },
+   {
+    "emoji": "📺",
+    "titulo": "Imagen y conexión",
+    "texto": "Sale por HDMI y se alimenta por USB. Tiene varias resoluciones de pantalla para que se vea bien en una tele moderna."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Mando inalámbrico",
+    "texto": "Lleva el mando CX40+ inalámbrico, así que puedes jugar sentado en el sofá sin cable de por medio. Es una réplica del joystick clásico."
+   },
+   {
+    "emoji": "📼",
+    "titulo": "Cartuchos",
+    "texto": "Incluye el cartucho PAC-MAN: Double Feature, con dos juegos de Pac-Man. La ranura sigue siendo compatible con cartuchos originales de Atari 2600 y 7800, así que la colección se puede ampliar."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Si te gusta Pac-Man y quieres mando sin cable, esta es la tuya. Si prefieres más variedad nada más abrir la caja, la Atari 2600+ normal incluye 10 juegos en 1."
+   }
+  ],
+  "pros": [
+   "Mando inalámbrico incluido",
+   "Salida HDMI",
+   "Cartuchos originales",
+   "Diseño de Pac-Man"
+  ],
+  "contras": [
+   "Solo dos juegos incluidos",
+   "Adaptador de corriente aparte",
+   "Sin juegos modernos"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Atari · Atari 2600+ Pac-Man Edition",
+    "url": "https://atari.com/pages/pac-man"
+   },
+   {
+    "titulo": "Plaion · anuncio oficial de la Atari 2600+",
+    "url": "https://press.plaion.com/AN-ICON-RETURNS-ATARI-AND-PLAION-ANNOUNCE-FAITHFUL-RECREATION-OF-THE-A"
+   }
+  ],
+  "para_que": "Jugar a Pac-Man y a clásicos de Atari en la tele sin cable de mando"
+ },
+ {
+  "id": "atari-7800-plus",
+  "categoria": "consolas",
+  "subcategoria": "consolas",
+  "nombre": "Atari 7800+",
+  "marca": "Atari",
+  "variante": "Consola retro con mando inalámbrico CX78+ y cartucho Bentley Bear's Crystal Quest",
+  "asin": "B0DDLGC7YX",
+  "affiliate_url": "https://www.amazon.es/dp/B0DDLGC7YX?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Consola retro Atari 7800+ con mando inalámbrico CX78+ y cartucho",
+  "resumen": "La Atari 7800+ es la consola clásica de Atari rehecha con salida HDMI, mando inalámbrico CX78+ y ranura para cartuchos de Atari 7800 y 2600.",
+  "destacado_editorial": "Acepta cartuchos de 7800 y 2600",
+  "specs": {
+   "tipo": "Retro",
+   "resolucion": null,
+   "lector_discos": "No",
+   "sistema": "Atari",
+   "conexiones": "HDMI"
+  },
+  "specs_extra": {
+   "Mando incluido": "Inalámbrico CX78+",
+   "Juego incluido": "Bentley Bear's Crystal Quest (cartucho)",
+   "Compatibilidad": "Cartuchos de Atari 7800 y 2600",
+   "Fabricante": "Plaion, con licencia de Atari"
+  },
+  "puntuaciones_editor": {
+   "potencia": 3,
+   "juegos": 6,
+   "comodidad": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere la segunda consola de Atari, con juegos clásicos, y le gusta tener cartuchos físicos.",
+  "no_ideal_para": "Quien busque variedad moderna de juegos o gráficos actuales. Para estrenar títulos nuevos, mira consolas como la PS5 o la Xbox.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🕹️",
+    "titulo": "Qué es",
+    "texto": "Es la Atari 7800 clásica vuelta a fabricar para conectarse a las teles de hoy. Conserva la forma y el espíritu de la original."
+   },
+   {
+    "emoji": "📺",
+    "titulo": "Imagen",
+    "texto": "Se conecta a la tele por HDMI, sin adaptadores de antena ni cables antiguos."
+   },
+   {
+    "emoji": "📼",
+    "titulo": "Cartuchos",
+    "texto": "Su ranura lee cartuchos de Atari 7800 y de Atari 2600. Así que sirve de puente entre las dos épocas de la marca."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Mando y juego",
+    "texto": "Trae el mando inalámbrico CX78+, una versión sin cable de los mandos clásicos de la marca, y un cartucho: Bentley Bear's Crystal Quest."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "La 7800+ es para quien ya conoce los juegos de aquella época. Si te basta con el catálogo de 2600, la Atari 2600+ es más sencilla de entender; si quieres cartuchos modernos de muchos estilos, la Evercade VS-R."
+   }
+  ],
+  "pros": [
+   "Mando inalámbrico incluido",
+   "Acepta cartuchos 7800 y 2600",
+   "Salida HDMI"
+  ],
+  "contras": [
+   "Catálogo antiguo",
+   "Sin juegos modernos",
+   "No todos los cartuchos 2600 valen"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Atari · Atari 7800+ consola y mando",
+    "url": "https://atari.com/products/atari-7800"
+   }
+  ],
+  "para_que": "Jugar a los clásicos de Atari 7800 y 2600 con cartuchos en la tele"
+ },
+ {
+  "id": "evercade-vs-r",
+  "categoria": "consolas",
+  "subcategoria": "consolas",
+  "nombre": "Evercade VS-R",
+  "marca": "Blaze Entertainment",
+  "variante": "Consola de sobremesa para cartuchos Evercade, solo consola con un mando",
+  "asin": "B0FG2F49SR",
+  "affiliate_url": "https://www.amazon.es/dp/B0FG2F49SR?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Consola Evercade VS-R gris carbón con detalles turquesa y un mando con cable",
+  "resumen": "La Evercade VS-R es una consola de sobremesa para cartuchos Evercade, con HDMI a 1080p, dos ranuras de cartucho y cuatro puertos USB para jugar hasta cuatro personas.",
+  "destacado_editorial": "Cuatro jugadores y dos cartuchos",
+  "specs": {
+   "tipo": "Retro",
+   "procesador": "1,5 GHz",
+   "resolucion": "HDMI 1080p",
+   "lector_discos": "No",
+   "sistema": "Evercade",
+   "conexiones": "HDMI, 4 USB, Wi-Fi"
+  },
+  "specs_extra": {
+   "Memoria interna": "4 GB",
+   "Ranuras de cartucho": 2,
+   "Medidas": "197 x 126 x 48 mm",
+   "En la caja": "Consola, un mando con cable de 3 m y cable de alimentación MicroUSB",
+   "No incluye": "Cable HDMI ni adaptador de corriente"
+  },
+  "puntuaciones_editor": {
+   "potencia": 4,
+   "juegos": 7,
+   "comodidad": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Familias y grupos de amigos que quieren recopilaciones de clásicos de muchas marcas en cartucho y jugar en el sofá hasta cuatro.",
+  "no_ideal_para": "Quien quiera juegos recientes o descargas: aquí solo se juega con cartuchos Evercade. Revisa también que el cartucho que te interese sea compatible con la VS-R.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "📺",
+    "titulo": "Qué es",
+    "texto": "Es la consola de sobremesa de Evercade, un sistema de cartuchos que reúne recopilaciones de juegos retro de distintas marcas. Se conecta a la tele y se juega con mandos en el sofá."
+   },
+   {
+    "emoji": "🖼️",
+    "titulo": "Imagen",
+    "texto": "Saca imagen a 1080p por HDMI. Ojo, el cable HDMI no viene en la caja y hay que comprarlo si no tienes uno."
+   },
+   {
+    "emoji": "📼",
+    "titulo": "Cartuchos",
+    "texto": "Tiene dos ranuras, así que puedes dejar dos cartuchos puestos a la vez. Cada cartucho suele traer varios juegos."
+   },
+   {
+    "emoji": "👥",
+    "titulo": "Para jugar acompañado",
+    "texto": "Cuenta con cuatro puertos USB para hasta cuatro jugadores en local. Viene con un mando con cable de 3 metros; los demás se compran aparte."
+   },
+   {
+    "emoji": "⚙️",
+    "titulo": "Por dentro",
+    "texto": "Lleva un procesador de 1,5 GHz, 4 GB de memoria interna y Wi-Fi. La caja trae el cable de alimentación MicroUSB, pero no el adaptador de corriente."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Es la opción retro con más variedad de juegos de este apartado. Las consolas de Atari solo leen sus propios cartuchos; esta lee los de Evercade, con compatibilidad que conviene mirar en el sitio de la marca."
+   }
+  ],
+  "pros": [
+   "Hasta cuatro jugadores",
+   "Dos ranuras de cartucho",
+   "HDMI a 1080p",
+   "Catálogo de varias marcas"
+  ],
+  "contras": [
+   "Sin cable HDMI ni adaptador",
+   "Solo un mando incluido",
+   "Algunos cartuchos no son compatibles"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Evercade · VS-R",
+    "url": "https://evercade.info/evercade-vs-r/"
+   },
+   {
+    "titulo": "Evercade · anuncio de VS-R y EXP-R",
+    "url": "https://evercade.co.uk/new-hardware-new-lower-price-introducing-evercade-exp-r-and-evercade-vs-r"
+   }
+  ],
+  "para_que": "Jugar a recopilaciones de clásicos en cartucho en la tele con amigos"
+ },
+ {
+  "id": "thec64-mini-black-edition",
+  "categoria": "consolas",
+  "subcategoria": "consolas",
+  "nombre": "THEC64 Mini Black Edition",
+  "marca": "Retro Games",
+  "variante": "Réplica del Commodore 64 al 50 % con 25 juegos y THEJoystick",
+  "asin": "B0FKLZ8YNY",
+  "affiliate_url": "https://www.amazon.es/dp/B0FKLZ8YNY?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Réplica en miniatura negra del ordenador Commodore 64 con su joystick",
+  "resumen": "THEC64 Mini Black Edition es una réplica del Commodore 64 a la mitad de tamaño, con 25 juegos, HDMI a 720p y un joystick de microinterruptores.",
+  "destacado_editorial": "25 juegos y joystick incluidos",
+  "specs": {
+   "tipo": "Retro",
+   "resolucion": "HDMI 720p (50 o 60 Hz)",
+   "lector_discos": "No",
+   "sistema": "Commodore 64",
+   "conexiones": "HDMI, USB"
+  },
+  "specs_extra": {
+   "Juegos incluidos": "25 juegos «neo clásicos» con 4 ranuras de guardado cada uno",
+   "Joystick": "THEJoystick Black Edition",
+   "Escala": "50 % del Commodore 64 original",
+   "En la caja": "Consola, joystick, cable HDMI, cable USB de alimentación y guía rápida",
+   "No incluye": "Adaptador de corriente"
+  },
+  "puntuaciones_editor": {
+   "potencia": 3,
+   "juegos": 6,
+   "comodidad": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Nostálgicos del Commodore 64 y curiosos que quieren probar juegos nuevos hechos al estilo de aquella época.",
+  "no_ideal_para": "Quien busque juegos modernos o una consola pensada solo para jugar con mando: esto es medio juguete retro y medio ordenador antiguo.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "💾",
+    "titulo": "Qué es",
+    "texto": "Es una réplica a mitad de tamaño del Commodore 64, en acabado negro. No tiene teclado de verdad, pero puedes conectar uno por USB."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Juegos",
+    "texto": "Trae 25 juegos nuevos hechos al estilo clásico. Cada juego tiene cuatro ranuras para guardar partida."
+   },
+   {
+    "emoji": "📺",
+    "titulo": "Imagen",
+    "texto": "Saca imagen por HDMI a 720p, a 50 o 60 Hz, con modos de pantalla para Europa y EE. UU. y un filtro que imita las teles de tubo."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "USB y programas",
+    "texto": "Admite mandos USB, memorias USB y teclados. Con una memoria puedes cargar tus propios programas y usarlo como ordenador con BASIC."
+   },
+   {
+    "emoji": "🕹️",
+    "titulo": "Joystick",
+    "texto": "Incluye THEJoystick Black Edition, un joystick clásico con microinterruptores a juego con el color de la consola."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Elígela si lo tuyo es el mundo Commodore. Si prefieres los cartuchos de Atari, mira la 2600+ o la 7800+; si quieres recopilaciones de muchas marcas, la Evercade VS-R."
+   }
+  ],
+  "pros": [
+   "Joystick clásico incluido",
+   "25 juegos con guardado",
+   "Permite conectar teclado USB"
+  ],
+  "contras": [
+   "No trae adaptador de corriente",
+   "Sin teclado propio",
+   "Imagen limitada a 720p"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Retro Games · THEC64 Mini Black Edition",
+    "url": "https://retrogames.biz/products/thec64-mini-black/"
+   }
+  ],
+  "para_que": "Jugar a juegos al estilo Commodore 64 y probar el BASIC en la tele"
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "asus-tuf-gaming-vg249q3a",
+  "nombre": "ASUS TUF Gaming VG249Q3A",
+  "marca": "ASUS",
+  "variante": "24\" Full HD, 180 Hz, IPS",
+  "asin": "B0CBNNT23Z",
+  "affiliate_url": "https://www.amazon.es/dp/B0CBNNT23Z?tag=nexoratech0c-21",
+  "alt": "Monitor gaming ASUS TUF Gaming VG249Q3A de 24 pulgadas con panel IPS, visto de frente",
+  "resumen": "El ASUS TUF Gaming VG249Q3A es un monitor de 23,8 pulgadas Full HD con panel IPS, 180 Hz y 1 ms de respuesta: la opción más compacta para jugar fluido en una mesa pequeña.",
+  "destacado_editorial": "El más compacto: 24\" a 180 Hz",
+  "specs": {
+   "pantalla": "LED",
+   "pulgadas": 23.8,
+   "resolucion": "Full HD (1920x1080)",
+   "panel": "IPS",
+   "frecuencia_hz": 180,
+   "tiempo_respuesta_ms": 1,
+   "hdr": null,
+   "sincronizacion": "FreeSync Premium",
+   "conexiones": "2x HDMI 2.0, 1x DisplayPort 1.2"
+  },
+  "specs_extra": {
+   "Brillo": "250 cd/m²",
+   "Contraste": "1200:1",
+   "Color": "99 % sRGB",
+   "Ángulos de visión": "178°/178°",
+   "Altavoces": "2 x 2 W",
+   "Ajuste de peana": "Solo inclinación (-5° a +23°)",
+   "VESA": "100 x 100 mm",
+   "Peso con peana": "3,5 kg"
+  },
+  "puntuaciones_editor": {
+   "imagen": 6,
+   "fluidez": 7,
+   "conectividad": 5,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien juega en una mesa pequeña y quiere 180 Hz con un panel IPS de colores correctos y sin complicaciones.",
+  "no_ideal_para": "Quien busca más resolución o necesita subir y bajar la pantalla: mira el ASUS ROG Strix XG27ACS o el LG UltraGear 27GR93U.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "23,8 pulgadas con resolución Full HD (1920x1080) y panel IPS. En una pantalla de este tamaño Full HD se ve nítido, y el IPS mantiene los colores bien aunque no estés justo de frente (178° de ángulo de visión)."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Fluidez",
+    "texto": "180 Hz y 1 ms (GTG) de respuesta: la imagen se refresca 180 veces por segundo, así que los movimientos rápidos en shooters o juegos de carreras se ven mucho más suaves que en una pantalla de 60 Hz. Incluye FreeSync Premium para evitar cortes de imagen si tu gráfica lo admite."
+   },
+   {
+    "emoji": "🎨",
+    "titulo": "Color y brillo",
+    "texto": "Cubre el 99 % del espacio sRGB, el estándar de la mayoría de juegos y webs, con 250 cd/m² de brillo y contraste de 1200:1. Es una imagen correcta y fiable; no pretende competir con los paneles OLED en negros."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones y sonido",
+    "texto": "Dos HDMI 2.0, una entrada DisplayPort 1.2, salida de auriculares y dos altavoces de 2 W. Los altavoces valen para salir del paso; para jugar en serio, unos auriculares."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Solo se inclina (de -5° a +23°); no sube ni baja. Si necesitas ajustar la altura, el soporte VESA de 100 x 100 mm permite montarlo en un brazo."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente a los 27 pulgadas QHD de este apartado, tiene menos resolución pero ocupa menos mesa y exige menos a la gráfica para mantener los 180 Hz."
+   }
+  ],
+  "pros": [
+   "180 Hz y 1 ms",
+   "IPS con 99 % sRGB",
+   "Dos HDMI y DisplayPort",
+   "Tamaño compacto"
+  ],
+  "contras": [
+   "Peana solo inclinable",
+   "Solo Full HD",
+   "Brillo de solo 250 cd/m²"
+  ],
+  "fuentes": [
+   {
+    "titulo": "ASUS · especificaciones oficiales",
+    "url": "https://www.asus.com/es/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg249q3a/techspec/"
+   }
+  ],
+  "para_que": "Jugar a 180 Hz en Full HD en un escritorio pequeño."
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "samsung-odyssey-g7-g70d-27",
+  "nombre": "Samsung Odyssey G7 G70D 27\"",
+  "marca": "Samsung",
+  "variante": "27\" 4K, 144 Hz, IPS, Smart (LS27DG702EUXEN)",
+  "asin": "B0DLBW9RMT",
+  "affiliate_url": "https://www.amazon.es/dp/B0DLBW9RMT?tag=nexoratech0c-21",
+  "alt": "Monitor gaming Samsung Odyssey G7 G70D de 27 pulgadas 4K con peana ajustable",
+  "resumen": "El Samsung Odyssey G7 G70D de 27 pulgadas combina resolución 4K, 144 Hz con panel IPS y dos HDMI 2.1, y suma altavoces y plataforma Smart para ver contenido sin encender el PC.",
+  "destacado_editorial": "4K a 144 Hz con Smart y altavoces",
+  "specs": {
+   "pantalla": "LED",
+   "pulgadas": 27,
+   "resolucion": "4K (3840x2160)",
+   "panel": "IPS",
+   "frecuencia_hz": 144,
+   "tiempo_respuesta_ms": 1,
+   "hdr": "DisplayHDR 400, HDR10+ Gaming",
+   "sincronizacion": "FreeSync Premium, G-Sync Compatible",
+   "conexiones": "2x HDMI 2.1, DP 1.4, 2x USB-A"
+  },
+  "specs_extra": {
+   "Brillo": "350 cd/m²",
+   "Contraste": "1000:1",
+   "Color": "99 % sRGB",
+   "Altavoces": "10 W",
+   "Smart": "Tizen, Gaming Hub",
+   "Conectividad inalámbrica": "Wi-Fi 5, Bluetooth 5.2",
+   "Ajuste de peana": "Altura 120 mm, inclinación -2° a 25°, giro ±30°, pivote ±92°",
+   "VESA": "100 x 100 mm",
+   "USB-C": "No"
+  },
+  "puntuaciones_editor": {
+   "imagen": 7,
+   "fluidez": 8,
+   "conectividad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un solo monitor 4K para PC y consola, con altavoces y plataforma Smart, y una peana que lo ajusta todo.",
+  "no_ideal_para": "Quien busca los negros y el contraste de un OLED o necesita USB-C: mira el LG UltraGear 32GS95UE o el MSI MAG 341CQP.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "27 pulgadas con resolución 4K (3840x2160) y panel IPS plano. A este tamaño el 4K da una nitidez muy alta en texto y detalles, y el IPS aguanta los colores con ángulos de visión de 178°."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Fluidez",
+    "texto": "144 Hz y 1 ms (GtG) de respuesta, con FreeSync Premium y compatibilidad con G-Sync. En 4K exige una gráfica potente para acercarse a los 144 fotogramas por segundo."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "HDR y color",
+    "texto": "Certificación DisplayHDR 400 y HDR10+ Gaming, con 350 cd/m² de brillo y 99 % sRGB. El HDR 400 aporta algo más de brillo en zonas claras, pero sin la profundidad de negros de un OLED."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Dos HDMI 2.1, un DisplayPort 1.4, dos USB de bajada y uno de subida. No tiene USB-C. Los HDMI 2.1 son lo que te interesa si lo conectas a una consola actual."
+   },
+   {
+    "emoji": "🔊",
+    "titulo": "Smart y sonido",
+    "texto": "Incluye altavoces de 10 W y sistema Smart (Tizen) con Gaming Hub, así que puedes abrir plataformas de streaming o juegos en la nube sin PC, y usar Wi-Fi 5 y Bluetooth 5.2."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Sube y baja 120 mm, se inclina de -2° a 25°, gira ±30° y pivota ±92° para usarlo en vertical. Es de las peanas más completas de este apartado."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente al LG UltraGear 27GR93U (también 27 pulgadas 4K IPS a 144 Hz), este añade altavoces, Smart y una peana con giro, mientras que el LG ofrece 400 cd/m² de brillo."
+   }
+  ],
+  "pros": [
+   "4K a 144 Hz",
+   "Dos HDMI 2.1",
+   "Altavoces de 10 W y Smart",
+   "Peana muy ajustable"
+  ],
+  "contras": [
+   "Sin USB-C",
+   "Sin salida de auriculares",
+   "HDR 400 limitado"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Samsung España · especificaciones oficiales",
+    "url": "https://www.samsung.com/es/monitors/gaming/odyssey-g7-g70d-27-inch-144hz-1ms-4k-uhd-ls27dg702euxen/"
+   }
+  ],
+  "para_que": "Jugar en 4K y ver streaming con un único monitor."
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "msi-mag-341cqp-qd-oled",
+  "nombre": "MSI MAG 341CQP QD-OLED",
+  "marca": "MSI",
+  "variante": "34\" ultrapanorámico UWQHD, 175 Hz, QD-OLED curvo 1800R",
+  "asin": "B0CTQC65MK",
+  "affiliate_url": "https://www.amazon.es/dp/B0CTQC65MK?tag=nexoratech0c-21",
+  "alt": "Monitor gaming curvo ultrapanorámico MSI MAG 341CQP QD-OLED de 34 pulgadas",
+  "resumen": "El MSI MAG 341CQP QD-OLED es un monitor curvo de 34 pulgadas ultrapanorámico (3440x1440) con panel QD-OLED, 175 Hz y 0,03 ms de respuesta, con USB-C y dos HDMI 2.1.",
+  "destacado_editorial": "QD-OLED ultrapanorámico a 175 Hz",
+  "specs": {
+   "pantalla": "OLED",
+   "pulgadas": 34,
+   "resolucion": "UWQHD (3440x1440)",
+   "panel": "OLED",
+   "frecuencia_hz": 175,
+   "tiempo_respuesta_ms": 0.03,
+   "hdr": "DisplayHDR True Black 400",
+   "sincronizacion": "FreeSync Premium Pro",
+   "conexiones": "DP 1.4a, 2x HDMI 2.1, USB-C, 3x USB"
+  },
+  "specs_extra": {
+   "Curvatura": "1800R",
+   "Brillo": "250 cd/m² (SDR) / 1000 cd/m² (HDR)",
+   "Contraste": "1.500.000:1",
+   "Color": "99,3 % DCI-P3, 97,8 % Adobe RGB",
+   "USB-C": "DP Alt Mode, 15 W de carga",
+   "Ajuste de peana": "Altura 100 mm, inclinación -5° a 20°, giro ±30°",
+   "VESA": "100 x 100 mm",
+   "Superficie": "Antirreflejos",
+   "Peso con peana": "8,8 kg"
+  },
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "fluidez": 9,
+   "conectividad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere inmersión en juegos de coche, rol o acción con negros de OLED, formato 21:9 y USB-C para el portátil.",
+  "no_ideal_para": "Quien pasa muchas horas con ventanas fijas y teme las marcas en pantalla, o quiere 4K: mira el LG UltraGear 32GS95UE o un monitor IPS.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "34 pulgadas en formato 21:9 con resolución 3440x1440 (UWQHD) y curva 1800R. Ves más escenario a los lados que en un monitor 16:9 y la curva envuelve la vista sin deformar la imagen."
+   },
+   {
+    "emoji": "🌑",
+    "titulo": "QD-OLED",
+    "texto": "Cada píxel se enciende y apaga por separado, así que los negros son negros de verdad (contraste de 1.500.000:1) y los colores son intensos: cubre el 99,3 % de DCI-P3. Trae el modo OLED Care 2.0 para cuidar el panel."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Fluidez",
+    "texto": "175 Hz y 0,03 ms (GtG) de respuesta: casi sin estela en movimiento. Es compatible con FreeSync Premium Pro y funciona a 175 Hz por DisplayPort, HDMI y USB-C."
+   },
+   {
+    "emoji": "☀️",
+    "titulo": "HDR y brillo",
+    "texto": "Tiene la certificación DisplayHDR True Black 400. Da 250 cd/m² en uso normal y hasta 1000 cd/m² en HDR, que es lo que luce en escenas oscuras con focos de luz."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "DisplayPort 1.4a, dos HDMI 2.1 y un USB-C con DisplayPort y 15 W de carga. Con un cable, el portátil recibe imagen y algo de carga. Añade tres USB (dos de tipo A y uno B)."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Regula la altura 100 mm, se inclina de -5° a 20° y gira ±30°. Su superficie es antirreflejos, útil si hay ventanas cerca."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente al Samsung Odyssey G5 G55T 34 (VA, 165 Hz), cambia el panel por OLED: negros perfectos y respuesta casi instantánea, a cambio de menos brillo sostenido (250 cd/m² en SDR)."
+   }
+  ],
+  "pros": [
+   "Negros perfectos de OLED",
+   "175 Hz y 0,03 ms",
+   "USB-C con 15 W",
+   "Dos HDMI 2.1"
+  ],
+  "contras": [
+   "Brillo SDR de 250 cd/m²",
+   "Solo UWQHD, no 4K",
+   "Los OLED piden cuidado"
+  ],
+  "fuentes": [
+   {
+    "titulo": "MSI · ficha técnica oficial MAG 341CQP QD-OLED",
+    "url": "https://storage-asset.msi.com/datasheet/monitor/latam/MAG-341CQP-QD-OLED.pdf"
+   }
+  ],
+  "para_que": "Jugar en ultrapanorámico con negros y colores de OLED."
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "lg-ultragear-32gs95ue-b",
+  "nombre": "LG UltraGear 32GS95UE",
+  "marca": "LG",
+  "variante": "32\" 4K, 240 Hz, OLED, Dual-Mode 480 Hz en Full HD (32GS95UE-B, negro)",
+  "asin": "B0CZ3NH8P3",
+  "affiliate_url": "https://www.amazon.es/dp/B0CZ3NH8P3?tag=nexoratech0c-21",
+  "alt": "Monitor gaming LG UltraGear 32GS95UE OLED de 32 pulgadas 4K con peana en L",
+  "resumen": "El LG UltraGear 32GS95UE es un monitor OLED de 32 pulgadas 4K con 240 Hz y modo dual que baja a Full HD para llegar a 480 Hz, con 0,03 ms de respuesta.",
+  "destacado_editorial": "OLED 4K a 240 Hz o 480 Hz",
+  "specs": {
+   "pantalla": "OLED",
+   "pulgadas": 31.5,
+   "resolucion": "4K (3840x2160)",
+   "panel": "OLED",
+   "frecuencia_hz": 240,
+   "tiempo_respuesta_ms": 0.03,
+   "hdr": "DisplayHDR True Black 400, HDR10",
+   "sincronizacion": "G-Sync Compatible, FreeSync Premium Pro",
+   "conexiones": "2x HDMI, 1x DisplayPort 1.4"
+  },
+  "specs_extra": {
+   "Dual-Mode": "4K a 240 Hz o Full HD a 480 Hz",
+   "Brillo": "275 cd/m² típico, 250 cd/m² mínimo",
+   "Contraste": "1.500.000:1 (al 25 % APL)",
+   "Color": "98,5 % DCI-P3",
+   "Superficie": "Antirreflejos y baja reflexión",
+   "Sonido": "Pixel Sound con DTS Virtual:X",
+   "Ajuste de peana": "Altura, inclinación, giro y pivote",
+   "Peso con peana": "9,8 kg"
+  },
+  "puntuaciones_editor": {
+   "imagen": 10,
+   "fluidez": 10,
+   "conectividad": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere la mejor imagen posible en 4K y la opción de pasar a Full HD a 480 Hz para juegos competitivos.",
+  "no_ideal_para": "Quien necesita USB-C o hub de USB, o pasa muchas horas con la misma imagen fija en pantalla: mira el MSI MAG 341CQP, que sí trae USB-C.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "32 pulgadas (31,5 reales) con resolución 4K (3840x2160) y panel OLED. Se ve nítido incluso de cerca y la superficie antirreflejos evita brillos molestos con luz de fondo."
+   },
+   {
+    "emoji": "🔀",
+    "titulo": "Modo dual",
+    "texto": "Con un botón cambias entre 4K a 240 Hz y Full HD a 480 Hz. Así eliges entre la máxima nitidez para juegos de aventura y la máxima fluidez para shooters competitivos."
+   },
+   {
+    "emoji": "🌑",
+    "titulo": "Imagen OLED",
+    "texto": "Negros puros, 1.500.000:1 de contraste (medido al 25 % APL) y 98,5 % de DCI-P3. Con DisplayHDR True Black 400, las escenas oscuras y las luces destacan mucho más que en un LCD. Brilla 275 cd/m² en uso típico."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Respuesta",
+    "texto": "0,03 ms (GtG) de respuesta: casi sin estela. Es compatible con G-Sync y FreeSync Premium Pro, para evitar cortes de imagen con tu gráfica."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones y sonido",
+    "texto": "Dos HDMI, un DisplayPort 1.4 y salida de auriculares de 4 polos. No trae USB-C. Pixel Sound con DTS Virtual:X saca el sonido desde el propio panel."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Peana en L con ajuste de altura, inclinación, giro y pivote. Con 9,8 kg con peana, conviene un escritorio firme."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente al Samsung Odyssey G7 G70D (4K IPS a 144 Hz), este sube a 240 Hz y cambia a OLED, con mucho más contraste, pero sin altavoces ni funciones Smart."
+   }
+  ],
+  "pros": [
+   "OLED 4K a 240 Hz",
+   "Dual-Mode a 480 Hz",
+   "0,03 ms de respuesta",
+   "Antirreflejos"
+  ],
+  "contras": [
+   "Sin USB-C",
+   "Brillo típico de 275 cd/m²",
+   "Pesa 9,8 kg con peana"
+  ],
+  "fuentes": [
+   {
+    "titulo": "LG España · especificaciones oficiales",
+    "url": "https://www.lg.com/es/monitores/monitores-ultragear-oled-gaming/32gs95ue-b/"
+   }
+  ],
+  "para_que": "Jugar en 4K con OLED o a 480 Hz en Full HD."
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "aoc-gaming-cu34g4",
+  "nombre": "AOC Gaming CU34G4",
+  "marca": "AOC",
+  "variante": "34\" ultrapanorámico UWQHD, 180 Hz, Fast VA curvo 1500R",
+  "asin": "B0F1Z4NQZF",
+  "affiliate_url": "https://www.amazon.es/dp/B0F1Z4NQZF?tag=nexoratech0c-21",
+  "alt": "Monitor gaming curvo ultrapanorámico AOC CU34G4 de 34 pulgadas con detalles en rojo",
+  "resumen": "El AOC Gaming CU34G4 es un monitor curvo de 34 pulgadas ultrapanorámico (3440x1440) con panel Fast VA, 180 Hz y 1 ms GtG, con altura regulable de 130 mm.",
+  "destacado_editorial": "Ultrapanorámico VA a 180 Hz",
+  "specs": {
+   "pantalla": "LED",
+   "pulgadas": 34,
+   "resolucion": "UWQHD (3440x1440)",
+   "panel": "VA",
+   "frecuencia_hz": 180,
+   "tiempo_respuesta_ms": 1,
+   "hdr": "HDR10",
+   "sincronizacion": "FreeSync Premium",
+   "conexiones": "2x HDMI 2.0, 1x DisplayPort 1.4"
+  },
+  "specs_extra": {
+   "Curvatura": "1500R",
+   "Tiempo de respuesta MPRT": "0,5 ms",
+   "Brillo": "300 cd/m²",
+   "Contraste": "2500:1 estático",
+   "Color": "92,3 % DCI-P3, 120,9 % sRGB",
+   "Sincronización": "48-180 Hz por DisplayPort, 48-100 Hz por HDMI",
+   "Ajuste de peana": "Altura 130 mm, inclinación -3,5° a 21,5°, giro ±20°",
+   "VESA": "100 x 100 mm",
+   "Garantía": "3 años"
+  },
+  "puntuaciones_editor": {
+   "imagen": 7,
+   "fluidez": 8,
+   "conectividad": 5,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere pasar a ultrapanorámico con 180 Hz, curva suave y una peana que sube y baja.",
+  "no_ideal_para": "Quien quiere negros de OLED o USB-C: mira el MSI MAG 341CQP. Y quien juega por HDMI debe saber que ahí la sincronización llega a 100 Hz.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "34 pulgadas en formato 21:9 con resolución 3440x1440 (UWQHD) y curva 1500R. Da campo de visión más ancho para juegos de coche, rol y estrategia, y también para tener dos ventanas a la vez."
+   },
+   {
+    "emoji": "🌑",
+    "titulo": "Panel Fast VA",
+    "texto": "Los paneles VA destacan por el contraste: aquí es de 2500:1 estático, mejor que en un IPS típico, y llega al 92,3 % de DCI-P3. Los negros se ven más profundos en escenas oscuras."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Fluidez",
+    "texto": "180 Hz y 1 ms GtG (0,5 ms MPRT con la mejora de movimiento). Con FreeSync Premium se evitan cortes de imagen. Ojo: por DisplayPort el rango de sincronización va de 48 a 180 Hz, pero por HDMI solo de 48 a 100 Hz."
+   },
+   {
+    "emoji": "☀️",
+    "titulo": "HDR y brillo",
+    "texto": "Admite HDR10 y da 300 cd/m². HDR10 acepta la señal HDR, pero con ese brillo el efecto es discreto; es un extra, no su punto fuerte."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Dos HDMI 2.0, un DisplayPort 1.4 y salida de auriculares de 3,5 mm. No tiene USB-C ni hub de USB."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Sube y baja 130 mm, se inclina de -3,5° a 21,5° y gira ±20°. Admite soporte VESA de 100 x 100 mm. Garantía de 3 años."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente al Samsung Odyssey G5 G55T 34 (VA, 165 Hz, curva 1000R), sube a 180 Hz y trae peana con altura; la curva es más suave (1500R)."
+   }
+  ],
+  "pros": [
+   "34\" ultrapanorámico a 180 Hz",
+   "Contraste VA de 2500:1",
+   "Peana con altura de 130 mm",
+   "Garantía de 3 años"
+  ],
+  "contras": [
+   "Sin USB-C ni hub USB",
+   "HDMI sincroniza hasta 100 Hz",
+   "HDR10 muy discreto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "AOC · especificaciones oficiales CU34G4",
+    "url": "https://www.aoc.com/es/gaming/monitors/cu34g4"
+   }
+  ],
+  "para_que": "Jugar y trabajar en formato ultrapanorámico a 180 Hz."
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "aoc-gaming-cq32g4ve",
+  "nombre": "AOC Gaming CQ32G4VE",
+  "marca": "AOC",
+  "variante": "32\" QHD, 180 Hz, Fast VA curvo 1500R",
+  "asin": "B0D7CPSNSX",
+  "affiliate_url": "https://www.amazon.es/dp/B0D7CPSNSX?tag=nexoratech0c-21",
+  "alt": "Monitor gaming curvo AOC CQ32G4VE de 32 pulgadas QHD visto de frente",
+  "resumen": "El AOC Gaming CQ32G4VE es un monitor curvo de 31,5 pulgadas con resolución QHD, panel Fast VA y 180 Hz, con contraste de 3500:1 y tres puertos de vídeo.",
+  "destacado_editorial": "El más grande en QHD",
+  "specs": {
+   "pantalla": "LED",
+   "pulgadas": 31.5,
+   "resolucion": "QHD (2560x1440)",
+   "panel": "VA",
+   "frecuencia_hz": 180,
+   "tiempo_respuesta_ms": 1,
+   "hdr": "HDR10",
+   "sincronizacion": "FreeSync Premium",
+   "conexiones": "2x HDMI 2.0, 1x DisplayPort 1.4"
+  },
+  "specs_extra": {
+   "Curvatura": "1500R",
+   "Tiempo de respuesta MPRT": "0,5 ms",
+   "Brillo": "300 cd/m²",
+   "Contraste": "3500:1 estático",
+   "Color": "92,4 % DCI-P3, 124,2 % sRGB",
+   "Sincronización": "48-180 Hz por DisplayPort, 48-144 Hz por HDMI",
+   "Ajuste de peana": "Solo inclinación (-3° a 21°)",
+   "VESA": "100 x 100 mm",
+   "Peso sin peana": "6,24 kg"
+  },
+  "puntuaciones_editor": {
+   "imagen": 7,
+   "fluidez": 8,
+   "conectividad": 4,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una pantalla grande de 32 pulgadas en QHD, con curva y contraste alto, para sentarse a distancia normal de escritorio.",
+  "no_ideal_para": "Quien necesita subir la pantalla o quiere 4K: mira el Samsung Odyssey G7 G70D o el LG UltraGear 27GR93U.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "31,5 pulgadas con resolución QHD (2560x1440) y curva 1500R. A este tamaño QHD se ve bien a distancia de escritorio y la curva ayuda a abarcar la pantalla con la vista."
+   },
+   {
+    "emoji": "🌑",
+    "titulo": "Panel Fast VA",
+    "texto": "El panel VA da un contraste estático de 3500:1, por encima de lo habitual en IPS, y cubre el 92,4 % de DCI-P3. Los negros ganan profundidad en juegos oscuros y películas."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Fluidez",
+    "texto": "180 Hz por DisplayPort (144 Hz por HDMI), 1 ms GtG y 0,5 ms MPRT. FreeSync Premium evita cortes de imagen. Si lo conectas a una consola, lo normal es usar HDMI y tendrás hasta 144 Hz."
+   },
+   {
+    "emoji": "☀️",
+    "titulo": "HDR y brillo",
+    "texto": "Admite HDR10 con 300 cd/m² de brillo. Es una ayuda para que reconozca contenido HDR, más que una mejora grande."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Dos HDMI 2.0, un DisplayPort 1.4 y salida de auriculares de 3,5 mm. Sin USB."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Solo se inclina (de -3° a 21°). El soporte VESA de 100 x 100 mm permite montarlo en un brazo si quieres regular la altura."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente a los QHD de 27 pulgadas de este apartado (LG UltraGear 27GS60QC, ASUS ROG Strix XG27ACS), ofrece más tamaño de pantalla con la misma resolución, así que los píxeles se ven algo más grandes."
+   }
+  ],
+  "pros": [
+   "32\" QHD con curva 1500R",
+   "Contraste VA de 3500:1",
+   "180 Hz por DisplayPort",
+   "Tres puertos de vídeo"
+  ],
+  "contras": [
+   "Peana solo inclinable",
+   "HDMI limitado a 144 Hz",
+   "HDR10 muy discreto"
+  ],
+  "fuentes": [
+   {
+    "titulo": "AOC · especificaciones oficiales CQ32G4VE",
+    "url": "https://www.aoc.com/es/gaming/monitors/cq32g4ve"
+   }
+  ],
+  "para_que": "Jugar en una pantalla grande QHD con curva y buen contraste."
+ },
+ {
+  "categoria": "monitores-gaming",
+  "subcategoria": "monitores-gaming",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "id": "lg-ultragear-27gr93u-b",
+  "nombre": "LG UltraGear 27GR93U",
+  "marca": "LG",
+  "variante": "27\" 4K, 144 Hz, IPS, HDMI 2.1 (27GR93U-B)",
+  "asin": "B0C4LLWW86",
+  "affiliate_url": "https://www.amazon.es/dp/B0C4LLWW86?tag=nexoratech0c-21",
+  "alt": "Monitor gaming LG UltraGear 27GR93U de 27 pulgadas 4K con iluminación trasera hexagonal",
+  "resumen": "El LG UltraGear 27GR93U es un monitor de 27 pulgadas 4K con panel IPS, 144 Hz, 400 cd/m² y DisplayHDR 400, con dos HDMI 2.1 y dos USB 3.0.",
+  "destacado_editorial": "4K IPS de 400 cd/m²",
+  "specs": {
+   "pantalla": "LED",
+   "pulgadas": 27,
+   "resolucion": "4K (3840x2160)",
+   "panel": "IPS",
+   "frecuencia_hz": 144,
+   "tiempo_respuesta_ms": 1,
+   "hdr": "HDR10, DisplayHDR 400",
+   "sincronizacion": "FreeSync Premium, G-Sync Compatible",
+   "conexiones": "2x HDMI 2.1, DP 1.4, 2x USB 3.0"
+  },
+  "specs_extra": {
+   "Brillo": "400 cd/m² típico, 320 cd/m² mínimo",
+   "Contraste": "1000:1",
+   "Color": "95 % DCI-P3",
+   "Profundidad de color": "10 bits (8 bits + FRC)",
+   "Ajuste de peana": "Altura 110 mm, inclinación -5° a 15°, pivote",
+   "VESA": "100 x 100 mm",
+   "Peso con peana": "6,4 kg",
+   "Iluminación": "Hexagon RGB en la parte trasera"
+  },
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "fluidez": 7,
+   "conectividad": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un 4K de 27 pulgadas con mucho brillo y buenos colores para PC y consola.",
+  "no_ideal_para": "Quien quiere altavoces o funciones Smart: mira el Samsung Odyssey G7 G70D. Y quien busca negros perfectos: mira el LG UltraGear 32GS95UE.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "27 pulgadas con resolución 4K (3840x2160) y panel IPS antirreflejos de casi sin bordes por tres lados. La nitidez es muy alta y los ángulos de visión amplios."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Brillo y color",
+    "texto": "400 cd/m² típicos (320 de mínimo), 95 % de DCI-P3 y color de 10 bits (8 bits + FRC). Con DisplayHDR 400, el HDR se nota algo más en escenas claras."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Fluidez",
+    "texto": "144 Hz y 1 ms GtG en modo rápido, con FreeSync Premium y compatibilidad con G-Sync. En 4K los 144 Hz exigen una gráfica potente."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Dos HDMI 2.1 (útiles para consolas actuales), un DisplayPort 1.4, dos USB 3.0 de bajada y uno de subida, y salida de auriculares de 4 polos. No lleva USB-C ni altavoces."
+   },
+   {
+    "emoji": "🪑",
+    "titulo": "Peana",
+    "texto": "Regula la altura 110 mm, se inclina de -5° a 15° y pivota. No gira lateralmente. Admite VESA de 100 x 100 mm."
+   },
+   {
+    "emoji": "💡",
+    "titulo": "Extras",
+    "texto": "Incluye Black Stabilizer, mira Crosshair, contador de FPS y luz RGB hexagonal en la parte trasera."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Cuál elegir",
+    "texto": "Frente al Samsung Odyssey G7 G70D (misma pantalla y frecuencia), este da más brillo (400 cd/m² frente a 350) y salida de auriculares; el Samsung añade altavoces, Smart y giro lateral."
+   }
+  ],
+  "pros": [
+   "4K a 144 Hz",
+   "400 cd/m² de brillo",
+   "Dos HDMI 2.1",
+   "Hub USB 3.0"
+  ],
+  "contras": [
+   "Sin altavoces",
+   "Sin USB-C",
+   "Peana sin giro lateral"
+  ],
+  "fuentes": [
+   {
+    "titulo": "LG España · especificaciones oficiales",
+    "url": "https://www.lg.com/es/monitores/monitores-ultragear-gaming/27gr93u-b/"
+   }
+  ],
+  "para_que": "Jugar en 4K con mucho brillo en una pantalla de 27 pulgadas."
+ },
+ {
+  "id": "logitech-g-pro-x-tkl-lightspeed-es",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "teclados-gaming",
+  "nombre": "Logitech G PRO X TKL LIGHTSPEED",
+  "marca": "Logitech G",
+  "variante": "TKL, inalámbrico, negro, interruptores táctiles GX Brown, distribución española",
+  "asin": "B07W6JM28F",
+  "affiliate_url": "https://www.amazon.es/dp/B07W6JM28F?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Teclado mecánico gaming inalámbrico Logitech G PRO X TKL LIGHTSPEED, negro, sin teclado numérico y con distribución española",
+  "resumen": "El Logitech G PRO X TKL LIGHTSPEED es un teclado mecánico TKL inalámbrico con conexión LIGHTSPEED, interruptores táctiles GX Brown y distribución española con ñ.",
+  "destacado_editorial": "Inalámbrico y compacto",
+  "specs": {
+   "tipo": "TKL (sin teclado numérico)",
+   "interruptores": "Táctiles",
+   "conexion": "Inalámbrico LIGHTSPEED",
+   "bateria_h": null,
+   "iluminacion": "RGB"
+  },
+  "specs_extra": {
+   "Distribución": "Española (QWERTY, con ñ)",
+   "Interruptores": "GX Brown (táctiles)",
+   "Extras": "Botón de modo juego y rueda de volumen",
+   "Color": "Negro",
+   "Iluminación": "RGB LIGHTSYNC"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 8,
+   "comodidad": 7,
+   "calidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien juega en competitivo y quiere un teclado compacto sin cable, con la ñ en su sitio y que se pueda llevar a un torneo o a casa de un amigo.",
+  "no_ideal_para": "Quien necesita teclado numérico o prefiere interruptores lineales o con clic: esta referencia lleva GX Brown (táctiles). Para un teclado más pequeño, mira el Logitech G PRO X 60.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "⌨️",
+    "titulo": "Formato TKL",
+    "texto": "TKL significa «tenkeyless»: es un teclado al que le quitan el bloque de números de la derecha. Te queda más hueco en la mesa para mover el ratón con amplitud y conservas flechas y teclas de función."
+   },
+   {
+    "emoji": "📡",
+    "titulo": "Conexión sin cable",
+    "texto": "Usa LIGHTSPEED, la conexión inalámbrica de Logitech G, con un solo receptor que puedes compartir con un ratón compatible. Así dejas un solo puerto USB ocupado para teclado y ratón."
+   },
+   {
+    "emoji": "🖱️",
+    "titulo": "Interruptores táctiles",
+    "texto": "Esta referencia lleva GX Brown: notas un pequeño resalte justo al activar la tecla, sin el clic ruidoso de otros modelos. Es un punto intermedio muy cómodo para escribir y jugar."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Luces y control",
+    "texto": "Lleva iluminación RGB LIGHTSYNC que puedes personalizar. Además trae un botón de modo juego, con función de bloqueo para evitar pulsaciones accidentales, y una rueda para el volumen."
+   },
+   {
+    "emoji": "🇪🇸",
+    "titulo": "Distribución española",
+    "texto": "Es la versión con la ñ y la disposición de teclas habitual en España. Así no tienes que acordarte de combinaciones raras para escribir en tu idioma."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un teclado de competición para jugar sin cables sobre la mesa. Si tu prioridad es el tamaño mínimo, el G PRO X 60 es más pequeño; si quieres numérico, ve a un formato completo."
+   }
+  ],
+  "pros": [
+   "Sin cable y compacto",
+   "Con ñ (distribución ES)",
+   "Botón de modo juego",
+   "Rueda de volumen"
+  ],
+  "contras": [
+   "Sin teclado numérico",
+   "Interruptores solo táctiles",
+   "Más grande que un 60 %"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech G · PRO X TKL (tienda España)",
+    "url": "https://www.logitech.com/es-es/shop/p/pro-x-tkl-wireless-keyboard"
+   }
+  ],
+  "para_que": "Teclado mecánico inalámbrico y compacto para jugar."
+ },
+ {
+  "id": "razer-huntsman-mini-lineal-es",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "teclados-gaming",
+  "nombre": "Razer Huntsman Mini",
+  "marca": "Razer",
+  "variante": "60 %, interruptores ópticos lineales (Red), distribución española",
+  "asin": "B097F2PD7Q",
+  "affiliate_url": "https://www.amazon.es/dp/B097F2PD7Q?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Teclado gaming Razer Huntsman Mini de formato 60 % con interruptores ópticos lineales y distribución española",
+  "resumen": "El Razer Huntsman Mini es un teclado 60 % con interruptores ópticos lineales (1,2 mm de actuación), teclas PBT de doble inyección, cable USB-C desmontable y distribución española.",
+  "destacado_editorial": "El más pequeño con luces",
+  "specs": {
+   "tipo": "60 %",
+   "interruptores": "Ópticos lineales Razer",
+   "conexion": "Cable USB-C",
+   "bateria_h": null,
+   "iluminacion": "RGB Chroma"
+  },
+  "specs_extra": {
+   "Actuación": "1,2 mm",
+   "Fuerza de actuación": "45 g",
+   "Vida de los interruptores": "100 millones de pulsaciones",
+   "Teclas": "PBT de doble inyección",
+   "Memoria": "Hasta 5 perfiles",
+   "Distribución": "Española (ES)",
+   "Sondeo": "1000 Hz"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 8,
+   "comodidad": 6,
+   "calidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere el teclado más pequeño posible para dejar toda la mesa al ratón, con iluminación Chroma y teclas que aguantan bien el uso.",
+  "no_ideal_para": "Quien usa las flechas, las teclas de función o el numérico a diario: en un 60 % se llegan con la tecla Fn. Para un formato con flechas propias, mira el Corsair K65 PRO MINI.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "⌨️",
+    "titulo": "Formato 60 %",
+    "texto": "Es un teclado sin fila de funciones, sin bloque de flechas y sin numérico. Mide muy poco, cabe en cualquier mochila y deja muchísimo sitio al ratón. Las teclas que faltan se activan con Fn."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Interruptores ópticos",
+    "texto": "En vez de un contacto metálico, la tecla se detecta con un haz de luz, que reacciona al instante. Son lineales (bajan suaves, sin resalte) y se activan a 1,2 mm con 45 g de fuerza."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Construcción",
+    "texto": "Las teclas son de PBT de doble inyección, un plástico que aguanta el uso y se pone menos brillante con el tiempo. El interruptor dura hasta 100 millones de pulsaciones según Razer."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Cable USB-C",
+    "texto": "El cable se desmonta, lo que facilita llevarlo y cambiarlo. Es un teclado con cable, así que no hay baterías ni retardos de conexión."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Chroma y perfiles",
+    "texto": "Lleva la iluminación Razer Chroma RGB y guarda hasta 5 perfiles para usarlos en otro ordenador sin instalar nada."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es para quien prioriza espacio y velocidad. Si echas de menos las flechas, el Corsair K65 PRO MINI (65 %) las trae; si quieres teclas táctiles y sin cable, mira el Logitech G PRO X TKL."
+   }
+  ],
+  "pros": [
+   "Muy compacto",
+   "Interruptores ópticos rápidos",
+   "Teclas PBT resistentes",
+   "Cable USB-C desmontable"
+  ],
+  "contras": [
+   "Sin flechas ni funciones",
+   "Solo con cable",
+   "Precisa la tecla Fn"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Razer · Huntsman Mini (España)",
+    "url": "https://www.razer.com/es-es/gaming-keyboards/razer-huntsman-mini"
+   },
+   {
+    "titulo": "Razer · Interruptores ópticos",
+    "url": "https://www.razer.com/razer-optical-switch"
+   }
+  ],
+  "para_que": "Teclado diminuto con interruptores ópticos para jugar."
+ },
+ {
+  "id": "corsair-k65-pro-mini-rgb-es",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "teclados-gaming",
+  "nombre": "Corsair K65 PRO MINI RGB",
+  "marca": "Corsair",
+  "variante": "65 %, interruptores ópticos lineales OPX, distribución española",
+  "asin": "B0C8NWKPLW",
+  "affiliate_url": "https://www.amazon.es/dp/B0C8NWKPLW?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Teclado gaming Corsair K65 PRO MINI RGB de formato 65 % con distribución española",
+  "resumen": "El Corsair K65 PRO MINI RGB es un teclado 65 % de 68 teclas con interruptores ópticos lineales OPX, sondeo de hasta 8000 Hz y distribución española.",
+  "destacado_editorial": "65 % con flechas",
+  "specs": {
+   "tipo": "65 %",
+   "interruptores": "Ópticos lineales Corsair OPX",
+   "conexion": "Cable USB-C a USB-A",
+   "bateria_h": null,
+   "iluminacion": "RGB"
+  },
+  "specs_extra": {
+   "Teclas": "68 (policarbonato)",
+   "Sondeo": "Hasta 8000 Hz",
+   "Vida de los interruptores": "150 millones de pulsaciones",
+   "Placa superior": "Aluminio cepillado",
+   "Memoria": "8 MB, hasta 50 perfiles",
+   "Garantía": "2 años",
+   "Distribución": "Española (ES)",
+   "Reposamuñecas": "No incluido"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 8,
+   "comodidad": 7,
+   "calidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un teclado pequeño pero con flechas propias, con interruptores ópticos muy rápidos y software para ajustarlo todo.",
+  "no_ideal_para": "Quien necesita fila de funciones o numérico, o busca un teclado inalámbrico. Para un TKL sin cable, mira el Logitech G PRO X TKL.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "⌨️",
+    "titulo": "Formato 65 %",
+    "texto": "Es más pequeño que un TKL y conserva las flechas, que en un 60 % no existen. Son 68 teclas: lo justo para jugar y escribir sin ocupar sitio en la mesa."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Ópticos OPX",
+    "texto": "Los interruptores OPX de Corsair detectan la pulsación con luz y son lineales: bajan suaves y sin resalte. Corsair los da por buenos para 150 millones de pulsaciones."
+   },
+   {
+    "emoji": "📈",
+    "titulo": "Sondeo de 8000 Hz",
+    "texto": "Informa al ordenador hasta 8000 veces por segundo, una cifra muy alta. Cuanto más alto, menos retraso entre pulsar y que el juego lo note."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Construcción",
+    "texto": "La placa superior es de aluminio cepillado y lleva dos capas de relleno acústico para que suene más seco y menos hueco. Se puede subir de altura con patas."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Luces y memoria",
+    "texto": "Tiene iluminación RGB con efectos que configuras desde iCUE. Guarda hasta 50 perfiles en 8 MB de memoria, así que te llevas tu configuración a cualquier equipo."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es el punto medio entre un 60 % y un TKL. Si quieres más pequeño aún, el Razer Huntsman Mini; si prefieres un TKL sin cables, el Logitech G PRO X TKL."
+   }
+  ],
+  "pros": [
+   "Flechas en formato compacto",
+   "Ópticos muy rápidos",
+   "Aluminio y relleno acústico",
+   "Con ñ (versión ES)"
+  ],
+  "contras": [
+   "Solo con cable",
+   "Sin fila de funciones",
+   "Sin reposamuñecas"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Corsair · K65 PRO MINI RGB (ES)",
+    "url": "https://www.corsair.com/es/es/p/gaming-keyboards/ch-91a401a-es/k65-pro-mini-rgb-65-optical-mechanical-gaming-keyboard-opx-switches-black-ch-91a401a-es"
+   }
+  ],
+  "para_que": "Teclado compacto con flechas y interruptores ópticos."
+ },
+ {
+  "id": "asus-rog-azoth-snow-es",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "teclados-gaming",
+  "nombre": "ASUS ROG Azoth",
+  "marca": "ASUS ROG",
+  "variante": "75 %, interruptores lineales ROG NX Snow, inalámbrico, distribución española",
+  "asin": "B0CPYGHDL6",
+  "affiliate_url": "https://www.amazon.es/dp/B0CPYGHDL6?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Teclado mecánico gaming ASUS ROG Azoth de formato 75 % con pantalla OLED y distribución española",
+  "resumen": "El ASUS ROG Azoth es un teclado mecánico 75 % inalámbrico con pantalla OLED de 2 pulgadas, interruptores lineales ROG NX Snow intercambiables en caliente y distribución española.",
+  "destacado_editorial": "Con pantalla OLED",
+  "specs": {
+   "tipo": "75 %",
+   "interruptores": "Lineales ROG NX Snow",
+   "conexion": "2,4 GHz, Bluetooth y cable",
+   "bateria_h": null,
+   "iluminacion": "RGB por tecla"
+  },
+  "specs_extra": {
+   "Pantalla": "OLED de 2 pulgadas",
+   "Intercambiables en caliente": "Sí",
+   "Sondeo": "1000 Hz",
+   "Dimensiones": "326 × 136 × 40 mm",
+   "Cable": "USB-A a USB-C trenzado de 2 m",
+   "Distribución": "Española (QWERTY)",
+   "Peso": "1186 g (sin cable)",
+   "Bluetooth": "5.1, hasta 3 dispositivos"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 8,
+   "comodidad": 8,
+   "calidad": 9,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un teclado 75 % con acabado cuidado, pantalla OLED y tres formas de conectarlo, y tiene gusto por cambiar interruptores y personalizarlo.",
+  "no_ideal_para": "Quien prioriza el peso bajo: pesa 1186 g sin cable. Para algo mucho más ligero y compacto, mira el Logitech G PRO X 60.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "⌨️",
+    "titulo": "Formato 75 %",
+    "texto": "Conserva las flechas y la fila de funciones en un cuerpo bastante más corto que uno completo. Es un formato muy cómodo si juegas y también escribes mucho."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla OLED",
+    "texto": "Lleva una pantalla OLED de 2 pulgadas integrada en el teclado, con la que se controlan ajustes sin abrir el programa. Es un extra más cómodo que imprescindible."
+   },
+   {
+    "emoji": "🔧",
+    "titulo": "Hot-swap y Snow",
+    "texto": "Los interruptores se cambian sin soldar (conviene hacerlo con el teclado apagado). Los ROG NX Snow que trae esta versión son lineales: bajan suaves, sin resalte ni clic."
+   },
+   {
+    "emoji": "📡",
+    "titulo": "Tres conexiones",
+    "texto": "Funciona por 2,4 GHz con receptor, por Bluetooth 5.1 (hasta tres dispositivos) y por cable USB-C de 2 m trenzado, que también carga. El sondeo es de 1000 Hz, suficiente para jugar con soltura."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Luces y acabado",
+    "texto": "Cada tecla tiene su propia luz RGB, compatible con AURA Sync para sincronizarla con otros productos ASUS. Mide 326 × 136 × 40 mm y pesa 1186 g sin cable, con teclas PBT."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un teclado para quien quiere un 75 % cuidado, inalámbrico y personalizable. Si buscas lo más pequeño y ligero para esports, el Logitech G PRO X 60 o el Razer Huntsman Mini encajan mejor."
+   }
+  ],
+  "pros": [
+   "Pantalla OLED",
+   "Interruptores intercambiables",
+   "Tres tipos de conexión",
+   "Con ñ (distribución ES)"
+  ],
+  "contras": [
+   "Pesa 1186 g",
+   "Sondeo de 1000 Hz",
+   "Pantalla más estética que útil"
+  ],
+  "fuentes": [
+   {
+    "titulo": "ASUS ROG · Azoth (especificaciones)",
+    "url": "https://rog.asus.com/es/keyboards/keyboards/aura-rgb/rog-azoth-model/spec/"
+   },
+   {
+    "titulo": "ASUS ROG · Interruptores ROG NX",
+    "url": "https://rog.asus.com/content/rog-keyboard-switch/"
+   }
+  ],
+  "para_que": "Teclado 75 % inalámbrico con pantalla y hot-swap."
+ },
+ {
+  "id": "logitech-g-pro-x-60-lightspeed-es-blanco",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "teclados-gaming",
+  "nombre": "Logitech G PRO X 60 LIGHTSPEED",
+  "marca": "Logitech G",
+  "variante": "60 %, inalámbrico, blanco, interruptores ópticos GX (táctil o lineal), distribución española",
+  "asin": "B0CW1N3CG5",
+  "affiliate_url": "https://www.amazon.es/dp/B0CW1N3CG5?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Teclado gaming inalámbrico Logitech G PRO X 60 LIGHTSPEED blanco, de formato 60 % y con distribución española",
+  "resumen": "El Logitech G PRO X 60 LIGHTSPEED es un teclado 60 % inalámbrico blanco con interruptores ópticos GX, teclas PBT de doble inyección y distribución española.",
+  "destacado_editorial": "60 % sin cable",
+  "specs": {
+   "tipo": "60 %",
+   "interruptores": "Ópticos GX",
+   "conexion": "LIGHTSPEED y Bluetooth",
+   "bateria_h": null,
+   "iluminacion": "RGB"
+  },
+  "specs_extra": {
+   "Teclas": "PBT de doble inyección",
+   "Iluminación": "LIGHTSYNC",
+   "Color": "Blanco",
+   "Distribución": "Española (QWERTY)",
+   "Software": "G HUB con KEYCONTROL",
+   "Interruptores": "GX ópticos (táctil o lineal según versión)"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 8,
+   "comodidad": 6,
+   "calidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere el formato más pequeño sin cables y no se asusta de usar Fn para flechas y funciones, con la ñ de la versión española.",
+  "no_ideal_para": "Quien necesita flechas o funciones directas: en un 60 % hay que usar Fn. Para un TKL sin cable, mira el Logitech G PRO X TKL; el tipo exacto de interruptor de esta versión conviene revisarlo en la ficha.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "⌨️",
+    "titulo": "Formato 60 %",
+    "texto": "Quita la fila de funciones, las flechas, el bloque de navegación y el numérico, así que cabe en cualquier mochila. Lo que falta se activa con la tecla Fn."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Interruptores ópticos GX",
+    "texto": "Detectan la pulsación con luz, sin contacto metálico. Logitech los ofrece en versión táctil o lineal; en esta referencia española conviene revisar el tipo exacto en la ficha antes de comprar."
+   },
+   {
+    "emoji": "📡",
+    "titulo": "Sin cable",
+    "texto": "Conecta por LIGHTSPEED, con un receptor que también puede compartir con un ratón compatible, y por Bluetooth. Pasas del sobremesa al portátil sin tocar nada."
+   },
+   {
+    "emoji": "🎛️",
+    "titulo": "Control de teclas",
+    "texto": "Con G HUB y su función KEYCONTROL puedes reasignar teclas y crear capas, para tener las flechas o macros a mano con una tecla."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Acabado",
+    "texto": "Las teclas son de PBT de doble inyección, que no se borran ni brillan con el uso. La iluminación RGB LIGHTSYNC se ajusta desde el programa."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es para quien prioriza espacio y sin cables. Frente al Razer Huntsman Mini, este es inalámbrico; frente al TKL de Logitech, es más pequeño pero menos cómodo si usas flechas."
+   }
+  ],
+  "pros": [
+   "Muy compacto",
+   "Sin cable",
+   "Teclas PBT",
+   "Con ñ (distribución ES)"
+  ],
+  "contras": [
+   "Sin flechas ni funciones",
+   "Interruptor a revisar en ficha",
+   "Sin numérico"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Logitech G · PRO X 60",
+    "url": "https://www.logitechg.com/en-ae/products/gaming-keyboards/pro-x-60-wireless-keyboard.html"
+   },
+   {
+    "titulo": "Logitech · Lanzamiento PRO X 60",
+    "url": "https://news.logitech.com/press-releases/news-details/2024/LOGITECH-G-Unveils-the-PRO-X-60-Gaming-Keyboard-Featuring-KEYCONTROL-Technology---Designed-with-Esports-Athletes-and-Engineered-to-Win/default.aspx"
+   }
+  ],
+  "para_que": "Teclado pequeño inalámbrico para jugar."
+ },
+ {
+  "id": "hyperx-alloy-origins-core-pbt-es",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "teclados-gaming",
+  "nombre": "HyperX Alloy Origins Core PBT",
+  "marca": "HyperX",
+  "variante": "TKL, interruptores lineales HyperX Red, distribución española",
+  "asin": "B0C3RSR8YN",
+  "affiliate_url": "https://www.amazon.es/dp/B0C3RSR8YN?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Teclado mecánico gaming HyperX Alloy Origins Core PBT sin teclado numérico, con teclas PBT y distribución española",
+  "resumen": "El HyperX Alloy Origins Core PBT es un teclado mecánico TKL con interruptores lineales HyperX Red (1,8 mm de actuación), teclas PBT, cuerpo de aluminio y distribución española.",
+  "destacado_editorial": "Cuerpo de aluminio",
+  "specs": {
+   "tipo": "TKL (sin teclado numérico)",
+   "interruptores": "Lineales HyperX Red",
+   "conexion": "Cable USB",
+   "bateria_h": null,
+   "iluminacion": "RGB por tecla"
+  },
+  "specs_extra": {
+   "Actuación": "1,8 mm",
+   "Recorrido total": "3,8 mm",
+   "Vida de los interruptores": "80 millones de pulsaciones",
+   "Sondeo": "1000 Hz",
+   "Teclas": "PBT con serigrafía lateral",
+   "Dimensiones": "360 × 132,5 × 34,5 mm",
+   "Peso con cable": "900 g",
+   "Cable": "Trenzado desmontable de 1,8 m",
+   "Memoria": "3 perfiles",
+   "Distribución": "Española (QWERTY)"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 7,
+   "comodidad": 7,
+   "calidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un TKL con cable, teclas PBT y carcasa de aluminio, con interruptores lineales suaves y la ñ en su sitio.",
+  "no_ideal_para": "Quien quiere un teclado sin cable o con interruptores ópticos de respuesta extrema. Para algo inalámbrico, mira el Logitech G PRO X TKL.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "⌨️",
+    "titulo": "Formato TKL",
+    "texto": "Es un teclado sin bloque numérico, con flechas y teclas de función. Mide 360 × 132,5 × 34,5 mm, así que deja espacio al ratón y sigue siendo cómodo para escribir."
+   },
+   {
+    "emoji": "🖱️",
+    "titulo": "Interruptores Red",
+    "texto": "Los HyperX Red son lineales: bajan suaves y sin resalte ni clic. Se activan a 1,8 mm, con un recorrido total de 3,8 mm, y duran hasta 80 millones de pulsaciones según HyperX."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Aluminio y PBT",
+    "texto": "El cuerpo es de aluminio, firme y sin flexiones. Las teclas son de PBT con la serigrafía en el lateral, y resisten bien el roce sin ponerse brillantes. Pesa 900 g con cable."
+   },
+   {
+    "emoji": "🌈",
+    "titulo": "Luces y perfiles",
+    "texto": "Cada tecla tiene su luz RGB, con cinco niveles de brillo. Guarda 3 perfiles en su propia memoria y se ajusta con el programa NGENUITY."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Cable trenzado",
+    "texto": "Va con cable trenzado de 1,8 m que se puede desmontar, para viajar con él. Responde a 1000 Hz y no necesita baterías."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un teclado robusto y sin sorpresas para jugar y escribir. Frente al Logitech G PRO X TKL, va con cable pero no necesita cargarse."
+   }
+  ],
+  "pros": [
+   "Aluminio y teclas PBT",
+   "Lineal suave",
+   "Cable trenzado desmontable",
+   "Con ñ (distribución ES)"
+  ],
+  "contras": [
+   "Solo con cable",
+   "Sondeo de 1000 Hz",
+   "Sin numérico"
+  ],
+  "fuentes": [
+   {
+    "titulo": "HyperX · Alloy Origins Core PBT (ficha)",
+    "url": "https://row.hyperx.com/products/hyperx-alloy-origins-core-pbt-mechanical-gaming-keyboard"
+   },
+   {
+    "titulo": "HyperX · Hoja de datos Alloy Origins Core PBT HX Red",
+    "url": "https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08440716"
+   }
+  ],
+  "para_que": "Teclado TKL de aluminio para jugar y escribir."
+ },
+ {
+  "id": "razer-deathadder-v3",
+  "categoria": "perifericos-gaming",
+  "subcategoria": "ratones-gaming",
+  "nombre": "Razer DeathAdder V3",
+  "marca": "Razer",
+  "variante": "Con cable, 59 g, forma ergonómica para diestros",
+  "asin": "B09ZLTV8B3",
+  "affiliate_url": "https://www.amazon.es/dp/B09ZLTV8B3?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Ratón gaming con cable Razer DeathAdder V3 de forma ergonómica para diestros y 59 gramos de peso",
+  "resumen": "El Razer DeathAdder V3 es un ratón con cable de 59 g, forma ergonómica para diestros, sensor Focus Pro de 30 000 DPI y sondeo de hasta 8000 Hz.",
+  "destacado_editorial": "Solo 59 g con forma ergonómica",
+  "specs": {
+   "tipo": "Con cable",
+   "conexion": "Cable USB",
+   "dpi": 30000,
+   "interruptores": "Ópticos Razer Gen-3",
+   "bateria_h": null,
+   "iluminacion": null,
+   "peso_g": 59
+  },
+  "specs_extra": {
+   "Sondeo": "Hasta 8000 Hz (1000 Hz de serie)",
+   "Botones": "8 controles, 6 programables",
+   "Cable": "Razer SpeedFlex",
+   "Memoria": "5 perfiles",
+   "Vida de los interruptores": "90 millones de clics",
+   "Mano": "Derecha"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 9,
+   "comodidad": 8,
+   "calidad": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien juega con la mano derecha y quiere un ratón de forma clásica y cómoda, muy ligero y con respuesta rápida, sin baterías que cargar.",
+  "no_ideal_para": "Zurdos (la forma es para diestros) y quien quiere ratón inalámbrico. Para uno sin cable, mira el Razer Viper V3 Pro o el Logitech G PRO X SUPERLIGHT 2.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖱️",
+    "titulo": "Forma ergonómica",
+    "texto": "Tiene la forma curva de toda la vida de la serie DeathAdder, pensada para la mano derecha. Se agarra con toda la palma y apoya bien, así que es cómodo en sesiones largas."
+   },
+   {
+    "emoji": "🪶",
+    "titulo": "Solo 59 g",
+    "texto": "Pesa 59 g, un peso muy bajo para un ratón con esta forma. Con menos peso se mueve con menos esfuerzo y se cansa menos la muñeca en partidas largas."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Sensor Focus Pro",
+    "texto": "El sensor óptico llega a 30 000 DPI, la sensibilidad que mide cuánto se mueve el cursor. Rara vez usarás tanto; lo útil es que sigue el movimiento con precisión."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Clics rápidos",
+    "texto": "Lleva interruptores ópticos Gen-3, que detectan el clic con luz y duran hasta 90 millones de clics. El sondeo llega hasta 8000 Hz, aunque de serie va a 1000 Hz."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Cable y memoria",
+    "texto": "El cable Razer SpeedFlex es flexible y apenas se nota al mover el ratón. Guarda 5 perfiles en su propia memoria, para usar tu configuración en otro ordenador."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un ratón ligero, ergonómico y con cable. Si prefieres uno inalámbrico y simétrico, el Razer Viper V3 Pro encaja mejor."
+   }
+  ],
+  "pros": [
+   "Muy ligero (59 g)",
+   "Forma cómoda para palma",
+   "Sensor de 30 000 DPI",
+   "Sin baterías que cargar"
+  ],
+  "contras": [
+   "Solo para diestros",
+   "Con cable",
+   "Sondeo base de 1000 Hz"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Razer · DeathAdder V3 (España)",
+    "url": "https://www.razer.com/es-es/gaming-mice/razer-deathadder-v3"
+   }
+  ],
+  "para_que": "Ratón ergonómico y ligero para jugar."
+ },
+ {
+  "id": "lenovo-loq-15irx10-i7-13650hx-rtx5060-32gb",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "Lenovo LOQ 15IRX10",
+  "marca": "Lenovo",
+  "variante": "Core i7-13650HX, RTX 5060 8 GB, 32 GB RAM, SSD 1 TB, 15,6\" Full HD 144 Hz, teclado español",
+  "asin": "B0FJ2JTLSX",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJ2JTLSX?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming Lenovo LOQ de 15,6 pulgadas con teclado retroiluminado",
+  "resumen": "El Lenovo LOQ 15IRX10 con Core i7-13650HX y RTX 5060 de 8 GB trae 32 GB de RAM, SSD de 1 TB y pantalla Full HD de 144 Hz con teclado en español.",
+  "destacado_editorial": "32 GB de RAM de serie",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "procesador": "Intel Core i7-13650HX",
+   "pantalla": "IPS Full HD, 100 % sRGB",
+   "pulgadas": 15.6,
+   "frecuencia_hz": 144,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": "Wi-Fi 6, Bluetooth 5.2, Ethernet",
+   "peso_g": 2400
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Potencia de la gráfica (TGP)": "100 W",
+   "Núcleos del procesador": "14 (6 de rendimiento y 8 de eficiencia)",
+   "Brillo de pantalla": "300 nits",
+   "Batería": "60 Wh",
+   "Puertos": "3 USB-A, 1 USB-C con DisplayPort 1.4, HDMI 2.1, RJ-45",
+   "Teclado": "Español, retroiluminado (RGB de 24 zonas o blanco según versión)",
+   "Referencia Lenovo": "15IRX10"
+  },
+  "puntuaciones_editor": {
+   "potencia": 7,
+   "pantalla": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un portátil de 15,6\" con RTX 5060 y bastante memoria para jugar en Full HD y, a la vez, editar o tener muchas pestañas abiertas.",
+  "no_ideal_para": "Quien busque pantalla de más resolución o un equipo muy ligero: pesa desde 2,4 kg y la pantalla es Full HD. Mira modelos con panel QHD+ o más finos.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5060 de 8 GB (GDDR7) con 100 W de potencia mueve los juegos actuales en Full HD con ajustes altos. Va acompañada de un Core i7-13650HX de 14 núcleos que no se queda corto en juegos de estrategia o simulación."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "Panel IPS de 15,6\" Full HD a 144 Hz: la imagen se refresca 144 veces por segundo y todo se mueve más suave. Llega a 300 nits y cubre el 100 % de sRGB, así que los colores se ven correctos para jugar y ver vídeo."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "Trae 32 GB de RAM, el doble que los portátiles con 16 GB, y un SSD de 1 TB. Sirve para jugar mientras tienes el navegador y otras apps abiertas, y caben bastantes juegos antes de ampliar."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Incluye 3 USB-A, un USB-C con DisplayPort y carga, HDMI 2.1 y red por cable RJ-45. El Wi-Fi 6 y el Bluetooth 5.2 cubren lo normal en casa."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de 60 Wh y el equipo pesa desde 2,4 kg: es un portátil para jugar enchufado y moverlo de vez en cuando, no para llevarlo a diario."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al LOQ 15AHP10 (RTX 5050 y 16 GB), este sube a la RTX 5060 y a 32 GB de RAM. Lenovo ofrece esta serie con o sin Windows preinstalado, así que mira en la ficha qué sistema trae antes de comprar."
+   }
+  ],
+  "pros": [
+   "RTX 5060 de 8 GB",
+   "32 GB de RAM",
+   "SSD de 1 TB",
+   "Teclado en español"
+  ],
+  "contras": [
+   "Pantalla solo Full HD",
+   "Pesa desde 2,4 kg",
+   "Batería de 60 Wh"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Lenovo PSREF · LOQ 15IRX10, especificaciones oficiales",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/LOQ/LOQ_15IRX10/LOQ_15IRX10_Spec.html"
+   }
+  ],
+  "para_que": "Jugar en Full HD con 32 GB de RAM y teclado en español"
+ },
+ {
+  "id": "acer-nitro-v-15-anv15-52-i7-13620h-rtx5060-1tb",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "Acer Nitro V 15 ANV15-52",
+  "marca": "Acer",
+  "variante": "Core i7-13620H, RTX 5060 8 GB, 16 GB RAM, SSD 1 TB, 15,6\" Full HD 165 Hz, teclado español",
+  "asin": "B0F1918M68",
+  "affiliate_url": "https://www.amazon.es/dp/B0F1918M68?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming Acer Nitro V 15 negro con teclado retroiluminado",
+  "resumen": "El Acer Nitro V 15 ANV15-52 con Core i7-13620H y RTX 5060 de 8 GB lleva 16 GB de RAM, SSD de 1 TB y pantalla Full HD de 165 Hz con teclado español.",
+  "destacado_editorial": "Batería de 76 Wh",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "procesador": "Intel Core i7-13620H",
+   "pantalla": "IPS Full HD",
+   "pulgadas": 15.6,
+   "frecuencia_hz": 165,
+   "ram_gb": 16,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": null,
+   "peso_g": 2110
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Núcleos del procesador": "10 (16 hilos)",
+   "Batería": "76 Wh",
+   "Cargador": "135 W",
+   "Teclado": "Español, retroiluminado en ámbar",
+   "Referencia Acer": "ANV15-52"
+  },
+  "puntuaciones_editor": {
+   "potencia": 6,
+   "pantalla": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una RTX 5060 en un portátil de 15,6\" con buena batería y 1 TB de disco, y no necesita más de 16 GB de RAM.",
+  "no_ideal_para": "Quien quiera 32 GB de RAM o una pantalla de mayor resolución: aquí son 16 GB y Full HD. El Lenovo LOQ 15IRX10 trae 32 GB.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5060 de 8 GB (GDDR7) mueve los juegos actuales en Full HD con ajustes medios y altos. El Core i7-13620H tiene 10 núcleos y 16 hilos, suficiente para jugar y streamear sin agobios."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "Panel IPS de 15,6\" Full HD con 165 Hz: 165 refrescos por segundo, algo más fluido que los habituales 144 Hz."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "16 GB de RAM y un SSD de 1 TB. Los 16 GB valen para jugar, pero se quedan justos si trabajas con muchas apps abiertas a la vez."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de 76 Wh, una de las más grandes de esta lista de 15,6\", y el equipo pesa 2,11 kg. El cargador es de 135 W."
+   },
+   {
+    "emoji": "⌨️",
+    "titulo": "Teclado",
+    "texto": "Teclado español con la letra Ñ, retroiluminado en ámbar. Es la referencia con teclado en español, no la de otros países."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un portátil de 15,6\" sencillo y equilibrado: menos RAM que el LOQ, pero más batería y 165 Hz de pantalla. Mira en la ficha qué sistema operativo trae."
+   }
+  ],
+  "pros": [
+   "Batería de 76 Wh",
+   "Pantalla a 165 Hz",
+   "SSD de 1 TB",
+   "Teclado en español"
+  ],
+  "contras": [
+   "Solo 16 GB de RAM",
+   "Pantalla Full HD",
+   "Pesa 2,11 kg"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Acer · Nitro V 15 ANV15-52, especificaciones técnicas",
+    "url": "https://www.acer.com/us-en/laptops/nitro/nitro-v-15/pdp/NH.U1NAA.004"
+   },
+   {
+    "titulo": "Acer Reino Unido · Nitro V 15 ANV15-52-76VD",
+    "url": "https://www.acer.com/gb-en/laptops/nitro/nitro-v-15/pdp/NH.QZAEK.004"
+   }
+  ],
+  "para_que": "Jugar en Full HD con buena batería y teclado en español"
+ },
+ {
+  "id": "gigabyte-gaming-a16-3whk3es864sd-rtx5070-32gb",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "GIGABYTE GAMING A16 3WHK3ES864SD",
+  "marca": "Gigabyte",
+  "variante": "3WHK3ES864SD: Ryzen 7 260, RTX 5070 8 GB, 32 GB RAM, SSD 1 TB, 16\" WUXGA 165 Hz",
+  "asin": "B0FDQYZ7FK",
+  "affiliate_url": "https://www.amazon.es/dp/B0FDQYZ7FK?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming GIGABYTE GAMING A16 de 16 pulgadas con RTX 5070",
+  "resumen": "El GIGABYTE GAMING A16 3WH con Ryzen 7 260 y RTX 5070 de 8 GB lleva 32 GB de RAM, SSD de 1 TB y batería de 76 Wh en un 16\" de 2,2 kg.",
+  "destacado_editorial": "RTX 5070 en un 16\" de 2,2 kg",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5070 (8 GB)",
+   "procesador": "AMD Ryzen 7 260",
+   "pantalla": "IPS WUXGA 16:10",
+   "pulgadas": 16,
+   "frecuencia_hz": 165,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": "Wi-Fi 6E, Bluetooth 5.2, Ethernet",
+   "peso_g": 2200
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Potencia máxima de la gráfica": "85 W",
+   "Núcleos del procesador": "8 (16 hilos)",
+   "Resolución": "1920 × 1200 (WUXGA)",
+   "Batería": "76 Wh",
+   "Cargador": "150 W",
+   "Garantía": "2 años",
+   "Referencia Gigabyte": "3WHK3ES864SD"
+  },
+  "puntuaciones_editor": {
+   "potencia": 8,
+   "pantalla": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere dar el salto a la RTX 5070 en un portátil de 16\" sin pasar de 2,2 kg.",
+  "no_ideal_para": "Quien busque una pantalla de alta resolución o color profesional: la versión que lleva este código es WUXGA. Para eso, mira el AORUS Elite 16.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5070 de 8 GB (GDDR7) con hasta 85 W da un buen salto sobre la RTX 5060 y permite jugar en 1920 × 1200 con ajustes altos. El Ryzen 7 260 de 8 núcleos y 16 hilos no la frena."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "16 pulgadas en 16:10 con 1920 × 1200 píxeles y 165 Hz. Ves más contenido en vertical que en un panel 16:9 y el movimiento es muy fluido."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "32 GB de RAM DDR5 y un SSD de 1 TB (con hueco para más discos). Tienes memoria de sobra para jugar y trabajar a la vez."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y carga",
+    "texto": "La batería es de 76 Wh y el cargador es de 150 W. Jugando, claro, la batería dura mucho menos que en uso ligero."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Wi-Fi 6E, Bluetooth 5.2 y red Gigabit. Con 2,2 kg de peso es bastante manejable para un portátil de 16\" con RTX 5070."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al AORUS Elite 16 (2,3 kg), pesa 100 g menos y la pantalla tiene menos resolución. Frente al GAMING A16 3VH, sube la gráfica de RTX 5060 a RTX 5070."
+   }
+  ],
+  "pros": [
+   "RTX 5070 con 32 GB de RAM",
+   "Pesa solo 2,2 kg",
+   "Pantalla de 165 Hz",
+   "Batería de 76 Wh"
+  ],
+  "contras": [
+   "Pantalla WUXGA, no QHD+",
+   "Gráfica de 85 W",
+   "RTX 5070 con 8 GB"
+  ],
+  "fuentes": [
+   {
+    "titulo": "GIGABYTE · GAMING A16 (GA63H), especificaciones",
+    "url": "https://www.gigabyte.com/Laptop/GIGABYTE-GAMING-A16-GA63H/sp"
+   },
+   {
+    "titulo": "GIGABYTE España · comparativa GAMING A16 3VH y 3WH",
+    "url": "https://www.gigabyte.com/es/Comparison/Consumer/Result/5?pids=10325%2C10324"
+   }
+  ],
+  "para_que": "Jugar con RTX 5070 en un 16\" ligero"
+ },
+ {
+  "id": "gigabyte-aorus-elite-16-bwhc3esc64sh-rtx5070",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "GIGABYTE AORUS Elite 16 BWH",
+  "marca": "Gigabyte",
+  "variante": "BWHC3ESC64SH: Core Ultra 9 275HX, RTX 5070 8 GB, 32 GB RAM, SSD 1 TB, 16\" WQXGA 165 Hz",
+  "asin": "B0F4KTQTT8",
+  "affiliate_url": "https://www.amazon.es/dp/B0F4KTQTT8?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming GIGABYTE AORUS Elite 16 con pantalla WQXGA",
+  "resumen": "El GIGABYTE AORUS Elite 16 BWH con Core Ultra 9 275HX y RTX 5070 de 8 GB lleva pantalla WQXGA de 165 Hz con 100 % sRGB y batería de 99 Wh.",
+  "destacado_editorial": "Pantalla WQXGA y batería de 99 Wh",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5070 (8 GB)",
+   "procesador": "Intel Core Ultra 9 275HX",
+   "pantalla": "IPS QHD+ (2560 × 1600)",
+   "pulgadas": 16,
+   "frecuencia_hz": 165,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": "Windows 11 Home",
+   "peso_g": 2300
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Potencia máxima de la gráfica": "115 W",
+   "Núcleos del procesador": "24",
+   "Cobertura de color": "100 % sRGB",
+   "Batería": "99 Wh",
+   "Cargador": "240 W",
+   "Dimensiones": "357 × 254 × 20-26 mm",
+   "Referencia Gigabyte": "BWHC3ESC64SH"
+  },
+  "puntuaciones_editor": {
+   "potencia": 8,
+   "pantalla": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una RTX 5070 con pantalla de más resolución y mucha batería, para jugar y también crear contenido.",
+  "no_ideal_para": "Quien busque el portátil más ligero: pesa unos 2,3 kg y el cargador es de 240 W. Para menos peso, mira el Gigabyte GAMING A16 de 2,2 kg.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5070 de 8 GB (GDDR7) llega a 115 W y la acompaña un Core Ultra 9 275HX de 24 núcleos. Es una combinación para jugar en 2560 × 1600 con ajustes altos y, además, editar vídeo o streamear."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "16 pulgadas WQXGA (2560 × 1600), 165 Hz y cobertura del 100 % de sRGB. Tiene más nitidez que un Full HD y los colores se ven fieles para editar fotos."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "32 GB de RAM DDR5 y 1 TB de SSD PCIe Gen4. La memoria llega hasta 64 GB en dos ranuras y puedes sumar más discos."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería",
+    "texto": "La batería es de 99 Wh, el límite que permiten las aerolíneas para llevarla en cabina: es muy grande para un portátil gaming."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Tamaño y refrigeración",
+    "texto": "Mide 357 × 254 mm y entre 20 y 26 mm de grosor, con un peso de unos 2,3 kg. Usa el sistema de refrigeración WINDFORCE Infinity de Gigabyte."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al GAMING A16, sube la pantalla a WQXGA con sRGB al 100 %, el procesador a 24 núcleos y la batería a 99 Wh; a cambio pesa 100 g más. Incluye Windows 11 Home."
+   }
+  ],
+  "pros": [
+   "Pantalla WQXGA 100 % sRGB",
+   "Batería de 99 Wh",
+   "Procesador de 24 núcleos",
+   "Windows 11 Home incluido"
+  ],
+  "contras": [
+   "Cargador grande de 240 W",
+   "Pesa unos 2,3 kg",
+   "RTX 5070 con 8 GB"
+  ],
+  "fuentes": [
+   {
+    "titulo": "GIGABYTE · AORUS ELITE 16 (AE6H), especificaciones",
+    "url": "https://www.gigabyte.com/Laptop/AORUS-ELITE-16-AE6H/sp"
+   }
+  ],
+  "para_que": "Jugar en QHD+ y crear contenido con mucha batería"
+ },
+ {
+  "id": "lenovo-legion-pro-5-16iax10h-83lu002csp-rtx5070ti",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "Lenovo Legion Pro 5 16IAX10H",
+  "marca": "Lenovo",
+  "variante": "Ref. 83LU002CSP (teclado español): Core Ultra 9 275HX, RTX 5070 Ti 12 GB, 32 GB RAM, SSD 1 TB, 16\" OLED 240 Hz",
+  "asin": "B0FJ2LL667",
+  "affiliate_url": "https://www.amazon.es/dp/B0FJ2LL667?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming Lenovo Legion Pro 5 de 16 pulgadas con pantalla OLED",
+  "resumen": "El Lenovo Legion Pro 5 16IAX10H con Core Ultra 9 275HX y RTX 5070 Ti de 12 GB lleva pantalla OLED de 16\" a 240 Hz, 32 GB de RAM y teclado español.",
+  "destacado_editorial": "OLED a 240 Hz con RTX 5070 Ti",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5070 Ti (12 GB)",
+   "procesador": "Intel Core Ultra 9 275HX",
+   "pantalla": "OLED QHD+ (2560 × 1600)",
+   "pulgadas": 16,
+   "frecuencia_hz": 240,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": "Thunderbolt 4, HDMI 2.1, Ethernet",
+   "peso_g": 2420
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "12 GB GDDR7",
+   "Potencia de la gráfica (TGP)": "140 W",
+   "Núcleos del procesador": "24 (8 de rendimiento y 16 de eficiencia)",
+   "Brillo de pantalla": "500 nits normal y 1100 nits en HDR",
+   "Cobertura de color": "100 % DCI-P3",
+   "Batería": "80 Wh",
+   "Cargador": "300 W",
+   "Teclado": "Español, RGB de 24 zonas, con teclado numérico",
+   "Referencia Lenovo": "83LU002CSP"
+  },
+  "puntuaciones_editor": {
+   "potencia": 9,
+   "pantalla": 9,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere jugar en 2560 × 1600 con una pantalla OLED rápida y una RTX 5070 Ti, y también editar vídeo o fotos.",
+  "no_ideal_para": "Quien busque un equipo ligero o de batería larga: pesa 2,42 kg, el cargador es de 300 W y la batería dura pocas horas jugando.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5070 Ti de 12 GB (GDDR7) con 140 W de potencia y el Core Ultra 9 275HX de 24 núcleos mueven los juegos más exigentes en 2560 × 1600 con ajustes altos. Los 12 GB de memoria gráfica ayudan en juegos con texturas grandes."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla OLED",
+    "texto": "Panel OLED de 16\" y 2560 × 1600 a 240 Hz: 240 refrescos por segundo y negros profundos porque cada punto se apaga solo. Da 500 nits normales y 1100 nits en HDR, con el 100 % de DCI-P3 para colores muy amplios."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "32 GB de RAM DDR5 y un SSD de 1 TB PCIe 4.0. Hay dos ranuras de memoria, pero el máximo que admite es de 32 GB, así que ya viene al tope."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Trae un USB-C Thunderbolt 4 con DisplayPort 2.1, otro USB-C, tres USB-A, HDMI 2.1 y red por cable. Permite hasta 4 pantallas a la vez, contando la del portátil."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de 80 Wh con carga rápida (de 0 a 70 % en 30 minutos) y el cargador es de 300 W. Con 2,42 kg de peso, está pensado para jugar enchufado."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es el portátil de esta tanda con más potencia gráfica: 140 W y 12 GB de memoria de vídeo. Pantalla, gráfica y procesador están al nivel de lo más exigente que se juega hoy."
+   }
+  ],
+  "pros": [
+   "RTX 5070 Ti de 12 GB",
+   "OLED de 240 Hz",
+   "Carga rápida de 80 Wh",
+   "Thunderbolt 4"
+  ],
+  "contras": [
+   "Pesa 2,42 kg",
+   "Cargador de 300 W",
+   "Batería de 80 Wh"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Lenovo PSREF · Legion Pro 5 16IAX10H, especificaciones oficiales",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Pro_5_16IAX10H/Legion_Pro_5_16IAX10H_Spec.html"
+   }
+  ],
+  "para_que": "Jugar con RTX 5070 Ti y pantalla OLED de 240 Hz"
+ },
+ {
+  "id": "alienware-16-aurora-ac16250-core7-240h-rtx5060",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "Alienware 16 Aurora AC16250",
+  "marca": "Dell",
+  "variante": "AC16250: Core 7 240H, RTX 5060 8 GB, 16 GB RAM, SSD 1 TB, 16\" WQXGA 120 Hz, Windows 11 Home",
+  "asin": "B0F9B66J9B",
+  "affiliate_url": "https://www.amazon.es/dp/B0F9B66J9B?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming Alienware 16 Aurora de 16 pulgadas con teclado retroiluminado",
+  "resumen": "El Alienware 16 Aurora AC16250 con Core 7 240H y RTX 5060 de 8 GB lleva pantalla WQXGA de 16\", 16 GB de RAM, SSD de 1 TB y batería de 96 Wh.",
+  "destacado_editorial": "Batería de 96 Wh y pantalla WQXGA",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "procesador": "Intel Core 7 240H",
+   "pantalla": "WQXGA 16:10, 100 % sRGB",
+   "pulgadas": 16,
+   "frecuencia_hz": 120,
+   "ram_gb": 16,
+   "almacenamiento_gb": 1000,
+   "sistema": "Windows 11 Home",
+   "conexiones": "Wi-Fi 7, Bluetooth, Ethernet",
+   "peso_g": 2490
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Núcleos del procesador": "10",
+   "Resolución": "2560 × 1600 (WQXGA)",
+   "Brillo de pantalla": "300 nits",
+   "Batería": "96 Wh",
+   "Puertos": "2 USB-A, 2 USB-C, HDMI 2.1, Ethernet",
+   "Teclado": "Retroiluminado en blanco",
+   "Referencia Dell": "AC16250"
+  },
+  "puntuaciones_editor": {
+   "potencia": 6,
+   "pantalla": 7,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una RTX 5060 con pantalla nítida de 16\" y una batería grande, con diseño de Alienware.",
+  "no_ideal_para": "Quien quiera lo máximo en fluidez: la pantalla es de 120 Hz, por debajo de los 165 Hz de otros 16\". Para más Hz, mira el ASUS TUF Gaming A16.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5060 de 8 GB (GDDR7) y el Core 7 240H de 10 núcleos se bastan para jugar en 2560 × 1600 con ajustes medios, o en resoluciones menores con ajustes altos. Es un equilibrio entre pantalla nítida y potencia moderada."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "16 pulgadas WQXGA (2560 × 1600) en formato 16:10, a 120 Hz, con 300 nits y el 100 % de sRGB. Tiene más nitidez que un Full HD y 120 refrescos por segundo dan una imagen suave."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "16 GB de RAM DDR5 (2 × 8 GB, hasta 5600 MT/s) y un SSD de 1 TB. Es suficiente para jugar, y Dell ofrece una opción de 32 GB."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de 96 Wh (la opción básica de Dell lleva 60 Wh), grande para un 16\". El equipo pesa desde 2,49 kg."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Wi-Fi 7, 2 USB-A, 2 USB-C (uno con carga), HDMI 2.1 y red Gigabit. Viene con Windows 11 Home y teclado retroiluminado en blanco."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente a los portátiles de otras marcas con RTX 5060, aquí ganas pantalla WQXGA y batería de 96 Wh, y cedes algo de frecuencia (120 Hz) y RAM (16 GB)."
+   }
+  ],
+  "pros": [
+   "Pantalla WQXGA 100 % sRGB",
+   "Batería de 96 Wh",
+   "Wi-Fi 7",
+   "Windows 11 Home incluido"
+  ],
+  "contras": [
+   "Solo 16 GB de RAM",
+   "Pantalla a 120 Hz",
+   "Pesa desde 2,49 kg"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Dell España · Alienware 16 Aurora AC16250",
+    "url": "https://www.dell.com/es-es/shop/gaming-and-games/portatil-gaming-alienware-16-aurora/spd/alienware-aurora-ac16250-gaming-laptop"
+   }
+  ],
+  "para_que": "Jugar en pantalla WQXGA con mucha batería"
+ },
+ {
+  "id": "asus-rog-zephyrus-g14-gu405ar-sy046w-rtx5070ti",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "ASUS ROG Zephyrus G14 (2026) GU405AR-SY046W",
+  "marca": "ASUS",
+  "variante": "GU405AR-SY046W: Core Ultra 9 386H, RTX 5070 Ti 12 GB, 64 GB RAM, SSD 2 TB, 14\" OLED 3K 120 Hz",
+  "asin": "B0H2M5C5Z7",
+  "affiliate_url": "https://www.amazon.es/dp/B0H2M5C5Z7?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming ASUS ROG Zephyrus G14 de 14 pulgadas con pantalla OLED",
+  "resumen": "El ASUS ROG Zephyrus G14 GU405AR con Core Ultra 9 386H y RTX 5070 Ti de 12 GB pesa hasta 1,58 kg y lleva pantalla OLED 3K de 14\" a 120 Hz.",
+  "destacado_editorial": "Ligero: hasta 1,58 kg",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5070 Ti (12 GB)",
+   "procesador": "Intel Core Ultra 9 386H",
+   "pantalla": "OLED 3K (2880 × 1800)",
+   "pulgadas": 14,
+   "frecuencia_hz": 120,
+   "ram_gb": 64,
+   "almacenamiento_gb": 2000,
+   "sistema": "Windows 11",
+   "conexiones": "Thunderbolt 4, HDMI 2.1, Wi-Fi 7",
+   "peso_g": 1580
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "12 GB GDDR7",
+   "Memoria RAM": "LPDDR5X-8533, soldada a la placa (no se amplía)",
+   "Batería": "73 Wh",
+   "Cargador": "250 W",
+   "Bluetooth": "6.0",
+   "Puertos": "HDMI 2.1, 2 USB-A, 2 USB-C (uno Thunderbolt 4), lector SD",
+   "Teclado": "RGB de una zona",
+   "Referencia ASUS": "GU405AR-SY046W"
+  },
+  "puntuaciones_editor": {
+   "potencia": 8,
+   "pantalla": 9,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un portátil gaming muy ligero con RTX 5070 Ti y una pantalla OLED, para jugar, crear y llevarlo a todas partes.",
+  "no_ideal_para": "Quien quiera ampliar la memoria más adelante: la RAM va soldada a la placa y no se cambia. Tampoco es para pantalla grande: son 14\".",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5070 Ti de 12 GB (GDDR7) llega a 130 W en modo manual y se acompaña de un Core Ultra 9 386H de 16 núcleos. Mueve juegos exigentes con ajustes altos en la pantalla del equipo y también sirve para edición de vídeo."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla OLED",
+    "texto": "14 pulgadas con 2880 × 1800 píxeles y 120 Hz, de tipo OLED: cada punto se apaga solo y los negros son reales. Es una pantalla muy nítida para ver series y editar fotos."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "64 GB de LPDDR5X-8533 soldada a la placa y un SSD de 2 TB con otra ranura M.2 libre para más espacio. Memoria de sobra para cualquier tarea."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y batería",
+    "texto": "Pesa entre 1,50 y 1,58 kg según la versión, mucho menos que los 16\" de 2,2 kg. Lleva una batería de 73 Wh y un adaptador de 250 W."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Wi-Fi 7 y Bluetooth 6.0, Thunderbolt 4, HDMI 2.1, dos USB-A, un USB-C con carga y lector de tarjetas SD."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es la opción para quien viaja o estudia y no quiere cargar con 2,4 kg. Como el Legion Pro 5 de 16\", lleva RTX 5070 Ti y OLED, pero pesa unos 800 g menos."
+   }
+  ],
+  "pros": [
+   "Pesa hasta 1,58 kg",
+   "RTX 5070 Ti de 12 GB",
+   "OLED 3K de 120 Hz",
+   "Wi-Fi 7"
+  ],
+  "contras": [
+   "RAM soldada, no ampliable",
+   "Pantalla de solo 14\"",
+   "120 Hz frente a 240 Hz del Legion"
+  ],
+  "fuentes": [
+   {
+    "titulo": "ASUS ROG · Zephyrus G14 (2026) GU405, especificaciones",
+    "url": "https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-2026-gu405/spec/"
+   }
+  ],
+  "para_que": "Jugar y crear contenido con un portátil de 1,58 kg"
+ },
+ {
+  "id": "gigabyte-gaming-a16-3vhk3es864sd-rtx5060-32gb",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "GIGABYTE GAMING A16 3VHK3ES864SD",
+  "marca": "Gigabyte",
+  "variante": "3VHK3ES864SD: Ryzen 7 260, RTX 5060 8 GB, 32 GB RAM, SSD 1 TB, 16\" WUXGA 165 Hz",
+  "asin": "B0FDQXNYBC",
+  "affiliate_url": "https://www.amazon.es/dp/B0FDQXNYBC?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming GIGABYTE GAMING A16 de 16 pulgadas con RTX 5060",
+  "resumen": "El GIGABYTE GAMING A16 3VH con Ryzen 7 260 y RTX 5060 lleva 32 GB de RAM, SSD de 1 TB y pantalla de 16\" a 165 Hz en 2,2 kg.",
+  "destacado_editorial": "16\" a 165 Hz con 32 GB",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "procesador": "AMD Ryzen 7 260",
+   "pantalla": "IPS WUXGA 16:10",
+   "pulgadas": 16,
+   "frecuencia_hz": 165,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": "Wi-Fi 6E, Bluetooth 5.2, Ethernet",
+   "peso_g": 2200
+  },
+  "specs_extra": {
+   "Núcleos del procesador": "8 (16 hilos)",
+   "Resolución": "1920 × 1200 (WUXGA)",
+   "Batería": "76 Wh",
+   "Cargador": "150 W",
+   "Garantía": "2 años",
+   "Referencia Gigabyte": "3VHK3ES864SD"
+  },
+  "puntuaciones_editor": {
+   "potencia": 6,
+   "pantalla": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un 16\" ligero con RTX 5060 y 32 GB de RAM, sin pasar de 2,2 kg.",
+  "no_ideal_para": "Quien quiera algo más de potencia gráfica: la versión 3WH del mismo portátil lleva RTX 5070. Si buscas más resolución, mira el AORUS Elite 16.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5060 de 8 GB acompañada de un Ryzen 7 260 de 8 núcleos y 16 hilos mueve los juegos actuales en 1920 × 1200 con ajustes medios y altos."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "16 pulgadas en 16:10 con 1920 × 1200 píxeles y 165 Hz. El formato 16:10 te da más altura de imagen que un Full HD de 16:9."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "32 GB de RAM DDR5 y un SSD de 1 TB. Son cifras holgadas para jugar con otras apps abiertas."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería",
+    "texto": "76 Wh de batería y cargador de 150 W."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Wi-Fi 6E, Bluetooth 5.2 y red Gigabit, con garantía de 2 años."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es el hermano con RTX 5060 del GAMING A16 con RTX 5070: comparten procesador, pantalla, batería y 2,2 kg, y solo cambia la gráfica."
+   }
+  ],
+  "pros": [
+   "Pantalla de 165 Hz",
+   "32 GB de RAM",
+   "Pesa 2,2 kg",
+   "Batería de 76 Wh"
+  ],
+  "contras": [
+   "Pantalla WUXGA",
+   "RTX 5060, no 5070",
+   "Pesa 2,2 kg"
+  ],
+  "fuentes": [
+   {
+    "titulo": "GIGABYTE · GAMING A16 (GA63H), especificaciones",
+    "url": "https://www.gigabyte.com/Laptop/GIGABYTE-GAMING-A16-GA63H/sp"
+   }
+  ],
+  "para_que": "Jugar con RTX 5060 en un 16\" de 2,2 kg"
+ },
+ {
+  "id": "msi-cyborg-15-b2rwfkg-239xes-rtx5060-32gb",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "MSI Cyborg 15 B2RWFKG-239XES",
+  "marca": "MSI",
+  "variante": "Ref. 239XES (teclado español): Core 7 240H, RTX 5060 8 GB, 32 GB RAM, SSD 1 TB, 15,6\" Full HD 144 Hz",
+  "asin": null,
+  "affiliate_url": null,
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming MSI Cyborg 15 translúcido de 15,6 pulgadas con RTX 5060",
+  "resumen": "El MSI Cyborg 15 B2RWFKG-239XES monta un Core 7 240H, RTX 5060 de 8 GB, 32 GB de RAM y SSD de 1 TB en un cuerpo de 2,1 kg con teclado español.",
+  "destacado_editorial": "Solo 2,1 kg con RTX 5060",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "procesador": "Intel Core 7 240H",
+   "pantalla": "IPS Full HD",
+   "pulgadas": 15.6,
+   "frecuencia_hz": 144,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": "Wi-Fi 6E, Bluetooth 5.3, Ethernet",
+   "peso_g": 2100
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Núcleos del procesador": "10 (6 de rendimiento y 4 de eficiencia)",
+   "Potencia máxima de la gráfica": "55 W",
+   "Batería": "55,2 Wh",
+   "Cargador": "120 W",
+   "Puertos": "2 USB-A, USB-C con DisplayPort, HDMI 2.1, Ethernet Gigabit",
+   "Teclado": "Español, RGB de 4 zonas",
+   "Resistencia": "MIL-STD-810H",
+   "Garantía": "3 años",
+   "Referencia MSI": "B2RWFKG-239XES"
+  },
+  "puntuaciones_editor": {
+   "potencia": 6,
+   "pantalla": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un portátil gaming ligero con RTX 5060, 32 GB de RAM y 1 TB de disco, para jugar en Full HD.",
+  "no_ideal_para": "Quien busque el máximo rendimiento sostenido: la gráfica tiene un límite de 55 W, bastante menor que el de otros portátiles con RTX 5060 de 100 W. Para eso, mira el Lenovo LOQ 15IRX10.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5060 de 8 GB (GDDR7) llega aquí con un máximo de 55 W de potencia. Eso la hace más fresca y ligera, aunque rinde por debajo de las versiones de 100 W. Para Full HD con ajustes medios y altos va bien."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "15,6\" Full HD de tipo IPS a 144 Hz: 144 refrescos por segundo para que el movimiento se vea fluido. Es suficiente para juegos competitivos en 1080p."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "32 GB de DDR5-5600 (2 módulos de 16 GB) y un SSD NVMe de 1 TB. Los 32 GB te sobran para jugar y tener otras apps abiertas."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y resistencia",
+    "texto": "Pesa 2,1 kg y mide unos 22 mm de grosor en la parte delantera. Cumple la norma militar MIL-STD-810H, que prueba golpes, vibración y temperatura."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Wi-Fi 6E, Bluetooth 5.3, red Gigabit, HDMI 2.1, 2 USB-A y un USB-C con DisplayPort. La batería es de 55,2 Wh con cargador de 120 W."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al LOQ, este pesa 300 g menos y tiene más aspecto de portátil de diario, a cambio de menos potencia gráfica. Según la tienda oficial de MSI España lleva teclado español y 3 años de garantía; mira en la ficha si trae sistema operativo."
+   }
+  ],
+  "pros": [
+   "Solo 2,1 kg",
+   "32 GB de RAM",
+   "Teclado en español",
+   "3 años de garantía"
+  ],
+  "contras": [
+   "Gráfica limitada a 55 W",
+   "Batería de 55,2 Wh",
+   "Pantalla solo Full HD"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Tienda oficial MSI España · Cyborg 15 B2RWFKG-239XES",
+    "url": "https://es-store.msi.com/products/cyborg-15-b2rwfkg-239xes-portatiles"
+   },
+   {
+    "titulo": "MSI · Cyborg 15 B2RW, especificaciones",
+    "url": "https://www.msi.com/Laptop/Cyborg-15-B2RWX/Specification"
+   }
+  ],
+  "para_que": "Jugar en Full HD con un portátil de 2,1 kg"
+ },
+ {
+  "id": "msi-cyborg-a15-ai-b2hwfkg-072xes-rtx5060",
+  "categoria": "portatiles-gaming",
+  "subcategoria": "portatiles-gaming",
+  "nombre": "MSI Cyborg A15 AI B2HWFKG-072XES",
+  "marca": "MSI",
+  "variante": "Ref. 072XES (teclado español): Ryzen 9 270, RTX 5060 8 GB, 32 GB RAM, SSD 1 TB, 15,6\" Full HD 144 Hz",
+  "asin": null,
+  "affiliate_url": null,
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil gaming MSI Cyborg A15 AI translúcido con RTX 5060",
+  "resumen": "El MSI Cyborg A15 AI B2HWFKG-072XES combina un Ryzen 9 270 con RTX 5060 de 8 GB, 32 GB de RAM y SSD de 1 TB en un cuerpo de 2,1 kg.",
+  "destacado_editorial": "Versión AMD de 2,1 kg",
+  "specs": {
+   "grafica": "NVIDIA GeForce RTX 5060 (8 GB)",
+   "procesador": "AMD Ryzen 9 270",
+   "pantalla": "IPS Full HD",
+   "pulgadas": 15.6,
+   "frecuencia_hz": 144,
+   "ram_gb": 32,
+   "almacenamiento_gb": 1000,
+   "sistema": null,
+   "conexiones": "Wi-Fi 6E, Bluetooth 5.3, Ethernet",
+   "peso_g": 2100
+  },
+  "specs_extra": {
+   "Memoria de la gráfica": "8 GB GDDR7",
+   "Núcleos del procesador": "8 (16 hilos)",
+   "Batería": "55,2 Wh",
+   "Cargador": "120 W",
+   "Teclado": "Español, RGB de 4 zonas",
+   "Garantía": "3 años",
+   "Referencia MSI": "B2HWFKG-072XES"
+  },
+  "puntuaciones_editor": {
+   "potencia": 6,
+   "pantalla": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien prefiere procesador AMD en un portátil gaming ligero con RTX 5060 y 32 GB de RAM.",
+  "no_ideal_para": "Quien quiera más autonomía o más pantalla: la batería es de 55,2 Wh y el panel es Full HD. Si lo prefieres con Intel, mira el Cyborg 15 B2RWFKG-239XES.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🎮",
+    "titulo": "Rendimiento en juegos",
+    "texto": "La RTX 5060 de 8 GB (GDDR7) con 572 AI TOPS sirve para jugar en Full HD con ajustes medios y altos. El Ryzen 9 270 tiene 8 núcleos y 16 hilos y llega a 5,2 GHz."
+   },
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla",
+    "texto": "15,6\" Full HD IPS a 144 Hz: 144 refrescos por segundo para que todo se vea fluido. Es una pantalla adecuada para juegos competitivos."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Memoria y disco",
+    "texto": "32 GB de DDR5-5600 y un SSD NVMe de 1 TB. Hay dos ranuras de memoria y se admite hasta 96 GB."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y batería",
+    "texto": "Pesa 2,1 kg y la batería es de 55,2 Wh con cargador de 120 W. Es ligero para ser un portátil gaming, pero conviene llevar el cargador."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Wi-Fi 6E, Bluetooth 5.3, red Gigabit, HDMI 2.1, 2 USB-A y un USB-C con DisplayPort."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es la versión con AMD del Cyborg 15: cambia el Core 7 240H por un Ryzen 9 270 de 8 núcleos. Según la tienda oficial de MSI España lleva teclado español y 3 años de garantía; mira en la ficha si trae sistema operativo."
+   }
+  ],
+  "pros": [
+   "Peso de 2,1 kg",
+   "32 GB de RAM",
+   "Procesador Ryzen 9 270",
+   "3 años de garantía"
+  ],
+  "contras": [
+   "Batería de 55,2 Wh",
+   "Pantalla solo Full HD",
+   "Cargador de 120 W"
+  ],
+  "fuentes": [
+   {
+    "titulo": "MSI · Cyborg A15 AI B2HW, especificaciones",
+    "url": "https://www.msi.com/Laptop/Cyborg-A15-B2HWX/Specification"
+   },
+   {
+    "titulo": "Tienda oficial MSI España · Cyborg A15 AI B2HWFKG-072XES",
+    "url": "https://es-store.msi.com/products/cyborg-a15-ai-b2hwfkg-072xes-portatiles"
+   }
+  ],
+  "para_que": "Jugar en Full HD con procesador AMD y 2,1 kg"
+ },
+ {
+  "id": "asus-vivobook-16-m1607ka-mb171w-ryzen-ai-5-330-16gb-512gb",
+  "categoria": "portatiles",
+  "subcategoria": "portatiles",
+  "nombre": "ASUS Vivobook 16 (M1607KA)",
+  "marca": "ASUS",
+  "variante": "M1607KA-MB171W, AMD Ryzen AI 5 330, 16 GB de RAM, SSD de 512 GB, 16\" WUXGA, teclado español",
+  "asin": "B0FPM6W6DB",
+  "affiliate_url": "https://www.amazon.es/dp/B0FPM6W6DB?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil ASUS Vivobook 16 en color plata con pantalla de 16 pulgadas",
+  "resumen": "El ASUS Vivobook 16 (M1607KA) lleva un AMD Ryzen AI 5 330, 16 GB de RAM y un SSD de 512 GB, con una pantalla grande de 16 pulgadas en formato 16:10 y Windows 11 Home.",
+  "destacado_editorial": "Pantalla de 16\" y RAM ampliable a 32 GB",
+  "specs": {
+   "procesador": "AMD Ryzen AI 5 330 (4 núcleos)",
+   "pantalla": "IPS 16\", 1920 × 1200, 300 nits",
+   "pulgadas": 16,
+   "ram_gb": 16,
+   "almacenamiento_gb": 512,
+   "autonomia": null,
+   "sistema": "Windows 11 Home",
+   "conexiones": "2 USB-C, 2 USB-A, HDMI 2.1, jack",
+   "peso_g": 1880
+  },
+  "specs_extra": {
+   "Batería": "42 Wh",
+   "Frecuencia de la pantalla": "60 Hz",
+   "Memoria máxima": "32 GB con una ranura SO-DIMM libre",
+   "NPU": "Hasta 50 TOPS",
+   "Wi-Fi": "Wi-Fi 6",
+   "Color": "Cool Silver"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 5,
+   "pantalla": 5,
+   "autonomia": null,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una pantalla grande para trabajar con varias ventanas, clases u ofimática, y valora poder ampliar la RAM.",
+  "no_ideal_para": "Quien lo vaya a llevar a diario en la mochila: pesa 1,88 kg. Para algo más ligero, mira el HP OmniBook 3 de 16\" o el Dell 14.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla de 16 pulgadas",
+    "texto": "El panel IPS es de 16 pulgadas con resolución 1920 × 1200 y formato 16:10, algo más alto que una pantalla panorámica normal: cabe más documento en pantalla. Tiene 300 nits de brillo, un nivel correcto para interior, y acabado antirreflejos. No es táctil y va a 60 Hz."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento diario",
+    "texto": "El AMD Ryzen AI 5 330 tiene 4 núcleos y 8 hilos y llega hasta 4,5 GHz. Va sobrado para navegar, ofimática, videollamadas y vídeo. Incluye una NPU de hasta 50 TOPS, la parte del chip que acelera las funciones de IA de Windows sin cargar el procesador."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Memoria y disco",
+    "texto": "Trae 16 GB de RAM DDR5 soldada y un SSD NVMe de 512 GB. Además tiene una ranura SO-DIMM libre, así que puedes llegar hasta 32 GB de RAM en total, algo poco habitual en portátiles finos. También queda una ranura M.2 libre para ampliar almacenamiento."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Dispone de 2 USB-C (con carga por USB-C), 2 USB-A, HDMI 2.1 y jack de 3,5 mm. Wi-Fi 6 y Bluetooth 5.2. La cámara es HD con infrarrojos para desbloquear Windows con tu rostro y lleva tapa de privacidad."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de 42 Wh y la ficha técnica de ASUS no da una cifra de horas, así que piensa en una jornada con cargador a mano. Pesa 1,88 kg: es el peso lógico de una pantalla de 16 pulgadas."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Si trabajas casi siempre en una mesa y quieres espacio de pantalla y RAM ampliable, encaja muy bien. Si te mueves mucho, el Dell 14 (1,56 kg) o el MacBook Air pesan menos."
+   }
+  ],
+  "pros": [
+   "Pantalla grande de 16\" en 16:10",
+   "RAM ampliable hasta 32 GB",
+   "Cámara con infrarrojos y tapa",
+   "Teclado español de serie"
+  ],
+  "contras": [
+   "Pesa 1,88 kg",
+   "Batería de 42 Wh",
+   "Brillo de 300 nits",
+   "Pantalla a 60 Hz"
+  ],
+  "fuentes": [
+   {
+    "titulo": "ASUS · especificaciones oficiales Vivobook 16 (M1607)",
+    "url": "https://www.asus.com/es/laptops/for-home/vivobook/asus-vivobook-16-m1607/techspec/"
+   }
+  ],
+  "para_que": "Trabajar y estudiar con una pantalla grande y Windows 11"
+ },
+ {
+  "id": "hp-omnibook-3-16-bu0102ns-core5-120u-16gb-512gb",
+  "categoria": "portatiles",
+  "subcategoria": "portatiles",
+  "nombre": "HP OmniBook 3 16 (16-bu0102ns)",
+  "marca": "HP",
+  "variante": "16-bu0102ns, Intel Core 5 120U, 16 GB de RAM, SSD de 512 GB, 16\" 2K, teclado español",
+  "asin": "B0GQZ67HHZ",
+  "affiliate_url": "https://www.amazon.es/dp/B0GQZ67HHZ?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil HP OmniBook 3 de 16 pulgadas abierto con teclado numérico",
+  "resumen": "El HP OmniBook 3 de 16 pulgadas (16-bu0102ns) combina un Intel Core 5 120U, 16 GB de RAM y un SSD de 512 GB con una pantalla 2K de 1920 × 1200 y un peso de 1,64 kg.",
+  "destacado_editorial": "16\" con teclado numérico y 1,64 kg",
+  "specs": {
+   "procesador": "Intel Core 5 120U",
+   "pantalla": "IPS 16\", 1920 × 1200, 300 nits",
+   "pulgadas": 16,
+   "ram_gb": 16,
+   "almacenamiento_gb": 512,
+   "autonomia": "Hasta 11 h 15 min de vídeo (según HP)",
+   "sistema": "Windows 11 Home",
+   "conexiones": "2 USB-C, 2 USB-A, HDMI 1.4, jack",
+   "peso_g": 1640
+  },
+  "specs_extra": {
+   "Batería": "41 Wh, carga rápida (50 % en unos 45 minutos)",
+   "Cobertura de color": "62,5 % sRGB",
+   "Wi-Fi": "Wi-Fi 6 y Bluetooth 5.4",
+   "Teclado": "Completo, con teclado numérico",
+   "Autonomía mixta": "Hasta 6 h 15 min (según HP)"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 5,
+   "pantalla": 4,
+   "autonomia": 4,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien trabaja con hojas de cálculo o documentos y agradece una pantalla de 16 pulgadas y teclado numérico, sin pasar de 1,64 kg.",
+  "no_ideal_para": "Quien necesite pasar el día fuera de casa sin enchufe: HP anuncia hasta 6 h 15 min de uso mixto y 11 h 15 min de vídeo. Mira el HP OmniBook 5 14\" Snapdragon, con mucha más autonomía.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla 2K de 16\"",
+    "texto": "El panel IPS de 16 pulgadas tiene resolución 1920 × 1200, 300 nits de brillo y cubre el 62,5 % de sRGB. Es antirreflejos, no táctil y con tecnología antiparpadeo, más cómoda para leer muchas horas."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "Lleva un Intel Core 5 120U, un procesador de bajo consumo pensado para ofimática, navegación, clases y vídeo. Con 16 GB de RAM puedes tener muchas pestañas y programas abiertos sin que se atragante."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Almacenamiento",
+    "texto": "El SSD de 512 GB arranca Windows y abre programas rápido, y da sitio de sobra para documentos, fotos y apuntes."
+   },
+   {
+    "emoji": "⌨️",
+    "titulo": "Teclado y conexiones",
+    "texto": "Tiene teclado completo con teclado numérico, muy útil si metes cifras a menudo. Incluye 2 USB-C de 10 Gbps, 2 USB-A de 5 Gbps, HDMI 1.4b y jack de auriculares, además de Wi-Fi 6 y Bluetooth 5.4."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería es de 41 Wh. HP anuncia hasta 6 h 15 min de uso y hasta 11 h 15 min reproduciendo vídeo, con carga rápida del 50 % en unos 45 minutos. Pesa 1,64 kg."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un portátil de sobremesa-y-mochila para estudiar y trabajar con Windows. Frente al ASUS Vivobook 16, pesa 240 g menos; frente al Dell 14, ofrece más pantalla pero menos brillo."
+   }
+  ],
+  "pros": [
+   "Pantalla de 16\" con teclado numérico",
+   "Pesa 1,64 kg",
+   "Carga rápida: 50 % en 45 min",
+   "Pantalla antiparpadeo"
+  ],
+  "contras": [
+   "Hasta 6 h 15 min de uso mixto",
+   "Sin lector de tarjetas SD",
+   "Brillo de 300 nits",
+   "62,5 % de sRGB"
+  ],
+  "fuentes": [
+   {
+    "titulo": "HP España · ficha oficial OmniBook 3 16-bu0059ns (misma base, Core 5 120U, 16 GB, 512 GB)",
+    "url": "https://www.hp.com/es-es/shop/products/laptops/ordenador-port-til-hp-omnibook-3-16-bu0059ns-d2hh5ea-abe"
+   }
+  ],
+  "para_que": "Estudiar y trabajar con una pantalla grande y teclado numérico"
+ },
+ {
+  "id": "dell-14-dc14250-core5-120u-16gb-512gb",
+  "categoria": "portatiles",
+  "subcategoria": "portatiles",
+  "nombre": "Dell 14 (DC14250)",
+  "marca": "Dell",
+  "variante": "DC14250, Intel Core 5 120U, 16 GB DDR5, SSD de 512 GB, 14\" Full HD+, teclado español retroiluminado, plata",
+  "asin": "B0FRQVSGYV",
+  "affiliate_url": "https://www.amazon.es/dp/B0FRQVSGYV?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil Dell 14 plateado de 14 pulgadas con teclado retroiluminado",
+  "resumen": "El Dell 14 (DC14250) monta un Intel Core 5 120U, 16 GB de RAM DDR5 y un SSD de 512 GB, con pantalla de 14 pulgadas a 1920 × 1200 y 400 nits de brillo.",
+  "destacado_editorial": "Pantalla de 400 nits y 54 Wh",
+  "specs": {
+   "procesador": "Intel Core 5 120U",
+   "pantalla": "IPS 14\", 1920 × 1200, 400 nits",
+   "pulgadas": 14,
+   "ram_gb": 16,
+   "almacenamiento_gb": 512,
+   "autonomia": null,
+   "sistema": "Windows 11 Home",
+   "conexiones": "USB-C, 2 USB-A, HDMI 1.4, SD, jack",
+   "peso_g": 1560
+  },
+  "specs_extra": {
+   "Peso según versión": "1,56 a 1,65 kg",
+   "Batería": "54 Wh, 4 celdas",
+   "Teclado": "Español, retroiluminado, con tecla Copilot",
+   "Wi-Fi": "Wi-Fi 6",
+   "Color": "Platinum Silver"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 5,
+   "pantalla": 6,
+   "autonomia": null,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere un 14 pulgadas para el día a día con una pantalla más luminosa y teclado retroiluminado.",
+  "no_ideal_para": "Quien necesite mucho espacio de pantalla (mira el ASUS Vivobook 16) o una autonomía con cifra oficial (mira el MacBook Air o el HP OmniBook 5).",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla de 14\"",
+    "texto": "El panel mide 14 pulgadas, tiene resolución 1920 × 1200 y llega a 400 nits de brillo: se ve bien incluso con luz de ventana. Es antirreflejos y no táctil."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "Monta un Intel Core 5 120U de 10 núcleos que llega hasta 5,0 GHz. Con 16 GB de RAM DDR5 va fluido para ofimática, navegación, videollamadas y vídeo."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Almacenamiento",
+    "texto": "Lleva un SSD M.2 de 512 GB de última generación PCIe Gen 4. Arranca rápido y tiene hueco para tus documentos y programas."
+   },
+   {
+    "emoji": "⌨️",
+    "titulo": "Teclado y conexiones",
+    "texto": "El teclado es español, retroiluminado y con tecla Copilot, sin teclado numérico. Trae USB-C de 10 Gbps, 2 USB-A de 5 Gbps, HDMI 1.4 (limitado a Full HD a 60 Hz), lector de tarjetas SD y jack de auriculares, y Wi-Fi 6."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "La batería integrada es de 54 Wh con 4 celdas, bastante más capacidad que los 41 Wh del HP OmniBook 3. Pesa entre 1,56 y 1,65 kg según la versión."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es una opción equilibrada para estudiar o trabajar: 14 pulgadas, brillo alto y teclado retroiluminado. Frente al HP OmniBook 3 de 16 pulgadas tiene menos pantalla pero más brillo y batería de más capacidad."
+   }
+  ],
+  "pros": [
+   "Pantalla de 400 nits",
+   "Teclado español retroiluminado",
+   "Batería de 54 Wh",
+   "Lector de tarjetas SD"
+  ],
+  "contras": [
+   "Sin teclado numérico",
+   "Un solo USB-C",
+   "Pantalla no táctil",
+   "HDMI 1.4 limitado a Full HD"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Dell España · especificaciones oficiales Dell 14 DC14250",
+    "url": "https://www.dell.com/es-es/shop/port%C3%A1tiles-de-dell/port%C3%A1til-dell-14/spd/dell-dc14250-laptop"
+   }
+  ],
+  "para_que": "Trabajar y estudiar con una pantalla luminosa de 14 pulgadas"
+ },
+ {
+  "id": "lenovo-ideapad-slim-3-15iwc11-core5-320-16gb-512gb",
+  "categoria": "portatiles",
+  "subcategoria": "portatiles",
+  "nombre": "Lenovo IdeaPad Slim 3 Gen 11 (15IWC11)",
+  "marca": "Lenovo",
+  "variante": "Intel Core 5 320, 16 GB de RAM, SSD de 512 GB, 15,3\" WUXGA",
+  "asin": null,
+  "affiliate_url": null,
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Portátil Lenovo IdeaPad Slim 3 de 15,3 pulgadas en color azul",
+  "resumen": "El Lenovo IdeaPad Slim 3 Gen 11 (15IWC11) lleva un Intel Core 5 320, 16 GB de RAM y un SSD de 512 GB, con pantalla de 15,3 pulgadas a 1920 × 1200 y 400 nits.",
+  "destacado_editorial": "Pantalla de 15,3\" a 400 nits",
+  "specs": {
+   "procesador": "Intel Core 5 320",
+   "pantalla": "IPS 15,3\", 1920 × 1200, 400 nits",
+   "pulgadas": 15.3,
+   "ram_gb": 16,
+   "almacenamiento_gb": 512,
+   "autonomia": null,
+   "sistema": "Windows 11 Home",
+   "conexiones": "USB-C, 2 USB-A, HDMI 1.4, SD, jack",
+   "peso_g": null
+  },
+  "specs_extra": {
+   "Peso según versión": "Desde 1,59 kg (IPS, batería de 50 Wh)",
+   "Memoria máxima": "32 GB DDR5",
+   "Wi-Fi": "Wi-Fi 6 o Wi-Fi 7, según versión",
+   "Colores": "Cosmic blue, Luna grey, Breeze moss, Jelly mint, Meta grape"
+  },
+  "puntuaciones_editor": {
+   "rendimiento": 5,
+   "pantalla": 6,
+   "autonomia": null,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien busca un portátil de 15 pulgadas para clases y trabajo con Windows, con pantalla luminosa y lector SD.",
+  "no_ideal_para": "Quien necesite el peso exacto o una batería con horas confirmadas para esta versión: Lenovo da cifras distintas según la configuración. Mira el Dell 14.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🖥️",
+    "titulo": "Pantalla de 15,3\"",
+    "texto": "La pantalla es de 15,3 pulgadas en formato 16:10 con resolución 1920 × 1200 y 400 nits de brillo. Es IPS y antirreflejos, con ángulos de visión de 89° y filtro de luz azul (TÜV Rheinland). Frente a una de 15,6\" en 16:9, es algo más alta."
+   },
+   {
+    "emoji": "⚡",
+    "titulo": "Rendimiento",
+    "texto": "El Intel Core 5 320 tiene 6 núcleos (2 de alto rendimiento y 4 de bajo consumo) y llega a 4,6 GHz. Incluye una NPU de hasta 17 TOPS. Para ofimática, navegar y vídeo va bien, con 16 GB de RAM para tener muchas cosas abiertas."
+   },
+   {
+    "emoji": "💾",
+    "titulo": "Memoria y disco",
+    "texto": "Lleva 16 GB de RAM DDR5 en una ranura SODIMM, ampliable hasta 32 GB, y un SSD de 512 GB. El hueco de disco es M.2 2242 PCIe 4.0 y admite hasta 1 TB."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones y teclado",
+    "texto": "Tiene 2 USB-A de 5 Gbps, un USB-C con carga y DisplayPort, HDMI 1.4, lector de tarjetas SD y jack de auriculares. El teclado lleva teclado numérico y tecla Copilot."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y peso",
+    "texto": "Lenovo anuncia hasta 18,5 horas de vídeo local con la batería de 50 Wh, pero la cifra depende de la versión y no está confirmada para esta referencia. El peso parte de 1,59 kg en las versiones IPS con batería de 50 Wh."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es un portátil de uso general con pantalla luminosa para estudiar y trabajar. Frente al HP OmniBook 3 de 16 pulgadas, la pantalla es algo más pequeña pero más brillante (400 contra 300 nits)."
+   }
+  ],
+  "pros": [
+   "Pantalla de 400 nits",
+   "Lector de tarjetas SD",
+   "RAM ampliable hasta 32 GB",
+   "Teclado con numérico y tecla Copilot"
+  ],
+  "contras": [
+   "Peso variable según versión",
+   "Horas de batería sin confirmar",
+   "Un solo USB-C",
+   "Wi-Fi 6 o 7 según versión"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Lenovo PSREF · IdeaPad Slim 3 15IWC11",
+    "url": "https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_3_15IWC11"
+   }
+  ],
+  "para_que": "Estudiar y trabajar con Windows y una pantalla luminosa"
+ },
+ {
+  "id": "ray-ban-meta-skyler-gen-2",
+  "categoria": "gafas",
+  "subcategoria": "gafas-camara",
+  "nombre": "Ray-Ban Meta Skyler Gen 2",
+  "marca": "Ray-Ban",
+  "variante": "Skyler, montura brillante",
+  "asin": "B0FLYHQJ36",
+  "affiliate_url": "https://www.amazon.es/dp/B0FLYHQJ36?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Gafas inteligentes Ray-Ban Meta Skyler Gen 2 con montura brillante de ojo de gato",
+  "resumen": "Las Ray-Ban Meta Skyler Gen 2 son unas gafas con cámara de 12 MP, vídeo 3K, audio abierto y Meta AI, con una montura de ojo de gato y hasta 8 horas de batería.",
+  "destacado_editorial": "Montura Skyler y 8 horas de batería",
+  "specs": {
+   "tipo": "Gafas con cámara",
+   "camara_mp": 12,
+   "pantalla": "No",
+   "asistente": "Meta AI",
+   "bateria_h": 8,
+   "peso_g": null,
+   "graduables": "Sí, admite lentes graduadas",
+   "audio": "Altavoces abiertos y micrófono"
+  },
+  "specs_extra": {
+   "Vídeo": "Hasta 3K Ultra HD a 30 fps",
+   "Batería con el estuche": "Hasta 48 horas más",
+   "Almacenamiento": "32 GB"
+  },
+  "puntuaciones_editor": {
+   "grabar": 8,
+   "comodidad": 8,
+   "estilo": 9,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere fotos, vídeo y asistente por voz en unas gafas de ojo de gato que parecen unas gafas normales.",
+  "no_ideal_para": "Quien busque pantalla delante del ojo: no la tienen. Para otro estilo de montura, mira las Ray-Ban Meta Wayfarer.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "👓",
+    "titulo": "Diseño Skyler",
+    "texto": "La Skyler tiene una montura de ojo de gato redondeada, con un aire clásico que se parece a unas gafas normales. Es una silueta distinta a la Wayfarer, con las mismas funciones."
+   },
+   {
+    "emoji": "📸",
+    "titulo": "Cámara y vídeo",
+    "texto": "Lleva una cámara gran angular de 12 MP. Graba vídeo hasta 3K Ultra HD a 30 fps. Las fotos y vídeos se guardan en 32 GB de memoria interna y se pasan al móvil desde la app."
+   },
+   {
+    "emoji": "🔊",
+    "titulo": "Audio abierto",
+    "texto": "Los altavoces quedan junto a las orejas, sin tapar el oído, así oyes música o llamadas y sigues oyendo el entorno. Los micrófonos recogen tu voz para llamadas y órdenes."
+   },
+   {
+    "emoji": "🤖",
+    "titulo": "Meta AI",
+    "texto": "Dices «Hey Meta» y el asistente responde a preguntas, hace fotos o manda mensajes. Sus funciones dependen del idioma, el país y la app en el móvil."
+   },
+   {
+    "emoji": "🔋",
+    "titulo": "Batería y estuche",
+    "texto": "Meta anuncia hasta 8 horas de uso con una carga. El estuche de carga añade hasta 48 horas más, así que llegas a varios días sin enchufar."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Lentes y para quién",
+    "texto": "Admite lentes graduadas, así que sirve aunque uses gafas: pide la graduación al comprarlas. Frente a las Wayfarer, cambia la silueta, no el tipo de funciones."
+   }
+  ],
+  "pros": [
+   "Cámara de 12 MP y vídeo 3K",
+   "Hasta 8 horas de batería",
+   "Admiten lentes graduadas",
+   "Montura de ojo de gato"
+  ],
+  "contras": [
+   "No tienen pantalla",
+   "Funciones de IA según país e idioma",
+   "Una sola silueta de ojo de gato",
+   "Hay que revisar talla y lentes"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Meta · Ray-Ban Meta Skyler Gen 2 (especificaciones oficiales)",
+    "url": "https://www.meta.com/ai-glasses/ray-ban-meta-skyler-gen-2/"
+   }
+  ],
+  "para_que": "Hacer fotos, grabar vídeo y hablar con un asistente sin sacar el móvil",
+  "no_aplica": [
+   "ver"
+  ]
+ },
+ {
+  "id": "dxracer-prince-l-tela-negra-gris",
+  "categoria": "sillas-gaming",
+  "subcategoria": "sillas-gaming",
+  "nombre": "DXRacer Prince L",
+  "marca": "DXRacer",
+  "variante": "Talla L, tela, negra y gris",
+  "asin": "B0DK77FPXG",
+  "affiliate_url": "https://www.amazon.es/dp/B0DK77FPXG?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Silla gaming DXRacer Prince talla L tapizada en tela negra y gris con cojines lumbar y de cabeza",
+  "resumen": "La DXRacer Prince L es una silla gaming de tela con respaldo que se reclina de 90° a 135° y aguanta hasta 150 kg. DXRacer la recomienda para personas de 145 a 185 cm.",
+  "destacado_editorial": "Para 145 a 185 cm",
+  "specs": {
+   "tipo": "Gaming de cubo",
+   "material": "Tela (asiento y respaldo)",
+   "carga_max_kg": 150,
+   "altura_usuario": "145 a 185 cm",
+   "reclinable": "90° a 135°",
+   "reposabrazos": "1D",
+   "soporte_lumbar": "Cojín lumbar extraíble"
+  },
+  "specs_extra": {
+   "Estructura": "Acero",
+   "Relleno": "Espuma de alta densidad moldeada",
+   "Elevador de gas": "Clase 4",
+   "Base": "Nailon de 5 brazos",
+   "Ruedas": "6 cm con recubrimiento de PU",
+   "Peso": "20 kg",
+   "Garantía": "2 años",
+   "Cojines": "Lumbar y de cabeza incluidos"
+  },
+  "puntuaciones_editor": {
+   "comodidad": 6,
+   "calidad": 6,
+   "ajustes": 4,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien mide entre 145 y 185 cm y quiere una silla gaming de tela, de líneas sencillas, para jugar o estudiar a diario.",
+  "no_ideal_para": "No es para quien mida más de 185 cm ni para quien quiera mover mucho los reposabrazos: solo suben y bajan. Mira una con reposabrazos 4D.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🪑",
+    "titulo": "Diseño y confort",
+    "texto": "Es una silla de estilo carreras con asiento envolvente y el relleno de espuma de alta densidad moldeada. Trae un cojín para la zona lumbar y otro para la cabeza."
+   },
+   {
+    "emoji": "🧵",
+    "titulo": "Tapizado de tela",
+    "texto": "Va forrada en tela negra y gris. La tela suele dar menos calor que la polipiel en verano y es agradable al tacto."
+   },
+   {
+    "emoji": "🔧",
+    "titulo": "Ajustes",
+    "texto": "El respaldo se reclina de 90° a 135° y se inclina en bloque, sin bloqueo del ángulo. Los reposabrazos son 1D: solo suben y bajan, no se giran ni se acercan."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Estructura y ruedas",
+    "texto": "Tiene estructura de acero, pistón de gas de clase 4 (el nivel de seguridad habitual) y base de nailon de 5 brazos. Las ruedas miden 6 cm y llevan recubrimiento de PU."
+   },
+   {
+    "emoji": "📏",
+    "titulo": "Altura y peso",
+    "texto": "DXRacer la indica para personas de 145 a 185 cm y hasta 150 kg. Pesa 20 kg."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es una buena opción si estás dentro de ese rango de altura y prefieres tela. Si necesitas más ajustes en los brazos, la Drift DR110 los tiene 4D."
+   }
+  ],
+  "pros": [
+   "Tela, menos calor que la polipiel",
+   "Hasta 150 kg",
+   "Incluye cojines lumbar y cabeza",
+   "Garantía de 2 años"
+  ],
+  "contras": [
+   "Reposabrazos solo 1D",
+   "Hasta 185 cm de altura",
+   "Sin bloqueo de inclinación"
+  ],
+  "fuentes": [
+   {
+    "titulo": "DXRacer Europe · ficha oficial PRINCE L Black & Grey Fabric",
+    "url": "https://www.dxracer-europe.com/en/dxracer-prince/prince-l-black-grey-fabric"
+   }
+  ],
+  "para_que": "Silla gaming de tela para jugar o estudiar a diario si mides hasta 185 cm."
+ },
+ {
+  "id": "drift-dr110-tela-negra",
+  "categoria": "sillas-gaming",
+  "subcategoria": "sillas-gaming",
+  "nombre": "Drift DR110",
+  "marca": "Drift",
+  "variante": "Tela, negra (DR110BK)",
+  "asin": "B0B4PLGM71",
+  "affiliate_url": "https://www.amazon.es/dp/B0B4PLGM71?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Silla gaming Drift DR110 negra de tela con reposabrazos 4D y cojines lumbar y cervical",
+  "resumen": "La Drift DR110 es una silla gaming de tela con reposabrazos 4D y respaldo reclinable hasta 135°. Aguanta hasta 150 kg y pesa 19,2 kg.",
+  "destacado_editorial": "Reposabrazos 4D",
+  "specs": {
+   "tipo": "Gaming de cubo",
+   "material": "Tela (asiento y respaldo)",
+   "carga_max_kg": 150,
+   "altura_usuario": null,
+   "reclinable": "Hasta 135°",
+   "reposabrazos": "4D",
+   "soporte_lumbar": "Cojín lumbar extraíble"
+  },
+  "specs_extra": {
+   "Base": "Metal negro de 70 cm",
+   "Ruedas": "Silenciosas, de nailon y poliuretano",
+   "Elevador de gas": "Clase 4, 80 mm",
+   "Relleno": "Espuma sobre estructura metálica",
+   "Peso": "19,2 kg",
+   "Medidas": "71 x 78-84 x 121-131 cm",
+   "Cojines": "Lumbar y cervical incluidos",
+   "Colores": "Gris, negro, azul y rojo"
+  },
+  "puntuaciones_editor": {
+   "comodidad": 6,
+   "calidad": 6,
+   "ajustes": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien busca una silla gaming de tela con reposabrazos que se muevan en cuatro direcciones y no necesita una altura concreta de referencia.",
+  "no_ideal_para": "No es para quien quiera una silla que se reclina casi plana: llega hasta 135°. Drift no indica una altura de usuario recomendada, así que pruébala si eres muy alto o muy bajo.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🪑",
+    "titulo": "Diseño y confort",
+    "texto": "Es una silla de estilo carreras con asiento de espuma sobre estructura metálica y dos cojines, uno lumbar y otro cervical. Los reposabrazos van acolchados."
+   },
+   {
+    "emoji": "🧵",
+    "titulo": "Tapizado de tela",
+    "texto": "El exterior es de tela, más agradable al tacto que la polipiel y con menos riesgo de dar calor en verano. Hay versiones en gris, negro, azul y rojo; esta es la negra."
+   },
+   {
+    "emoji": "🔧",
+    "titulo": "Ajustes",
+    "texto": "Los reposabrazos son 4D: se mueven en varias direcciones, no solo arriba y abajo. El respaldo se reclina hasta 135° y la silla tiene función de bloqueo."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Estructura y ruedas",
+    "texto": "Lleva base metálica negra de 70 cm, pistón de gas de clase 4 (el nivel de seguridad habitual) de 80 mm y ruedas silenciosas de nailon y poliuretano."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y medidas",
+    "texto": "Soporta hasta 150 kg y pesa 19,2 kg. Mide 71 x 78-84 x 121-131 cm."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Si quieres tela y brazos 4D, es una opción redonda. Frente a la DXRacer Prince, que tiene brazos 1D y una altura recomendada de 145 a 185 cm, esta ofrece más ajuste en los brazos."
+   }
+  ],
+  "pros": [
+   "Reposabrazos 4D acolchados",
+   "Tela, menos calor",
+   "Hasta 150 kg",
+   "Cojines lumbar y cervical"
+  ],
+  "contras": [
+   "Reclina solo hasta 135°",
+   "Sin altura recomendada oficial",
+   "Pesa 19,2 kg"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Drift · ficha oficial DR110",
+    "url": "https://www.driftgaming.eu/products/dr110"
+   }
+  ],
+  "para_que": "Silla gaming de tela con reposabrazos 4D para jugar o trabajar sentado."
+ },
+ {
+  "id": "newskill-kitsune-v2-roja",
+  "categoria": "sillas-gaming",
+  "subcategoria": "sillas-gaming",
+  "nombre": "Newskill Kitsune V2",
+  "marca": "Newskill",
+  "variante": "Tela transpirable, roja",
+  "asin": "B0CFY4X5XL",
+  "affiliate_url": "https://www.amazon.es/dp/B0CFY4X5XL?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Silla gaming Newskill Kitsune V2 roja de tela transpirable con cojines lumbar y cervical",
+  "resumen": "La Newskill Kitsune V2 es una silla gaming de tela transpirable cuyo respaldo se reclina de 90° a 180°. Aguanta hasta 136 kg y Newskill la recomienda para usuarios de hasta 190 cm.",
+  "destacado_editorial": "Reclina hasta 180°",
+  "specs": {
+   "tipo": "Gaming de cubo",
+   "material": "Tela transpirable",
+   "carga_max_kg": 136,
+   "altura_usuario": "Hasta 190 cm",
+   "reclinable": "90° a 180°",
+   "reposabrazos": null,
+   "soporte_lumbar": "Cojín lumbar extraíble"
+  },
+  "specs_extra": {
+   "Estructura": "Acero",
+   "Mecanismo": "Mariposa, con balanceo de hasta 15°",
+   "Espuma": "Moldeada de 45 kg/m³",
+   "Elevador de gas": "Clase 4",
+   "Ruedas": "Silenciosas de 60 mm con recubrimiento de PU",
+   "Ancho de asiento": "55 cm",
+   "Cojines": "Lumbar y cervical incluidos",
+   "Colores": "Azul, rojo, gris, rosa y morado"
+  },
+  "puntuaciones_editor": {
+   "comodidad": 7,
+   "calidad": 6,
+   "ajustes": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere poder reclinarse casi tumbado para descansar entre partidas y prefiere una tela transpirable.",
+  "no_ideal_para": "No es para quien pese más de 136 kg ni para quien mida más de 190 cm. Si necesitas más capacidad, mira una de 150 kg.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🪑",
+    "titulo": "Diseño y confort",
+    "texto": "Es una silla de estilo carreras con espuma moldeada de 45 kg/m³ y un asiento de 55 cm de ancho. Incluye cojín lumbar y cojín cervical."
+   },
+   {
+    "emoji": "🧵",
+    "titulo": "Tela transpirable",
+    "texto": "El tapizado es de tela, pensada para que no pegue el calor al sentarte muchas horas. La versión que enlazamos es la roja; también existe en azul, gris, rosa y morado."
+   },
+   {
+    "emoji": "🛋️",
+    "titulo": "Reclinado",
+    "texto": "Su mecanismo de mariposa permite reclinar el respaldo de 90° a 180° y balancearte hasta 15°. Es la que más se reclina de las de esta lista."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Estructura y ruedas",
+    "texto": "La estructura es de acero y el pistón de gas es de clase 4 (el nivel de seguridad habitual). Las ruedas son silenciosas, de 60 mm y con recubrimiento de PU."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y altura",
+    "texto": "Newskill indica una carga máxima de 136 kg y una altura de usuario de hasta 190 cm. Esa capacidad es algo menor que la de las sillas de 150 kg."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Elígela si te importa reclinarte mucho y quieres tela. Frente a la Newskill Takamikura V2, del catálogo, esta destaca por el recorrido del respaldo."
+   }
+  ],
+  "pros": [
+   "Reclina de 90° a 180°",
+   "Tela transpirable",
+   "Balanceo de hasta 15°",
+   "Cojines lumbar y cervical"
+  ],
+  "contras": [
+   "Máximo 136 kg",
+   "Hasta 190 cm de altura",
+   "Reposabrazos sin tipo confirmado"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Newskill · ficha oficial Kitsune V2",
+    "url": "https://newskillgaming.com/en/products/kitsune-v2"
+   }
+  ],
+  "para_que": "Silla gaming de tela que se reclina casi tumbada para descansar entre partidas."
+ },
+ {
+  "id": "cougar-fusion-s-black",
+  "categoria": "sillas-gaming",
+  "subcategoria": "sillas-gaming",
+  "nombre": "Cougar Fusion S Black",
+  "marca": "Cougar",
+  "variante": "Polipiel, negra (3MFSLBLB.0001)",
+  "asin": "B0C54CBL2B",
+  "affiliate_url": "https://www.amazon.es/dp/B0C54CBL2B?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Silla gaming Cougar Fusion S Black negra de polipiel con cojines lumbar y de cabeza",
+  "resumen": "La Cougar Fusion S Black es una silla gaming negra de polipiel con soporte lumbar 3D y respaldo que se reclina de 90° a 130°. Soporta hasta 120 kg y pesa 15,2 kg.",
+  "destacado_editorial": "Pesa solo 15,2 kg",
+  "specs": {
+   "tipo": "Gaming de cubo",
+   "material": "Polipiel (PU)",
+   "carga_max_kg": 120,
+   "altura_usuario": null,
+   "reclinable": "90° a 130°",
+   "reposabrazos": "2D",
+   "soporte_lumbar": "Arco lumbar integrado"
+  },
+  "specs_extra": {
+   "Elevador de gas": "Clase 4",
+   "Base": "Metal de 5 brazos",
+   "Ruedas": "PU",
+   "Peso": "15,2 kg",
+   "Medidas": "720 x 670 x 1140 mm",
+   "Cojines": "Lumbar y de cabeza",
+   "Modelo": "CGR-FUSSL-BLB"
+  },
+  "puntuaciones_editor": {
+   "comodidad": 5,
+   "calidad": 5,
+   "ajustes": 5,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien busca una silla gaming ligera, de talla pequeña según Cougar y negra, con soporte lumbar curvo integrado, para jugar o estudiar.",
+  "no_ideal_para": "No es para quien pese más de 120 kg ni para quien pase muchas horas seguidas: la polipiel transpira menos que la tela y los brazos son 2D. Mira una de tela con brazos 4D.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🪑",
+    "titulo": "Diseño y confort",
+    "texto": "Es una silla de estilo carreras de talla pequeña según Cougar, con asiento envolvente. Además del soporte lumbar 3D curvado integrado, incluye cojín lumbar y cojín para la cabeza."
+   },
+   {
+    "emoji": "🧵",
+    "titulo": "Material",
+    "texto": "Esta versión negra va tapizada en polipiel, que se limpia con un paño pero transpira menos que la tela. En el modelo Fusion S también existe una versión de tela, pero no es esta."
+   },
+   {
+    "emoji": "🔧",
+    "titulo": "Ajustes",
+    "texto": "El respaldo se reclina de 90° a 130° y se puede dejar fijo en cualquier ángulo. Los reposabrazos son 2D: suben, bajan y se desplazan de lado."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Estructura y ruedas",
+    "texto": "Lleva pistón de gas de clase 4 (el nivel de seguridad habitual), base metálica de 5 brazos y ruedas de PU."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso y medidas",
+    "texto": "Soporta hasta 120 kg. Pesa 15,2 kg sin embalaje y mide 720 x 670 x 1140 mm, así que es fácil de mover y ocupa poco."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Es la más ligera de esta lista y la de menor carga máxima. Si buscas más capacidad, hay opciones de 150 kg como la Drift DR110."
+   }
+  ],
+  "pros": [
+   "Pesa solo 15,2 kg",
+   "Lumbar 3D integrado",
+   "Cojines lumbar y de cabeza",
+   "Reclina de 90° a 130°"
+  ],
+  "contras": [
+   "Máximo 120 kg",
+   "Polipiel poco transpirable",
+   "Reposabrazos solo 2D"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Cougar · ficha oficial Fusion S",
+    "url": "https://cougargaming.com/products/chairs/fusion-s/"
+   }
+  ],
+  "para_que": "Silla gaming ligera de polipiel con lumbar 3D para sesiones normales de juego o estudio."
+ },
+ {
+  "id": "andaseat-kaiser-4-l-lino-gris",
+  "categoria": "sillas-gaming",
+  "subcategoria": "sillas-gaming",
+  "nombre": "AndaSeat Kaiser 4",
+  "marca": "AndaSeat",
+  "variante": "Talla L, lino Ash Gray",
+  "asin": null,
+  "affiliate_url": null,
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Silla gaming AndaSeat Kaiser 4 talla L tapizada en lino gris con cojín de cabeza magnético",
+  "resumen": "La AndaSeat Kaiser 4 L es una silla gaming de lino con lumbar integrado de 4 direcciones y respaldo reclinable hasta 135°. AndaSeat la indica para personas de 150 a 180 cm y menos de 120 kg.",
+  "destacado_editorial": "Lumbar de 4 direcciones",
+  "specs": {
+   "tipo": "Gaming de cubo",
+   "material": "Tela de lino (EverSoft)",
+   "carga_max_kg": 120,
+   "altura_usuario": "150 a 180 cm",
+   "reclinable": "Hasta 135°",
+   "reposabrazos": "6D",
+   "soporte_lumbar": "Lumbar integrado de 4 direcciones"
+  },
+  "specs_extra": {
+   "Balanceo": "15°",
+   "Lumbar": "Se despliega 24° y ajusta 76 mm arriba/abajo y 30 mm dentro/fuera",
+   "Elevador de gas": "Clase 4 SGS, 65 mm de recorrido",
+   "Base": "Aluminio",
+   "Ruedas": "65 mm con recubrimiento de PU",
+   "Espuma del asiento": "Alta densidad curada en frío",
+   "Cojín de cabeza": "Espuma viscoelástica magnética",
+   "Garantía": "5 años",
+   "Colores de lino": "Carbon Black y Ash Gray"
+  },
+  "puntuaciones_editor": {
+   "comodidad": 8,
+   "calidad": 8,
+   "ajustes": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien mide entre 150 y 180 cm y quiere una silla gaming con lumbar ajustable en varias direcciones, base de aluminio y una garantía larga.",
+  "no_ideal_para": "No es para quien pese 120 kg o más ni mida más de 180 cm: AndaSeat tiene la talla XL para eso. Tampoco es para quien quiera reclinarse casi tumbado: llega a 135°.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🪑",
+    "titulo": "Diseño y confort",
+    "texto": "Es una silla de estilo carreras con espuma de alta densidad curada en frío en el asiento. El cojín de cabeza es de espuma viscoelástica, se sujeta con imanes y sube y baja unos 20 cm."
+   },
+   {
+    "emoji": "🧵",
+    "titulo": "Tapizado de lino",
+    "texto": "Esta versión va forrada en lino EverSoft, color Ash Gray. AndaSeat también la fabrica en cuero sintético, y esta es la de lino."
+   },
+   {
+    "emoji": "🦴",
+    "titulo": "Lumbar integrado",
+    "texto": "El apoyo lumbar va dentro del respaldo: se despliega 24° y se ajusta 76 mm arriba y abajo y 30 mm hacia dentro y fuera. Así lo adaptas a la curva de tu espalda sin cojines."
+   },
+   {
+    "emoji": "🔧",
+    "titulo": "Reclinado y base",
+    "texto": "El respaldo se reclina hasta 135° y permite un balanceo de 15°. La base es de aluminio con ruedas de 65 mm y pistón de gas SGS de clase 4 (el nivel de seguridad habitual)."
+   },
+   {
+    "emoji": "📏",
+    "titulo": "Talla y garantía",
+    "texto": "Esta talla L es para personas de 150 a 180 cm y menos de 120 kg. La garantía oficial es de 5 años, la más larga de esta lista."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Elígela si priorizas el ajuste lumbar y los materiales. Frente a la Newskill Kitsune V2, que reclina más, esta destaca por el lumbar de 4 direcciones y la base de aluminio."
+   }
+  ],
+  "pros": [
+   "Lumbar de 4 direcciones",
+   "Base de aluminio",
+   "Garantía de 5 años",
+   "Cojín de cabeza magnético"
+  ],
+  "contras": [
+   "Menos de 120 kg",
+   "Hasta 180 cm de altura",
+   "Reclina solo hasta 135°"
+  ],
+  "fuentes": [
+   {
+    "titulo": "AndaSeat · características oficiales Kaiser 4",
+    "url": "https://www.andaseat.com/pages/new-kaiser-4-series-gaming-chair-features"
+   }
+  ],
+  "para_que": "Silla gaming de lino con lumbar ajustable para jugar o trabajar durante muchas horas."
+ },
+ {
+  "id": "drift-dr275-tela-negra",
+  "categoria": "sillas-gaming",
+  "subcategoria": "sillas-gaming",
+  "nombre": "Drift DR275",
+  "marca": "Drift",
+  "variante": "Tela, negra (DR275NIGHT)",
+  "asin": "B093C9TKKY",
+  "affiliate_url": "https://www.amazon.es/dp/B093C9TKKY?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "precio_referencia": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Silla gaming Drift DR275 negra de tela con reposabrazos 4D acolchados y mecanismo basculante",
+  "resumen": "La Drift DR275 es una silla gaming de tela con reposabrazos 4D extra acolchados y respaldo que se reclina de 90° a 135°. Soporta hasta 150 kg y pesa 19 kg.",
+  "destacado_editorial": "Brazos 4D extra acolchados",
+  "specs": {
+   "tipo": "Gaming de cubo",
+   "material": "Tela (asiento y respaldo)",
+   "carga_max_kg": 150,
+   "altura_usuario": null,
+   "reclinable": "90° a 135°",
+   "reposabrazos": "4D",
+   "soporte_lumbar": null
+  },
+  "specs_extra": {
+   "Relleno": "Espuma de 50 kg/m³",
+   "Base": "Metal de 5 brazos, 700 mm",
+   "Ruedas": "Nailon negro de 60 mm",
+   "Elevador de gas": "Clase 4, 80 mm",
+   "Mecanismo": "Basculante de doble acción con balanceo",
+   "Peso": "19 kg",
+   "Colores": "Negro (DR275NIGHT) y gris (DR275CLOUD)"
+  },
+  "puntuaciones_editor": {
+   "comodidad": 7,
+   "calidad": 6,
+   "ajustes": 6,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere brazos 4D muy acolchados y un mecanismo basculante con balanceo en una silla de tela.",
+  "no_ideal_para": "No es para quien necesite un apoyo lumbar claro: Drift no lo detalla en su ficha. Mira la AndaSeat Kaiser 4 si el lumbar es lo primero.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "🪑",
+    "titulo": "Diseño y confort",
+    "texto": "Tiene espuma de 50 kg/m³ y reposabrazos pintados en negro con acolchado de poliuretano, extra mullidos. Está pensada para que los brazos descansen cómodos."
+   },
+   {
+    "emoji": "🧵",
+    "titulo": "Tapizado de tela",
+    "texto": "Va forrada en tela de color negro (también existe en gris). Es más fresca al tacto que la polipiel."
+   },
+   {
+    "emoji": "🔧",
+    "titulo": "Ajustes",
+    "texto": "Los reposabrazos son 4D y el respaldo se reclina de 90° a 135°. El mecanismo basculante de doble acción permite balancearte y bloquear la posición."
+   },
+   {
+    "emoji": "🏗️",
+    "titulo": "Estructura y ruedas",
+    "texto": "Usa pistón de gas de 80 mm y clase 4 (el nivel de seguridad habitual), base metálica de 700 mm y ruedas de nailon de 60 mm."
+   },
+   {
+    "emoji": "⚖️",
+    "titulo": "Peso máximo",
+    "texto": "Aguanta hasta 150 kg con el respaldo en posición vertical. Pesa 19 kg."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Se parece a la Drift DR110: las dos son de tela con brazos 4D y 150 kg. La DR275 añade un mecanismo basculante de doble acción y brazos más acolchados."
+   }
+  ],
+  "pros": [
+   "Brazos 4D muy acolchados",
+   "Mecanismo con balanceo",
+   "Hasta 150 kg",
+   "Tela fresca al tacto"
+  ],
+  "contras": [
+   "Lumbar sin detallar",
+   "Sin altura recomendada oficial",
+   "Reclina solo hasta 135°"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Drift · ficha oficial DR275",
+    "url": "https://www.driftgaming.eu/products/dr275"
+   }
+  ],
+  "para_que": "Silla gaming de tela con brazos 4D muy acolchados y balanceo."
+ },
+ {
+  "id": "lg-oled55b6elc-55",
+  "categoria": "televisores",
+  "subcategoria": "televisores",
+  "nombre": "LG OLED AI B6 (OLED55B6ELC)",
+  "marca": "LG",
+  "variante": "55 pulgadas",
+  "asin": "B0GWFLCDHM",
+  "affiliate_url": "https://www.amazon.es/dp/B0GWFLCDHM?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Televisor LG OLED AI B6 de 55 pulgadas con pantalla OLED y sistema webOS",
+  "resumen": "El LG OLED55B6ELC es una tele OLED 4K de 55 pulgadas con 120 Hz, 4 entradas HDMI para consola, Dolby Vision y webOS 26.",
+  "destacado_editorial": "OLED a 120 Hz con 4 HDMI",
+  "specs": {
+   "pulgadas": 55,
+   "panel": "OLED",
+   "resolucion": "4K",
+   "frecuencia_hz": 120,
+   "hdr": "Dolby Vision, HDR10, HLG",
+   "sistema": "webOS",
+   "sonido": "20 W, 2 canales, Dolby Atmos",
+   "juegos": "VRR 120 Hz, G-Sync, FreeSync Premium, 0,1 ms",
+   "conexiones": "4 HDMI (4K 120 Hz, eARC), 1 USB 2.0, Wi-Fi 5, Bluetooth 5.3"
+  },
+  "specs_extra": {
+   "Referencia": "OLED55B6ELC",
+   "Procesador": "Alpha 8 AI 4K Gen3",
+   "Versión de webOS": "webOS 26",
+   "Peso con peana": "14,5 kg",
+   "Peso sin peana": "14,3 kg",
+   "Soporte de pared": "VESA 300 x 200"
+  },
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "sonido": 6,
+   "smart": 8,
+   "juegos": 9,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere ver cine por la noche con negros muy profundos y además jugar a 120 Hz con consola o PC.",
+  "no_ideal_para": "Quien ve la tele en un salón con mucha luz de día: un Mini LED como el TCL 55C7L ofrece más brillo. Tampoco es lo mejor si buscas sonido potente sin barra.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "📺",
+    "titulo": "Pantalla OLED",
+    "texto": "Cada punto de la pantalla se enciende y se apaga por separado. Por eso el negro es negro de verdad y el contraste se nota mucho en películas y series oscuras. Tiene 55 pulgadas y resolución 4K (3840 × 2160)."
+   },
+   {
+    "emoji": "🧠",
+    "titulo": "Procesador y webOS",
+    "texto": "Lleva el procesador Alpha 8 AI 4K Gen3, que se encarga de mejorar la imagen y escalar lo que no es 4K. Usa webOS 26, el sistema de LG, con las apps de siempre y un mando con puntero."
+   },
+   {
+    "emoji": "🎨",
+    "titulo": "HDR y color",
+    "texto": "Admite Dolby Vision, HDR10 y HLG. Dolby Vision ajusta el brillo escena a escena en plataformas como Netflix o Disney+. La ficha oficial no indica HDR10+, así que si tu fuente principal lo usa, el Samsung S90H lo cubre mejor."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Para jugar",
+    "texto": "Tiene 4 entradas HDMI que aceptan 4K a 120 Hz, con VRR (la imagen se adapta a los fotogramas de la consola y no se corta), compatibilidad con G-Sync y FreeSync Premium y 0,1 ms de respuesta. Puedes conectar a la vez una PS5, una Xbox y un PC sin cambiar cables."
+   },
+   {
+    "emoji": "🔊",
+    "titulo": "Sonido",
+    "texto": "Ofrece 20 W en 2 canales con Dolby Atmos. Cumple para ver la tele a diario, pero si te gusta el cine con fuerza conviene añadir una barra de sonido por el puerto eARC."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Además de los 4 HDMI, trae 1 USB 2.0, Wi-Fi 5 y Bluetooth 5.3. Pesa 14,5 kg con peana y se puede colgar en la pared con VESA 300 x 200."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al Samsung S90H, el LG añade Dolby Vision pero se queda en 120 Hz y 20 W de sonido. Frente al TCL 55C7L, gana en negros y pierde en brillo máximo."
+   }
+  ],
+  "pros": [
+   "Negros perfectos de OLED",
+   "4 HDMI a 4K 120 Hz",
+   "Dolby Vision y Atmos",
+   "webOS 26"
+  ],
+  "contras": [
+   "HDR10+ no figura en la ficha",
+   "Solo 20 W de sonido",
+   "Menos brillo que un Mini LED"
+  ],
+  "fuentes": [
+   {
+    "titulo": "LG España · ficha oficial del OLED55B6ELC",
+    "url": "https://www.lg.com/es/tv-y-barras-de-sonido/oled/oled55b6elc/"
+   }
+  ],
+  "para_que": "Cine con negros perfectos y consola a 120 Hz"
+ },
+ {
+  "id": "samsung-tq55s90haexxc-55",
+  "categoria": "televisores",
+  "subcategoria": "televisores",
+  "nombre": "Samsung OLED S90H (TQ55S90HAEXXC)",
+  "marca": "Samsung",
+  "variante": "55 pulgadas",
+  "asin": "B0GKPF1WN4",
+  "affiliate_url": "https://www.amazon.es/dp/B0GKPF1WN4?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Televisor Samsung OLED S90H de 55 pulgadas con pantalla sin reflejos",
+  "resumen": "El Samsung TQ55S90HAEXXC es una tele OLED 4K de 55 pulgadas con pantalla sin reflejos, hasta 165 Hz, 4 HDMI y 40 W con Dolby Atmos.",
+  "destacado_editorial": "OLED sin reflejos a 165 Hz",
+  "specs": {
+   "pulgadas": 55,
+   "panel": "OLED",
+   "resolucion": "4K",
+   "frecuencia_hz": 165,
+   "hdr": "HDR10+",
+   "sistema": "Tizen",
+   "sonido": "40 W, 2.1 canales, Dolby Atmos",
+   "juegos": "VRR hasta 165 Hz, G-Sync, FreeSync Premium Pro, ALLM",
+   "conexiones": "4 HDMI (4K 165 Hz, eARC), 2 USB-A, Ethernet, Wi-Fi 6E, Bluetooth 5.3"
+  },
+  "specs_extra": {
+   "Referencia": "TQ55S90HAEXXC",
+   "Frecuencia nativa del panel": "100 Hz (165 Hz con VRR)",
+   "Procesador": "NQ4 AI Gen3",
+   "Pantalla": "Sin reflejos (Glare Free)",
+   "Actualizaciones del sistema": "Hasta 7 años",
+   "Peso con peana": "15,9 kg",
+   "Peso sin peana": "14,6 kg",
+   "Soporte de pared": "VESA 300 x 200"
+  },
+  "puntuaciones_editor": {
+   "imagen": 9,
+   "sonido": 7,
+   "smart": 8,
+   "juegos": 9,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien juega mucho en una sala con ventanas y quiere un OLED sin reflejos, con 165 Hz para PC o consola.",
+  "no_ideal_para": "Quien graba o ve contenido en Dolby Vision: este modelo usa HDR10+ y no admite Dolby Vision. Para eso, mira el LG B6.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "📺",
+    "titulo": "Pantalla sin reflejos",
+    "texto": "Es un OLED de 55 pulgadas y resolución 4K con tratamiento sin reflejos. Si tienes ventanas o lámparas delante de la tele, se nota menos el espejo en la pantalla. Los negros siguen siendo muy profundos porque cada punto se apaga solo."
+   },
+   {
+    "emoji": "🎨",
+    "titulo": "HDR y procesador",
+    "texto": "Trabaja con HDR10+ y el procesador NQ4 AI Gen3, que escala el contenido a 4K y ajusta la imagen. No admite Dolby Vision. Si tus plataformas usan ese formato, la tele las mostrará con HDR10+ o HDR10 cuando estén disponibles."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Para jugar",
+    "texto": "Acepta hasta 165 Hz con VRR en sus 4 puertos HDMI, y es compatible con G-Sync y FreeSync Premium Pro. Con 165 Hz un PC potente se mueve muy fluido. Su panel nativo es de 100 Hz, así que los 165 Hz llegan con VRR. Incluye Game Bar y modo automático de baja latencia."
+   },
+   {
+    "emoji": "🧠",
+    "titulo": "Tizen y apps",
+    "texto": "Lleva Tizen, el sistema de Samsung, con Alexa integrado, Bixby y Samsung TV Plus. Samsung promete hasta 7 años de actualizaciones del sistema."
+   },
+   {
+    "emoji": "🔊",
+    "titulo": "Sonido",
+    "texto": "Da 40 W en 2.1 canales con Dolby Atmos. Es un sonido bastante completo para una tele sin barra. Además, con una barra Samsung compatible se activa Q-Symphony y el sonido se reparte entre tele y barra."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Trae 4 HDMI (eARC), 2 USB-A, Ethernet, Wi-Fi 6E y Bluetooth 5.3. Pesa 15,9 kg con peana."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al LG B6, tiene más Hz (165 frente a 120) y más potencia de sonido (40 W frente a 20 W), pero sin Dolby Vision. Frente al TCL 55C7L, gana en negros y pierde en brillo máximo."
+   }
+  ],
+  "pros": [
+   "Pantalla sin reflejos",
+   "Hasta 165 Hz con VRR",
+   "40 W con Dolby Atmos",
+   "7 años de actualizaciones"
+  ],
+  "contras": [
+   "Sin Dolby Vision",
+   "Panel nativo de 100 Hz",
+   "Menos brillo que un Mini LED"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Samsung España · ficha oficial del TQ55S90HAEXXC",
+    "url": "https://www.samsung.com/es/business/tvs/oled-tv/smart-tv-tq55s90haexxc/"
+   }
+  ],
+  "para_que": "Jugar a 165 Hz en un OLED sin reflejos"
+ },
+ {
+  "id": "panasonic-tn-55w95c-55",
+  "categoria": "televisores",
+  "subcategoria": "televisores",
+  "nombre": "Panasonic TN-55W95C QD-Mini LED",
+  "marca": "Panasonic",
+  "variante": "55 pulgadas",
+  "asin": "B0H8SBRRSB",
+  "affiliate_url": "https://www.amazon.es/dp/B0H8SBRRSB?tag=nexoratech0c-21",
+  "precio": null,
+  "precio_fecha": null,
+  "destacado": false,
+  "alta": "2026-12-06",
+  "oculto": true,
+  "nuevo": true,
+  "alt": "Televisor Panasonic TN-55W95C QD-Mini LED de 55 pulgadas con Google TV",
+  "resumen": "El Panasonic TN-55W95C es una tele QD-Mini LED 4K de 55 pulgadas con 144 Hz, Google TV, Dolby Vision, HDR10+ y 3 entradas HDMI con funciones 2.1.",
+  "destacado_editorial": "QD-Mini LED a 144 Hz",
+  "specs": {
+   "pulgadas": 55,
+   "panel": "Mini LED",
+   "resolucion": "4K",
+   "frecuencia_hz": 144,
+   "hdr": "Dolby Vision, HDR10+, HLG",
+   "sistema": "Google TV",
+   "sonido": "Dolby Atmos",
+   "juegos": "VRR, FreeSync Premium, ALLM, 4K HFR",
+   "conexiones": "3 HDMI (2.1, eARC), 2 USB, Ethernet, Wi-Fi doble banda"
+  },
+  "specs_extra": {
+   "Referencia": "TN-55W95CEZS",
+   "Tecnología de panel": "QD-Mini LED",
+   "Efecto de sonido": "Theater Surround 360",
+   "Salida de audio": "1 digital óptica"
+  },
+  "puntuaciones_editor": {
+   "imagen": 8,
+   "sonido": 6,
+   "smart": 8,
+   "juegos": 8,
+   "calidad_precio": null
+  },
+  "ideal_para": "Quien quiere una tele luminosa con Google TV, Dolby Vision y 144 Hz para jugar, de una marca clásica.",
+  "no_ideal_para": "Quien necesita Bluetooth confirmado o más de 3 HDMI: la ficha oficial no detalla Bluetooth y trae 3 entradas. Frente a un OLED, los negros son menos profundos.",
+  "cuerpo_editorial": [
+   {
+    "emoji": "📺",
+    "titulo": "Pantalla QD-Mini LED",
+    "texto": "Tiene 55 pulgadas y resolución 4K. Combina retroiluminación Mini LED con puntos cuánticos, que da más brillo y más color que un LED normal. Es el mismo tipo de tecnología que el TCL 55C7L."
+   },
+   {
+    "emoji": "🎨",
+    "titulo": "HDR",
+    "texto": "Admite Dolby Vision, HDR10+ y HLG. Es una combinación completa: cubre las plataformas que usan Dolby Vision y también las que usan HDR10+."
+   },
+   {
+    "emoji": "🎮",
+    "titulo": "Para jugar",
+    "texto": "El panel llega a 144 Hz y la tele admite funciones HDMI 2.1: VRR, FreeSync Premium, 4K HFR y modo automático de baja latencia. Además tiene un modo Game Mode Extreme. Una consola o un PC potente se mueven con mucha fluidez."
+   },
+   {
+    "emoji": "🧠",
+    "titulo": "Google TV",
+    "texto": "Usa Google TV, con tus apps y recomendaciones en una sola pantalla."
+   },
+   {
+    "emoji": "🔊",
+    "titulo": "Sonido",
+    "texto": "Lleva Dolby Atmos y Theater Surround 360, un efecto envolvente. La ficha oficial no da la potencia en vatios. Para más fuerza, usa la salida óptica o el eARC con una barra."
+   },
+   {
+    "emoji": "🔌",
+    "titulo": "Conexiones",
+    "texto": "Tiene 3 HDMI con eARC, 2 USB, Ethernet y Wi-Fi de doble banda. La ficha oficial no menciona Bluetooth. Con 3 HDMI basta para una consola, un reproductor y la barra."
+   },
+   {
+    "emoji": "🎯",
+    "titulo": "Para quién es",
+    "texto": "Frente al TCL 55C7L, ambos son Mini LED a 144 Hz: el Panasonic suma HDR10+ y Dolby Vision; el TCL declara 2700 nits de brillo según su ficha. Frente a los OLED LG B6 y Samsung S90H, gana en brillo y pierde en negros."
+   }
+  ],
+  "pros": [
+   "144 Hz y funciones HDMI 2.1",
+   "Dolby Vision y HDR10+",
+   "Google TV",
+   "Mini LED con puntos cuánticos"
+  ],
+  "contras": [
+   "Bluetooth sin confirmar",
+   "Solo 3 HDMI",
+   "Potencia de sonido sin confirmar"
+  ],
+  "fuentes": [
+   {
+    "titulo": "Panasonic · ficha oficial de la serie W95C (TN-55W95CEZS)",
+    "url": "https://television.panasonic.com/en-es/products/eu-panasonic-w95c-series-4k-qd-mini-led-google-tv"
+   }
+  ],
+  "para_que": "Cine y consola con Mini LED a 144 Hz"
  }
 ]

@@ -12,8 +12,10 @@
     var m = /[?&]de=([a-z0-9-]+)/.exec(location.search);
     if (!meta || !m) return;
     var ids; try { ids = JSON.parse(meta.content); } catch (err) { return; }
-    var red = m[1], tag = ids[red];
-    if (!tag) return;
+    // Solo las redes apuntadas en esquema.json (7/12/2026, análisis de seguridad F301): «?de=constructor»
+    // u otros nombres internos de JavaScript no cuentan, así nunca se quita la etiqueta de afiliado.
+    var red = m[1], tag = Object.prototype.hasOwnProperty.call(ids, red) ? ids[red] : null;
+    if (typeof tag !== "string" || !/^[\w-]+-21$/.test(tag)) return;
     function ajustar(a) {
       if (!a || !a.href) return;
       var url; try { url = new URL(a.href, location.href); } catch (err) { return; }

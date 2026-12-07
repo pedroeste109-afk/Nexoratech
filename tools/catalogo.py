@@ -11,6 +11,7 @@ tools/pruebas/test_catalogo.py.
 """
 import datetime as _dt
 import re
+from urllib.parse import urlsplit
 
 DIAS_OFERTA = 7  # sin fecha «Hasta», una rebaja se enseña si su precio se revisó hace 7 días o menos
 EXT_FOTO = (".jpg", ".jpeg", ".png", ".webp")
@@ -106,6 +107,43 @@ def en_oferta(p, hoy):
 def enlace_amazon(asin, tag):
     """Enlace de afiliado de Amazon.es para un ASIN, con la etiqueta de la web (esquema.json > sitio)."""
     return f"https://www.amazon.es/dp/{asin}?tag={tag}"
+
+
+# --------------------------------------------------------------------------- #
+# Seguridad (6/12/2026, revisión de seguridad): qué ids y qué enlaces se aceptan
+# --------------------------------------------------------------------------- #
+ID_VALIDO = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+ASIN_VALIDO = re.compile(r"[A-Z0-9]{10}")
+HOSTS_AMAZON = {"www.amazon.es", "amazon.es", "amzn.to", "amzn.eu"}
+
+
+def id_valido(pid):
+    """Un id de producto solo lleva minúsculas, números y guiones: así nunca se sale de su carpeta
+    al escribir archivos (producto-<id>.html, assets/img/<id>-1.webp, fotos/<id>/)."""
+    return isinstance(pid, str) and ID_VALIDO.fullmatch(pid) is not None
+
+
+def asin_valido(asin):
+    """Código de Amazon (ASIN): 10 letras mayúsculas o números."""
+    return isinstance(asin, str) and ASIN_VALIDO.fullmatch(asin) is not None
+
+
+def es_https(url):
+    """Enlace https:// con servidor. Nunca «javascript:», «data:» ni «http://»."""
+    if not isinstance(url, str) or not url.startswith("https://"):
+        return False
+    try:
+        return bool(urlsplit(url).hostname)
+    except ValueError:
+        return False
+
+
+def es_amazon(url):
+    """Enlace https:// de Amazon.es o de sus enlaces cortos (amzn.to, amzn.eu): ningún otro dominio."""
+    try:
+        return es_https(url) and urlsplit(url).hostname in HOSTS_AMAZON
+    except ValueError:
+        return False
 
 
 def fotos(carpeta_fotos, pid):

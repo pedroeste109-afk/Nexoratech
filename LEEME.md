@@ -153,3 +153,14 @@ Las completas están en `03-guia/REGLAS-DEL-PROYECTO.md`. Las básicas:
 - Ningún dato inventado: si no está confirmado, se deja vacío y la web muestra «—».
 - No se copian fotos, textos ni reseñas de Amazon.
 - El aviso de afiliados se queda en todas las páginas.
+
+## Seguridad (6/12/2026, revisión de seguridad)
+Lo hace `tools/build_site.py`, con las reglas de `tools/catalogo.py`; las pruebas están en `tools/pruebas/test_catalogo.py` (clase `Seguridad`).
+- **Lista de permitidos:** cada página lleva una `<meta http-equiv="Content-Security-Policy">`, porque GitHub Pages no deja poner cabeceras. Solo se cargan los archivos de la propia web. Si algún día se colara un script ajeno, el navegador no lo ejecuta. **Si se añade algo de fuera** (un vídeo de YouTube incrustado, una fuente, otro contador…), hay que añadir su dominio en `pagina()`; si no, el navegador lo bloquea. El contador de Cloudflare ya está previsto: sus dominios entran solos cuando tiene código.
+- **Enlaces:** el de compra solo se publica si es https de Amazon.es (o amzn.to / amzn.eu); el del vídeo y los de las fuentes, solo si son https; las versiones, solo con un ASIN válido. Lo que no cumple no sale y se avisa al generar. `anadir_lote.py` lo rechaza antes.
+- **Ids:** los de productos (minúsculas, números y guiones) y los del esquema van en nombres de archivo. Si uno trae «/» o «..», la web no se genera.
+- **JSON dentro de `<script>`:** «<» va como `<` (`json_en_script()`), así ningún texto de producto puede cerrar la etiqueta.
+- **SVG:** si un logo o un dibujo de `plantilla/` trae `<script>`, «on…=» o enlaces de fuera, la web no se genera.
+- **GitHub:** el flujo que publica instala una versión fija de Pillow (`.github/workflows/publicar.yml`). Para cambiarla, se cambia a mano y se prueba.
+- **Fotos (7/12/2026):** el generador solo abre JPG, PNG, WebP o AVIF de verdad. Si una foto de `fotos/` es de otro formato (un GIF llamado .jpg, por ejemplo), la web no se genera: hay que pasarla a JPG.
+- **`?de=` (7/12/2026):** `plantilla/app.js` solo cambia la etiqueta de Amazon si la red está en `esquema.json > ids_seguimiento` y su ID acaba en `-21`. Cualquier otro valor deja la etiqueta de siempre.

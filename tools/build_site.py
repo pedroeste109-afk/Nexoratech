@@ -128,13 +128,17 @@ def cargar():
     productos = json.loads((DATOS / "productos.json").read_text(encoding="utf-8"))
     cats = {c["id"]: c for c in esquema["categorias"]}
     tag = esquema["sitio"].get("etiqueta_afiliado")
+    revisar_seguridad_esquema(esquema)
     ids = set()
     for p in productos:
+        if not catalogo.id_valido(p.get("id")):  # va en nombres de archivo: nada de «/», «\» ni «..»
+            sys.exit(f"ERROR: id de producto no válido: {p.get('id')!r} (solo minúsculas, números y guiones)")
         if p["id"] in ids:
             sys.exit(f"ERROR: id repetido {p['id']}")
         ids.add(p["id"])
         if p["categoria"] not in cats:
             sys.exit(f"ERROR: {p['id']} tiene una categoria desconocida: {p['categoria']}")
+        revisar_enlaces(p)
         url = p.get("affiliate_url") or ""
         if not url:
             avisar(f"{p['id']}: sin enlace de afiliado (el boton saldra desactivado)")
@@ -151,6 +155,61 @@ def cargar():
         avisar(f"Productos ocultos (no se publican): {', '.join(ocultos)}")
     productos = [p for p in productos if not p.get("oculto")]
     return esquema, productos, cats
+
+
+# Seguridad (6/12/2026, revisión de seguridad). Un texto mal copiado (de una investigación con IA o de un lote)
+# no puede meter código en la web: los enlaces que no son https (o, los de compra, que no son de Amazon) no se
+# publican, y los ids que van en nombres de archivo no pueden salirse de sitio/. Se avisa de cada uno.
+NOMBRE_SEGURO = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
+
+
+def revisar_seguridad_esquema(esquema):
+    nombres = ([("categoría", c.get("id")) for c in esquema.get("categorias", [])]
+               + [("apartado", s.get("id")) for c in esquema.get("categorias", []) for s in c.get("subcategorias", [])]
+               + [("sección", s.get("id")) for s in esquema.get("secciones", [])]
+               + [("guía", g.get("slug")) for g in esquema.get("guias", [])])
+    for tipo, x in nombres:
+        if not (isinstance(x, str) and NOMBRE_SEGURO.fullmatch(x)):
+            sys.exit(f"ERROR: esquema.json: {tipo} con un id no válido: {x!r} (solo letras, números, - y _)")
+    t = esquema.get("sitio", {}).get("temporada") or {}
+    if t.get("enlace_amazon") and not catalogo.es_amazon(t["enlace_amazon"]):
+        avisar(f"sitio.temporada.enlace_amazon: «{t['enlace_amazon']}» no es un enlace https de Amazon.es; no sale.")
+        t["enlace_amazon"] = None
+
+
+def revisar_enlaces(p):
+    pid = p["id"]
+    if p.get("affiliate_url") and not catalogo.es_amazon(p["affiliate_url"]):
+        avisar(f"{pid}: el enlace de compra no es un enlace https de Amazon.es; no se publica.")
+        p["affiliate_url"] = None
+    if p.get("video_url") and not catalogo.es_https(p["video_url"]):
+        avisar(f"{pid}: el enlace del vídeo no es https; no se publica.")
+        p["video_url"] = None
+    fuentes = [f for f in (p.get("fuentes") or []) if isinstance(f, dict)]
+    buenas = [f for f in fuentes if catalogo.es_https(f.get("url"))]
+    if len(buenas) < len(p.get("fuentes") or []):
+        avisar(f"{pid}: {len(p['fuentes']) - len(buenas)} fuente(s) sin enlace https; no se publican.")
+        p["fuentes"] = buenas
+    vs = p.get("versiones") or []
+    if any(not catalogo.asin_valido((v or {}).get("asin")) for v in vs):
+        avisar(f"{pid}: alguna versión tiene un ASIN no válido; no salen las versiones.")
+        p["versiones"] = []
+
+
+SVG_PELIGROSO = re.compile(r"<script|\son[a-z]+\s*=|<foreignObject|javascript:|(?:href|src)\s*=\s*[\"']?\s*(?:https?:)?//", re.I)
+
+
+def revisar_svg(f):
+    """Un SVG puede llevar código. Si un logo o un dibujo de plantilla/ (bajado de internet, por ejemplo) trae
+    <script>, «on…=», <foreignObject> o enlaces de fuera, la web no se genera: así no se publica sin mirarlo."""
+    if f.suffix.lower() == ".svg" and SVG_PELIGROSO.search(f.read_text(encoding="utf-8", errors="replace")):
+        sys.exit(f"ERROR: {f.name} lleva código o enlaces de fuera (SVG). Quítalo o límpialo antes de publicar.")
+
+
+def json_en_script(dato):
+    """JSON para meterlo dentro de <script>: «<» va como \\u003c (sigue siendo el mismo JSON), así ningún texto
+    puede cerrar la etiqueta con «</script>» ni abrir un comentario «<!--»."""
+    return json.dumps(dato, ensure_ascii=False).replace("<", "\\u003c")
 
 
 def revisar_contradicciones(p, cat):
@@ -417,7 +476,12 @@ def procesar_fotos(p, cat):
         out = destino / f"{p['id']}-{i}.webp"
         try:
             from PIL import Image  # opcional
-            with Image.open(f) as im:
+            # Solo los formatos de las fotos de productos (MPO es el JPG de varias imágenes de algunos móviles):
+            # sin «formats», Pillow prueba todos los que conoce, se llame como se llame el archivo.
+            # Image.init() carga los lectores antes de elegir: si no, Pillow 12 da KeyError con un nombre que aún no
+            # conoce (comprobado el 7/12/2026); y solo se piden los que existen en esta versión.
+            Image.init()
+            with Image.open(f, formats=[x for x in ("JPEG", "MPO", "PNG", "WEBP", "AVIF") if x in Image.OPEN]) as im:
                 im = im.convert("RGB")
                 im.thumbnail((1600, 1600))
                 im.save(out, "WEBP", quality=82)
@@ -450,9 +514,10 @@ def img_tarjeta(p):
 
 def svg_pendiente(p, cat):
     marca = e(p.get("marca", ""))
-    nombre = e(p["nombre"])
+    nombre = p["nombre"]
     if len(nombre) > 34:
         nombre = nombre[:33] + "…"
+    nombre = e(nombre)  # se corta antes de escapar: así nunca queda un «&amp;» partido que rompa el SVG
     # Sin fondo propio: toma el gris o el blanco del hueco donde se coloca.
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Foto pendiente">
 <g fill="none" stroke="#aeaeb2" stroke-width="4" stroke-linejoin="round" transform="translate(345 200)">
@@ -1083,7 +1148,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
                  f'{boton_html}</div></div>')
     ld = ""
     if jsonld:
-        ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
+        ld = f'<script type="application/ld+json">{json_en_script(jsonld)}</script>'
     base = (sitio.get("url_base") or "").rstrip("/")
     canon = f'<link rel="canonical" href="{e(base + "/" + canonical)}">' if base and canonical else ""
     # Para redes sociales y WhatsApp: dirección de la página e imagen al compartir
@@ -1098,10 +1163,23 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
                 f"data-cf-beacon='{{\"token\": \"{e(cf)}\"}}'></script>\n" if re.fullmatch(r"[A-Za-z0-9]{16,64}", cf) else "")
     ids = ids_redes(sitio)
     meta_ids = f"<meta name=\"nexora-ids\" content='{e(json.dumps(ids))}'>\n" if ids else ""
+    # Google Search Console (6/12/2026): código público de verificación (método «Etiqueta HTML»), en esquema.json.
+    gsc = ((sitio.get("google_search_console") or {}).get("codigo") or "").strip()
+    meta_google = (f"<meta name=\"google-site-verification\" content=\"{e(gsc)}\">\n"
+                   if re.fullmatch(r"[A-Za-z0-9_-]{20,100}", gsc) else "")
+    if gsc and not meta_google:
+        avisar(f"google_search_console.codigo: «{gsc}» no parece un código de verificación de Google.")
+    # Lista de permitidos (6/12/2026, revisión de seguridad): la página solo carga sus propios archivos, y el
+    # contador de Cloudflare si está puesto. Si algún día se colara un script ajeno, el navegador no lo ejecuta.
+    # GitHub Pages no deja poner cabeceras: va en una meta, lo primero del <head>.
+    cf_js, cf_red = (" https://static.cloudflareinsights.com", " https://cloudflareinsights.com") if contador else ("", "")
+    csp = (f"default-src 'self'; script-src 'self'{cf_js}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+           f"font-src 'self'; connect-src 'self'{cf_red}; object-src 'none'; base-uri 'none'; form-action 'self'")
     return f"""<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{csp}">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descripcion)}">
@@ -1112,7 +1190,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(sitio["nombre"])}">
 <meta property="og:locale" content="es_ES">
-{redes}{meta_ids}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{redes}{meta_ids}{meta_google}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 {extra_head}{ld}
 </head>
@@ -2313,7 +2391,7 @@ def listado_apartado(s, cat, prods, sec, aps=None, otros=None, nombre: str | Non
     <button type="button" class="btn btn-prim" data-filtros-abrir aria-controls="filtros" aria-expanded="false">{icono("filtros")}Filtrar <span class="contador" data-filtros-n hidden></span></button>
   </div>
 </div>
-<script type="application/json" id="datos-filtros">{json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+<script type="application/json" id="datos-filtros">{json_en_script(datos)}</script>"""
 
 
 def nav_apartados(sec, aps, actual=None, todos=False):
@@ -2396,10 +2474,10 @@ def pag_seccion(sec, prods, sitio, cats, guias):
 
 def pag_redireccion(sec, destino, sitio, cats):
     """Direcciones viejas (secciones de antes del 5/12/2026 y categorías de datos): llevan a la nueva."""
-    cuerpo = f'<section class="envoltura texto"><h1>Esta sección se ha movido</h1><p><a class="btn btn-prim" href="{destino}">Ir a {e(sec["nombre"])}</a></p></section>'
+    cuerpo = f'<section class="envoltura texto"><h1>Esta sección se ha movido</h1><p><a class="btn btn-prim" href="{e(destino)}">Ir a {e(sec["nombre"])}</a></p></section>'
     return pagina(f"{sec['nombre']} | {sitio['nombre']}", sec["intro"][:158], cuerpo, sitio, cats,
                   canonical=f"categoria-{sec['id']}.html", activo=sec["id"],
-                  extra_head=NOINDEX + f'<meta http-equiv="refresh" content="0; url={destino}">\n')
+                  extra_head=NOINDEX + f'<meta http-equiv="refresh" content="0; url={e(destino)}">\n')
 
 
 # --------------------------------------------------------------------------- #
@@ -3427,7 +3505,7 @@ def listado_rebajas(lista, cats, rebajas, resto):
   </div>
   {columna_ofertas(resto)}
 </div>
-<script type="application/json" id="datos-filtros">{json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+<script type="application/json" id="datos-filtros">{json_en_script(datos)}</script>"""
 
 
 def pag_ofertas(prods, sitio, cats):
@@ -3780,9 +3858,11 @@ def main():
 
     for f in PLANTILLA.iterdir():
         if f.is_file():
+            revisar_svg(f)
             shutil.copyfile(f, SALIDA / "assets" / f.name)
     (SALIDA / "assets" / "logos").mkdir(exist_ok=True)
     for f in LOGOS.glob("*.svg"):  # logos de las marcas de la portada
+        revisar_svg(f)
         shutil.copyfile(f, SALIDA / "assets" / "logos" / f.name)
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
     imagen_compartir(sitio)

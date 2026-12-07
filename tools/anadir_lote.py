@@ -34,8 +34,9 @@ def revisar(p, cats, tag, ids_usados, nombres_usados):
         if not p.get(k):
             err.append(f"falta «{k}»")
     pid = p.get("id") or ""
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", pid):
+    if not catalogo.id_valido(pid):
         err.append("id con caracteres no válidos")
+        pid = repr(pid)
     if pid in ids_usados:
         err.append("id repetido")
     clave = norm(f'{p.get("nombre")} {p.get("variante")}')
@@ -69,12 +70,17 @@ def revisar(p, cats, tag, ids_usados, nombres_usados):
         avi.append(f"sin nota en «{k}»")
     asin = p.get("asin")
     if asin:
-        if not re.fullmatch(r"[A-Z0-9]{10}", asin):
-            err.append(f"ASIN no válido: {asin}")
+        if not catalogo.asin_valido(asin):
+            err.append(f"ASIN no válido: {asin!r}")
         else:
             p["affiliate_url"] = catalogo.enlace_amazon(asin, tag)
     else:
         p["asin"], p["affiliate_url"] = None, None
+    for v in p.get("versiones") or []:  # sus enlaces se hacen cambiando el ASIN del producto por el de la versión
+        if not (isinstance(v, dict) and catalogo.asin_valido(v.get("asin")) and v.get("nombre")):
+            err.append(f"versión no válida (necesita nombre y un ASIN de 10 letras o números): {v!r}")
+    if p.get("video_url") and not catalogo.es_https(p["video_url"]):
+        err.append(f"video_url no válido (tiene que empezar por https://): {p['video_url']!r}")
     bloques = p.get("cuerpo_editorial") or []
     if not (4 <= len(bloques) <= 8) or not all(isinstance(b, dict) and b.get("titulo") and b.get("texto") for b in bloques):
         err.append("la descripción tiene que ser de 4 a 8 apartados con emoji, título y texto")
@@ -82,8 +88,8 @@ def revisar(p, cats, tag, ids_usados, nombres_usados):
         if not (2 <= len(p.get(k) or []) <= 5):
             avi.append(f"«{k}»: mejor 3 o 4")
     for f in p.get("fuentes") or []:
-        url = (f or {}).get("url", "")
-        if not url.startswith("https://") or "amazon." in url:
+        url = (f or {}).get("url", "") if isinstance(f, dict) else ""
+        if not catalogo.es_https(url) or "amazon." in url:
             err.append(f"fuente no válida: {url}")
     ref = p.get("precio_referencia")
     if ref is not None and not (isinstance(ref, dict) and isinstance(ref.get("eur"), (int, float)) and ref["eur"] > 0
