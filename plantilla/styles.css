@@ -1787,7 +1787,7 @@ main:has(> .bx) { padding-bottom: 0; }
   background: rgba(255,255,255,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 24px -12px rgba(0,40,100,.35); }
 .bx-f1 { left: 24px; top: 24px; transform: translate(calc(var(--px) * 10px), calc(var(--py) * 8px)); }
 .bx-f2 { right: 24px; bottom: 26px; transform: translate(calc(var(--px) * 22px), calc(var(--py) * 16px)); }
-.bx-f1 b { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 0 rgba(26,127,55,.5); }
+.bx-f1 b { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--verde); } /* quieto: sin latido (propietario, 7/12/2026) */
 .bx-f2 svg { width: 16px; height: 16px; flex: none; color: var(--acento); }
 .bx-foto .galeria-mini { position: absolute; left: 20px; bottom: 20px; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 58%; }
 .bx-foto .galeria-mini li { margin: 0; }
@@ -1966,7 +1966,6 @@ main:has(> .bx) { padding-bottom: 0; }
 @keyframes bx-condensa { from { opacity: 0; filter: blur(12px); transform: translateY(10px) scale(.985); } }
 @keyframes bx-flota { 0%, 100% { transform: translateY(-1.8%) rotate(-1.2deg); } 50% { transform: translateY(2%) rotate(1.4deg); } }
 @keyframes bx-sombra { 0%, 100% { scale: 1; opacity: .9; } 50% { scale: .82; opacity: .55; } }
-@keyframes bx-pulso { 0% { box-shadow: 0 0 0 0 rgba(26,127,55,.45); } 100% { box-shadow: 0 0 0 10px rgba(26,127,55,0); } }
 @keyframes bx-arco { from { stroke-dashoffset: 326.73; } }
 @keyframes bx-barra { from { transform: scaleX(0); } }
 @keyframes bx-brilla { to { transform: translateX(120%); } }
@@ -1979,7 +1978,6 @@ main:has(> .bx) { padding-bottom: 0; }
   .bx-h1 .pal { display: inline-block; animation: bx-condensa 1s var(--ease) backwards; animation-delay: calc(var(--d, 0ms) + var(--w) * 90ms); }
   .bx-img { animation: bx-flota 7s ease-in-out infinite; }
   .bx-sombra { animation: bx-sombra 7s ease-in-out infinite; }
-  .bx-f1 b { animation: bx-pulso 2.4s ease-out infinite; }
   .bx-arco { animation: bx-arco 1.9s var(--ease) backwards; animation-delay: calc(var(--d, 0ms) + 250ms); }
   .bx-barras i::after { animation: bx-barra 1.5s var(--ease) backwards; animation-delay: calc(var(--d, 0ms) + 250ms + var(--k, 0) * 130ms); }
   .bx-barras i::before { animation: bx-brilla 1.3s ease-out backwards; animation-delay: calc(var(--d, 0ms) + 1.4s + var(--k, 0) * 130ms); }
