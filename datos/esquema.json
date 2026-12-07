@@ -24,10 +24,10 @@
    "enlace_amazon": "https://www.amazon.es/s?k=regalos+navidad+tecnologia&tag=nexoratech0c-21",
    "regalo": "Idea de regalo",
    "consejos": [
-    "Antes de mirar el precio, fíjate en «Ideal para». Así aciertas con el regalo.",
-    "¿Dudas entre dos? Pulsa «Comparar» y míralos lado a lado, sin prisas.",
-    "Lo más caro no siempre es lo mejor: mira la nota de calidad-precio.",
-    "Estos días los precios cambian mucho. Míralo en Amazon justo antes de comprar."
+    "Antes de nada, lee para quién va cada ficha. Así aciertas con el regalo.",
+    "¿Dudas entre dos? Pulsa «Comparar» y míralos lado a lado, con calma.",
+    "La nota más alta no lo es todo: mira también la de calidad-precio.",
+    "Estos días Amazon cambia mucho de un día para otro. Míralo justo antes de comprar."
    ]
   },
   "titular": {
@@ -46,7 +46,7 @@
     "estudio"
    ],
    "resumen": "Portátiles, tablets, lectores y monitores",
-   "intro": "Portátiles, tablets, lectores de libros y monitores para estudiar y trabajar. Compara pantalla, batería, peso y potencia con datos.",
+   "intro": "Portátiles, tablets, lectores de libros y monitores para estudiar y trabajar. Los comparamos con datos de pantalla, batería, peso y potencia.",
    "apartados": [
     "portatiles",
     "tabletas",
@@ -118,7 +118,7 @@
     {
      "id": "marcas-menos-conocidas-informatica",
      "nombre": "Marcas menos conocidas",
-     "intro": "Marcas no tan famosas que están en Amazon y merecen la pena.",
+     "intro": "Marcas menos conocidas de Amazon que merecen la pena.",
      "zona": []
     }
    ]
@@ -128,7 +128,7 @@
    "nombre": "Gaming",
    "corto": "Gaming",
    "resumen": "Consolas, mandos y todo para jugar",
-   "intro": "Consolas, mandos, auriculares, gafas de realidad virtual, monitores y sillas para jugar. Compara con datos lo que de verdad cambia al jugar.",
+   "intro": "Consolas, mandos, auriculares, gafas de realidad virtual, monitores y sillas para jugar. Con datos, para ver lo que de verdad cambia al jugar.",
    "apartados": [
     "consolas",
     "consolas-portatiles",
@@ -156,7 +156,7 @@
     {
      "id": "accesorios-gaming",
      "nombre": "Accesorios gaming",
-     "intro": "Mandos, auriculares, ratones y teclados para jugar, todos juntos.",
+     "intro": "Mandos, auriculares, ratones y teclados para jugar, todo junto.",
      "zona": [
       "logitech-g321-lightspeed",
       "razer-blackshark-v2-x",
@@ -220,7 +220,7 @@
    "nombre": "Accesorios de informática",
    "corto": "Accesorios de informática",
    "resumen": "Teclados, ratones, memorias y micrófonos",
-   "intro": "Teclados, ratones, baterías, memorias, micrófonos y webcams para tu ordenador. Compara conexión, batería y peso con datos.",
+   "intro": "Teclados, ratones, baterías, memorias, micrófonos y webcams para tu ordenador. Los comparamos con datos de conexión, batería y peso.",
    "apartados": [
     "teclados",
     "energia",
@@ -254,7 +254,7 @@
     {
      "id": "marcas-menos-conocidas-accesorios",
      "nombre": "Marcas menos conocidas",
-     "intro": "Marcas no tan famosas que están en Amazon y merecen la pena.",
+     "intro": "Marcas menos conocidas de Amazon que merecen la pena.",
      "zona": []
     }
    ]
@@ -267,7 +267,7 @@
     "moviles"
    ],
    "resumen": "Móviles Android e iPhone",
-   "intro": "Móviles Android e iPhone, por marca y por lo que necesitas. Compara pantalla, cámara, batería y años de actualizaciones con datos.",
+   "intro": "Móviles Android e iPhone, por marca y por lo que necesites. Los comparamos con datos de pantalla, cámara, batería y años de actualizaciones.",
    "apartados": [
     {
      "ap": "moviles",
@@ -286,7 +286,7 @@
     {
      "id": "zona-samsung-moviles",
      "nombre": "Zona Samsung",
-     "intro": "Los móviles Samsung Galaxy que hemos comparado.",
+     "intro": "Los Samsung Galaxy que hemos comparado.",
      "zona": [
       "samsung-galaxy-a17-5g-8-256",
       "samsung-galaxy-a26-5g-8-256",
@@ -301,7 +301,7 @@
     {
      "id": "zona-xiaomi-moviles",
      "nombre": "Zona Xiaomi",
-     "intro": "Los móviles Xiaomi y Redmi que hemos comparado.",
+     "intro": "Los Xiaomi y Redmi que hemos comparado.",
      "zona": [
       "xiaomi-redmi-15c-4g",
       "xiaomi-redmi-15-5g-8-256",
@@ -313,7 +313,7 @@
     {
      "id": "zona-poco",
      "nombre": "Zona Poco",
-     "intro": "Los móviles Poco que hemos comparado.",
+     "intro": "Los Poco que hemos comparado.",
      "zona": [
       "poco-m7-pro-5g-8-256"
      ]
@@ -330,7 +330,7 @@
     {
      "id": "zona-motorola",
      "nombre": "Zona Motorola",
-     "intro": "Los móviles Motorola que hemos comparado.",
+     "intro": "Los Motorola que hemos comparado.",
      "zona": [
       "motorola-moto-g56-5g-8-256",
       "motorola-edge-70-fusion-8-256"
@@ -339,7 +339,7 @@
     {
      "id": "zona-nothing-moviles",
      "nombre": "Zona Nothing",
-     "intro": "Los móviles Nothing que hemos comparado.",
+     "intro": "Los Nothing que hemos comparado.",
      "zona": [
       "nothing-phone-4a-12-256",
       "nothing-phone-4a-pro-12-256"
@@ -348,7 +348,7 @@
     {
      "id": "zona-realme",
      "nombre": "Zona Realme",
-     "intro": "Los móviles Realme que hemos comparado.",
+     "intro": "Los Realme que hemos comparado.",
      "zona": [
       "realme-note-70t-8-256",
       "realme-14t-5g-8-256"
@@ -357,7 +357,7 @@
     {
      "id": "zona-honor",
      "nombre": "Zona Honor",
-     "intro": "Los móviles Honor que hemos comparado.",
+     "intro": "Los Honor que hemos comparado.",
      "zona": [
       "honor-magic8-pro-512gb"
      ]
@@ -365,7 +365,7 @@
     {
      "id": "zona-oppo",
      "nombre": "Zona OPPO",
-     "intro": "Los móviles OPPO que hemos comparado.",
+     "intro": "Los OPPO que hemos comparado.",
      "zona": [
       "oppo-a5-5g-4-128"
      ]
@@ -373,7 +373,7 @@
     {
      "id": "accesorios-movil",
      "nombre": "Accesorios para móvil",
-     "intro": "Baterías externas y cargadores para tu móvil.",
+     "intro": "Baterías externas y cargadores para el móvil.",
      "zona": [
       "anker-prime-27650-250w",
       "anker-nano-10000-cable",
@@ -404,7 +404,7 @@
     "salud"
    ],
    "resumen": "Relojes, pulseras, anillos y gafas IA",
-   "intro": "Relojes, pulseras, anillos y gafas inteligentes para tu día a día y tu deporte. Compara sensores, batería y GPS con datos.",
+   "intro": "Relojes, pulseras, anillos y gafas inteligentes para el día a día y el deporte. Los comparamos con datos de sensores, batería y GPS.",
    "apartados": [
     "relojes",
     "deportivos",
@@ -437,7 +437,7 @@
     {
      "id": "zona-garmin",
      "nombre": "Zona Garmin",
-     "intro": "Los relojes Garmin que hemos comparado.",
+     "intro": "Los Garmin que hemos comparado.",
      "zona": [
       "garmin-forerunner-265",
       "garmin-venu-3",
@@ -450,7 +450,7 @@
     {
      "id": "zona-amazfit",
      "nombre": "Zona Amazfit",
-     "intro": "Los relojes Amazfit que hemos comparado.",
+     "intro": "Los Amazfit que hemos comparado.",
      "zona": [
       "amazfit-active-max",
       "amazfit-active-2-premium"
@@ -471,7 +471,7 @@
     {
      "id": "zona-polar",
      "nombre": "Zona Polar",
-     "intro": "Los relojes Polar que hemos comparado.",
+     "intro": "Los Polar que hemos comparado.",
      "zona": [
       "polar-pacer",
       "polar-vantage-v3",
@@ -498,7 +498,7 @@
     "ocio"
    ],
    "resumen": "Televisores, proyectores y barras de sonido",
-   "intro": "Televisores, proyectores, aparatos para ver series y barras de sonido. Compara imagen, sonido y conexiones con datos.",
+   "intro": "Televisores, proyectores, aparatos para ver series y barras de sonido. Los comparamos con datos de imagen, sonido y conexiones.",
    "apartados": [
     "televisores",
     "proyectores",
@@ -550,7 +550,7 @@
    "nombre": "Belleza y salud",
    "corto": "Belleza y salud",
    "resumen": "Básculas inteligentes y cuidado personal",
-   "intro": "Básculas inteligentes y, muy pronto, cuidado personal: pelo, afeitado, piel y más. Compara con datos lo que mide cada una.",
+   "intro": "Básculas inteligentes y, muy pronto, cuidado personal: pelo, afeitado, piel y más. Comparamos con datos lo que mide cada una.",
    "apartados": [
     "basculas",
     {
@@ -606,7 +606,7 @@
     {
      "id": "marcas-menos-conocidas-belleza",
      "nombre": "Marcas menos conocidas",
-     "intro": "Marcas no tan famosas que están en Amazon y merecen la pena.",
+     "intro": "Marcas menos conocidas de Amazon que merecen la pena.",
      "zona": []
     }
    ]
@@ -616,7 +616,7 @@
    "nombre": "Hogar y decoración",
    "corto": "Hogar y decoración",
    "resumen": "Hogar inteligente, iluminación y casa",
-   "intro": "Robots aspiradores, cámaras, enchufes, altavoces inteligentes e iluminación; y pronto, todo para la casa. Compara compatibilidad y privacidad con datos.",
+   "intro": "Robots aspiradores, cámaras, enchufes, altavoces inteligentes e iluminación, y pronto todo para la casa. Los comparamos con datos de compatibilidad y privacidad.",
    "apartados": [
     {
      "grupo": "Hogar inteligente"
@@ -748,7 +748,7 @@
     "audio"
    ],
    "resumen": "Auriculares y altavoces",
-   "intro": "Auriculares y altavoces para música, viajes y concentración. Compara sonido, cancelación de ruido y batería con datos.",
+   "intro": "Auriculares y altavoces para música, viajes y concentración. Los comparamos con datos de sonido, cancelación de ruido y batería.",
    "apartados": [
     "diadema",
     "boton",
@@ -764,7 +764,7 @@
     "imagen"
    ],
    "resumen": "Cámaras, drones y accesorios",
-   "intro": "Cámaras de acción, de fotos y vlog, drones y accesorios para grabar y crear contenido. Compara imagen, estabilización y batería con datos.",
+   "intro": "Cámaras de acción, de fotos y vlog, drones y accesorios para grabar y crear contenido. Los comparamos con datos de imagen, estabilización y batería.",
    "apartados": [
     "accion",
     "vlog",
@@ -792,7 +792,7 @@
    "nombre": "Otras categorías",
    "corto": "Otras categorías",
    "resumen": "Lo que no encaja en las demás",
-   "intro": "Aquí irá todo lo que no encaja en las demás categorías.",
+   "intro": "Aquí va todo lo que no encaja en las demás categorías.",
    "apartados": []
   }
  ],
@@ -806,7 +806,7 @@
     {
      "id": "accion",
      "nombre": "Cámaras de acción y 360",
-     "intro": "Pequeñas y resistentes, para deporte, bici o agua. Las 360 graban todo a tu alrededor.",
+     "intro": "Pequeñas y resistentes, para deporte, bici o agua. Las 360 graban todo lo que tienes alrededor.",
      "gamas": [
       150,
       400
@@ -815,7 +815,7 @@
     {
      "id": "vlog",
      "nombre": "Cámaras de fotos y vlog",
-     "intro": "Para grabarte hablando a cámara o hacer buenas fotos de viaje, con mejor imagen que el móvil.",
+     "intro": "Para grabarte hablando a cámara o sacar buenas fotos de viaje, con más calidad de imagen que el móvil.",
      "gamas": [
       250,
       700
@@ -824,7 +824,7 @@
     {
      "id": "webcams",
      "nombre": "Webcams",
-     "intro": "Para videollamadas y clases online con mejor imagen que la cámara del portátil.",
+     "intro": "Para videollamadas y clases online, con mejor imagen que la cámara del portátil.",
      "gamas": [
       40,
       100
@@ -960,7 +960,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -968,12 +968,12 @@
    "id": "gafas",
    "nombre": "Gafas inteligentes y realidad virtual",
    "corto": "Gafas",
-   "intro": "Gafas con cámara y asistente, gafas con pantalla y visores de realidad virtual. Compara cámara, pantalla, autonomía, peso y funciones disponibles en España.",
+   "intro": "Gafas con cámara y asistente, gafas con pantalla y visores de realidad virtual. Comparamos cámara, pantalla, autonomía, peso y funciones disponibles en España.",
    "subcategorias": [
     {
      "id": "gafas-pantalla",
      "nombre": "Gafas y realidad virtual",
-     "intro": "Gafas que ponen una pantalla grande delante de tus ojos, y visores de realidad virtual para jugar.",
+     "intro": "Gafas que te ponen una pantalla grande delante de los ojos, y visores de realidad virtual para jugar.",
      "gamas": [
       250,
       450
@@ -982,7 +982,7 @@
     {
      "id": "gafas-camara",
      "nombre": "Gafas IA",
-     "intro": "Gafas con cámara, micrófonos o altavoces para grabar, escuchar música y hablar por teléfono.",
+     "intro": "Gafas con cámara, micrófonos o altavoces para grabar, oír música y hablar por teléfono.",
      "gamas": [
       100,
       350
@@ -1071,7 +1071,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1079,12 +1079,12 @@
    "id": "audio",
    "nombre": "Audio y concentración",
    "corto": "Audio",
-   "intro": "Auriculares con cancelación de ruido y altavoces para casa. Compara autonomía, cancelación, comodidad y conexión.",
+   "intro": "Auriculares con cancelación de ruido y altavoces para casa. Comparamos autonomía, cancelación, comodidad y conexión.",
    "subcategorias": [
     {
      "id": "diadema",
      "nombre": "Auriculares de diadema",
-     "intro": "Cascos que cubren la oreja: más cómodos en viajes largos y, los buenos, con cancelación de ruido.",
+     "intro": "Cascos que rodean la oreja. Se llevan mejor en viajes largos y los buenos cancelan el ruido.",
      "gamas": [
       60,
       200
@@ -1093,7 +1093,7 @@
     {
      "id": "boton",
      "nombre": "Auriculares de botón",
-     "intro": "Auriculares pequeños que caben en el bolsillo, para el día a día y el deporte.",
+     "intro": "Auriculares pequeños que caben en el bolsillo, para el día a día y para hacer deporte.",
      "gamas": [
       50,
       150
@@ -1102,7 +1102,7 @@
     {
      "id": "altavoces",
      "nombre": "Altavoces",
-     "intro": "Altavoces portátiles para llevar a cualquier parte y altavoces Wi-Fi para casa.",
+     "intro": "Altavoces portátiles para llevártelos donde quieras y altavoces Wi-Fi para casa.",
      "gamas": [
       60,
       150
@@ -1111,7 +1111,7 @@
     {
      "id": "abiertos",
      "nombre": "Auriculares abiertos y deportivos",
-     "intro": "Auriculares que dejan oír lo que pasa alrededor: de oreja abierta o de conducción ósea, para correr, ir en bici o trabajar.",
+     "intro": "Auriculares que te dejan oír lo que pasa alrededor, de oreja abierta o de conducción ósea. Van bien para correr, ir en bici o trabajar.",
      "gamas": [
       50,
       120
@@ -1120,7 +1120,7 @@
     {
      "id": "gaming",
      "nombre": "Auriculares gaming",
-     "intro": "Cascos con micrófono para consola y ordenador. Mira la comodidad en partidas largas, el micrófono y si son inalámbricos.",
+     "intro": "Cascos con micrófono para consola y ordenador. Fíjate en lo cómodos que son en partidas largas, en el micrófono y en si van sin cables.",
      "gamas": [
       50,
       150
@@ -1184,7 +1184,7 @@
      "id": "cancelacion",
      "etiqueta": "Cancelación",
      "tipo": "editor",
-     "mide": "Cuánto ruido de fuera eliminan. Es cosa de auriculares; en altavoces no aplica."
+     "mide": "Cuánto ruido de fuera te quitan. Solo cuenta en auriculares; en altavoces no."
     },
     {
      "id": "autonomia",
@@ -1205,7 +1205,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1218,7 +1218,7 @@
     {
      "id": "tabletas",
      "nombre": "Tablets",
-     "intro": "Tabletas para estudiar, tomar apuntes y ver series. Mira si admiten lápiz.",
+     "intro": "Tabletas para estudiar, tomar apuntes y ver series. Comprueba si admiten lápiz.",
      "gamas": [
       200,
       500
@@ -1227,7 +1227,7 @@
     {
      "id": "lectores",
      "nombre": "Lectores de libros",
-     "intro": "Lectores con pantalla de tinta, que cansa menos la vista. Algunos permiten escribir.",
+     "intro": "Lectores con pantalla de tinta, que cansa menos la vista. En algunos también puedes escribir.",
      "gamas": [
       130,
       300
@@ -1254,7 +1254,7 @@
     {
      "id": "monitores",
      "nombre": "Monitores",
-     "intro": "Pantallas para el escritorio: para trabajar con más espacio o para jugar.",
+     "intro": "Pantallas de escritorio, para trabajar con más espacio o para jugar.",
      "gamas": [
       150,
       300
@@ -1359,7 +1359,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1367,12 +1367,12 @@
    "id": "hogar",
    "nombre": "Hogar inteligente",
    "corto": "Hogar",
-   "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Compara compatibilidad, privacidad y si necesita suscripción.",
+   "intro": "Robots de limpieza, cámaras, sensores e iluminación conectada. Comparamos compatibilidad, privacidad y si piden suscripción.",
    "subcategorias": [
     {
      "id": "robots",
      "nombre": "Robots aspiradores",
-     "intro": "Aspiran y, muchos, también friegan. Los caros vacían el polvo y lavan las mopas solos en su base.",
+     "intro": "Aspiran y muchos también friegan. Los más completos vacían el polvo y lavan las mopas solos en su base.",
      "gamas": [
       250,
       500
@@ -1399,7 +1399,7 @@
     {
      "id": "camaras",
      "nombre": "Cámaras y timbres",
-     "intro": "Para vigilar la casa desde el móvil. Mira si guarda los vídeos en una tarjeta o si pide suscripción.",
+     "intro": "Para vigilar la casa desde el móvil. Mira si guardan los vídeos en tarjeta o si te piden suscripción.",
      "gamas": [
       40,
       100
@@ -1417,7 +1417,7 @@
     {
      "id": "asistentes",
      "nombre": "Altavoces y pantallas inteligentes",
-     "intro": "Alexa o Google en casa: música, recordatorios y control del resto de aparatos con la voz.",
+     "intro": "Alexa o Google en casa para poner música, crear recordatorios y manejar el resto de aparatos con la voz.",
      "gamas": [
       50,
       120
@@ -1426,7 +1426,7 @@
     {
      "id": "enchufes",
      "nombre": "Enchufes, sensores y clima",
-     "intro": "Pequeños aparatos para automatizar la casa y gastar menos: enchufes, sensores y termostatos.",
+     "intro": "Aparatos pequeños para automatizar la casa y controlar el consumo: enchufes, sensores y termostatos.",
      "gamas": [
       20,
       80
@@ -1499,7 +1499,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1507,12 +1507,12 @@
    "id": "drones",
    "nombre": "Drones con cámara",
    "corto": "Drones",
-   "intro": "Drones ligeros para viajes, vídeo en primera persona y fotos aéreas. Compara peso, autonomía de vuelo, cámara y clase europea.",
+   "intro": "Drones ligeros para viajes, vídeo en primera persona y fotos aéreas. Comparamos peso, autonomía de vuelo, cámara y clase europea.",
    "subcategorias": [
     {
      "id": "drones",
      "nombre": "Drones",
-     "intro": "Drones con cámara para fotos y vídeo desde el aire. Mira el peso y la clase: los más ligeros tienen menos trámites para volar.",
+     "intro": "Drones con cámara para foto y vídeo desde el aire. Mira el peso y la clase: cuanto más ligeros, menos trámites para volar.",
      "gamas": [
       300,
       700
@@ -1608,7 +1608,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1616,7 +1616,7 @@
    "id": "relojes",
    "nombre": "Relojes inteligentes y pulseras",
    "corto": "Relojes",
-   "intro": "Relojes inteligentes, relojes deportivos con GPS y pulseras de actividad. Compara autonomía, sensores de salud y con qué móvil funcionan.",
+   "intro": "Relojes inteligentes, relojes deportivos con GPS y pulseras de actividad. Comparamos autonomía, sensores de salud y con qué móvil funcionan.",
    "subcategorias": [
     {
      "id": "relojes",
@@ -1630,7 +1630,7 @@
     {
      "id": "deportivos",
      "nombre": "Relojes deportivos",
-     "intro": "Relojes pensados para entrenar: GPS preciso, mucha batería y planes de entrenamiento.",
+     "intro": "Relojes para entrenar en serio: GPS preciso, mucha batería y planes de entrenamiento.",
      "gamas": [
       150,
       350
@@ -1639,7 +1639,7 @@
     {
      "id": "pulseras",
      "nombre": "Pulseras de actividad",
-     "intro": "Pulseras ligeras y baratas para contar pasos, sueño y pulso, con batería para días.",
+     "intro": "Pulseras ligeras que cuentan pasos, sueño y pulso, y la batería te dura días.",
      "gamas": [
       40,
       100
@@ -1648,7 +1648,7 @@
     {
      "id": "anillos",
      "nombre": "Anillos inteligentes",
-     "intro": "Anillos que miden el sueño, el pulso y la actividad sin llevar nada en la muñeca.",
+     "intro": "Anillos que miden el sueño, el pulso y la actividad sin que lleves nada en la muñeca.",
      "gamas": [
       150,
       300
@@ -1711,7 +1711,7 @@
      "id": "salud",
      "etiqueta": "Salud",
      "tipo": "editor",
-     "mide": "Medidas de salud: pulso, sueño, oxígeno en sangre…"
+     "mide": "Salud que mide: pulso, sueño, oxígeno en sangre…"
     },
     {
      "id": "deporte",
@@ -1738,7 +1738,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1746,12 +1746,12 @@
    "id": "basculas",
    "nombre": "Básculas inteligentes",
    "corto": "Básculas",
-   "intro": "Básculas que miden el peso y la composición del cuerpo (grasa, músculo, agua…) y lo guardan en el móvil. Compara qué miden, cómo se conectan y con qué apps funcionan.",
+   "intro": "Básculas que miden el peso y la composición del cuerpo (grasa, músculo, agua…) y lo guardan en el móvil. Comparamos qué miden, cómo se conectan y con qué apps funcionan.",
    "subcategorias": [
     {
      "id": "basculas",
      "nombre": "Básculas inteligentes",
-     "intro": "Básculas con app para seguir tu peso y tu composición corporal. Las de electrodos en las manos miden con más detalle.",
+     "intro": "Básculas con app para seguir tu peso y tu composición corporal. Las que llevan electrodos para las manos miden con más detalle.",
      "gamas": [
       30,
       80
@@ -1827,7 +1827,7 @@
      "id": "app",
      "etiqueta": "App",
      "tipo": "editor",
-     "mide": "Lo clara que es la app y con qué apps de salud comparte los datos."
+     "mide": "Lo clara que es la app y con qué apps de salud comparte tus datos."
     },
     {
      "id": "facilidad",
@@ -1848,7 +1848,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1861,7 +1861,7 @@
     {
      "id": "microfonos",
      "nombre": "Micrófonos",
-     "intro": "Micrófonos inalámbricos de solapa y de mesa para que tu voz se oiga clara en vídeos y pódcast.",
+     "intro": "Micrófonos inalámbricos de solapa y de mesa para que tu voz suene clara en vídeos y pódcast.",
      "gamas": [
       100,
       200
@@ -1954,7 +1954,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -1962,12 +1962,12 @@
    "id": "cine",
    "nombre": "Cine en casa y TV",
    "corto": "Cine en casa",
-   "intro": "Proyectores portátiles, reproductores para la tele y barras de sonido. Compara imagen, sonido, sistema y conexiones.",
+   "intro": "Proyectores portátiles, reproductores para la tele y barras de sonido. Comparamos imagen, sonido, sistema y conexiones.",
    "subcategorias": [
     {
      "id": "proyectores",
      "nombre": "Proyectores",
-     "intro": "Proyectores para ver películas en grande en casa o llevarlos de viaje.",
+     "intro": "Proyectores para ver películas en grande en casa o llevártelos de viaje.",
      "gamas": [
       200,
       500
@@ -1976,7 +1976,7 @@
     {
      "id": "streaming",
      "nombre": "Reproductores multimedia",
-     "intro": "Aparatos que se enchufan a la tele para ver Netflix, Prime Video y más, con mando y voz.",
+     "intro": "Aparatos que se enchufan a la tele para ver Netflix, Prime Video y más, con mando y control por voz.",
      "gamas": [
       40,
       100
@@ -1985,7 +1985,7 @@
     {
      "id": "barras",
      "nombre": "Barras de sonido",
-     "intro": "Barras que mejoran mucho el sonido de la tele sin llenar el salón de altavoces.",
+     "intro": "Barras que mejoran mucho el sonido de la tele sin llenarte el salón de altavoces.",
      "gamas": [
       150,
       350
@@ -2089,7 +2089,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2108,7 +2108,7 @@
     {
      "id": "moviles",
      "nombre": "Móviles",
-     "intro": "Del móvil barato que cumple al más potente del año. Fíjate en los años de actualizaciones: alargan la vida del móvil.",
+     "intro": "Desde el móvil sencillo que cumple hasta el más potente del año. Mira los años de actualizaciones: son los que alargan la vida del móvil.",
      "atajos": [
       {"nombre": "Android", "filtro": {"t:sistema": "Android"}},
       {"nombre": "iPhone", "filtro": {"t:sistema": "iOS (iPhone)"}}
@@ -2238,7 +2238,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2251,7 +2251,7 @@
     {
      "id": "consolas",
      "nombre": "Consolas",
-     "intro": "PlayStation, Xbox y Nintendo. Mira la resolución, el espacio para juegos y si tiene lector de discos.",
+     "intro": "PlayStation, Xbox y Nintendo. Mira la resolución, el espacio para juegos y si lleva lector de discos.",
      "gamas": [
       300,
       550
@@ -2266,7 +2266,7 @@
     {
      "id": "consolas-portatiles",
      "nombre": "Consolas portátiles",
-     "intro": "Consolas para jugar fuera de casa, incluidas las que llevan juegos de PC. Fíjate en la pantalla, la batería y el peso.",
+     "intro": "Consolas para jugar fuera de casa, también las que llevan juegos de PC. Fíjate en la pantalla, la batería y el peso.",
      "gamas": [
       400,
       700
@@ -2365,7 +2365,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2378,7 +2378,7 @@
     {
      "id": "mandos",
      "nombre": "Mandos",
-     "intro": "Mandos para PlayStation, Xbox, Nintendo Switch y PC. Los joysticks de efecto Hall evitan el famoso «drift».",
+     "intro": "Mandos para PlayStation, Xbox, Nintendo Switch y PC. Con joysticks de efecto Hall te libras del famoso «drift».",
      "gamas": [
       40,
       90
@@ -2455,7 +2455,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2468,7 +2468,7 @@
     {
      "id": "portatiles-gaming",
      "nombre": "Portátiles gaming",
-     "intro": "La tarjeta gráfica manda: mírala primero. Luego la pantalla (Hz), la RAM y el peso si lo vas a mover.",
+     "intro": "Manda la tarjeta gráfica, así que mírala primero. Después, la pantalla (Hz), la RAM y el peso si lo vas a llevar de un lado a otro.",
      "gamas": [
       1000,
       1800
@@ -2579,7 +2579,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2587,12 +2587,12 @@
    "id": "monitores-gaming",
    "nombre": "Monitores gaming",
    "corto": "Monitores gaming",
-   "intro": "Monitores rápidos para jugar: muchos hercios y poco tiempo de respuesta.",
+   "intro": "Monitores rápidos para jugar, con muchos hercios y poco tiempo de respuesta.",
    "subcategorias": [
     {
      "id": "monitores-gaming",
      "nombre": "Monitores gaming",
-     "intro": "Para jugar importan los hercios (Hz) y el tiempo de respuesta. Los OLED dan el mejor contraste.",
+     "intro": "Para jugar cuentan los hercios (Hz) y el tiempo de respuesta. Los OLED son los que mejor contraste dan.",
      "gamas": [
       200,
       500
@@ -2685,7 +2685,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2698,7 +2698,7 @@
     {
      "id": "ratones-gaming",
      "nombre": "Ratones gaming",
-     "intro": "Un ratón ligero y con buen sensor se nota en los juegos rápidos. Mira el peso y si es inalámbrico.",
+     "intro": "Un ratón ligero y con buen sensor se nota en los juegos rápidos. Mira el peso y si va sin cable.",
      "gamas": [
       40,
       100
@@ -2797,7 +2797,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2810,7 +2810,7 @@
     {
      "id": "sillas-gaming",
      "nombre": "Sillas gaming",
-     "intro": "Lo más importante es el soporte lumbar y que se ajuste a tu altura. Mira también el peso máximo.",
+     "intro": "Lo primero es el soporte lumbar y que se ajuste a tu altura. Mira también el peso máximo.",
      "gamas": [
       150,
       300
@@ -2890,7 +2890,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -2898,7 +2898,7 @@
    "id": "televisores",
    "nombre": "Televisores",
    "corto": "Televisores",
-   "intro": "Televisores para el salón y el dormitorio: OLED, QLED, Mini LED y LED, de todos los tamaños y precios.",
+   "intro": "Televisores para el salón y el dormitorio: OLED, QLED, Mini LED y LED, de todos los tamaños.",
    "datos_clave": [
     "pulgadas",
     "panel",
@@ -2909,7 +2909,7 @@
     {
      "id": "televisores",
      "nombre": "Televisores",
-     "intro": "Elige primero el tamaño según la distancia al sofá. Después el tipo de panel: OLED da negros perfectos; Mini LED, mucho brillo.",
+     "intro": "Empieza por el tamaño, según lo lejos que quede el sofá. Luego el panel: el OLED da negros perfectos y el Mini LED, mucho brillo.",
      "gamas": [
       400,
       1000
@@ -3000,7 +3000,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   },
@@ -3008,7 +3008,7 @@
    "id": "portatiles",
    "nombre": "Portátiles",
    "corto": "Portátiles",
-   "intro": "Portátiles para estudiar, trabajar y el día a día: Windows, Mac y Chromebook de todos los precios.",
+   "intro": "Portátiles para estudiar, trabajar y el día a día: Windows, Mac y Chromebook de todo tipo.",
    "datos_clave": [
     "procesador",
     "pantalla",
@@ -3019,7 +3019,7 @@
     {
      "id": "portatiles",
      "nombre": "Portátiles",
-     "intro": "Mira la RAM (16 GB es lo cómodo hoy), la autonomía y el peso si lo vas a llevar a clase o al trabajo.",
+     "intro": "Mira la RAM (hoy 16 GB es lo cómodo), la autonomía y el peso si lo vas a llevar a clase o al trabajo.",
      "gamas": [
       500,
       1000
@@ -3118,7 +3118,7 @@
      "id": "calidad_precio",
      "etiqueta": "Calidad-precio",
      "tipo": "editor",
-     "mide": "Lo que ofrece para lo que cuesta. Solo se valora con un precio confirmado."
+     "mide": "Cuánto compensa por lo que cuesta. Solo puntúa si eso está confirmado."
     }
    ]
   }
@@ -3128,38 +3128,38 @@
    "slug": "mejor-camara-para-vlogs-2026",
    "titulo": "Mejor cámara para vlogs y viajes en 2026",
    "categoria": "camaras",
-   "intro": "Grabar vlogs no exige la cámara más cara, sino la que llevas encima y graba estable sin pelearte con ella. Aquí comparamos las cámaras de bolsillo, de acción, 360° y sin espejo que mejor encajan para vlogs y viajes.",
+   "intro": "Para grabar vlogs no hace falta la cámara más completa, sino la que llevas encima y graba estable sin darte guerra. Aquí comparamos las cámaras de bolsillo, de acción, 360° y sin espejo que mejor van para vlogs y viajes.",
    "orden": "puntuacion_media",
    "_seleccion": "Qué productos salen en la guía: de cada apartado, los mejor valorados hasta «max», en este orden. Los «Sin valorar» nunca salen.",
    "seleccion": [{"apartado": "vlog", "max": 4}, {"apartado": "accion", "max": 3}],
    "faq": [
     {
-     "p": "¿Cámara de bolsillo o cámara sin espejo para empezar?",
-     "r": "Si grabas caminando y quieres llevarla siempre encima, una de bolsillo con estabilizador mecánico es más cómoda. Si grabas sobre todo en casa o quieres cambiar de objetivo, una sin espejo da más margen."
+     "p": "¿Cámara de bolsillo o sin espejo para empezar?",
+     "r": "Si grabas andando y quieres llevarla siempre encima, la de bolsillo con estabilizador mecánico es más cómoda. Si grabas sobre todo en casa o quieres cambiar de objetivo, la sin espejo te da más margen."
     },
     {
      "p": "¿Necesito una cámara 360°?",
-     "r": "Solo si quieres decidir el encuadre después de grabar o grabar deporte en primera persona. Para hablar a cámara, una de bolsillo es más sencilla."
+     "r": "Solo si quieres elegir el encuadre después de grabar o grabar deporte en primera persona. Para hablar a cámara, una de bolsillo es más sencilla."
     },
     {
      "p": "¿Qué es un perfil Log y lo necesito?",
-     "r": "Es una forma de grabar con colores planos para corregirlos al editar. Es útil si editas el color; si subes el vídeo tal cual, no lo necesitas."
+     "r": "Es grabar con colores planos para corregirlos al editar. Te sirve si retocas el color; si subes el vídeo tal cual, no lo necesitas."
     }
    ]
   }
  ],
  "glosario": {
-  "APS-C": "Tamaño de sensor de muchas cámaras sin espejo: bastante más grande que el de un móvil, así que capta más luz y desenfoca mejor el fondo.",
+  "APS-C": "Tamaño de sensor de muchas cámaras sin espejo. Es bastante más grande que el de un móvil: coge más luz y desenfoca mejor el fondo.",
   "1 pulgada": "Sensor de «1 pulgada»: más grande que el de la mayoría de móviles; mejora la imagen con poca luz.",
-  "1/1,3": "Tamaño de sensor (1/1,3 pulgadas): algo más pequeño que el de 1 pulgada, parecido al de los móviles buenos.",
+  "1/1,3": "Sensor de 1/1,3 pulgadas: algo más pequeño que el de 1 pulgada, parecido al de los móviles buenos.",
   "4K": "Vídeo con unos 8 millones de puntos por imagen, cuatro veces más que Full HD (1080p).",
-  "8K": "Vídeo con cuatro veces más puntos que el 4K. Permite recortar o reencuadrar después sin perder mucha calidad.",
+  "8K": "Vídeo con cuatro veces más puntos que el 4K. Te deja recortar o reencuadrar después sin perder mucha calidad.",
   "1080p": "Vídeo Full HD: 1920 × 1080 puntos por imagen.",
   "fps": "Imágenes por segundo del vídeo. 30 es lo normal; 60 se ve más fluido y 120 o más sirve para cámara lenta.",
   "60p": "Vídeo a 60 imágenes por segundo: el movimiento se ve más fluido.",
   "HDR": "Alto rango dinámico: se ven a la vez detalles en las zonas muy claras y en las muy oscuras.",
-  "HDR10": "Formato de HDR muy extendido en televisores y proyectores.",
-  "HLG": "Formato de HDR pensado para emisiones de televisión; también lo usan algunas cámaras.",
+  "HDR10": "El formato de HDR más común: más contraste y color en pelis y juegos. HDR10+ es su versión mejorada, que ajusta la imagen escena a escena.",
+  "HLG": "Formato de HDR de las emisiones de televisión; también lo usan algunas cámaras.",
   "Dolby Vision": "Formato de HDR que ajusta la imagen escena a escena.",
   "Log": "Modo de grabación «plano» que guarda más detalle en luces y sombras para retocar el color después.",
   "D-Log": "Modo de grabación «plano» de DJI que guarda más detalle en luces y sombras para retocar el color después.",
@@ -3170,39 +3170,39 @@
   "OLED": "Pantalla en la que cada punto da su propia luz: negros perfectos y mucho contraste.",
   "Micro-OLED": "Pantalla OLED diminuta y muy nítida, como la de las gafas que muestran una imagen delante de los ojos.",
   "AMOLED": "Tipo de pantalla OLED muy usada en móviles y relojes: colores vivos y negros profundos.",
-  "LCD": "Pantalla con una luz de fondo detrás. Más barata que la OLED; los negros se ven algo grises.",
-  "IPS": "Tipo de pantalla LCD con buenos colores, que se ve bien también desde los lados.",
-  "E Ink": "Tinta electrónica: pantalla sin luz propia que se lee como el papel y gasta muy poca batería.",
+  "LCD": "Pantalla de cristal líquido. En teles, monitores y móviles lleva luz detrás y los negros salen algo grises, no como en OLED. En proyectores es el panel que forma la imagen.",
+  "IPS": "En pantallas, tipo de LCD con buenos colores que se ve bien también desde los lados. En ratones, pulgadas por segundo: lo rápido que puedes moverlo sin que el sensor se pierda.",
+  "E Ink": "Tinta electrónica: pantalla sin luz propia que se lee como el papel y usa muy poca batería.",
   "nits": "Medida del brillo de una pantalla. Cuantos más nits, mejor se ve a pleno sol.",
-  "lúmenes": "Medida de la luz que da un proyector o una lámpara. Con más lúmenes la imagen se ve mejor sin apagar la luz.",
-  "Hz": "Veces por segundo que se refresca la pantalla. 120 Hz o más se ve más fluido que 60 Hz.",
-  "ms": "Milisegundos. En monitores, lo que tarda un punto en cambiar de color: cuanto menos, menos estela al moverse la imagen.",
+  "lúmenes": "Cantidad de luz que da un aparato: cuantos más lúmenes, más luz. En un proyector, con más lúmenes la imagen se ve bien sin apagar la luz de la sala.",
+  "Hz": "Veces por segundo. En pantallas, cuántas veces se renueva la imagen (120 Hz se ve más fluido que 60). En ratones, teclados y mandos, cuántas veces avisan al equipo de lo que haces. En sonido, menos Hz es más grave.",
+  "ms": "Milisegundos (milésimas de segundo). En monitores y gafas, lo que tarda un punto en cambiar de color. En teles, proyectores y micros, el retraso al responder. Cuanto menos, mejor.",
   "IP67": "Protegido contra el polvo y contra el agua: aguanta sumergido a 1 metro durante 30 minutos.",
   "IP68": "Protegido contra el polvo y contra el agua: aguanta sumergido más de 1 metro; el fabricante indica cuánto.",
   "IPX4": "Resiste salpicaduras de agua, como sudor o lluvia ligera. No se puede sumergir.",
   "Matter": "Estándar común para que aparatos del hogar de distintas marcas funcionen con Alexa, Google Home y Apple Casa.",
-  "Thread": "Red inalámbrica de bajo consumo para aparatos del hogar; la usa Matter. Necesita un aparato «concentrador» compatible.",
+  "Thread": "Red inalámbrica de bajo consumo para aparatos del hogar; la usa Matter. Necesita un «concentrador» compatible.",
   "Zigbee": "Red inalámbrica de bajo consumo para aparatos del hogar. Suele necesitar un concentrador (puente).",
   "ActiveTrack": "Función de DJI para que la cámara o el dron sigan solos a una persona o un objeto.",
   "gimbal": "Estabilizador con motores que mantiene la cámara firme aunque te muevas.",
-  "campo de visión": "Lo amplia que se ve la imagen, en grados. Cuanto mayor, más espacio ocupa la imagen delante de los ojos.",
+  "campo de visión": "Cuánto abarca la vista o la cámara, en grados. En gafas, cuanto mayor, más grande se ve la imagen. En cámaras, cuanto mayor, más escena cabe en el encuadre.",
   "electrocrómico": "Cristal que se oscurece o se aclara al momento, como unas gafas de sol que se ajustan.",
   "Wi-Fi 6": "Versión de Wi-Fi más rápida y estable cuando hay muchos aparatos conectados.",
-  "Wi-Fi 7": "La versión más reciente de Wi-Fi. Solo aprovechas su velocidad con un router compatible.",
-  "HDMI": "Cable para conectar a la tele o a un monitor con imagen y sonido.",
+  "Wi-Fi 7": "La versión más reciente de Wi-Fi. Solo notas su velocidad con un router compatible.",
+  "HDMI": "Conexión que lleva imagen y sonido a una tele o monitor. Es el puerto del aparato y también el cable. Cuanto más alta la versión (2.1), más resolución y fluidez admite.",
   "eARC": "Conexión HDMI que pasa el sonido de la tele a la barra de sonido con la mejor calidad.",
   "Dolby Atmos": "Sonido envolvente que añade efectos por encima de ti, no solo alrededor.",
   "Dolby Digital": "Formato clásico de sonido envolvente de películas y televisión.",
   "ECG": "Electrocardiograma: el reloj registra el ritmo del corazón y puede avisar de arritmias. No sustituye al médico.",
-  "doble frecuencia": "GPS que usa dos señales a la vez: más preciso entre edificios altos o árboles.",
-  "LiDAR": "Sensor láser que mide distancias; en los robots aspiradores sirve para hacer el mapa de la casa.",
-  "360°": "Graba todo alrededor a la vez; después eliges hacia dónde mirar o cómo encuadrar.",
+  "doble frecuencia": "En relojes, GPS con dos señales a la vez: más preciso entre edificios o árboles. En básculas, mide el cuerpo con dos frecuencias de corriente para dar más datos.",
+  "LiDAR": "Sensor láser que mide distancias. Los aspiradores lo usan para hacer el mapa de la casa, los drones para ver obstáculos y el móvil para medir y enfocar mejor.",
+  "360°": "Vuelta completa. Una cámara 360 graba todo alrededor y encuadras después; una cámara de casa o una base gira entera; un altavoz suena hacia todos lados. En cámaras de acción, el horizonte queda recto aunque gires.",
   "Pa": "Pascales: medida de la fuerza de succión de un aspirador. Más Pa, más fuerza.",
   "mAh": "Capacidad de una batería. Cuantos más mAh, más carga guarda.",
   "XLR": "Conector profesional de micrófono, de tres patillas.",
   "FPV": "Vuelo en primera persona: pilotas viendo lo que ve el dron, con unas gafas.",
   "250 g": "En Europa, los drones de menos de 250 g tienen normas más sencillas. Consulta siempre las normas de AESA antes de volar.",
-  "DisplayPort": "Conexión de vídeo para monitores, habitual en ordenadores.",
-  "MP": "Megapíxeles: millones de puntos de una foto. Más no siempre es mejor; también importa el tamaño del sensor."
+  "DisplayPort": "Conexión de vídeo de monitores y ordenadores. Si un USB-C «lleva DisplayPort», ese puerto también puede sacar imagen a una pantalla.",
+  "MP": "Megapíxeles: millones de puntos de una foto. Más no siempre es mejor: también cuenta el tamaño del sensor."
  }
 }

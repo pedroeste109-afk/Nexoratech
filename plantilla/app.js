@@ -232,8 +232,8 @@
     aviso.addEventListener("mouseleave", function () { avisoTimer = setTimeout(cerrarAviso, 3000); });
   });
 
-  /* --- menú de categorías (5/12/2026, opción 1 del dibujo aprobado) ---------- */
-  /* Ordenador: «Categorías» abre las 12 a la izquierda; al pasar por una, sus subcategorías a la derecha
+  /* --- menú de categorías (7/12/2026, opción 3 del dibujo: tarjetas con foto) ---------- */
+  /* Ordenador: «Categorías» abre las 12 tarjetas a la izquierda; al pasar por una, sus subcategorías a la derecha
      (al pulsarla, lleva a su página). Móvil: «Menú» enseña las 12; al tocar una, sus subcategorías, con
      «‹ Todas las categorías» para volver. Se cierra con Escape o al tocar fuera. */
   safe("menu", function () {
@@ -246,7 +246,12 @@
       $$("[data-mega-panel]", mega).forEach(function (p) { p.hidden = p.getAttribute("data-mega-panel") !== id; });
       cats.forEach(function (a) { a.classList.toggle("activa", a.getAttribute("data-mega-cat") === id); });
     }
+    var fotosPuestas = false;
     function poner(abierto) {
+      if (abierto && !fotosPuestas) {  /* las fotos del menú no se bajan hasta que se abre (llevan data-src) */
+        fotosPuestas = true;
+        $$("img[data-src]", mega).forEach(function (img) { img.src = img.getAttribute("data-src"); img.removeAttribute("data-src"); });
+      }
       mega.classList.toggle("abierto", abierto);
       mega.classList.remove("en-sub");
       botones.forEach(function (b) { b.setAttribute("aria-expanded", abierto ? "true" : "false"); });
@@ -263,17 +268,34 @@
       var id = a.getAttribute("data-mega-cat");
       a.addEventListener("mouseenter", function () { if (!movil.matches) panel(id); });
       a.addEventListener("focus", function () { if (!movil.matches) panel(id); });
+      a.addEventListener("keydown", function (ev) {  /* ordenador: Flecha derecha pasa al panel de esta categoría */
+        if (movil.matches || ev.key !== "ArrowRight") return;
+        panel(id);
+        var p = $("[data-mega-panel]:not([hidden]) a[href]", mega);
+        if (p) { ev.preventDefault(); p.focus(); }
+      });
       a.addEventListener("click", function (ev) {
         if (!movil.matches) return;
         ev.preventDefault();
         panel(id);
         mega.classList.add("en-sub");
-        var der = $(".mega-dentro", mega);
+        var der = $(".mega-dentro", mega), volver = $("[data-mega-volver]:not([hidden])", $("[data-mega-panel]:not([hidden])", mega) || mega);
         if (der) der.scrollTop = 0;
+        if (volver) volver.focus();
       });
     });
     $$("[data-mega-volver]", mega).forEach(function (b) {
-      b.addEventListener("click", function () { mega.classList.remove("en-sub"); });
+      b.addEventListener("click", function () {
+        mega.classList.remove("en-sub");
+        var a = $(".mega-cat.activa", mega), der = $(".mega-dentro", mega);
+        if (der) der.scrollTop = 0;
+        if (a) a.focus();
+      });
+    });
+    mega.addEventListener("keydown", function (ev) {  /* ordenador: Flecha izquierda en el panel vuelve a la tarjeta */
+      if (movil.matches || ev.key !== "ArrowLeft" || !ev.target.closest || !ev.target.closest("[data-mega-panel]")) return;
+      var a = $(".mega-cat.activa", mega);
+      if (a) { ev.preventDefault(); a.focus(); }
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key !== "Escape" || !mega.classList.contains("abierto")) return;
@@ -881,6 +903,150 @@
         b.setAttribute("aria-current", "true");
       });
     });
+  });
+
+  /* --- ficha «Bento vivo» (dibujo B, 7/12/2026) ---------------------------------------------------------------
+     Sin JavaScript la ficha se ve entera. Aquí solo hay animación: lo que ya se ve al abrir entra con el CSS; lo que
+     queda por debajo de la pantalla se esconde (clase bx-pend) y entra al llegar a ello. Las cifras cuentan hasta
+     su valor. Con «reducir movimiento» no se hace nada: todo quieto y visible. Con #fin todo sale ya hecho (capturas). */
+  safe("ficha-bento", function () {
+    var raiz = $("[data-bx]");
+    if (!raiz || !window.matchMedia) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var raf = window.requestAnimationFrame.bind(window);
+    var cifras = $$("[data-cifra]", raiz);
+    function dec(el) { return parseInt(el.getAttribute("data-dec") || "0", 10); }
+    function formatea(v, d) { return (d ? v.toFixed(d) : String(Math.round(v))).replace(".", ","); }
+    function final(el) { el.textContent = formatea(parseFloat(el.getAttribute("data-cifra")), dec(el)); }
+    function cuenta(el, retraso) {
+      var fin = parseFloat(el.getAttribute("data-cifra")), t0 = null, dur = 1500;
+      if (isNaN(fin)) return;
+      el.textContent = formatea(0, dec(el));
+      function paso(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), k = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = formatea(fin * k, dec(el));
+        if (p < 1) raf(paso); else final(el);
+      }
+      setTimeout(function () { raf(paso); }, retraso);
+    }
+    function cuentaDe(card, d) { $$("[data-cifra]", card).forEach(function (c, j) { cuenta(c, d + 280 + j * 130); }); }
+
+    // Aparecer: lo de abajo espera; lo de arriba ya entra solo (CSS) y solo hay que contar.
+    var tarjetas = $$(".rev", raiz), pendientes = [];
+    function revelaTodo() {
+      pendientes.forEach(function (el) { el.classList.remove("bx-pend"); });
+      pendientes = [];
+      cifras.forEach(final);
+    }
+    if (location.hash === "#fin") {
+      raiz.classList.add("bx-fin");
+    } else {
+      try {
+        tarjetas.forEach(function (el) {
+          if (el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add("bx-pend"); pendientes.push(el); }
+          else cuentaDe(el, parseInt(el.style.getPropertyValue("--d"), 10) || 0);
+        });
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entradas) {
+            var visibles = entradas.filter(function (x) { return x.isIntersecting; }).sort(function (a, b) {
+              var A = a.boundingClientRect, B = b.boundingClientRect;
+              return (A.top - B.top) || (A.left - B.left);
+            });
+            visibles.forEach(function (x, k) {
+              var el = x.target, d = k * 85;
+              io.unobserve(el);
+              el.style.setProperty("--d", d + "ms");
+              el.classList.remove("bx-pend");
+              pendientes = pendientes.filter(function (y) { return y !== el; });
+              cuentaDe(el, d);
+            });
+          }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+          pendientes.forEach(function (el) { io.observe(el); });
+        } else revelaTodo();
+        window.addEventListener("beforeprint", revelaTodo);
+      } catch (err) { revelaTodo(); }
+    }
+
+    // Brillo que sigue al puntero en cada tarjeta
+    if (fino) {
+      $$(".bx-card", raiz).forEach(function (c) {
+        c.addEventListener("pointermove", function (e) {
+          var r = c.getBoundingClientRect();
+          c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          c.style.setProperty("--my", (e.clientY - r.top) + "px");
+        });
+      });
+    }
+
+    // Foto 3D: sigue al ratón; en el móvil, gira un poco con el scroll
+    var foto = $("[data-foto]", raiz), plato = $("[data-plato]", raiz);
+    if (foto && plato) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, corre = false, visible = true;
+      var pinta = function () {
+        cx += (tx - cx) * 0.1; cy += (ty - cy) * 0.1;
+        plato.style.transform = "perspective(1000px) rotateX(" + (-cy * 9).toFixed(2) + "deg) rotateY(" + (cx * 11).toFixed(2) + "deg) scale(" +
+          (1 + (fino ? Math.min(0.025, Math.hypot(cx, cy) * 0.02) : 0)).toFixed(4) + ")";
+        foto.style.setProperty("--px", cx.toFixed(3));
+        foto.style.setProperty("--py", cy.toFixed(3));
+        if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf(pinta); else corre = false;
+      };
+      var arranca = function () { if (!corre) { corre = true; raf(pinta); } };
+      if (fino) {
+        foto.addEventListener("pointermove", function (e) {
+          var r = foto.getBoundingClientRect();
+          tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          arranca();
+        });
+        foto.addEventListener("pointerleave", function () { tx = 0; ty = 0; arranca(); });
+      } else if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(foto);
+        var pend = false;
+        var alScroll = function () {
+          if (pend || !visible) return;
+          pend = true;
+          raf(function () {
+            pend = false;
+            var r = foto.getBoundingClientRect(), p = (r.top + r.height / 2) / innerHeight; // 1 abajo, 0 arriba
+            ty = Math.max(-1, Math.min(1, (p - 0.5) * 2.4));
+            tx = Math.sin(p * Math.PI * 2.2) * 0.9;
+            arranca();
+          });
+        };
+        window.addEventListener("scroll", alScroll, { passive: true });
+        alScroll();
+      }
+    }
+
+    // El botón de Amazon de arriba, con un tirón magnético suave
+    if (fino) {
+      $$(".bx-cab .gotas-env", raiz).forEach(function (b) {
+        b.addEventListener("pointermove", function (e) {
+          var r = b.getBoundingClientRect();
+          b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * 0.22).toFixed(1) + "px)";
+        });
+        b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+      });
+    }
+
+    // Línea de avance arriba
+    var prog = $("[data-bx-progreso]", raiz);
+    if (prog) {
+      var pp = false;
+      var avance = function () {
+        if (pp) return;
+        pp = true;
+        raf(function () {
+          pp = false;
+          var h = document.documentElement.scrollHeight - innerHeight;
+          prog.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0).toFixed(4) + ")";
+        });
+      };
+      window.addEventListener("scroll", avance, { passive: true });
+      avance();
+    }
   });
 
   /* --- botones «comparar» en tarjetas y fichas -------------------------- */
@@ -1625,30 +1791,11 @@
     }
   });
 
-  /* --- comparador -------------------------------------------------------- */
-  function radarSVG(ejes, series) {
-    var tam = 360, cx = tam / 2, cy = tam / 2, r = tam / 2 - 62, n = ejes.length;
-    function pt(i, v) {
-      var a = -Math.PI / 2 + 2 * Math.PI * i / n;
-      return [cx + r * v / 10 * Math.cos(a), cy + r * v / 10 * Math.sin(a)];
-    }
-    var h = '<svg class="radar" viewBox="0 0 ' + tam + " " + tam + '" role="img" aria-label="Valoraciones superpuestas">';
-    [2, 4, 6, 8, 10].forEach(function (nv) {
-      h += '<polygon class="radar-grid" points="' + ejes.map(function (_, i) { return pt(i, nv).join(","); }).join(" ") + '"/>';
-    });
-    ejes.forEach(function (ej, i) {
-      var p = pt(i, 10), l = pt(i, 12.6);
-      var anc = Math.abs(l[0] - cx) < 8 ? "middle" : (l[0] > cx ? "start" : "end");
-      h += '<line class="radar-eje" x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '"/>';
-      h += '<text class="radar-label" x="' + l[0] + '" y="' + (l[1] + 4) + '" text-anchor="' + anc + '">' + esc(ej.etiqueta) + "</text>";
-    });
-    series.forEach(function (s) {
-      h += '<polygon class="radar-serie" style="--c:' + s.color + '" points="' +
-        ejes.map(function (ej, i) { return pt(i, s.punt[ej.id] || 0).join(","); }).join(" ") + '"><title>' + esc(s.nombre) + "</title></polygon>";
-    });
-    return h + "</svg>";
-  }
-
+  /* --- comparador «Bento vivo» (dibujo B, aprobado el 7/12/2026) ---------------------------------------------
+     La página trae la estructura y el pie; aquí se pintan secciones, apartados, productos, radar y tabla con los datos
+     de db.js, para cualquier apartado y con 2, 3 o más productos. Las animaciones son clases de styles.css (solo sin
+     «reducir movimiento»); lo que queda por debajo de la pantalla espera (bx-pend) y entra al llegar, como en la ficha.
+     Con #c=a,b&fin todo sale ya hecho (capturas). */
   function valorTexto(campo, v) {
     if (v == null || v === "") return "—";
     if (v === false) return "No tiene";
@@ -1661,7 +1808,15 @@
     var raiz = $("[data-comparador]");
     if (!raiz) return;
     var selector = $("[data-selector]", raiz), res = $("[data-comparador-res]", raiz), apCaja = $("[data-ap-tabs]", raiz);
-    var apActual = null, secActual = null, elegidos = [];
+    var filaSec = $("[data-fila-sec]", raiz), bloqueAp = $("[data-bloque-ap]", raiz), statCaja = $("[data-stat]", raiz);
+    var ctxCaja = $("[data-ctx]", raiz), vivo = $("[data-vivo]", raiz), nTxt = $("[data-n-txt]", raiz);
+    var anim = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var fino = !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
+    var raf = window.requestAnimationFrame.bind(window);
+    var arranque = true, apActual = null, secActual = null, elegidos = [], radarDe = null, esqueleto = false, primera = true;
+    var CIRC_S = 163.36;
+    var CK = '<span class="cx-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>';
+    var cards, radarCard, radarCaja, legCaja, medCaja, tabCaja, tabWrap, deslizaP, ejemploP;
     // Productos de un apartado: de más caro a más barato, como en las secciones (sin precios, por nota).
     function deAp(id) {
       return DB.productos.filter(function (p) { return p.ap === id; }).sort(function (a, b) {
@@ -1673,6 +1828,7 @@
     // «porDefecto»: la selección la puso la web como ejemplo, no el visitante.
     // Mientras sea así, no se guarda ni cambia la dirección de la página.
     var porDefecto = false;
+    function colorDe(i) { return COLORES[i % COLORES.length]; }
 
     function leerHash() {
       var h = location.hash.replace(/^#/, ""), out = {};
@@ -1693,35 +1849,96 @@
       // Se guarda lo de este apartado sin tocar lo elegido en los demás.
       var otras = leerSel().filter(function (x) { return porId(x).ap !== apActual; });
       guardarSel(otras.concat(elegidos));
-      contarPestanas();
     }
-    // Cada pestaña dice cuántos productos tienes elegidos en ella.
+
+    /* ---------- cifras que cuentan y aparición al llegar ---------- */
+    function dec(el) { return parseInt(el.getAttribute("data-dec") || "0", 10); }
+    function formatea(v, d) { return (d ? v.toFixed(d) : String(Math.round(v))).replace(".", ","); }
+    function cuenta(el, retraso, desde) {
+      var fin = parseFloat(el.getAttribute("data-cifra")), ini = desde || 0, t0 = null, dur = 1400;
+      if (isNaN(fin) || !anim || rapido) return;
+      el.textContent = formatea(ini, dec(el));
+      function paso(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur), k = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+        el.textContent = formatea(ini + (fin - ini) * k, dec(el));
+        if (p < 1) raf(paso); else el.textContent = formatea(fin, dec(el));
+      }
+      setTimeout(function () { raf(paso); }, retraso || 0);
+    }
+    function cuentaDe(cont, base) { $$("[data-cifra]", cont).forEach(function (c, j) { cuenta(c, (base || 0) + 280 + j * 60); }); }
+    var io = null, rapido = leerHash().fin !== undefined;
+    if (rapido) raiz.classList.add("bx-fin");
+    if (anim && !rapido && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(function (entradas) {
+        entradas.filter(function (x) { return x.isIntersecting; }).sort(function (a, b) {
+          var A = a.boundingClientRect, B = b.boundingClientRect;
+          return (A.top - B.top) || (A.left - B.left);
+        }).forEach(function (x, k) {
+          var el = x.target, d = k * 85;
+          io.unobserve(el);
+          el.style.setProperty("--d", d + "ms");
+          el.classList.remove("bx-pend");
+          cuentaDe(el, d);
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    }
+    // Lo que ya se ve entra solo (CSS) y cuenta; lo de debajo espera a que se llegue.
+    function revela(lista) {
+      if (!anim) return;
+      lista.forEach(function (el) {
+        if (io && el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add("bx-pend"); io.observe(el); }
+        else cuentaDe(el, parseInt(el.style.getPropertyValue("--d"), 10) || 0);
+      });
+    }
+
+    /* ---------- botones de sección y apartado: número de productos, marcados y marca que se desliza ---------- */
+    function nEnAp(id) { return DB.productos.filter(function (p) { return p.ap === id; }).length; }
+    function nEnSec(s) { return s.apartados.reduce(function (t, a) { return t + nEnAp(a.id); }, 0); }
+    function etiqueta(b, nombre, total, marcados) {
+      b.innerHTML = "<span>" + esc(nombre) + "</span><i>" + total + "</i>" + (marcados ? "<em>" + marcados + "</em>" : "");
+    }
+    // Cada botón dice cuántos productos hay y cuántos tienes elegidos en él.
     function contarPestanas() {
       var sel = leerSel();
-      function poner(b, n) {
-        if (!b.hasAttribute("data-nombre")) b.setAttribute("data-nombre", b.textContent);
-        b.textContent = b.getAttribute("data-nombre") + (n ? " (" + n + ")" : "");
-      }
       $$("[data-sec-tab]", raiz).forEach(function (b) {
-        poner(b, sel.filter(function (x) { var a = apartado(porId(x).ap); return a && a.s.id === b.getAttribute("data-sec-tab"); }).length);
+        var s = seccion(b.getAttribute("data-sec-tab"));
+        if (!b.hasAttribute("data-nombre")) b.setAttribute("data-nombre", b.textContent);
+        etiqueta(b, b.getAttribute("data-nombre"), s ? nEnSec(s) : 0, sel.filter(function (x) { var a = apartado(porId(x).ap); return a && a.s.id === b.getAttribute("data-sec-tab"); }).length);
       });
       $$("[data-ap-tab]", raiz).forEach(function (b) {
-        poner(b, sel.filter(function (x) { return porId(x).ap === b.getAttribute("data-ap-tab"); }).length);
+        var a = apartado(b.getAttribute("data-ap-tab"));
+        etiqueta(b, a ? a.a.nombre : "", nEnAp(b.getAttribute("data-ap-tab")), sel.filter(function (x) { return porId(x).ap === b.getAttribute("data-ap-tab"); }).length);
       });
     }
+    function ind(fila, instante) {
+      var i = $(".cx-ind", fila), b = $('[aria-pressed="true"]', fila);
+      if (!i) return;
+      fila.classList.add("cx-js");
+      if (!b || !b.offsetWidth) { i.style.width = "0px"; return; }
+      if (instante) i.classList.add("sin-t");
+      i.style.width = b.offsetWidth + "px"; i.style.height = b.offsetHeight + "px";
+      i.style.transform = "translate(" + b.offsetLeft + "px," + b.offsetTop + "px)";
+      if (instante) { void i.offsetWidth; i.classList.remove("sin-t"); }
+    }
+    function indTodo(inst) { ind(filaSec, inst); ind(apCaja, inst); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { indTodo(true); }); ro.observe(filaSec); ro.observe(apCaja); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { indTodo(true); });
+    window.addEventListener("load", function () { indTodo(true); });
+    function indicador(fila) { var i = document.createElement("span"); i.className = "cx-ind"; i.setAttribute("aria-hidden", "true"); fila.insertBefore(i, fila.firstChild); }
+    indicador(filaSec);
+
     // Botones de los apartados de una sección (si tiene más de uno).
     function pintarApartados(secId) {
       secActual = secId;
       $$("[data-sec-tab]", raiz).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sec-tab") === secId ? "true" : "false"); });
       var s = seccion(secId);
-      if (!apCaja) return;
-      apCaja.innerHTML = s.apartados.map(function (a) {
-        return '<button type="button" aria-pressed="false" data-ap-tab="' + esc(a.id) + '">' + esc(a.nombre) + "</button>";
+      apCaja.innerHTML = s.apartados.map(function (a, k) {
+        return '<button type="button" class="cx-b" style="--k:' + k + '" aria-pressed="false" data-ap-tab="' + esc(a.id) + '"></button>';
       }).join("");
-      apCaja.hidden = s.apartados.length < 2;
-      $$("[data-ap-tab]", apCaja).forEach(function (b) {
-        b.addEventListener("click", function () { elegirAp(b.getAttribute("data-ap-tab"), false); });
-      });
+      indicador(apCaja);
+      bloqueAp.hidden = s.apartados.length < 2;
+      contarPestanas();
     }
     // Al pulsar una sección se abre el apartado donde ya tengas productos elegidos; si no, el primero.
     function elegirSeccion(secId) {
@@ -1730,8 +1947,8 @@
       elegirAp(mejor, false);
     }
     function elegirAp(id, mantener) {
-      var info = apartado(id);
-      if (info.s.id !== secActual) pintarApartados(info.s.id);
+      var info = apartado(id), cambioSec = info.s.id !== secActual;
+      if (cambioSec) pintarApartados(info.s.id);
       apActual = id;
       $$("[data-ap-tab]", raiz).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ap-tab") === id ? "true" : "false"); });
       var prods = deAp(id);
@@ -1741,7 +1958,7 @@
         if (guardados.length >= 2) { elegidos = guardados; porDefecto = false; }
         else {
           elegidos = guardados.slice();
-          // Ejemplo: el más caro, uno de en medio y el más barato (con precio confirmado).
+          // Ejemplo: el mejor, uno de en medio y el último (con precio confirmado si hay precios).
           var conPrecio = prods.filter(function (p) { return p.precio != null; });
           var base = conPrecio.length >= 3 ? conPrecio : prods;
           var muestra = [base[0], base[Math.floor(base.length / 2)], base[base.length - 1]].concat(prods);
@@ -1749,131 +1966,338 @@
           porDefecto = true;
         }
       }
-      selector.innerHTML = prods.length ? prods.map(function (p) {
-        return '<label class="chip"><input type="checkbox" value="' + esc(p.id) + '"' + (elegidos.indexOf(p.id) !== -1 ? " checked" : "") + "> " + esc(p.nombre) + "</label>";
+      selector.innerHTML = prods.length ? prods.map(function (p, k) {
+        return '<label class="cx-chip" style="--k:' + k + '"><input type="checkbox" value="' + esc(p.id) + '"' + (elegidos.indexOf(p.id) !== -1 ? " checked" : "") +
+          '><span class="cx-chip-i"><span class="cx-punto" aria-hidden="true"></span>' + esc(p.nombre) + CK + "</span></label>";
       }).join("") : '<p class="nota-pie">Aún no hay productos en este apartado.</p>';
-      $$("input", selector).forEach(function (inp) {
-        inp.addEventListener("change", function () {
-          porDefecto = false;
-          if (inp.checked) { if (elegidos.indexOf(inp.value) === -1) elegidos.push(inp.value); }
-          else elegidos = elegidos.filter(function (x) { return x !== inp.value; });
-          pintar();
-        });
-      });
-      pintar();
+      // Contexto de arriba: Sección › Apartado
+      ctxCaja.innerHTML = "<span>" + esc(info.s.corto) + '</span><i aria-hidden="true"></i><span>' + esc(info.a.nombre) + "</span>";
+      if (!primera) { ctxCaja.classList.remove("cambia"); void ctxCaja.offsetWidth; ctxCaja.classList.add("cambia"); }
+      pintar(true);
+      contarPestanas();
+      ind(filaSec, arranque || !cambioSec);
+      ind(apCaja, arranque || cambioSec);
     }
 
-    function pintar() {
-      escribirHash();
-      contarPestanas();
-      var info = apartado(apActual), c = info ? cat(info.a.cat) : null;
-      // Un apartado con datos propios (Robots aspiradores, Barras de sonido) compara esos, no los de su categoría
-      if (c && info.a.grupos) c = { id: c.id, nombre: c.nombre, corto: c.corto, ejes: c.ejes, grupos: info.a.grupos };
-      var prods = elegidos.map(porId).filter(Boolean);
-      if (!c) { res.innerHTML = '<p class="vacia">Aún no hay productos para comparar.</p>'; return; }
-      if (prods.length < 2) { res.innerHTML = '<p class="vacia">Marca al menos dos productos para ver la comparación.</p>'; return; }
-      var ejemplo = porDefecto ? '<p class="nota-pie comp-ejemplo">Selección de ejemplo: marca o desmarca arriba los productos que quieras comparar.</p>' : "";
-      var series = prods.map(function (p, i) { return { nombre: p.nombre, punt: p.punt, color: COLORES[i % COLORES.length] }; });
-      var h = ejemplo + '<div class="radar-caja">' + radarSVG(c.ejes, series) + '<div><ul class="radar-series">' +
-        series.map(function (s) { return '<li style="--c:' + s.color + '">' + esc(s.nombre) + "</li>"; }).join("") + '</ul><p class="nota-pie radar-explica">Nota del editor de 0 a 10 en cada criterio: cuanto más lejos del centro llega la forma, mejor.</p></div></div>';
+    /* ---------- estructura de los resultados (una vez) ---------- */
+    function armaRes() {
+      res.innerHTML =
+        '<p class="nota-pie cx-ejemplo" data-ejemplo hidden></p>' +
+        '<div class="cx-cards" data-cards></div>' +
+        '<p class="cx-aviso bx-card cx-aviso-cero">Marca al menos dos productos para ver la comparación.</p>' +
+        '<p class="cx-aviso bx-card cx-aviso-dato">Marca otro producto para ver la comparación.</p>' +
+        '<section class="bx-card cx-radar-c cx-solo2 rev" aria-label="Radar de notas"><h2 class="bx-t">Notas, de 0 a 10</h2><div class="cx-radar-caja">' +
+          '<div data-radar></div><ul class="cx-leg" data-leg></ul><p class="cx-nota-pie">Cuanto más lejos del centro llega la forma, mejor nota.</p></div></section>' +
+        '<section class="bx-card cx-med cx-solo2 rev" aria-label="Nota media"><h2 class="bx-t">Nota media</h2><ul class="cx-anillos" data-med></ul></section>' +
+        '<section class="bx-card cx-tab cx-solo2 rev" aria-label="Lado a lado"><h2 class="bx-t">Lado a lado</h2>' +
+          '<p class="cx-ley">El mejor dato de cada fila va en verde y con un punto. «—» es un dato que no hemos podido confirmar en una fuente fiable.</p>' +
+          '<p class="cx-desliza" data-desliza><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span></span></p>' +
+          '<div class="cx-tab-wrap" data-tabla-wrap><div class="cx-caja" tabindex="0" role="region" aria-label="Tabla de comparación (se desliza hacia los lados)" data-caja></div></div></section>';
+      cards = $("[data-cards]", res); radarCard = $(".cx-radar-c", res); radarCaja = $("[data-radar]", res); legCaja = $("[data-leg]", res);
+      medCaja = $("[data-med]", res); tabCaja = $("[data-caja]", res); tabWrap = $("[data-tabla-wrap]", res); deslizaP = $("[data-desliza]", res); ejemploP = $("[data-ejemplo]", res);
+      tabCaja.addEventListener("scroll", pista, { passive: true });
+      esqueleto = true; radarDe = null;
+      revela($$(".rev", res));
+    }
+    function pista() {
+      if (!tabCaja) return;
+      var sobra = tabCaja.scrollWidth > tabCaja.clientWidth + 4;
+      deslizaP.classList.toggle("ver", sobra);
+      tabWrap.classList.toggle("mas-der", sobra && tabCaja.scrollLeft + tabCaja.clientWidth < tabCaja.scrollWidth - 6);
+    }
+    window.addEventListener("resize", pista);
 
-      // La leyenda va en la celda de arriba a la izquierda, que antes quedaba vacía.
-      h += '<div class="tabla-comp-caja"><table class="tabla-comp" style="--n:' + prods.length + '"><thead><tr><th scope="col" class="celda-leyenda"><span class="sr">Característica</span>' +
-        '<p class="nota-pie leyenda-tabla">El mejor dato de cada fila va en verde y con un punto. «—» es un dato que no hemos podido confirmar en una fuente fiable.</p></th>';
-      prods.forEach(function (p, i) {
-        // Sin foto propia no se pinta el hueco gris (igual que en las tarjetas).
-        var conFoto = !/pendiente(-mini)?\.svg$/.test(p.img || "");
-        h += '<th scope="col" class="col-cab" style="--c:' + COLORES[i % COLORES.length] + '">' + (conFoto ? '<img src="' + esc(imgMini(p.img)) + '" alt="" loading="lazy">' : "") +
-          '<a class="nombre" href="producto-' + esc(p.id) + '.html"><span class="marca-color"></span>' + esc(p.nombre) + "</a>" +
-          precioHTML(p) +
-          (p.url ? '<a class="btn btn-amazon btn-peq" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">' + TXT_AMAZON + ICONO_EXT + '</a>' :
-            '<span class="btn btn-off btn-peq">Enlace pendiente</span>') +
-          '<p><button type="button" class="quitar" data-quitar="' + esc(p.id) + '">Quitar</button></p></th>';
+    /* ---------- tarjetas de productos ---------- */
+    function cartaHTML(p, i, d) {
+      var conFoto = !/pendiente(-mini)?\.svg$/.test(p.img || "");
+      var boton = p.url ? '<a class="cx-btn" data-mag href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">' + TXT_AMAZON + ICONO_EXT + "</a>" :
+        '<span class="btn btn-off btn-peq">Enlace pendiente</span>';
+      return '<article class="bx-card cx-prod rev' + (conFoto ? "" : " cx-sin-foto") + '" data-id="' + esc(p.id) + '" style="--c:' + colorDe(i) + (d ? ";--d:" + d + "ms" : "") + '">' +
+        '<span class="cx-barra-c" aria-hidden="true"></span>' +
+        (conFoto ? '<div class="cx-foto"><img src="' + esc(p.img) + '" alt="" loading="lazy"></div>' : "") +
+        '<div class="cx-cuerpo"><h3><span class="cx-punto" aria-hidden="true"></span><a href="producto-' + esc(p.id) + '.html">' + esc(p.nombre) + "</a></h3>" +
+        precioHTML(p) + '<div class="cx-acc">' + boton +
+        '<button type="button" class="cx-quitar" data-quitar="' + esc(p.id) + '" aria-label="Quitar ' + esc(p.nombre) + ' de la comparación">Quitar</button></div></div></article>';
+    }
+    function fichaMas(n) {
+      var t = n === 0 ? "Marca dos o más productos de la lista" : n === 1 ? "Marca otro producto para compararlos" : "Añade otro producto a la comparación";
+      return '<button type="button" class="cx-mas" data-mas style="grid-column:span ' + (3 - n) + '"><b aria-hidden="true">+</b><span>' + t + "</span></button>";
+    }
+    function cartasNuevas(prods) {
+      salidaPend = null;
+      var h = prods.map(function (p, i) { return cartaHTML(p, i, i * 85); }).join("");
+      cards.innerHTML = h + (prods.length < 3 ? fichaMas(prods.length) : "");
+      revela($$(".cx-prod", cards));
+    }
+    function curCartas() { var o = {}; $$(".cx-prod", cards).forEach(function (c) { o[c.getAttribute("data-id")] = c; }); return o; }
+    // Al marcar o quitar: la que sale se desvanece y las demás se recolocan suave.
+    var salidaPend = null; // reordena que espera a que acabe el desvanecimiento
+    function cartasCambian() {
+      if (salidaPend) salidaPend(); // un cambio rápido termina antes el anterior: un solo estado final
+      var cur = curCartas();
+      var salen = Object.keys(cur).filter(function (id) { return elegidos.indexOf(id) < 0; });
+      function reordena() {
+        if (salidaPend === reordena) salidaPend = null;
+        var prods = elegidos.map(porId).filter(Boolean); // siempre lo marcado AHORA
+        cur = curCartas();
+        $$(".cx-prod", cards).forEach(function (c) { if (c.getAnimations) c.getAnimations().forEach(function (a) { if (a.id === "sale") a.cancel(); }); });
+        var antes = {};
+        Object.keys(cur).forEach(function (id) { if (elegidos.indexOf(id) >= 0) antes[id] = cur[id].getBoundingClientRect(); });
+        $$(".cx-mas", cards).forEach(function (x) { x.remove(); });
+        Object.keys(cur).forEach(function (id) { if (elegidos.indexOf(id) < 0) cur[id].remove(); });
+        prods.forEach(function (p, i) {
+          var c = cur[p.id];
+          if (!c) { var t = document.createElement("div"); t.innerHTML = cartaHTML(p, i, 0); c = t.firstChild; cur[p.id] = c; }
+          c.style.setProperty("--c", colorDe(i));
+          cards.appendChild(c);
+        });
+        cards.insertAdjacentHTML("beforeend", prods.length < 3 ? fichaMas(prods.length) : "");
+        if (anim && !rapido) prods.forEach(function (p) {
+          var c = cur[p.id];
+          if (!antes[p.id] || !c.animate) return;
+          var l = c.getBoundingClientRect(), dx = antes[p.id].left - l.left, dy = antes[p.id].top - l.top;
+          if (dx || dy) c.animate([{ transform: "translate(" + dx + "px," + dy + "px)" }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.16,1,.3,1)" });
+        });
+      }
+      if (anim && salen.length && cards.animate) {
+        var hechas = 0;
+        salen.forEach(function (id) {
+          var a = cur[id].animate([{ opacity: 1, filter: "blur(0px)", transform: "scale(1)" }, { opacity: 0, filter: "blur(10px)", transform: "scale(.95)" }],
+            { duration: 260, easing: "ease-in", fill: "forwards", id: "sale" });
+          a.onfinish = function () { if (++hechas === salen.length && salidaPend === reordena) reordena(); };
+        });
+        salidaPend = reordena;
+      } else reordena();
+    }
+
+    /* ---------- radar ---------- */
+    function radarHTML(c, todos) {
+      var ejes = c.ejes, n = ejes.length, cx = 180, cy = 180, r = 118;
+      function pt(i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + r * v / 10 * Math.cos(a), cy + r * v / 10 * Math.sin(a)]; }
+      function pts(f) { return ejes.map(function (e, i) { return pt(i, f(i)).map(function (x) { return x.toFixed(1); }).join(","); }).join(" "); }
+      var largo = ejes.reduce(function (m, e) { return Math.max(m, String(e.etiqueta).length); }, 0);
+      var pad = Math.min(130, Math.max(40, Math.round(largo * 7.2 - 20)));
+      var s = '<svg class="cx-radar" viewBox="' + (-pad) + ' -24 ' + (360 + 2 * pad) + ' 408" role="img" aria-label="Valoraciones superpuestas">';
+      [2, 4, 6, 8, 10].forEach(function (nv, k) { s += '<polygon class="cx-rg" style="--k:' + k + '" points="' + pts(function () { return nv; }) + '"/>'; });
+      ejes.forEach(function (e, i) {
+        var p = pt(i, 10), l = pt(i, 12.4), anc = Math.abs(l[0] - cx) < 8 ? "middle" : (l[0] > cx ? "start" : "end");
+        s += '<line class="cx-eje" x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '"/>' +
+          '<text class="cx-lab" x="' + l[0].toFixed(1) + '" y="' + (l[1] + 5).toFixed(1) + '" text-anchor="' + anc + '">' + esc(e.etiqueta) + "</text>";
       });
-      h += "</tr></thead><tbody>";
+      todos.forEach(function (p) {
+        var idx = elegidos.indexOf(p.id);
+        s += '<g class="cx-pol' + (idx >= 0 ? " on" : "") + '" data-id="' + esc(p.id) + '" style="--c:' + colorDe(Math.max(0, idx)) + ";--s:" + Math.max(0, idx) + '"><polygon points="' +
+          pts(function (i) { return (p.punt && p.punt[ejes[i].id]) || 0; }) + '"/>' +
+          ejes.map(function (e, i) { var q = pt(i, (p.punt && p.punt[e.id]) || 0); return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4.2"/>'; }).join("") + "</g>";
+      });
+      return s + "</svg>";
+    }
+    function pintaRadar(c, prods) {
+      var rad = $(".cx-radar", radarCaja);
+      if (!rad || radarDe !== apActual) {
+        radarCard.style.setProperty("--b", ".35s");
+        radarCaja.innerHTML = radarHTML(c, deAp(apActual));
+        radarDe = apActual;
+        setTimeout(function () { radarCard.style.setProperty("--b", "0s"); }, 2600);
+      } else {
+        radarCard.style.setProperty("--b", "0s");
+        $$(".cx-pol", rad).forEach(function (g) {
+          var idx = elegidos.indexOf(g.getAttribute("data-id")), on = idx >= 0;
+          if (on) g.style.setProperty("--c", colorDe(idx));
+          if (on !== g.classList.contains("on")) { g.style.setProperty("--s", 0); g.style.setProperty("--c", colorDe(Math.max(0, idx))); g.classList.toggle("on", on); }
+        });
+      }
+      legCaja.innerHTML = prods.map(function (p, i) { return '<li data-id="' + esc(p.id) + '" style="--c:' + colorDe(i) + ";--k:" + i + '"><span class="cx-punto" aria-hidden="true"></span>' + esc(p.nombre) + "</li>"; }).join("");
+    }
 
-      var NA = "no-aplica"; // criterio que no tiene sentido para ese producto
-      function filaNum(etiqueta, vals, mejor, fmt) {
-        var validos = vals.filter(function (v) { return typeof v === "number"; });
-        var obj = null;
+    /* ---------- nota media y tabla lado a lado ---------- */
+    function cifraTxt(v, d) { return '<span data-cifra="' + v + '"' + (d ? ' data-dec="' + d + '"' : "") + ">" + formatea(parseFloat(v), d) + "</span>"; }
+    function medHTML(prods) {
+      var notas = prods.map(function (p) { return p.nota; });
+      var validas = notas.filter(function (v) { return v != null; });
+      var mejor = validas.length ? Math.max.apply(null, validas) : null, cuantos = notas.filter(function (v) { return v === mejor; }).length;
+      return prods.map(function (p, i) {
+        var m = p.nota, off = m == null ? 326.73 : 326.73 * (1 - m / 10);
+        return '<li style="--c:' + colorDe(i) + ";--k:" + i + '"><div class="cx-ani"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bx-pista" cx="60" cy="60" r="52"/>' +
+          '<circle class="cx-arco" cx="60" cy="60" r="52" style="--o:' + off.toFixed(2) + '"/></svg>' +
+          '<p class="cx-ani-n"><b>' + (m == null ? "—" : cifraTxt(Number(m).toFixed(1), 1)) + "</b><small>sobre 10</small></p></div>" +
+          '<p class="cx-ani-t"><span><span class="cx-punto" aria-hidden="true"></span>' + esc(p.nombre) + "</span>" +
+          (cuantos === 1 && m === mejor && prods.length > 1 ? '<span class="cx-tag">Mejor nota</span>' : "") + "</p></li>";
+      }).join("");
+    }
+    function tablaHTML(c, prods) {
+      var NA = "no-aplica", k = 0; // criterio que no tiene sentido para ese producto
+      function vacio(v) { return v == null || v === ""; }
+      function celdaSin(v) {
+        return v === NA ? '<td class="cx-sd" title="Este criterio no tiene sentido para este producto y no cuenta en su nota">No aplica</td>' :
+          '<td class="cx-sd" title="Dato sin confirmar en una fuente fiable">—</td>';
+      }
+      function filaNum(etq, vals, mejor, fmt, nota) {
+        var validos = vals.filter(function (v) { return typeof v === "number"; }), obj = null;
         if (mejor && validos.length >= 2) {
           obj = mejor === "max" ? Math.max.apply(null, validos) : Math.min.apply(null, validos);
           if (validos.every(function (v) { return v === obj; })) obj = null;
         }
-        var f = "<tr><th scope=\"row\">" + esc(etiqueta) + "</th>";
-        vals.forEach(function (v) {
-          if (v === NA) { f += '<td class="no-aplica" title="Este criterio no tiene sentido para este producto y no cuenta en su nota">No aplica</td>'; return; }
-          f += '<td class="' + (obj !== null && v === obj ? "mejor" : (v == null ? "sin-dato" : "")) + '"' + (v == null ? ' title="Dato sin confirmar en una fuente fiable"' : "") + '>' + esc(fmt(v)) + "</td>";
+        var f = '<tr style="--k:' + (k++) + '"><th scope="row">' + esc(etq) + "</th>";
+        vals.forEach(function (v, i) {
+          if (v === NA || vacio(v)) { f += celdaSin(v); return; }
+          var m = obj !== null && v === obj;
+          f += '<td class="' + (nota ? "cx-nota" : "") + (m ? " cx-mejor" : "") + '" style="--c:' + colorDe(i) + ";--v:" + (nota ? v / 10 : 0) + '"><span class="cx-v">' +
+            (m ? '<span class="cx-pt" aria-hidden="true"></span>' : "") + fmt(v) + "</span>" + (nota && v > 0 ? '<span class="cx-bar" aria-hidden="true"></span>' : "") + "</td>";
         });
         return f + "</tr>";
       }
-
-      function vacio(v) { return v == null || v === ""; }
       function grupo(t) { return '<tr class="grupo"><th colspan="' + (prods.length + 1) + '">' + esc(t) + "</th></tr>"; }
-      if (prods.some(function (p) { return p.para_que; })) {
-        h += '<tr class="fila-paraque"><th scope="row">¿Para qué sirve?</th>';
-        prods.forEach(function (p) { h += "<td>" + esc(p.para_que || "—") + "</td>"; });
-        h += "</tr>";
-      }
-      if (!SIN_PRECIOS) h += filaNum("Precio orientativo", prods.map(function (p) { return p.precio; }), "min", euros);
+      var t = '<table class="cx-tabla" style="--n:' + prods.length + '"><thead><tr><th scope="col"><span class="sr">Característica</span></th>';
+      prods.forEach(function (p, i) {
+        // Sin foto propia no se pinta el hueco gris (igual que en las tarjetas).
+        var conFoto = !/pendiente(-mini)?\.svg$/.test(p.img || "");
+        t += '<th scope="col" style="--c:' + colorDe(i) + '"><span class="cx-ch">' + (conFoto ? '<img src="' + esc(imgMini(p.img)) + '" alt="" width="56" height="56" loading="lazy">' : "") +
+          '<b><span class="cx-punto" aria-hidden="true"></span><a href="producto-' + esc(p.id) + '.html">' + esc(p.nombre) + "</a></b></span></th>";
+      });
+      t += "</tr></thead><tbody>";
+      if (!SIN_PRECIOS) t += filaNum("Precio orientativo", prods.map(function (p) { return p.precio; }), "min", euros);
       c.grupos.forEach(function (g) {
         var filas = "";
         g.campos.forEach(function (campo) {
           var vals = prods.map(function (p) { return p.specs[campo.id]; });
           if (vals.every(vacio)) return; // fila sin ningún dato: no se muestra
-          if (campo.tipo === "numero") filas += filaNum(campo.etiqueta, vals, campo.mejor, function (v) { return valorTexto(campo, v); });
+          if (campo.tipo === "numero") filas += filaNum(campo.etiqueta, vals, campo.mejor, function (v) { return esc(valorTexto(campo, v)); });
           else {
-            filas += '<tr><th scope="row">' + esc(campo.etiqueta) + "</th>";
-            vals.forEach(function (v) { filas += vacio(v) ? '<td class="sin-dato" title="Dato sin confirmar en una fuente fiable">—</td>' : "<td>" + esc(valorTexto(campo, v)) + "</td>"; });
+            filas += '<tr style="--k:' + (k++) + '"><th scope="row">' + esc(campo.etiqueta) + "</th>";
+            vals.forEach(function (v) { filas += vacio(v) ? celdaSin(v) : "<td>" + esc(valorTexto(campo, v)) + "</td>"; });
             filas += "</tr>";
           }
         });
-        if (filas) h += grupo(g.nombre) + filas;
+        if (filas) t += grupo(g.nombre) + filas;
       });
-      h += grupo("Nuestra valoración (0 a 10)");
-      h += filaNum("Nota media", prods.map(function (p) { return p.nota; }), "max", notaTxt);
+      t += grupo("Nuestra valoración (0 a 10)");
+      t += filaNum("Nota media", prods.map(function (p) { return p.nota; }), "max", function (v) { return cifraTxt(Number(v).toFixed(1), 1); }, true);
       c.ejes.forEach(function (ej) {
         var vals = prods.map(function (p) { return (p.na || []).indexOf(ej.id) >= 0 ? NA : p.punt[ej.id]; });
         if (vals.every(function (v) { return vacio(v) || v === NA; })) return;
-        h += filaNum(ej.etiqueta, vals, "max", function (v) { return v === 0 ? "No lo hace" : num(v); });
+        t += filaNum(ej.etiqueta, vals, "max", function (v) { return v === 0 ? "No lo hace" : cifraTxt(v, String(v).indexOf(".") >= 0 ? String(v).split(".")[1].length : 0); }, true);
       });
-      h += "</tbody></table></div>";
-      res.innerHTML = h;
-      // Si la tabla no cabe (móvil), se avisa de que se puede deslizar.
-      var caja = $(".tabla-comp-caja", res);
-      if (caja && caja.scrollWidth > caja.clientWidth + 4) {
-        var pista = document.createElement("p");
-        pista.className = "desliza";
-        pista.textContent = "Desliza la tabla hacia los lados para ver los " + prods.length + " productos.";
-        caja.parentNode.insertBefore(pista, caja);
-      }
-      $$("[data-quitar]", res).forEach(function (b) {
-        b.addEventListener("click", function () {
-          var id = b.getAttribute("data-quitar");
-          porDefecto = false;
-          elegidos = elegidos.filter(function (x) { return x !== id; });
-          var inp = $('input[value="' + id + '"]', selector);
-          if (inp) inp.checked = false;
-          pintar();
-        });
-      });
+      return t + "</tbody></table>";
     }
 
-    $$("[data-sec-tab]", raiz).forEach(function (b) {
-      b.addEventListener("click", function () { elegirSeccion(b.getAttribute("data-sec-tab")); });
+    /* ---------- cuadro de arriba: cuántos productos marcados ---------- */
+    function pintaStat() {
+      var n = elegidos.length, tot = deAp(apActual).length;
+      if (!$(".cx-stat-anillo", statCaja)) {
+        statCaja.innerHTML = '<div class="cx-stat-anillo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bx-pista" cx="32" cy="32" r="26"/><circle class="cx-arco-s" cx="32" cy="32" r="26"/></svg>' +
+          '<p class="cx-stat-n" data-stat-n></p></div><p class="t"><span data-stat-t></span><small data-stat-de></small></p>';
+        statCaja.hidden = false;
+      }
+      var b = $("[data-stat-n]", statCaja), antes = parseFloat(b.getAttribute("data-cifra")) || 0;
+      b.setAttribute("data-cifra", n);
+      if (!primera && anim && antes !== n) cuenta(b, 0, antes); else b.textContent = n;
+      $(".cx-arco-s", statCaja).style.strokeDashoffset = (CIRC_S * (1 - (tot ? Math.min(1, n / tot) : 0))).toFixed(2);
+      $("[data-stat-t]", statCaja).textContent = n === 1 ? "producto marcado" : "productos marcados";
+      $("[data-stat-de]", statCaja).textContent = "de " + tot + " en este apartado";
+    }
+
+    // Todo lo que cambia al elegir o quitar un producto. «completo»: apartado nuevo, se pinta de cero.
+    function pintar(completo) {
+      escribirHash();
+      var info = apartado(apActual), c = info ? cat(info.a.cat) : null;
+      // Un apartado con datos propios (Robots aspiradores, Barras de sonido) compara esos, no los de su categoría
+      if (c && info.a.grupos) c = { id: c.id, nombre: c.nombre, corto: c.corto, ejes: c.ejes, grupos: info.a.grupos };
+      if (!c) { res.innerHTML = '<p class="vacia">Aún no hay productos para comparar.</p>'; esqueleto = false; return; }
+      if (!esqueleto) armaRes();
+      var prods = elegidos.map(porId).filter(Boolean);
+      res.setAttribute("data-n", Math.min(prods.length, 2));
+      // chips y contadores
+      $$(".cx-chip input", selector).forEach(function (i) {
+        var idx = elegidos.indexOf(i.value);
+        i.checked = idx >= 0;
+        if (idx >= 0) i.parentNode.style.setProperty("--c", colorDe(idx)); else i.parentNode.style.removeProperty("--c");
+      });
+      if (nTxt) nTxt.textContent = prods.length + " de " + deAp(apActual).length;
+      pintaStat();
+      ejemploP.hidden = !porDefecto || prods.length < 2;
+      ejemploP.textContent = "Selección de ejemplo: marca o desmarca arriba los productos que quieras comparar.";
+      if (completo) cartasNuevas(prods); else cartasCambian();
+      pintaRadar(c, prods);
+      if (prods.length >= 2) {
+        medCaja.innerHTML = medHTML(prods);
+        tabCaja.innerHTML = tablaHTML(c, prods);
+        deslizaP.lastChild.textContent = "Desliza la tabla hacia los lados para ver los " + prods.length + " productos.";
+        $$(".cx-tabla", tabCaja).forEach(function (t) { cuentaDe(t, 220); });
+        cuentaDe(medCaja, 200);
+        pista();
+      }
+      if (vivo) vivo.textContent = prods.length + (prods.length === 1 ? " producto marcado" : " productos marcados");
+      if (!completo) { contarPestanas(); indTodo(true); }
+      primera = false;
+    }
+
+    function alterna(id) {
+      var i = elegidos.indexOf(id);
+      porDefecto = false;
+      if (i >= 0) elegidos.splice(i, 1); else elegidos.push(id);
+      pintar(false);
+    }
+
+    /* ---------- clics y teclado (de los botones y las casillas de siempre) ---------- */
+    raiz.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target : ev.target.parentNode, b;
+      if ((b = t.closest("[data-sec-tab]"))) return elegirSeccion(b.getAttribute("data-sec-tab"));
+      if ((b = t.closest("[data-ap-tab]"))) return elegirAp(b.getAttribute("data-ap-tab"), false);
+      if ((b = t.closest("[data-quitar]"))) return alterna(b.getAttribute("data-quitar"));
+      if (t.closest("[data-mas]")) {
+        var libre = $$(".cx-chip input", selector).filter(function (i) { return !i.checked; })[0];
+        selector.scrollIntoView({ behavior: anim ? "smooth" : "auto", block: "center" });
+        if (libre) setTimeout(function () { libre.focus({ preventScroll: true }); }, anim ? 450 : 0);
+      }
     });
+    raiz.addEventListener("change", function (ev) {
+      var i = ev.target;
+      if (!i.matches || !i.matches(".cx-chip input")) return;
+      if (i.checked !== (elegidos.indexOf(i.value) >= 0)) alterna(i.value);
+    });
+    raiz.addEventListener("mouseover", function (ev) {
+      var li = ev.target.closest && ev.target.closest(".cx-leg li"), rd = $(".cx-radar", raiz);
+      if (!rd) return;
+      $$(".cx-pol", rd).forEach(function (g) { g.classList.toggle("hl", !!li && g.getAttribute("data-id") === li.getAttribute("data-id")); });
+      rd.classList.toggle("hay-hl", !!li);
+    });
+    // Brillo que sigue al puntero en las tarjetas y botón con tirón (solo con ratón y sin «reducir movimiento»)
+    if (fino && anim) {
+      raiz.addEventListener("pointermove", function (ev) {
+        var c = ev.target.closest && ev.target.closest(".bx-card");
+        if (c) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (ev.clientX - r.left) + "px"); c.style.setProperty("--my", (ev.clientY - r.top) + "px"); }
+        var b = ev.target.closest && ev.target.closest("[data-mag]");
+        if (b) { var q = b.getBoundingClientRect(); b.style.transform = "translate(" + ((ev.clientX - q.left - q.width / 2) * 0.1).toFixed(1) + "px," + ((ev.clientY - q.top - q.height / 2) * 0.2).toFixed(1) + "px)"; }
+      });
+      raiz.addEventListener("pointerout", function (ev) { var b = ev.target.closest && ev.target.closest("[data-mag]"); if (b) b.style.transform = ""; });
+    }
+    // Línea de avance arriba
+    var prog = $("[data-cx-progreso]", raiz);
+    if (prog && anim) {
+      var pp = false;
+      var avance = function () {
+        if (pp) return;
+        pp = true;
+        raf(function () { pp = false; var h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0).toFixed(4) + ")"; });
+      };
+      window.addEventListener("scroll", avance, { passive: true });
+      avance();
+    }
 
     var copiar = $("[data-copiar]");
     if (copiar) copiar.addEventListener("click", function () {
-      var url = enlaceActual();
+      var url = enlaceActual(), tx = $("[data-copiar-t]", copiar) || copiar;
       function fallo() { window.prompt("Copia este enlace:", url); }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(url).then(function () {
-          copiar.textContent = "¡Enlace copiado!";
-          setTimeout(function () { copiar.textContent = "Copiar enlace de esta comparación"; }, 2500);
+          tx.textContent = "¡Enlace copiado!"; copiar.classList.add("hecho");
+          setTimeout(function () { tx.textContent = "Copiar enlace de esta comparación"; copiar.classList.remove("hecho"); }, 2500);
         }, fallo);
       } else fallo();
     });
+
+    $$("[data-sec-tab]", raiz).forEach(function (b) { b.setAttribute("data-nombre", b.textContent); });
 
     // Estado inicial: #c=ids  >  #ap=id  >  #sec=id  >  #cat=id (enlaces antiguos)  >  lo guardado  >  primer apartado
     if (!(DB.secciones || []).length) { res.innerHTML = '<p class="vacia">Aún no hay productos para comparar.</p>'; return; }
@@ -1899,5 +2323,10 @@
       (DB.secciones || []).forEach(function (s) { s.apartados.forEach(function (a) { if (!deCat && a.cat === h.cat) deCat = a.id; }); });
       elegirAp(deCat || DB.secciones[0].apartados[0].id, false);
     }
+    // Lo de arriba (cabecera, «Qué comparar», pie) entra con el CSS; lo de abajo espera.
+    revela($$(".rev", raiz).filter(function (el) { return !res.contains(el); }));
+    indTodo(true);
+    arranque = false;
+    setTimeout(function () { var e = $(".cx-elige", raiz); if (e) e.style.setProperty("--d", "0ms"); }, 2500);
   });
 })();

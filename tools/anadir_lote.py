@@ -83,7 +83,10 @@ def revisar(p, cats, tag, ids_usados, nombres_usados):
         err.append(f"video_url no válido (tiene que empezar por https://): {p['video_url']!r}")
     bloques = p.get("cuerpo_editorial") or []
     if not (4 <= len(bloques) <= 8) or not all(isinstance(b, dict) and b.get("titulo") and b.get("texto") for b in bloques):
-        err.append("la descripción tiene que ser de 4 a 8 apartados con emoji, título y texto")
+        err.append("la descripción tiene que ser de 4 a 8 apartados con título y texto")
+    quitados = [b.pop("emoji") for b in bloques if isinstance(b, dict) and "emoji" in b]  # sin emojis desde el 7/12/2026
+    if any(quitados):
+        avi.append("quitados los emojis de la descripción (ya no se usan)")
     for k in ("pros", "contras"):
         if not (2 <= len(p.get(k) or []) <= 5):
             avi.append(f"«{k}»: mejor 3 o 4")

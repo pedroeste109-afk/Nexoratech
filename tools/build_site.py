@@ -92,15 +92,16 @@ def num(v):
 
 
 def texto_parrafo(par):
-    """Un párrafo de «cuerpo_editorial»: texto suelto o {"emoji", "titulo", "texto"} (apartado con título)."""
+    """Un párrafo de «cuerpo_editorial»: texto suelto o {"titulo", "texto"} (apartado con título)."""
     if isinstance(par, dict):
         return " ".join(x for x in (par.get("titulo"), par.get("texto")) if x)
     return par
 
 
 def parrafo_html(par):
+    # Sin emojis desde el 7/12/2026 (REGLAS-DEL-PROYECTO, «Tono»): si un dato viejo trae «emoji», no se pinta.
     if isinstance(par, dict):
-        tit = " ".join(x for x in (par.get("emoji"), par.get("titulo")) if x)
+        tit = par.get("titulo") or ""
         return (f'<h3 class="editorial-titulo">{e(tit)}</h3>' if tit else "") + f'<p>{e(par.get("texto", ""))}</p>'
     return f"<p>{e(par)}</p>"
 
@@ -1465,7 +1466,7 @@ def resumen_datos(p, cat, n=8):
     return out
 
 
-def comparar_con_html(p, hermanos):
+def comparar_con_html(p, hermanos, clase="bloque"):
     """«Comparar»: este producto fijo y un buscador para añadir otros del mismo apartado.
     Sin JavaScript, cada sugerencia es un enlace directo al comparador."""
     if not hermanos:
@@ -1475,8 +1476,8 @@ def comparar_con_html(p, hermanos):
         f'<img src="{e(img_tarjeta(h))}" alt="" loading="lazy" width="40" height="40"><span>{e(h["nombre"])}</span>'
         f'<small>{nota_txt(media(h["_punt"]))}/10{(" · " + (e(euros(h["precio"])) if h.get("precio") else "—")) if PRECIOS else ""}</small></a></li>'
         for h in por_nota(hermanos))
-    return f"""<section class="bloque" id="comparar">
-      <h2>Comparar</h2>
+    return f"""<section class="{clase}" id="comparar">
+      <h2{' class="bx-t"' if clase != "bloque" else ""}>Comparar</h2>
       <p class="nota-pie">Añade otros del mismo apartado (hasta 3) y míralos lado a lado.</p>
       <div class="comparar-con" data-comparar-con="{e(p['id'])}">
         <div class="comparar-con-caja">
@@ -1490,45 +1491,303 @@ def comparar_con_html(p, hermanos):
     </section>"""
 
 
+# --------------------------------------------------------------------------- #
+# Ficha de producto, diseño «Bento vivo» (dibujo B, elegido por el propietario el 7/12/2026: «me gusta la b»).
+# Las explicaciones largas (para qué sirve, para quién es, análisis, glosario…) van en un desplegable cerrado
+# «Más detalles»; el JS (app.js, bloque «ficha-bento») solo añade animación y nunca esconde nada sin JS.
+# --------------------------------------------------------------------------- #
+
+BX_NUM = re.compile(r"^(\d+(?:,\d+)?)(?:\s+((?!.*(?: y | \+ |[,;/]))[^\d()]{1,22}))?$")  # sin «2,4 GHz y cable USB-C»
+BX_PRECIO = re.compile(r"\b(barat\w*|car[oa]s?|económic\w*|gama (alta|media|baja)|precios?|asequibles?|dinero|gast(?:ar|o|os|ando)|"
+                       r"rebaj\w*|coste\w*|costar|euros?|descuent\w*|ofertas?|ahorr\w*|pagar|pagas?)\b|€|\$", re.I)  # la web no habla de precio
+
+
+def bx_corto(texto, largo):
+    """Para un chip: texto entero si cabe; si no, corta en una pausa natural (coma, «y»…) SIN «…». El chip pasa a 2 líneas."""
+    if len(texto) <= largo:
+        return texto
+    pausas = [i for i in (texto.rfind(sep, 0, largo) for sep in ("; ", ", ", " y ", " + ", " (")) if i > 8]
+    return texto[:max(pausas)].rstrip(" ,;") if pausas else texto
+BX_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+BX_MENOS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>'
+
+
+def bx_rev(k):
+    """Retraso de entrada (escalonado) de lo que se ve nada más abrir la ficha."""
+    return f' style="--d:{min(k * 85, 680)}ms"'
+
+
+def bx_dec(texto):
+    """Número con coma -> (valor para data-cifra, decimales)."""
+    t = str(texto).replace(",", ".")
+    return t, (len(t.split(".")[1]) if "." in t else 0)
+
+
+def bx_cifras(p, cat):
+    """Hasta 4 tarjetas de cifras grandes con los datos clave. Las que empiezan por número cuentan hasta su valor;
+    si hay pocas, se completan con datos cortos de texto (hasta 3 en total)."""
+    nums, textos = [], []
+    for ic, etq, v in resumen_datos(p, cat, n=14):
+        if v == "—":
+            continue
+        m = BX_NUM.match(v)
+        if m:
+            nums.append((ic, etq, m))
+        elif len(v) <= 28:
+            textos.append((ic, etq, v))
+    lista = [(ic, etq, m, None) for ic, etq, m in nums[:4]]
+    for ic, etq, v in textos:
+        if len(lista) >= 3:
+            break
+        lista.append((ic, etq, None, v))
+    out = []
+    for i, (ic, etq, m, texto) in enumerate(lista):
+        ic = ic if ic in ICONOS else "info"
+        deco = f'<svg class="bx-deco" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-{ic}"/></svg>'
+        if m:
+            valor, dec = bx_dec(m.group(1))
+            unidad = (m.group(2) or "").strip()
+            peq = '<small class="bx-largo">' if len(unidad) > 6 else "<small>"
+            cifra = (f'<p class="bx-cifra"><b data-cifra="{e(valor)}" data-dec="{dec}">{e(m.group(1))}</b>'
+                     f'{peq + e(unidad) + "</small>" if unidad else ""}</p>')
+        else:
+            cifra = f'<p class="bx-cifra bx-texto"><b>{e(texto)}</b></p>'
+        impar = " bx-impar" if i == len(lista) - 1 and len(lista) % 2 else ""
+        out.append(f'<section class="bx-card bx-tile{impar} rev"{bx_rev(3 + i)}>{deco}<p class="bx-etiq">{e(etq)}</p>{cifra}'
+                   f'<span class="bx-barra-fina" aria-hidden="true"></span></section>')
+    return out
+
+
+def bx_nota(nota):
+    """Anillo de la nota: con nota, el arco llega hasta ella; sin nota, «—» y el motivo."""
+    if nota is not None:
+        desc = round(326.73 * (1 - nota / 10), 2)
+        num_ = f'<b data-cifra="{nota:.1f}" data-dec="1">{nota_txt(nota)}</b><small>sobre 10</small>'
+        pie = ""
+    else:
+        desc = 326.73
+        num_ = '<b class="sin-dato">—</b>'
+        pie = f'<p class="bx-sin">{e(SIN_VALORAR)}</p>'
+    return (f'<section class="bx-card bx-nota rev"{bx_rev(2)} aria-label="Nota del editor"><h2 class="bx-t">Nota del editor</h2>'
+            f'<div class="bx-anillo"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="bx-grad" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#0066cc"/></linearGradient></defs>'
+            f'<circle class="bx-pista" cx="60" cy="60" r="52"/><circle class="bx-arco" cx="60" cy="60" r="52" style="--off:{desc}"/></svg>'
+            f'<p class="bx-nota-num">{num_}</p></div>{pie}</section>')
+
+
+def bx_criterios(cat, punt, p):
+    """Barras de los criterios, con las mismas reglas que leyenda_html: «No aplica», «—» (sin valorar), «No lo hace»."""
+    filas = []
+    for k, ej in enumerate(cat["ejes"]):
+        v = punt[ej["id"]]
+        t = texto_criterio(p, ej, v)
+        if t in ("No aplica", "—"):
+            filas.append(f'<li class="{"no-aplica" if t == "No aplica" else "sin-nota"}" style="--k:{k}"><span>{e(ej["etiqueta"])}</span>'
+                         f'<b class="txt">{t}</b><i class="sin-barra" aria-hidden="true"></i></li>')
+        elif v == 0:
+            filas.append(f'<li style="--k:{k}"><span>{e(ej["etiqueta"])}</span><b class="txt">{t}</b><i style="--v:0" aria-hidden="true"></i></li>')
+        else:
+            valor, dec = bx_dec(v)
+            filas.append(f'<li style="--k:{k}"><span>{e(ej["etiqueta"])}</span><b data-cifra="{e(valor)}" data-dec="{dec}">{t}</b>'
+                         f'<i style="--v:{v / 10:.3f}" aria-hidden="true"></i></li>')
+    return (f'<section class="bx-card bx-crit rev"{bx_rev(2)} aria-label="Criterios"><h2 class="bx-t">Criterios</h2>'
+            f'<ul class="bx-barras">{"".join(filas)}</ul></section>')
+
+
+def bx_datos(p, cat):
+    """La ficha técnica completa en tabla limpia: (HTML de la tarjeta, ¿es corta?). Sin las explicaciones de cada palabra
+    técnica (van en «Más detalles»). Dato sin confirmar: «—»."""
+    specs = p.get("specs") or {}
+    por_tema = {}
+    for g in grupos_de(cat, p):
+        for c in g["campos"]:
+            por_tema.setdefault(CAMPOS_INFO.get(c["id"], ("info", "otros"))[1], []).append(c)
+    bloques, total = [], 0
+    for tid, nombre, _ic in TEMAS:
+        if tid not in por_tema:
+            continue
+        filas = []
+        for c in por_tema[tid]:
+            v = valor_campo(c, specs.get(c["id"]))
+            if BX_PRECIO.search(v) or BX_PRECIO.search(c["etiqueta"]):  # un importe o un dato de precio: solo en «Más detalles»
+                continue
+            filas.append(f'<div><dt>{e(c["etiqueta"])}</dt><dd{" class=sin-dato" if v == "—" else ""}>{e(v)}</dd></div>')
+        total += len(filas)
+        bloques.append((nombre, "".join(filas)))
+    if not bloques:
+        return "", True
+    corta = total <= 8
+    if corta:
+        cuerpo = '<dl class="bx-datos">' + "".join(f for _n, f in bloques) + "</dl>"
+    else:
+        cuerpo = '<div class="bx-temas">' + "".join(
+            f'<div class="bx-tema"><h3>{e(n)}</h3><dl class="bx-datos">{f}</dl></div>' for n, f in bloques) + "</div>"
+    return (f'<section class="bx-card bx-ficha-t{"" if corta else " bx-ancho"} rev" aria-label="Datos"><h2 class="bx-t">Datos</h2>{cuerpo}</section>'), corta
+
+
+def bx_pros_contras(p, corta):
+    def chips(lista, clase, ico, k0):
+        return (f'<ul class="bx-chips {clase}">' + "".join(f'<li style="--k:{k0 + i}">{ico}{e(x)}</li>' for i, x in enumerate(lista)) + "</ul>")
+    pros = [x for x in (p.get("pros") or []) if not BX_PRECIO.search(x)]
+    contras = [x for x in (p.get("contras") or []) if not BX_PRECIO.search(x)]
+    if not pros and not contras:
+        return ""
+    cols = ""
+    if pros:
+        cols += f'<div><h2 class="bx-t">A favor</h2>{chips(pros, "bx-pro", BX_CHECK, 0)}</div>'
+    if contras:
+        cols += f'<div><h2 class="bx-t">En contra</h2>{chips(contras, "bx-con", BX_MENOS, len(pros))}</div>'
+    return (f'<section class="bx-card bx-pc{"" if corta else " bx-ancho"} rev" aria-label="A favor y en contra">'
+            f'<div class="bx-pc-dentro">{cols}</div></section>')
+
+
+def bx_parecido(s, etiqueta, p, cat, k):
+    nota_s = media(s["_punt"])
+    img = img_tarjeta(s)
+    chips = "".join(f'<li title="{e(largo)}: {e(entero)}">{e(bx_corto(entero, 30))}</li>'
+                    for _ic, _etq, _corto, entero, largo in datos_clave(s, cat) if entero != "—" and not BX_PRECIO.search(entero))
+    chips = "".join(re.findall(r"<li .*?</li>", chips)[:2])
+    nota_html = (f'<span class="bx-par-nota">{nota_txt(nota_s)}<small>/10</small></span>' if nota_s is not None
+                 else '<span class="bx-par-nota sin-dato" title="Sin nota todavía">—</span>')
+    vs = (f'<a class="bx-par-vs" href="comparador.html#c={e(p["id"])},{e(s["id"])}">Comparar con este</a>'
+          if s.get("subcategoria") == p.get("subcategoria") else "")
+    return (f'<article class="bx-card bx-par rev"><div class="bx-par-img"><img src="{e(img)}" alt="" loading="lazy" width="760" height="760">'
+            f'<span class="bx-par-etq">{e(etiqueta)}</span></div>'
+            f'<div class="bx-par-cuerpo"><div class="bx-par-cab"><h3>{e(s["nombre"])}</h3>{nota_html}</div>'
+            f'{f"<ul class=bx-par-chips>{chips}</ul>" if chips else ""}'
+            f'<p class="bx-par-ir"><a class="bx-par-enlace" href="producto-{e(s["id"])}.html">Ver ficha <span class="bx-flecha" aria-hidden="true">→</span></a>{vs}</p>'
+            f'</div></article>')
+
+
+def glosario_filas(p):
+    """Palabras técnicas de esta ficha: [(palabra, explicación)] por orden alfabético."""
+    partes = [p.get("resumen", ""), p.get("destacado_editorial", ""), p.get("para_que", ""),
+              " ".join(texto_parrafo(x) for x in p.get("cuerpo_editorial", [])), " ".join(p.get("pros", [])), " ".join(p.get("contras", [])),
+              " ".join(str(v) for v in (p.get("specs") or {}).values()),
+              " ".join(str(v) for v in (p.get("specs_extra") or {}).values())]
+    texto = " ".join(partes)
+    usadas = [t for t in GLOSARIO if re.search(r"(?<![\w-])" + re.escape(t) + r"(?!\w)", texto)]
+    return [(t, GLOSARIO[t]) for t in sorted(usadas, key=str.lower)]
+
+
+def rel_fuente(url):
+    """Un enlace de fuente a Amazon lleva el mismo «rel» que los botones de compra."""
+    return "sponsored nofollow noopener" if re.match(r"https://([a-z0-9-]+\.)*amazon\.es/", str(url)) else "noopener"
+
+
+def bx_mas_detalles(p, cat, punt):
+    """Desplegable CERRADO con todos los textos largos (para que Amazon y Google vean contenido propio)."""
+    sec = []
+    if p.get("para_que"):
+        sec.append(("Para qué sirve", f'<p>{e(p["para_que"])}</p>'))
+    if p.get("ideal_para") or p.get("no_ideal_para"):
+        sec.append(("Para quién es",
+                    (f'<p class="ideal"><strong>Ideal para:</strong> {e(p["ideal_para"])}</p>' if p.get("ideal_para") else "")
+                    + (f'<p class="no-ideal"><strong>No es para ti si:</strong> {e(p["no_ideal_para"])}</p>' if p.get("no_ideal_para") else "")))
+    if p.get("cuerpo_editorial"):
+        cuerpo = "".join(parrafo_html(par) for par in p["cuerpo_editorial"]).replace('<h3 class="editorial-titulo">', '<h4 class="editorial-titulo">').replace("</h3>", "</h4>")
+        sec.append(("Nuestro análisis", f'<div class="editorial">{cuerpo}</div>'))
+    extra = p.get("specs_extra") or {}
+    if extra:
+        sec.append(("Otros datos", "<dl>" + "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in extra.items()) + "</dl>"))
+    gl = glosario_filas(p)
+    if gl:
+        sec.append(("Explicación de palabras técnicas", '<dl class="criterios">' + "".join(f"<dt>{e(t)}</dt><dd>{e(x)}</dd>" for t, x in gl) + "</dl>"))
+    aviso_na = ""
+    if p.get("no_aplica"):
+        aviso_na += " «No aplica»: criterio que no tiene sentido para este producto; no cuenta en la nota."
+    if punt.get("calidad_precio") is None and p.get("precio") is None:
+        aviso_na += " Mientras no esté confirmado lo que cuesta, la calidad-precio no se puntúa."
+    sec.append(("¿Qué mide cada criterio?",
+                f'{criterios_html(cat)}<p class="nota-pie">Puntuaciones de 0 a 10, comparables entre productos de la misma categoría.{e(aviso_na)} '
+                f'<a href="como-elegimos.html">Cómo puntuamos</a>.</p>'))
+    sec.append(("Datos que faltan", '<p class="nota-pie">«—» significa que no hemos podido confirmar ese dato en una fuente fiable.</p>'))
+    fuentes = "".join(
+        f'<li><a href="{e(f["url"])}" target="_blank" rel="{rel_fuente(f["url"])}">{e(f["titulo"])}</a></li>' for f in p.get("fuentes", []))
+    if fuentes:
+        sec.append(("De dónde salen los datos", f'<ul class="fuentes">{fuentes}</ul>'))
+    cuerpo = "".join(f'<section class="bx-mas-sec"><h3>{e(t)}</h3>{c}</section>' for t, c in sec)
+    # Va dentro de la rejilla, justo después de «A favor / En contra» y antes de «Comparar» (propietario, 7/12/2026).
+    return (f'<details class="bx-card bx-mas" data-mas><summary>Más detalles'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>'
+            f'<div class="bx-mas-cuerpo">{cuerpo}</div></details>')
+
+
 def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
     punt = p["_punt"]
     nota = media(punt)
     imgs = p["_imgs"]
-    galeria_main = f'<img class="galeria-main" src="{e(imgs[0])}" alt="{e(p.get("alt") or p["nombre"])}" width="800" height="600" fetchpriority="high" data-galeria-main>'
+    specs = p.get("specs") or {}
+    alt = e(p.get("alt") or p["nombre"])
     thumbs = ""
     if len(imgs) > 1:
         thumbs = '<ul class="galeria-mini">' + "".join(
             f'<li><button type="button" data-galeria-src="{e(src)}" aria-label="Ver foto {i}"><img src="{e(src)}" alt="" loading="lazy" width="160" height="120"></button></li>'
             for i, src in enumerate(imgs, 1)) + "</ul>"
-    extra = p.get("specs_extra") or {}
-    extra_html = ""
-    if extra:
-        extra_html = '<details class="specs-extra"><summary>Otros datos</summary><dl>' + "".join(
-            f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in extra.items()) + "</dl></details>"
-    leyenda = leyenda_html(cat, punt, p)
-    aviso_na = ""
-    if p.get("no_aplica"):
-        aviso_na = " «No aplica»: criterio que no tiene sentido para este producto; no cuenta en la nota."
-    if punt.get("calidad_precio") is None and p.get("precio") is None:
-        aviso_na += " Sin precio confirmado no valoramos la calidad-precio."
-    cuerpo_ed = "".join(parrafo_html(par) for par in p.get("cuerpo_editorial", []))
-    pros = "".join(f"<li>{e(x)}</li>" for x in p.get("pros", []))
-    contras = "".join(f"<li>{e(x)}</li>" for x in p.get("contras", []))
-    fuentes = "".join(f'<li><a href="{e(f["url"])}" target="_blank" rel="noopener">{e(f["titulo"])}</a></li>' for f in p.get("fuentes", []))
-    # Alternativas: cada una con su motivo (sale solo de datos confirmados) y un enlace
-    # para compararla cara a cara con este producto.
-    sim_html = ""
-    for s, etiqueta, motivo in similares:
-        cara = (f'<a class="alternativa-vs" href="comparador.html#c={e(p["id"])},{e(s["id"])}">'
-                f'{icono("vs")}Comparar con este cara a cara</a>' if s.get("subcategoria") == p.get("subcategoria") else "")
-        sim_html += (f'<div class="alternativa"><p class="alternativa-etiqueta"><b>{e(etiqueta)}</b>'
-                     f'{f"<span>{e(motivo)}</span>" if motivo else ""}</p>'
-                     f'{tarjeta(s, cat, {"punt": s["_punt"]})}{cara}</div>')
+    tipo = specs.get("tipo")
+    tipo = bx_corto(tipo.strip(), 34) if isinstance(tipo, str) and tipo.strip() and tipo != "—" else ""
+    ic_tipo = CAMPOS_INFO.get("tipo", ("tipo",))[0]
+    destacado = (p.get("destacado_editorial") or "").strip()
+    if BX_PRECIO.search(destacado):  # «El más barato…»: la web no habla de precio; el chip se omite (el dato no se toca)
+        destacado = ""
+    chips_foto = (f'<span class="bx-flota bx-f1"><b aria-hidden="true"></b>{e(destacado)}</span>' if destacado else "") + (
+        f'<span class="bx-flota bx-f2">{icono(ic_tipo)}{e(tipo)}</span>' if tipo else "")
+    foto = (f'<section class="bx-card bx-foto{" bx-con-mini" if thumbs else ""} rev"{bx_rev(2)} data-foto aria-label="Fotos del producto">'
+            f'<div class="bx-plato" data-plato><span class="bx-malla" aria-hidden="true"></span>'
+            f'<img class="bx-img" src="{e(imgs[0])}" alt="{alt}" width="760" height="760" fetchpriority="high" data-galeria-main>'
+            f'<span class="bx-brillo" aria-hidden="true"></span></div><span class="bx-sombra" aria-hidden="true"></span>'
+            f'{chips_foto}{thumbs}</section>')
+
     aviso_ej = ('<p class="aviso-ejemplo">Producto de ejemplo para enseñar cómo queda la web. Revisa los datos antes de publicarla.</p>'
                 if p.get("ejemplo") else "")
     video = ""
     if p.get("video_url"):
-        video = f'<p><a class="btn btn-sec" href="{e(p["video_url"])}" target="_blank" rel="noopener">Ver nuestro vídeo{ICONO_EXT}</a></p>'
+        video = f'<p class="bx-video"><a class="btn btn-sec" href="{e(p["video_url"])}" target="_blank" rel="noopener">Ver nuestro vídeo{ICONO_EXT}</a></p>'
+    marca, variante = p.get("marca", ""), p.get("variante")
+    linea_marca = " · ".join(x for x in (marca, variante) if x)
+    marca_html = (f'<p class="bx-marca rev">{e(marca)}{f"<i aria-hidden=true></i><span>{e(variante)}</span>" if marca and variante else (e(variante) if variante else "")}</p>'
+                  if linea_marca else "")
+    regalo = chapa_regalo(p)
+    largo = len(p["nombre"])
+    tam = "" if largo <= 18 else " bx-h1-m" if largo <= 28 else " bx-h1-l"
+    h1 = f'<h1 class="bx-h1{tam}">{bx_palabras(p["nombre"])}</h1>'
+    sec_comparar = f'<a class="btn btn-sec btn-grande bx-btn-sec" href="comparador.html#c={e(p["id"])}" data-comparar="{e(p["id"])}" data-cat="{e(cat["id"])}">+ Añadir al comparador</a>'
+    cabecera = f"""<header class="bx-cab">
+    <div>
+      {marca_html}
+      {h1}
+      {aviso_ej}
+      {f'<p class="bx-regalo">{regalo}</p>' if regalo else ''}
+    </div>
+    <div class="bx-acc rev"{bx_rev(1)}>
+      <div class="bx-acc-fila">{boton_amazon_gotas(p)}{sec_comparar}</div>
+      {bloque_versiones(p)}
+      <p class="bx-aviso">Enlace de afiliado: si compras, ganamos una pequeña comisión sin coste extra para ti.</p>
+      {video}
+    </div>
+  </header>"""
+
+    cifras = "".join(bx_cifras(p, cat))
+    n_cifras = cifras.count("bx-card bx-tile")
+    datos, corta = bx_datos(p, cat)
+    comparar = comparar_con_html(p, hermanos, clase="bx-card bx-comp bx-ancho rev")
+    cta = (f'<section class="bx-card bx-cta rev" aria-label="Ver precio en Amazon"><span class="bx-cta-orbe" aria-hidden="true"></span>'
+           f'<p class="bx-cta-t">{f"<small>{e(linea_marca)}</small>" if linea_marca else ""}{e(p["nombre"])}</p>'
+           f'<div class="bx-acc-fila">{boton_amazon_gotas(p)}{sec_comparar}</div></section>')
+    grid = f"""<div class="bx-grid bx-n{n_cifras}">
+    {foto}
+    {bx_nota(nota)}
+    {bx_criterios(cat, punt, p)}
+    {cifras}
+    {datos}
+    {bx_pros_contras(p, corta)}
+    {bx_mas_detalles(p, cat, punt)}
+    {comparar}
+    {cta}
+  </div>"""
+    sim = "".join(bx_parecido(s, etq, p, cat, i) for i, (s, etq, _motivo) in enumerate(similares))
+    sim_html = (f'<section class="envoltura bx-sim" aria-labelledby="bx-sim-t"><h2 id="bx-sim-t">Parecidos</h2>'
+                f'<div class="bx-sim-grid">{sim}</div></section>' if sim else "")
     ld = {
         "@context": "https://schema.org", "@type": "Product",
         "name": p["nombre"], "brand": {"@type": "Brand", "name": p.get("marca", "")},
@@ -1543,106 +1802,27 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
                    } if nota is not None else None,
     }
     ld = {k: v for k, v in ld.items() if v is not None}
-    # Menú de partes de la ficha (fijo arriba al bajar), resumen y columna de precio
-    temas_pres = [(t, n) for t, n, _ in TEMAS
-                  if any(CAMPOS_INFO.get(c["id"], ("info", "otros"))[1] == t for g in grupos_de(cat, p) for c in g["campos"])]
-    partes = ([("resumen", "Resumen")] + [("tema-" + t, n) for t, n in temas_pres] + [("analisis", "Análisis")]
-              + ([("comparar", "Comparar")] if hermanos else []))
-    ficha_nav = ('<nav class="ficha-nav" aria-label="Partes de la ficha" data-ficha-nav><div class="ficha-nav-dentro envoltura">'
-                 + "".join(f'<a href="#{i}">{e(n)}</a>' for i, n in partes) + "</div></nav>")
-    celdas = "".join(f'<li>{icono(ic)}<b{" class=sin-dato" if v == "—" else ""}>{e(valor_corto(v, 34))}</b><small>{e(etq)}</small></li>'
-                     for ic, etq, v in resumen_datos(p, cat))
-    radar = radar_svg(cat["ejes"], [(p["nombre"], punt, "#0066cc")], tam=300) if len(cat["ejes"]) >= 3 else ""
-    lateral = f"""<aside class="precio-lateral" aria-label="Precio en Amazon">
-    {f'<p class="precio-lateral-titulo">{icono("euro")}Precio en Amazon</p>' if PRECIOS else ""}
-    {bloque_precio(p, grande=True)}
-    {boton_amazon_gotas(p)}
-    <a class="btn btn-sec" href="comparador.html#c={e(p['id'])}" data-comparar="{e(p['id'])}" data-cat="{e(cat['id'])}">Añadir al comparador</a>
-    <p class="mini-aviso">Solo enlazamos a Amazon.es. El precio es orientativo: el válido es el que ves en Amazon al comprar. Enlace de afiliado.</p>
-  </aside>"""
     cuerpo = f"""
+<div class="bx" data-bx>
+<div class="bx-progreso" data-bx-progreso aria-hidden="true"></div>
 <nav class="migas envoltura" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{seccion_de(p)['id']}.html">{e(seccion_de(p)['corto'])}</a> › {migas_apartado(p, cat)}<span>{e(p['nombre'])}</span></nav>
-<article class="ficha envoltura" data-ficha="{e(p['id'])}">
-  <div class="ficha-top">
-    <section class="galeria" aria-label="Fotos">{galeria_main}{thumbs}</section>
-    <header class="ficha-cabecera">
-      <h1>{e(p['nombre'])}</h1>
-      <p class="ficha-marca">{e(p.get('marca',''))}{' · ' + e(p['variante']) if p.get('variante') else ''}</p>
-      {aviso_ej}
-      {f'<p class="ficha-regalo">{chapa_regalo(p)}</p>' if chapa_regalo(p) else ''}
-      <p class="ficha-destacado">{e(p.get('destacado_editorial',''))}</p>
-      {f'<p class="ficha-paraque"><strong>Para qué sirve:</strong> {e(p["para_que"])}</p>' if p.get('para_que') else ''}
-      {f'<div class="ficha-nota"><span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span></div>' if nota is not None else f'<div class="ficha-nota"><span class="nota nota-grande sin-dato">—</span><span>{SIN_VALORAR}</span></div>'}
-      {bloque_precio(p, grande=True)}
-      <div class="ficha-acciones">
-        {boton_amazon_gotas(p)}
-        <a class="btn btn-sec" href="comparador.html#c={e(p['id'])}" data-comparar="{e(p['id'])}" data-cat="{e(cat['id'])}">+ Añadir al comparador</a>
-      </div>
-      {bloque_versiones(p)}
-      <p class="mini-aviso">Enlace de afiliado: si compras, ganamos una pequeña comisión sin coste extra para ti.</p>
-      {video}
-    </header>
-  </div>
-
-  {ficha_nav}
-  <div class="ficha-cuerpo-con-lateral">
-  <div class="ficha-cuerpo">
-    <section class="bloque bloque-radar" id="resumen">
-      <h2>Resumen</h2>
-      <div class="resumen">
-        <div class="resumen-nota"><p>{f'<span class="nota nota-grande">{nota_txt(nota)}<small>/10</small></span><span>Nota del editor</span>' if nota is not None else f'<span class="nota nota-grande sin-dato">—</span><span>{SIN_VALORAR}</span>'}</p>{radar}</div>
-        <ul class="resumen-datos">{celdas}</ul>
-      </div>
-      <h3 class="resumen-sub">Valoración por criterio</h3>
-      <ul class="radar-leyenda leyenda-ficha">{leyenda}</ul>
-      <p class="nota-pie">Puntuaciones de 0 a 10, comparables entre productos de la misma categoría.{aviso_na} <a href="como-elegimos.html">Cómo puntuamos</a>.</p>
-      <details class="specs-extra criterios-det"><summary>¿Qué mide cada criterio?</summary>{criterios_html(cat)}</details>
-    </section>
-
-    <section class="bloque">
-      <h2>Para quién es</h2>
-      <p class="ideal"><strong>Ideal para:</strong> {e(p.get('ideal_para',''))}</p>
-      {f'<p class="no-ideal"><strong>No es para ti si:</strong> {e(p["no_ideal_para"])}</p>' if p.get('no_ideal_para') else ''}
-    </section>
-
-    <section class="bloque" id="analisis">
-      <h2>Nuestro análisis</h2>
-      <div class="editorial">{cuerpo_ed}</div>
-      <div class="pros-contras">
-        <div class="pros"><h3>A favor</h3><ul>{pros}</ul></div>
-        <div class="contras"><h3>En contra</h3><ul>{contras}</ul></div>
-      </div>
-    </section>
-
-    <section class="bloque">
-      <h2>Ficha técnica</h2>
-      <p class="nota-pie">Los datos van agrupados por temas. Debajo de cada palabra técnica tienes una explicación corta.</p>
-      {temas_html(p, cat)}
-      {extra_html}
-      {glosario_html(p)}
-      <p class="nota-pie">«—» significa que no hemos podido confirmar ese dato en una fuente fiable.</p>
-      {f'<p class="nota-pie">De dónde salen los datos:</p><ul class="fuentes">{fuentes}</ul>' if fuentes else ''}
-    </section>
-    <!-- «Qué dicen los análisis» quitado (propietario, 4/12/2026): la web solo da datos y la nota final. -->
-
-
-    {comparar_con_html(p, hermanos)}
-
-    <div class="cta-final">
-      <div><strong>{e(p['nombre'])}</strong>{bloque_precio(p)}</div>
-      {boton_amazon_gotas(p)}
-    </div>
-    {FILTRO_GOTAS}
-  </div>
-  {lateral}
-  </div>
+<article class="ficha envoltura bx-ficha" data-ficha="{e(p['id'])}">
+  {cabecera}
+  {grid}
+  {FILTRO_GOTAS}
 </article>
-{f'<section class="envoltura bloque-similares"><h2>Alternativas a {e(p["nombre"])}</h2><p class="nota-pie">Elegidas solo con la nota{" y el precio confirmados" if PRECIOS else ""}. Pulsa «Comparar con este» para ver los dos lado a lado.</p><div class="rejilla rejilla-alternativas">{sim_html}</div></section>' if sim_html else ''}
-<div class="barra-movil">{bloque_precio(p)}{boton_amazon(p, "btn btn-amazon")}</div>
+{sim_html}
+<div class="barra-movil bx-barra">{boton_amazon(p, "btn btn-amazon btn-grande")}</div>
+</div>
 """
     desc = f"{p['nombre']}: análisis, ficha técnica, gráfico de valoración, pros y contras. {p.get('resumen','')}"[:158]
     return pagina(f"{p['nombre']}: análisis y ficha técnica | {sitio['nombre']}", desc, cuerpo, sitio, cats,
                   canonical=f"producto-{p['id']}.html", activo=seccion_de(p)["id"], jsonld=ld)
+
+
+def bx_palabras(texto):
+    """El título, palabra a palabra, para que entren una tras otra."""
+    return " ".join(f'<span class="pal" style="--w:{i}">{e(w)}</span>' for i, w in enumerate(texto.split()))
 
 
 def alternativas(p, mismos, n=3):
@@ -1701,8 +1881,8 @@ def migas_apartado(p, cat):
 
 
 def por_nota(prods):
-    """Mejor nota primero; a igual nota, el más barato; sin nota, al final."""
-    return sorted(prods, key=lambda p: (-(media(p["_punt"]) or -1), p.get("precio") is None, p.get("precio") or 0))
+    """Mejor nota primero; a igual nota, el más barato y, al final, por id (orden estable); sin nota, al final."""
+    return sorted(prods, key=lambda p: (-(media(p["_punt"]) or -1), p.get("precio") is None, p.get("precio") or 0, p.get("id") or ""))
 
 
 def apartados_con_productos(sec, prods, cats):
@@ -2411,15 +2591,10 @@ def pag_apartado(sec, s, cat, prods, aps, sitio, cats, guias):
     g_html = "".join(f'<a class="guia-enlace mas" href="guia-{e(g["slug"])}.html">Leer la guía: {e(g["titulo"])}</a>'
                      for g in guias if g["categoria"] == cat["id"])
     intro = s.get("intro") or cat.get("intro") or sec["intro"]
+    migas = (f'<a href="index.html">Inicio</a> › <a href="categoria-{e(sec["id"])}.html">{e(sec["corto"])}</a> › '
+             f'<span>{e(s["nombre"])}</span>')
     cuerpo = f"""
-<section class="cabeza-banda">
-  <nav class="migas envoltura-ancha" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{e(sec['id'])}.html">{e(sec['corto'])}</a> › <span>{e(s['nombre'])}</span></nav>
-  <div class="envoltura-ancha cabeza-banda-dentro">
-    <h1>{e(s['nombre'])}</h1>
-    <div class="cabeza-banda-texto"><p class="entradilla">{e(intro)}</p>{g_html}{consejo_amigo(s['id'])}</div>
-  </div>
-  <div class="envoltura-ancha">{subcats_html(sec, url_apartado(s['id'], sec))}</div>
-</section>
+{cabeza_sec(sec, s['nombre'], intro, prods, migas=migas, extra=g_html + consejo_amigo(s['id']))}
 {listado_apartado(s, cat, prods, sec, otros=aps)}"""
     titulo = f"{s['nombre']}: comparativa con filtros | {sitio['nombre']}"
     return pagina(titulo, intro[:158], cuerpo, sitio, cats, canonical=url_apartado(s["id"], sec), activo=sec["id"])
@@ -2434,13 +2609,7 @@ def pag_seccion(sec, prods, sitio, cats, guias):
     url = f"categoria-{sec['id']}.html"
     if not prods:
         cuerpo = f"""
-<section class="cabeza-banda">
-  <div class="envoltura-ancha cabeza-banda-dentro">
-    <h1>{e(sec['nombre'])}</h1>
-    <div class="cabeza-banda-texto"><p class="entradilla">{e(sec['intro'])}</p></div>
-  </div>
-  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
-</section>
+{cabeza_sec(sec, sec['nombre'], sec['intro'], migas=migas_sec(sec), chips=subcats_html(sec, url))}
 <section class="envoltura">
   <div class="vacia"><p><strong>Próximamente.</strong> Estamos preparando esta categoría: muy pronto tendrás aquí las primeras comparativas.</p>{mientras_tanto(cats)}</div>
 </section>"""
@@ -2450,24 +2619,12 @@ def pag_seccion(sec, prods, sitio, cats, guias):
     if len(aps) == 1:
         s, cat, suyos = aps[0]
         cuerpo = f"""
-<section class="cabeza-banda" id="ap-{e(s['id'])}">
-  <div class="envoltura-ancha cabeza-banda-dentro">
-    <h1>{e(sec['nombre'])}</h1>
-    <div class="cabeza-banda-texto"><p class="entradilla">{e(sec['intro'])}</p>{g_html}{consejo_amigo(sec['id'])}</div>
-  </div>
-  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
-</section>
+{cabeza_sec(sec, sec['nombre'], sec['intro'], suyos, migas=migas_sec(sec), extra=g_html + consejo_amigo(sec['id']), id_sec="ap-" + s['id'])}
 {listado_apartado(s, cat, suyos, sec)}"""
         return pagina(titulo, sec["intro"][:158], cuerpo, sitio, cats, canonical=f"categoria-{sec['id']}.html", activo=sec["id"])
     todos = [p for _, _, suyos in aps for p in suyos]
     cuerpo = f"""
-<section class="cabeza-banda">
-  <div class="envoltura-ancha cabeza-banda-dentro">
-    <h1>{e(sec['nombre'])}</h1>
-    <div class="cabeza-banda-texto"><p class="entradilla">{e(sec['intro'])}</p>{g_html}{consejo_amigo(sec['id'])}</div>
-  </div>
-  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
-</section>
+{cabeza_sec(sec, sec['nombre'], sec['intro'], todos, migas=migas_sec(sec), extra=g_html + consejo_amigo(sec['id']))}
 {listado_apartado(aps[0][0], aps[0][1], todos, sec, aps=aps)}"""
     return pagina(titulo, sec["intro"][:158], cuerpo, sitio, cats, canonical=f"categoria-{sec['id']}.html", activo=sec["id"])
 
@@ -2525,49 +2682,140 @@ def subcats_html(sec, url_actual=""):
     return f'<nav class="apartados" data-subcats aria-label="Subcategorías de {e(sec["corto"])}">{"".join(piezas)}</nav>'
 
 
-def mega_html():
-    """Menú de categorías (opción 1 del dibujo aprobado el 5/12/2026): las 12 a la izquierda y, al pasar por una,
-    sus subcategorías a la derecha. En el móvil, primero las 12 y luego las de la elegida (app.js, safe("menu"))."""
+def foto_menu(prods):
+    """El mejor valorado de una lista que tiene foto propia (el mismo orden que «Mejor nota» del listado); si
+    ninguno tiene nota, el primero con foto. None si no hay foto."""
+    for p in con_foto_y_nota(prods) + por_nota(prods):
+        if not p["_imgs"][0].endswith("-pendiente.svg"):
+            return p
+    return None
+
+
+def mega_columnas(sec):
+    """Las subcategorías de una categoría en columnas: [(título o "", [(entrada, n)])] según sus separadores
+    «grupo» (sin separador, una sola columna), y las que no tienen productos aparte, para «Próximamente»."""
+    grupos, vacias = [("", [])], []
+    for x in sec["_entradas"]:
+        if "grupo" in x:
+            grupos.append((x["grupo"], []))
+            continue
+        n = CUENTA.get(id_entrada(x), 0)
+        (grupos[-1][1] if n else vacias).append((x, n))
+    return [g for g in grupos if g[1]], vacias
+
+
+def mega_html(productos):
+    """Menú de categorías (opción 3 del dibujo, 7/12/2026): a la izquierda las 12 como tarjetas con tinte y la foto
+    de su mejor valorado sobre blanco; a la derecha, la categoría elegida con sus subcategorías en columnas (según
+    sus grupos) y, abajo y en gris, las que aún no tienen productos. En el móvil, primero las 12 y luego las de la
+    elegida (app.js, safe("menu")). Las fotos llevan `data-src` y no `src`: Chrome baja las `loading=lazy` de un menú escondido si
+    la hoja de estilos aún no ha llegado al leer la página; app.js les pone el `src` la primera vez que se abre el menú."""
     izq, der = [], []
-    for s in SECCIONES:
+    for k, s in enumerate(SECCIONES):
         tinta = tinte_seccion(s["id"])
-        izq.append(f'<li><a class="mega-cat" href="categoria-{e(s["id"])}.html" data-mega-cat="{e(s["id"])}" style="{tinta}">'
-                   f'<span class="mega-punto" aria-hidden="true"></span><span>{e(s["corto"])}</span>'
-                   f'<span class="mega-flecha" aria-hidden="true">›</span></a></li>')
-        subs = []
-        for x in s["_entradas"]:
-            if "grupo" in x:
-                subs.append(f'<li class="mega-grupo">{e(x["grupo"])}</li>')
-                continue
-            n = CUENTA.get(id_entrada(x), 0)
-            if n:
-                subs.append(f'<li><a href="{e(url_entrada(x))}">{e(nombre_entrada(x))}<span class="mega-n">{n}</span></a></li>')
-            else:
-                subs.append(f'<li><a class="mega-pronto" href="{e(url_entrada(x))}">{e(nombre_entrada(x))}'
-                            f'<span class="etq-pronto">Pronto</span></a></li>')
         n = s.get("_n", 0)
-        ver = (f'<a class="mas" href="categoria-{e(s["id"])}.html">Ver {"el producto" if n == 1 else f"los {n} productos"}'
-               f' de {e(minuscula(s["corto"]))}</a>' if n else '<p class="mega-nada">Próximamente</p>')
+        top = foto_menu([p for p in productos if seccion_de(p) is s]) if n else None
+        if top:
+            foto = (f'<span class="mega-foto"><img data-src="{e(top["_imgs"][0])}" alt="{e(top["nombre"])}" width="800" height="800" '
+                    f'loading="lazy" decoding="async"></span>')
+        else:
+            foto = '<span class="mega-foto mega-foto-vacia" aria-hidden="true"><span class="mega-punto"></span></span>'
+        cuenta = "Pronto" if not n else "1 producto" if n == 1 else f"{n} productos"
+        izq.append(f'<li style="--k:{k}"><a class="mega-cat{"" if n else " mega-cat-pronto"}" href="categoria-{e(s["id"])}.html" '
+                   f'data-mega-cat="{e(s["id"])}" style="{tinta}" aria-label="{e(s["corto"])}, {e(cuenta.lower())}">{foto}'
+                   f'<span class="mega-cat-nombre">{e(s["corto"])}</span><span class="mega-cat-n">{cuenta}</span></a></li>')
+        grupos, vacias = mega_columnas(s)
+        cols = ""
+        if grupos:
+            bloques = []
+            for titulo, lista in grupos:
+                etq = f'<h3 class="mega-g-etq">{e(titulo)}</h3>' if titulo else '<div class="mega-g-etq" aria-hidden="true"></div>'
+                lis = "".join(f'<li><a href="{e(url_entrada(x))}"><span>{e(nombre_entrada(x))}</span>'
+                              f'<span class="mega-n">{m}</span></a></li>' for x, m in lista)
+                bloques.append(f'<div class="mega-g">{etq}<ul class="mega-subs">{lis}</ul></div>')
+            cols = f'<div class="mega-grupos mega-g{min(len(grupos), 3)}">{"".join(bloques)}</div>'
+        pronto = ""
+        if vacias:
+            enl = "".join(f'<a href="{e(url_entrada(x))}">{e(nombre_entrada(x))}</a>' for x, _m in vacias)
+            pronto = f'<p class="mega-pronto"><span class="mega-pronto-etq">Próximamente</span><span class="mega-pronto-lista">{enl}</span></p>'
+        ver = (f'<a class="mas mega-mas" href="categoria-{e(s["id"])}.html">Ver {"el producto" if n == 1 else f"los {n} productos"}'
+               f' de {e(minuscula(s["corto"]))}</a>' if n else
+               '<p class="mega-nada">Próximamente: todavía no hay productos en esta categoría.</p>')
         der.append(f'<div class="mega-panel" id="mega-{e(s["id"])}" data-mega-panel="{e(s["id"])}" style="{tinta}" hidden>'
                    f'<button type="button" class="mega-volver" data-mega-volver>‹ Todas las categorías</button>'
                    f'<p class="mega-titulo"><span class="mega-punto" aria-hidden="true"></span>{e(s["nombre"])}</p>{ver}'
-                   f'<ul class="mega-subs">{"".join(subs)}</ul></div>')
+                   f'{cols}{pronto}</div>')
     return (f'<div class="mega" id="categorias" data-mega data-activa="">'
             f'<div class="envoltura mega-dentro"><ul class="mega-izq">{"".join(izq)}{{extra}}</ul>'
             f'<div class="mega-der">{"".join(der)}</div></div></div>')
 
 
-def cabeza_sub(sec, nombre, intro, url):
-    """Cabecera gris de una subcategoría sin filtros (zona, «por X», «Próximamente»), con sus pastillas."""
-    return f"""
-<section class="cabeza-banda">
-  <nav class="migas envoltura-ancha" aria-label="Estás en"><a href="index.html">Inicio</a> › <a href="categoria-{e(sec['id'])}.html">{e(sec['corto'])}</a> › <span>{e(nombre)}</span></nav>
-  <div class="envoltura-ancha cabeza-banda-dentro">
-    <h1>{e(nombre)}</h1>
-    <div class="cabeza-banda-texto"><p class="entradilla">{e(intro)}</p></div>
+def con_foto_y_nota(prods):
+    """Los productos con foto propia y con nota, en el mismo orden que «Mejor nota» del listado (por_nota)."""
+    return [p for p in por_nota(prods)
+            if not p["_imgs"][0].endswith("-pendiente.svg") and not p.get("_sin_valorar") and media(p["_punt"]) is not None]
+
+
+def meta_cabeza(prods):
+    """«6 productos | 4 marcas | Mejor nota 9,0/10» de una cabecera, con los mismos productos que enseña el listado.
+    Marcas: las distintas del filtro «Marca» (sin contar los que no tienen marca)."""
+    n = len(prods)
+    marcas = len({p["marca"] for p in prods if p.get("marca")})
+    notas = [m for m in (media(p["_punt"]) for p in prods if not p.get("_sin_valorar")) if m is not None]
+    piezas = [f'<li><b>{n}</b> {"producto" if n == 1 else "productos"}</li>']
+    if marcas:
+        piezas.append(f'<li><b>{marcas}</b> {"marca" if marcas == 1 else "marcas"}</li>')
+    if notas:
+        piezas.append(f'<li>Mejor nota <b>{nota_txt(max(notas))}</b>/10</li>')
+    return f'<ul class="cabeza-meta" aria-label="Datos de esta lista">{"".join(piezas)}</ul>'
+
+
+def fotos_cabeza(nombre, prods):
+    """«Los mejor valorados»: hasta 4 fotos redondas (enlace a la ficha, con su nota), las primeras del «Mejor nota»."""
+    top = con_foto_y_nota(prods)[:4]
+    if not top:
+        return ""
+    lis = "".join(
+        f'<li style="--k:{k}"><a class="cabeza-foto" href="producto-{e(p["id"])}.html" '
+        f'aria-label="{e(p["nombre"])}, nota {nota_txt(media(p["_punt"]))} sobre 10">'
+        f'<img src="{e(p["_imgs"][0])}" alt="{e(p["nombre"])}" width="800" height="800" decoding="async">'
+        f'<span class="cabeza-nota" aria-hidden="true">{nota_txt(media(p["_punt"]))}</span></a></li>'
+        for k, p in enumerate(top))
+    etiqueta = f"Los {len(top)} productos con mejor nota de {nombre}" if len(top) > 1 else f"El producto con mejor nota de {nombre}"
+    return (f'<div class="cabeza-fotos"><p class="cabeza-etq">Los mejor valorados</p>'
+            f'<ul class="cabeza-pila" aria-label="{e(etiqueta)}">{lis}</ul></div>')
+
+
+def migas_sec(sec):
+    return f'<a href="index.html">Inicio</a> › <span>{e(sec["corto"])}</span>'
+
+
+def cabeza_sec(sec, titulo, intro, prods=None, migas="", extra="", chips="", id_sec=""):
+    """Cabecera de las páginas de lista (el «hero» de la opción 2 del dibujo, 7/12/2026): migas, título, datos,
+    frase y, a la derecha, las fotos de los mejor valorados; el fondo es el tinte de la categoría.
+    Con filtros (`chips` vacío) no lleva pastillas de subcategorías; sin filtros, van debajo (`chips`).
+    `extra` = guía y consejo de temporada. Sin `prods` (página vacía), sin datos ni fotos."""
+    prods = prods or []
+    return f"""<section class="cabeza-sec"{f' id="{e(id_sec)}"' if id_sec else ""} style="{tinte_seccion(sec['id'])}">
+  <div class="envoltura-ancha cabeza-sec-dentro">
+    <div class="cabeza-sec-texto">
+      {f'<nav class="migas" aria-label="Estás en">{migas}</nav>' if migas else ""}
+      <h1>{e(titulo)}</h1>
+      {meta_cabeza(prods) if prods else ""}
+      <p class="entradilla">{e(intro)}</p>{extra}
+    </div>
+    {fotos_cabeza(titulo, prods) if prods else ""}
   </div>
-  <div class="envoltura-ancha">{subcats_html(sec, url)}</div>
+  {f'<div class="envoltura-ancha">{chips}</div>' if chips else ""}
 </section>"""
+
+
+def cabeza_sub(sec, nombre, intro, url, prods=None):
+    """Cabecera de una subcategoría sin filtros (zona, «por X», «Próximamente»): la misma que la de las listas
+    (cabeza_sec), con datos y fotos si enseña productos, y sus pastillas debajo (aquí no hay filtros)."""
+    migas = (f'<a href="index.html">Inicio</a> › <a href="categoria-{e(sec["id"])}.html">{e(sec["corto"])}</a> › '
+             f'<span>{e(nombre)}</span>')
+    return "\n" + cabeza_sec(sec, nombre, intro, prods, migas=migas, chips=subcats_html(sec, url))
 
 
 def pag_proximamente(sec, x, sitio, cats):
@@ -2593,7 +2841,7 @@ def pag_zona(sec, x, prods, sitio, cats):
     """Zona: productos elegidos a mano (esquema.json). Cada uno sigue en su apartado de siempre."""
     intro = x.get("intro") or "Productos elegidos a mano."
     tarjetas = "".join(tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]}) for p in por_nota(prods))
-    cuerpo = cabeza_sub(sec, x["nombre"], intro, url_entrada(x)) + f"""
+    cuerpo = cabeza_sub(sec, x["nombre"], intro, url_entrada(x), prods) + f"""
 <section class="envoltura-ancha">
   <h2 class="sr">Productos de {e(x['nombre'])}</h2>
   <p class="nota-pie">{len(prods)} producto{"s" if len(prods) != 1 else ""}, de mejor a peor nota.</p>
@@ -2630,7 +2878,7 @@ def pag_por(sec, x, prods, sitio, cats):
         for k in orden)
     a, _cat = APARTADO[x["por"]["apartado"]]
     intro = x.get("intro") or f"Todos los {minuscula(a['nombre'])} que hemos comparado, en bloques."
-    cuerpo = cabeza_sub(sec, x["nombre"], intro, url_entrada(x)) + f'\n<section class="envoltura-ancha por-bloques">{partes}</section>'
+    cuerpo = cabeza_sub(sec, x["nombre"], intro, url_entrada(x), prods) + f'\n<section class="envoltura-ancha por-bloques">{partes}</section>'
     return pagina(f"{x['nombre']} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats, canonical=url_entrada(x), activo=sec["id"])
 
 
@@ -3359,25 +3607,53 @@ def pag_inicio(prods, sitio, cats, guias):
 
 
 def pag_comparador(sitio, cats):
-    # Pestañas: las secciones del menú; debajo, los apartados de la elegida (los pinta app.js).
+    # Comparador «Bento vivo» (dibujo aprobado el 7/12/2026): la página trae solo la estructura; app.js (safe("comparador"))
+    # pinta secciones, apartados, productos, radar y tabla con los datos de db.js. Sin JavaScript queda el aviso de siempre.
     utiles = secciones_con_productos()
-    pestanas = "".join(f'<button type="button" aria-pressed="false" data-sec-tab="{s["id"]}">{e(s["corto"])}</button>' for s in utiles)
-    pestanas = f'<div class="pestanas" role="group" aria-label="Sección">{pestanas}</div>' if len(utiles) > 1 else ""
+    pestanas = "".join(f'<button type="button" class="cx-b" style="--k:{i}" aria-pressed="false" data-sec-tab="{s["id"]}"><span>{e(s["corto"])}</span></button>'
+                       for i, s in enumerate(utiles))
+    titulo = "".join(f'<span class="pal" style="--w:{i}">{e(c)}</span>' for i, c in enumerate("Comparador"))
     cuerpo = f"""
-<section class="cabeza-pagina envoltura">
-  <h1>Comparador</h1>
-  <p class="entradilla">Elige una sección y un apartado, marca dos o más productos y míralos lado a lado: características, valoraciones superpuestas y el mejor dato de cada fila resaltado.</p>
-</section>
-<section class="envoltura comparador" data-comparador>
-  {pestanas}
-  <div class="pestanas pestanas-ap" role="group" aria-label="Apartado" data-ap-tabs hidden></div>
-  <fieldset class="selector"><legend>Productos a comparar</legend><div data-selector></div></fieldset>
-  <div class="comparador-res" data-comparador-res>
-    <p class="vacia">Marca al menos dos productos para ver la comparación.</p>
+<div class="bx cx" data-comparador>
+<div class="bx-progreso" data-cx-progreso aria-hidden="true"></div>
+<nav class="migas envoltura" aria-label="Estás en"><a href="index.html">Inicio</a> › <span>Comparador</span></nav>
+<div class="envoltura">
+  <header class="bx-cab cx-cab">
+    <div>
+      <p class="bx-marca cx-ctx rev" data-ctx></p>
+      <h1 class="bx-h1 cx-h1" aria-label="Comparador"><span aria-hidden="true">{titulo}</span></h1>
+      <p class="cx-lead rev" style="--d:200ms">Elige un apartado, marca dos o más productos y míralos lado a lado.</p>
+    </div>
+    <div class="bx-card cx-stat rev" style="--d:300ms" data-stat hidden></div>
+  </header>
+  <div class="bx-grid">
+    <section class="bx-card cx-elige rev" style="--d:380ms" aria-label="Qué comparar">
+      <div class="cx-bloque">
+        <h2 class="bx-t" id="cx-t-sec">Sección</h2>
+        <div class="cx-fila" role="group" aria-labelledby="cx-t-sec" data-fila-sec>{pestanas}</div>
+      </div>
+      <div class="cx-bloque" data-bloque-ap hidden>
+        <h2 class="bx-t" id="cx-t-ap">Apartado</h2>
+        <div class="cx-fila" role="group" aria-labelledby="cx-t-ap" data-ap-tabs></div>
+      </div>
+      <fieldset class="cx-bloque selector">
+        <legend class="bx-t"><span>Productos a comparar</span><span class="cx-n" data-n-txt></span></legend>
+        <div class="cx-chips" data-selector></div>
+      </fieldset>
+    </section>
+    <div class="bx-grid cx-res" style="grid-column: 1 / -1" data-comparador-res data-n="0">
+      <p class="vacia">Marca al menos dos productos para ver la comparación.</p>
+    </div>
+    <div class="cx-pie rev" style="--d:460ms">
+      <p>Las notas son nuestra opinión, de 0 a 10, con los mismos criterios para todos los productos de la categoría. <a href="como-elegimos.html#criterios">Qué mide cada criterio</a>.</p>
+      <button type="button" class="cx-copiar" data-copiar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg><span data-copiar-t>Copiar enlace de esta comparación</span></button>
+    </div>
   </div>
-  <p class="nota-pie">Las notas son nuestra opinión, de 0 a 10, con los mismos criterios para todos los productos de la categoría. <a href="como-elegimos.html#criterios">Qué mide cada criterio</a>. <button type="button" class="enlace" data-copiar>Copiar enlace de esta comparación</button></p>
-</section>
-<noscript><p class="envoltura">El comparador necesita JavaScript. Puedes ver cada ficha por separado desde las categorías.</p></noscript>"""
+  <p class="sr" aria-live="polite" data-vivo></p>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="bx-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#0066cc"/></linearGradient></defs></svg>
+<noscript><p class="envoltura">El comparador necesita JavaScript. Puedes ver cada ficha por separado desde las categorías.</p></noscript>
+</div>"""
     return pagina(f"Comparador de tecnología lado a lado | {sitio['nombre']}",
                   "Compara cámaras y otros productos de tecnología lado a lado: tabla de características y gráficos superpuestos.",
                   cuerpo, sitio, cats, canonical="comparador.html", activo="comparador")
@@ -3773,7 +4049,7 @@ def main():
             CUENTA[xid] = CUENTA.get(x["por"]["apartado"], 0)
     for xid in list(APARTADO) + list(EXTRAS):
         AP_URL.setdefault(xid, f"apartado-{xid}.html")
-    MEGA[0] = mega_html()
+    MEGA[0] = mega_html(productos)
 
     for p in productos:
         cat = cats[p["categoria"]]

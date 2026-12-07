@@ -117,10 +117,13 @@ class Categorias(unittest.TestCase):
         self.assertEqual(m.count('href="apartado-accesorios-gaming.html"'), 2)
 
     def test_pastillas_de_la_categoria(self):
-        html = self.leer("categoria-telefonia.html")
-        fila = pastillas(html)
+        # 7/12/2026: la cabecera de una página con filtros ya no lleva pastillas (el propietario: «no tiene sentido
+        # tener un hero así si ya tenemos filtros»). Siguen en las páginas sin filtros (zonas y «Próximamente») y en el menú.
+        self.assertEqual(pastillas(self.leer("categoria-telefonia.html")), "")
+        fila = pastillas(self.leer("apartado-zona-apple-moviles.html"))
         self.assertIn('href="apartado-zona-apple-moviles.html"', fila)
         self.assertRegex(fila, r'class="chip subcat subcat-pronto"[^>]*href="apartado-moviles-basicos.html"')
+        self.assertIn('href="apartado-moviles-basicos.html"', menu(self.index))
 
 
 if __name__ == "__main__":
