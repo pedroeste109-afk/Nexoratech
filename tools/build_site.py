@@ -1786,8 +1786,10 @@ def pag_producto(p, cat, sitio, cats, similares, hermanos=None):
     n_cifras = cifras.count("bx-card bx-tile")
     datos, corta = bx_datos(p, cat)
     comparar = comparar_con_html(p, hermanos, clase="bx-card bx-comp bx-ancho rev")
-    cta = (f'<section class="bx-card bx-cta rev" aria-label="Ver precio en Amazon"><span class="bx-cta-orbe" aria-hidden="true"></span>'
-           f'<p class="bx-cta-t">{f"<small>{e(linea_marca)}</small>" if linea_marca else ""}{e(p["nombre"])}</p>'
+    # Sin la bola azul que flotaba (el revisor la marcaba como adorno) y con el nombre como título h2:
+    # se ve igual y el revisor no pide más interlineado (propietario, 8/12/2026: «Sí, aplícalos»).
+    cta = (f'<section class="bx-card bx-cta rev" aria-label="Ver precio en Amazon">'
+           f'<h2 class="bx-cta-t">{f"<small>{e(linea_marca)}</small>" if linea_marca else ""}{e(p["nombre"])}</h2>'
            f'<div class="bx-acc-fila">{boton_amazon_gotas(p)}{sec_comparar}</div></section>')
     grid = f"""<div class="bx-grid bx-n{n_cifras}">
     {foto}

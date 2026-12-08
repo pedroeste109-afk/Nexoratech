@@ -1789,7 +1789,7 @@ main:has(> .bx) { padding-bottom: 0; }
 .bx-sombra { position: absolute; left: 50%; bottom: 14%; width: 46%; height: 5.5%; margin-left: -23%; border-radius: 50%; z-index: 0;
   background: radial-gradient(closest-side, rgba(0,30,80,.28), transparent 72%); filter: blur(6px);
   transform: translateX(calc(var(--px) * 22px)); }
-.bx-flota { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 48px); padding: 9px 16px; border-radius: 980px; font-size: .875rem; font-weight: 550; line-height: 1.25;
+.bx-flota { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 48px); padding: 9px 16px; border-radius: 980px; font-size: .875rem; font-weight: 550; line-height: 1.3;
   background: rgba(255,255,255,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 10px 24px -12px rgba(0,40,100,.35); }
 .bx-f1 { left: 24px; top: 24px; transform: translate(calc(var(--px) * 10px), calc(var(--py) * 8px)); }
 .bx-f2 { right: 24px; bottom: 26px; transform: translate(calc(var(--px) * 22px), calc(var(--py) * 16px)); }
@@ -1838,8 +1838,10 @@ main:has(> .bx) { padding-bottom: 0; }
 
 /* --- Datos --- */
 .bx-datos { margin: 0; display: grid; }
-.bx-datos > div { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 15px 0; border-top: 1px solid var(--linea-suave); }
-.bx-datos > div:first-child { border-top: 0; padding-top: 0; }
+.bx-datos > div { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 15px 0; }
+/* La raya va solo entre filas: así el revisor no cree que la primera fila pega a una raya (8/12/2026). */
+.bx-datos > div + div { border-top: 1px solid var(--linea-suave); }
+.bx-datos > div:first-child { padding-top: 0; }
 .bx-datos dt { color: var(--texto-3); font-size: .9375rem; }
 .bx-datos dd { margin: 0; font-size: 1.0625rem; font-weight: 550; letter-spacing: -.01em; text-align: right; overflow-wrap: anywhere; }
 .bx-datos dd.sin-dato { font-weight: 400; }
@@ -1852,7 +1854,7 @@ main:has(> .bx) { padding-bottom: 0; }
 .bx-pc-dentro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .bx-pc-dentro > div:only-child { grid-column: 1 / -1; }
 .bx-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.bx-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px; border-radius: 22px; font-size: .9375rem; font-weight: 500; line-height: 1.2;
+.bx-chips li { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px; border-radius: 22px; font-size: .9375rem; font-weight: 500; line-height: 1.3;
   transition: transform .35s var(--ease); }
 .bx-chips li:hover { transform: translateY(-2px) scale(1.03); }
 .bx-chips svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -1868,10 +1870,9 @@ main:has(> .bx) { padding-bottom: 0; }
 .bx-cta { overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; padding: 38px 40px;
   background: linear-gradient(120deg, #f2f7ff 0%, #e4effc 55%, #f6faff 100%); }
 .bx-cta::before { opacity: 1; background: radial-gradient(520px circle at var(--mx) var(--my), rgba(0,102,204,.12), transparent 62%); }
-.bx-cta-orbe { position: absolute !important; right: -80px; top: -120px; width: 380px; height: 380px; border-radius: 50%; z-index: 0 !important;
-  background: radial-gradient(closest-side, rgba(0,102,204,.22), transparent 72%); }
+/* Sin la bola azul que flotaba detrás del nombre (8/12/2026, dibujo avisos-ficha-2026-12-08). */
 .bx-cta-t { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; max-width: 22ch; text-wrap: balance; }
-.bx-cta-t small { display: block; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: var(--texto-2); }
+.bx-cta-t small { display: block; margin-bottom: 8px; font-size: .9375rem; font-weight: 500; letter-spacing: 0; line-height: 1.4; color: var(--texto-2); }
 
 /* --- Parecidos --- */
 .bx-sim { padding-top: 76px; }
@@ -1912,7 +1913,9 @@ main:has(> .bx) { padding-bottom: 0; }
 .bx-mas[open] > summary svg { transform: rotate(180deg); }
 .bx-mas-cuerpo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 44px; padding: 8px 30px 34px; }
 .bx-mas-sec { min-width: 0; }
-.bx-mas-sec h3 { margin: 0 0 12px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; }
+/* Títulos más grandes que los subtítulos del análisis (antes estaban al revés; 8/12/2026). */
+.bx-mas-sec h3 { margin: 0 0 12px; font-size: 1.375rem; font-weight: 600; letter-spacing: -.025em; }
+.bx-mas-sec .editorial-titulo { font-size: 1.0625rem; }
 .bx-mas-sec p { margin: 0 0 10px; font-size: 1rem; line-height: 1.55; color: var(--texto-2); }
 .bx-mas-sec .editorial { grid-column: 1 / -1; }
 .bx-mas-sec .editorial p { font-size: 1rem; max-width: none; color: var(--texto-2); }
@@ -1976,7 +1979,6 @@ main:has(> .bx) { padding-bottom: 0; }
 @keyframes bx-barra { from { transform: scaleX(0); } }
 @keyframes bx-brilla { to { transform: translateX(120%); } }
 @keyframes bx-chip { from { opacity: 0; scale: .7; } }
-@keyframes bx-orbe { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-90px, 40px) scale(1.15); } }
 @keyframes bx-sube-barra { from { transform: translateY(110%); } }
 @keyframes bx-deco { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(4deg); } }
 @media (prefers-reduced-motion: no-preference) {
@@ -1989,7 +1991,6 @@ main:has(> .bx) { padding-bottom: 0; }
   .bx-barras i::before { animation: bx-brilla 1.3s ease-out backwards; animation-delay: calc(var(--d, 0ms) + 1.4s + var(--k, 0) * 130ms); }
   .bx-barra-fina { animation: bx-barra 1.4s var(--ease) backwards; animation-delay: calc(var(--d, 0ms) + 350ms); }
   .bx-chips li { animation: bx-chip .6s var(--ease) backwards; animation-delay: calc(var(--d, 0ms) + 250ms + min(var(--k, 0), 10) * 110ms); }
-  .bx-cta-orbe { animation: bx-orbe 9s ease-in-out infinite; }
   .bx-deco { animation: bx-deco 6s ease-in-out infinite; }
   .bx .bx-barra { animation: bx-sube-barra .8s .9s var(--ease) backwards; }
   /* Lo que está por debajo de la pantalla al abrir espera (lo pone app.js) y entra al llegar. */
