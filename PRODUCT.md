@@ -21,7 +21,7 @@ Datos honestos y comprobados. Solo se publican datos de fuentes oficiales o veri
 ## Operating Context
 
 - Web estática generada desde datos: productos en `datos/productos.json`, categorías, criterios y guías en `datos/esquema.json`, páginas con `python tools/build_site.py`. Nunca se escribe HTML de un producto a mano.
-- Publicada en GitHub Pages (https://pedroeste109-afk.github.io/Nexoratech/) al subir cambios al repositorio.
+- Publicada en GitHub Pages (https://nexoratechshop.es/) al subir cambios al repositorio.
 - Páginas: portada con buscador, categorías, fichas de producto, comparador, guías, ofertas, «cómo elegimos», aviso legal, privacidad y 404.
 - El propietario no es programador y trabaja con IA.
 
