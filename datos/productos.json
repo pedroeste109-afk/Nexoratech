@@ -3900,8 +3900,8 @@
   },
   "ideal_para": "Llevar luz de color y rutinas en varias lámparas.",
   "cuerpo_editorial": [
-   "Cuatro bombillas y el Bridge para empezar con un mismo sistema. El contenido del pack está comprobado.",
-   "Comprueba que tus lámparas sean de casquillo E27 y que la luminosidad te valga. El paquete que hemos visto es Essential con Bridge, no Bridge Pro."
+   "Cuatro bombillas y el Bridge para empezar con un mismo sistema. El pack trae cuatro bombillas y el Bridge.",
+   "Comprueba que tus lámparas sean de casquillo E27 y que la luminosidad te valga. El paquete de esta ficha es Essential con Bridge, no Bridge Pro."
   ],
   "pros": [
    "Bridge incluido",
@@ -10933,7 +10933,7 @@
   "ideal_para": "Quien graba con una cámara sin espejo o compacta y quiere planos suaves caminando.",
   "no_ideal_para": "Quien graba solo con el móvil: uno de móvil es más ligero.",
   "cuerpo_editorial": [
-   "Dentro de la gama RS de DJI, es el de cámara más ligero: unos 890 g con las placas de anclaje. Aguanta de 0,4 a 2 kg, o sea, la mayoría de sin espejo con objetivos ligeros.",
+   "Dentro de la gama RS de DJI, es ligero para ser de cámara: unos 890 g con las placas de anclaje. Aguanta de 0,4 a 2 kg, o sea, la mayoría de sin espejo con objetivos ligeros.",
    "Graba en vertical sin accesorios, va por Bluetooth 5.1 y el USB-C sirve para controlar la cámara. DJI anuncia hasta 13 h de batería con el estabilizador parado, y se carga en 1 h 50 min aproximadamente.",
    "El módulo de seguimiento inteligente va aparte. Si grabas con el móvil, no te hace falta."
   ],
@@ -12250,7 +12250,7 @@
   "cuerpo_editorial": [
    "La mueves desde el móvil: gira a los lados y arriba y abajo, así que con una cubres casi toda la habitación. Graba en 2K y mantiene el color con poca luz.",
    "La detección de personas la hace la propia cámara, sin pasar por la nube, y te manda un aviso. Para guardar vídeos basta una microSD. La nube es opcional y de pago.",
-   "Solo funciona con Wi-Fi de 2,4 GHz y la tarjeta no viene en la caja. Ahora mismo quedan pocas unidades en Amazon, así que conviene comprobar la disponibilidad."
+   "Solo funciona con Wi-Fi de 2,4 GHz y la tarjeta no viene en la caja. Comprueba la disponibilidad en Amazon antes de decidirte."
   ],
   "pros": [
    "Gira 360° y cubre la sala",
@@ -22023,7 +22023,7 @@
   ],
   "contras": [
    "Exige ajustar algún juego",
-   "Stock irregular"
+   "Comprueba la disponibilidad en Amazon"
   ],
   "fuentes": [
    {
@@ -22121,7 +22121,7 @@
   ],
   "contras": [
    "Misma potencia que la de 512 GB",
-   "Stock irregular"
+   "Comprueba la disponibilidad en Amazon"
   ],
   "fuentes": [
    {
@@ -24357,7 +24357,7 @@
    "calidad_precio": null
   },
   "ideal_para": "Si quieres un móvil sencillo de marca conocida, con buena pantalla y actualizaciones durante años.",
-  "no_ideal_para": "Si quieres carga muy rápida o más potencia: el chip es modesto. Mira el Galaxy A26 5G o el POCO M7 Pro 5G.",
+  "no_ideal_para": "Si quieres carga muy rápida o más potencia: el chip es modesto. Mira el Galaxy A26 5G o el Redmi Note 15 Pro+ 5G.",
   "cuerpo_editorial": [
    {
     "titulo": "Pantalla",
@@ -24457,7 +24457,7 @@
    "calidad_precio": null
   },
   "ideal_para": "Si quieres que la batería aguante dos días, con pantalla grande, fluida y 5G.",
-  "no_ideal_para": "Quien busque mejor cámara o pantalla AMOLED: mira el POCO M7 Pro 5G.",
+  "no_ideal_para": "Quien busque mejor cámara o pantalla AMOLED: mira el Redmi Note 15 Pro+ 5G, con pantalla AMOLED y cámara principal de 200 MP.",
   "cuerpo_editorial": [
    {
     "titulo": "Pantalla",
@@ -24744,7 +24744,7 @@
   "cuerpo_editorial": [
    {
     "titulo": "Pantalla",
-    "texto": "Super AMOLED de 6,7 pulgadas, Full HD+ y 120 Hz: colores vivos, negros profundos y mucha fluidez. Es la mejor pantalla del grupo junto a la del POCO M7 Pro 5G."
+    "texto": "Super AMOLED de 6,7 pulgadas, Full HD+ y 120 Hz: colores vivos, negros profundos y mucha fluidez. Es de las mejores pantallas del grupo."
    },
    {
     "titulo": "Rendimiento",
@@ -25316,7 +25316,7 @@
    },
    {
     "titulo": "Batería y carga",
-    "texto": "4300 mAh, la más pequeña de esta selección: si le das mucha caña, conviene tener un cargador cerca. Carga a 25 W (hasta el 55 % en unos 30 minutos) y a 15 W sin cables."
+    "texto": "4300 mAh, una de las baterías más pequeñas entre los móviles de esta web: si le das mucha caña, conviene tener un cargador cerca. Carga a 25 W (hasta el 55 % en unos 30 minutos) y a 15 W sin cables."
    },
    {
     "titulo": "Resistencia y diseño",
@@ -26772,7 +26772,7 @@
    },
    {
     "titulo": "Para quién es",
-    "texto": "Sirve de primer ratón gaming o de recambio. Si lo quieres más ligero, mira el Razer Cobra; sin cable, el G305."
+    "texto": "Sirve de primer ratón gaming o de recambio. Si buscas uno más ligero, mira el Razer Cobra; sin cable, el G305."
    }
   ],
   "pros": [
@@ -26937,7 +26937,7 @@
    },
    {
     "titulo": "Frente al G203",
-    "texto": "Ganas libertad sin cable. Si lo quieres más ligero, mira modelos de 60 g como el Corsair M75 Air."
+    "texto": "Ganas libertad sin cable. Si buscas uno más ligero, mira modelos de 60 g como el Corsair M75 Air."
    }
   ],
   "pros": [
@@ -27104,7 +27104,7 @@
    },
    {
     "titulo": "Para quién es",
-    "texto": "Elígelo por la forma. Si lo prefieres simétrico y más ligero, mira el Superlight 2."
+    "texto": "Elígelo por la forma. Si buscas uno simétrico y más ligero, mira el Superlight 2."
    }
   ],
   "pros": [
@@ -30799,7 +30799,7 @@
   "contras": [
    "Peso máximo poco claro",
    "Ajustes sin confirmar",
-   "Algunos colores agotados"
+   "Comprueba el color disponible en Amazon"
   ],
   "fuentes": [
    {
@@ -31229,7 +31229,7 @@
   ],
   "contras": [
    "Cuero sintético que da calor",
-   "A veces agotada en la tienda oficial"
+   "Comprueba la disponibilidad antes de decidirte"
   ],
   "fuentes": [
    {

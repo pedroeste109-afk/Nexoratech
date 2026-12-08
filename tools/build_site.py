@@ -845,12 +845,9 @@ ICONO_ACEBO = ('<svg class="icono-temporada" viewBox="0 0 24 24" aria-hidden="tr
                '<circle cx="12.2" cy="19.8" r="2.6" fill="#b3261e"/></svg>')
 
 
-# Logo de Amazon para el botón de la franja de temporada (palabra y sonrisa naranja; dibujado aquí, sin archivos de fuera).
-LOGO_AMAZON = ('<svg class="logo-amazon" viewBox="0 0 70 22" aria-hidden="true">'
-               '<text x="0" y="14" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="-.4" '
-               'fill="currentColor">amazon</text>'
-               '<path d="M4 16.6c12 5 30 5.6 46 .8" fill="none" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/>'
-               '<path d="M45.5 14.6l5.2 2.6-3 4.4" fill="none" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# El botón de la franja de temporada ya no lleva un logo de Amazon dibujado: Amazon no deja imitar su logo.
+# Lleva el texto «Ver regalos en Amazon» (opción A del propietario, 8/12/2026; dibujo en
+# .superpowers/brainstorm/logo-navidad-2026-12-08/dibujo.html).
 
 
 def luces_html(n=56, clase="luces"):
@@ -1072,7 +1069,7 @@ def pie_html(sitio):
       <span class="pie-copy">© {_dt.date.today().year} {nombre}</span>
     </div>
     <div class="pie-avisos" data-sube>
-      <p class="aviso-afiliados"><strong>Aviso de afiliados:</strong> como Afiliado de Amazon, {nombre} obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Los botones «Ver en Amazon» son enlaces de afiliado: a ti no te cuesta nada más.</p>
+      <p class="aviso-afiliados"><strong>Aviso de afiliados:</strong> En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. Los botones «{texto_boton_amazon()}» son enlaces de afiliado: a ti no te cuesta nada más.</p>
       <p class="pie-marca">Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.{aviso_precios}</p>
     </div>
   </div>
@@ -1136,7 +1133,8 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         enlace = TEMPORADA.get("enlace_amazon")
         if enlace:
             boton_html = (f'<a class="cinta-boton" href="{e(enlace)}" target="_blank" rel="sponsored nofollow noopener" '
-                          f'aria-label="Ver regalos en Amazon (se abre en otra pestaña)">{LOGO_AMAZON}{ICONO_EXT}</a>')
+                          f'aria-label="Ver regalos en Amazon (se abre en otra pestaña)">'
+                          f'<span class="boton-texto">Ver regalos<span class="solo-ancho"> en Amazon</span></span>{ICONO_EXT}</a>')
         else:
             boton_html = f'<a class="cinta-boton" href="ofertas.html">{boton} <span aria-hidden="true">→</span></a>'
         cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura cinta-dentro">'
@@ -1223,8 +1221,13 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 """
 
 
+def texto_boton_amazon():
+    """Nombre real del botón de compra: depende de si la web enseña precios (PRECIOS)."""
+    return "Ver en Amazon" if PRECIOS else "Ver precio en Amazon"
+
+
 def boton_amazon(p, clase="btn btn-amazon", texto=None):
-    texto = texto or ("Ver en Amazon" if PRECIOS else "Ver precio en Amazon")
+    texto = texto or texto_boton_amazon()
     url = p.get("affiliate_url")
     if not url:
         return f'<span class="{clase} btn-off" aria-disabled="true">Enlace pendiente</span>'
@@ -1255,7 +1258,7 @@ def bloque_versiones(p):
     base = p.get("affiliate_url") or ""
     items = "".join(
         f'<li><a class="version" href="{e(base.replace(p["asin"], v["asin"]))}" target="_blank" rel="sponsored nofollow noopener">'
-        f'{e(v["nombre"])}{" <small>(la que analizamos)</small>" if i == 0 else ""} {ICONO_EXT}</a></li>'
+        f'{e(v["nombre"])}{" <small>(la versión de esta ficha)</small>" if i == 0 else ""} {ICONO_EXT}</a></li>'
         for i, v in enumerate(vs)) if len(vs) >= 2 and base else ""
     titulo = '<p class="versiones-titulo">Hay varias versiones en Amazon. Elige la tuya:</p>' if items else ""
     return (f'<div class="versiones">{titulo}{"<ul>" + items + "</ul>" if items else ""}'
@@ -1670,6 +1673,18 @@ def glosario_filas(p):
     return [(t, GLOSARIO[t]) for t in sorted(usadas, key=str.lower)]
 
 
+ETIQUETA_AFILIADO = ""   # la pone main(): sitio.etiqueta_afiliado
+
+
+def url_fuente(url):
+    """Un enlace de fuente a una página de compra de Amazon.es lleva la etiqueta de afiliado, como los botones de compra
+    (app.js la cambia por la de la red cuando la visita llega con ?de=). aboutamazon.com y otras webs no se tocan."""
+    u = str(url)
+    if ETIQUETA_AFILIADO and re.match(r"https://([a-z0-9-]+\.)*amazon\.es/", u) and "tag=" not in u:
+        return u + ("&" if "?" in u else "?") + "tag=" + ETIQUETA_AFILIADO
+    return u
+
+
 def rel_fuente(url):
     """Un enlace de fuente a Amazon lleva el mismo «rel» que los botones de compra."""
     return "sponsored nofollow noopener" if re.match(r"https://([a-z0-9-]+\.)*amazon\.es/", str(url)) else "noopener"
@@ -1703,7 +1718,7 @@ def bx_mas_detalles(p, cat, punt):
                 f'<a href="como-elegimos.html">Cómo puntuamos</a>.</p>'))
     sec.append(("Datos que faltan", '<p class="nota-pie">«—» significa que no hemos podido confirmar ese dato en una fuente fiable.</p>'))
     fuentes = "".join(
-        f'<li><a href="{e(f["url"])}" target="_blank" rel="{rel_fuente(f["url"])}">{e(f["titulo"])}</a></li>' for f in p.get("fuentes", []))
+        f'<li><a href="{e(url_fuente(f["url"]))}" target="_blank" rel="{rel_fuente(f["url"])}">{e(f["titulo"])}</a></li>' for f in p.get("fuentes", []))
     if fuentes:
         sec.append(("De dónde salen los datos", f'<ul class="fuentes">{fuentes}</ul>'))
     cuerpo = "".join(f'<section class="bx-mas-sec"><h3>{e(t)}</h3>{c}</section>' for t, c in sec)
@@ -3885,6 +3900,7 @@ def pag_contacto(sitio, cats):
   <h1>Contacto</h1>
   <p class="contacto-intro">¿De qué quieres hablar? Elige un tema y se abrirá tu correo con el asunto ya escrito. Leemos todos los mensajes.</p>
   <div class="contacto-temas">{"".join(tarjeta(*t) for t in TEMAS_CONTACTO)}</div>
+  <p class="contacto-nota">No vendemos ni enviamos nada. Para pedidos, envíos o devoluciones, escribe a la atención al cliente de Amazon.es.</p>
   {f'<p class="contacto-nota">¿No se abre tu correo? Escríbenos a <a href="mailto:{e(correo)}">{e(correo)}</a>.</p>' if correo else ""}
 </section>"""
     return pagina(f"Contacto | {sitio['nombre']}",
@@ -3908,7 +3924,7 @@ def legales(sitio, cats):
     como = """
 <p>Queremos que elijas bien, no que compres más. Así trabajamos:</p>
 <h2>De dónde salen los datos</h2>
-<p>Las características técnicas salen de la web oficial de cada fabricante y de análisis independientes que citamos en cada ficha. No copiamos textos, fotos ni reseñas de Amazon. Si no podemos confirmar un dato, aparece «—»: preferimos un hueco a un dato inventado.</p>
+<p>Los datos técnicos salen de la web del fabricante, de Icecat cuando la marca está, de los datos de producto de Amazon que revisamos a mano y de otras webs de confianza. Cuando hay varias fuentes, las comparamos; cada ficha cita las suyas. No copiamos textos, fotos ni reseñas de Amazon. Si no podemos confirmar un dato, aparece «—»: preferimos un hueco a un dato inventado.</p>
 <h2>Cómo puntuamos</h2>
 <p>Cada categoría tiene entre 5 y 6 criterios puntuados de 0 a 10. Algunos se calculan directamente con un dato técnico y un rango fijo (por ejemplo, la autonomía en minutos o el peso en gramos), así que dos productos con el mismo dato reciben la misma nota. Otros, como la calidad de imagen o la relación calidad-precio, son valoraciones del editor basadas en las especificaciones y los análisis publicados. La nota media es la media de esos criterios. Si un criterio no tiene sentido para un producto (por ejemplo, la batería de una webcam que va enchufada al ordenador), sale «No aplica» y no cuenta en la media. La relación calidad-precio solo se valora cuando hay un precio confirmado; si no, sale «—» y tampoco cuenta.</p>
 <h2>Precios</h2>
@@ -3924,8 +3940,8 @@ def legales(sitio, cats):
 <h2>Titular de la web</h2>
 <p>Nombre: {dato('nombre', 'nombre y apellidos o empresa')}<br>NIF: {dato('nif', 'NIF')}<br>Domicilio: {dato('domicilio', 'domicilio')}<br>Correo de contacto: {dato('email', 'correo de contacto')}</p>
 <h2>Programa de afiliados de Amazon</h2>
-<p>{e(sitio['nombre'])} participa en el Programa de Afiliados de Amazon EU, un programa de publicidad para afiliados diseñado para ofrecer a sitios web un modo de obtener comisiones por publicidad, publicitando e incluyendo enlaces a Amazon.es. Como Afiliado de Amazon, obtenemos ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
-<p>Los enlaces «Ver en Amazon» son enlaces de afiliado. Las compras se realizan en Amazon, que es responsable de la venta, el envío y las devoluciones. Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.</p>
+<p>{e(sitio['nombre'])} participa en el Programa de Afiliados de Amazon EU, un programa de publicidad para afiliados diseñado para ofrecer a sitios web un modo de obtener comisiones por publicidad, publicitando e incluyendo enlaces a Amazon.es. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+<p>Los botones «{texto_boton_amazon()}» son enlaces de afiliado. Las compras se realizan en Amazon, que es responsable de la venta, el envío y las devoluciones. Amazon y el logotipo de Amazon son marcas registradas de Amazon.com, Inc. o sus afiliados.</p>
 <h2>Contenido</h2>
 <p>Las valoraciones son opiniones editoriales. Los datos técnicos se revisan en fuentes oficiales, pero pueden contener errores o cambiar: si ves uno, escríbenos y lo corregimos.</p>"""
     contador_txt = ("\n<h2>Estadísticas de visitas</h2>\n<p>Para saber cuántas personas visitan la web y qué páginas se leen, usamos "
@@ -3934,11 +3950,25 @@ def legales(sitio, cats):
                     if ((sitio.get("analitica") or {}).get("cloudflare") or "").strip() else "")
     priv = f"""
 <h2>Qué datos recogemos</h2>
-<p>Esta web no tiene formularios, no pide registro y no usa cookies propias de publicidad ni de analítica. Solo guarda en tu navegador (almacenamiento local) los productos que añades al comparador, para recordarlos; no sale de tu dispositivo.</p>{contador_txt}
-<h2>Al pulsar «Ver en Amazon»</h2>
+<p>Esta web no tiene formularios, no pide registro y no usa cookies propias de publicidad ni de analítica. Solo guarda en tu navegador (almacenamiento local) los productos que añades al comparador y la lista «Vistos hace poco», para recordarlos; no sale de tu dispositivo.</p>
+<p>La lista «Vistos hace poco» guarda los identificadores de las últimas 8 fichas que abres, solo en tu navegador, para enseñártelas de nuevo. Para quitarla, pulsa «Borrar la lista» bajo «Vistos hace poco» o borra los datos del sitio en los ajustes de tu navegador. Si estás en una ficha, esa ficha puede volver a aparecer en la lista.</p>{contador_txt}
+<h2>Al pulsar «{texto_boton_amazon()}»</h2>
 <p>Pasas a Amazon.es, que puede usar sus propias cookies para atribuir la compra a nuestro enlace de afiliado. Consulta la política de privacidad y de cookies de Amazon.</p>
 <h2>Alojamiento</h2>
 <p>La web se sirve desde GitHub Pages (GitHub, Inc.), que puede registrar datos técnicos de la conexión, como la dirección IP, por seguridad.</p>
+<h2>Quién es el responsable</h2>
+<p>Los datos del titular de la web están en la página <a href="aviso-legal.html">Aviso legal</a>.</p>
+<h2>Para qué usamos tu correo</h2>
+<p>Si nos escribes, usamos tu correo y tu mensaje solo para responderte.</p>
+<h2>Por qué podemos usarlo</h2>
+<p>Nos escribes tú: tratamos tus datos para atender tu petición.</p>
+<h2>Cuánto tiempo lo guardamos</h2>
+<p>Lo guardamos mientras sea necesario para responderte.</p>
+<h2>Tus derechos</h2>
+<p>Puedes pedirnos acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos. Escribe a {dato('email', 'correo de contacto')}.</p>
+<p>Si crees que no tratamos bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos: <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>.</p>
+<h2>Redes sociales</h2>
+<p>Si nos escribes por una red social, también se aplica la política de privacidad de esa red.</p>
 <h2>Contacto</h2>
 <p>Para cualquier duda sobre privacidad: {dato('email', 'correo de contacto')}.</p>"""
     return [
@@ -3967,7 +3997,8 @@ def main():
     preparar_secciones(esquema, cats)
     GLOSARIO.update(esquema.get("glosario") or {})
     sitio = esquema["sitio"]
-    global TEMPORADA, PRECIOS
+    global TEMPORADA, PRECIOS, ETIQUETA_AFILIADO
+    ETIQUETA_AFILIADO = (esquema["sitio"].get("etiqueta_afiliado") or "").strip()
     TEMPORADA = leer_temporada(sitio)
     PRECIOS = sitio.get("mostrar_precios", True) is not False
     guias = esquema.get("guias", [])
