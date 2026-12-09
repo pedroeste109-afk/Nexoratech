@@ -4228,6 +4228,13 @@ def main():
     for f in FOTOS_CAT.glob("*.webp"):  # fotos de ambiente de las categorías (escaparate y menú)
         shutil.copyfile(f, SALIDA / "assets" / "categorias" / f.name)
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
+    # Solo para la copia en Cloudflare (plan B, ver wrangler.jsonc). GitHub Pages no los usa.
+    # _redirects: con html_handling "none", Cloudflare no sirve la portada en "/" por sí solo.
+    escribir("_redirects", "/ /index.html 200\n")
+    # _headers: cabeceras que GitHub Pages no deja poner, y noindex en *.workers.dev para que Google no indexe la copia.
+    escribir("_headers", "/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n"
+             "  Strict-Transport-Security: max-age=31536000\n\n"
+             "https://:version.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex\n")
     imagen_compartir(sitio)
 
     base = (sitio.get("url_base") or "").rstrip("/")

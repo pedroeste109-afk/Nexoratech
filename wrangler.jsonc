@@ -1,0 +1,15 @@
+{
+  // Copia de la web en Cloudflare (plan B, 9/12/2026). La web real sigue en GitHub Pages.
+  // Cloudflare la genera desde este repositorio con: pip install pillow==12.3.0 && TZ=Europe/Madrid python tools/build_site.py
+  // El nombre tiene que ser igual que el del proyecto en el panel de Cloudflare.
+  "name": "nexora",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./sitio",
+    // Mantiene las direcciones .html, como GitHub Pages (app.js las usa). La portada "/" la resuelve sitio/_redirects.
+    "html_handling": "none",
+    // Las direcciones que no existen muestran sitio/404.html.
+    "not_found_handling": "404-page"
+  }
+}
