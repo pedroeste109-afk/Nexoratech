@@ -714,7 +714,7 @@
   // clases, para que cada pieza recupere sus propias transiciones. Nada con «reducir movimiento» ni sin IntersectionObserver.
   safe("sube", function () {
     if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var piezas = $$(".cabeza-r, .mosaico > *, .pasos-r, .cifras-r, .notas-r > *, .ranking > li");
+    var piezas = $$(".cabeza-r, .esc-vista, .esc-lista > li, .pasos-r, .cifras-r, .notas-r > *, .podio-r > li, .ranking > li");
     if (!piezas.length) return;
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
@@ -731,6 +731,38 @@
       el.classList.add("sube");
       el.style.transitionDelay = Math.min(i, 9) * 0.12 + "s";
       io.observe(el);
+    });
+  });
+
+  // Portada · escaparate de categorías (9/12/2026, dibujo C): al pasar el ratón o el foco por una categoría de la lista,
+  // la foto grande cambia a la suya. Sin JavaScript se ve la primera y la lista funciona igual (son enlaces).
+  safe("escaparate", function () {
+    $$("[data-escaparate]").forEach(function (caja) {
+      var piezas = $$("[data-esc]", caja);
+      function activar(k) {
+        piezas.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-esc") === k); });
+      }
+      $$(".esc-fila", caja).forEach(function (a) {
+        var k = a.getAttribute("data-esc");
+        a.addEventListener("mouseenter", function () { activar(k); });
+        a.addEventListener("focus", function () { activar(k); });
+      });
+    });
+  });
+
+  // Contacto · «Copiar correo» (9/12/2026, dibujo C). Sin portapapeles no pasa nada: el correo sigue a la vista y es un enlace.
+  safe("copiar", function () {
+    $$("[data-copiar]").forEach(function (b) {
+      var aviso = b.parentElement ? $(".contacto-copiado", b.parentElement) : null, reloj;
+      b.addEventListener("click", function () {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(b.getAttribute("data-copiar")).then(function () {
+          if (!aviso) return;
+          aviso.textContent = "Copiado";
+          clearTimeout(reloj);
+          reloj = setTimeout(function () { aviso.textContent = ""; }, 2500);
+        }, function () {});
+      });
     });
   });
 

@@ -347,12 +347,35 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .anteriores { margin: 16px 0 0; color: var(--texto-3); font-size: .9375rem; }
 /* Mejor nota: lista de 10 y, al lado, qué es la nota */
 .mejor-nota { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 48px; align-items: start; }
-.ranking { margin: 0; padding: 0; list-style: none; counter-reset: puesto; }
-.ranking li { counter-increment: puesto; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 76px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linea-suave); }
-.ranking li::before { content: counter(puesto); color: var(--texto-3); font-variant-numeric: tabular-nums; }
-.ranking a { display: flex; align-items: center; gap: 12px; min-width: 0; color: var(--texto); }
-.ranking img { flex: none; width: 48px; height: 36px; border-radius: 8px; background: var(--banda); object-fit: contain; }
-.ranking span:not(.nota) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Top 10 (9/12/2026, dibujo A2 aprobado): podio con escalones para los 3 primeros (el 1 en el centro y más alto)
+   y, del 4 al 10, una lista con foto y sin rayas. Las fotos tienen fondo blanco: «multiply» lo funde con el gris. */
+.podio-r { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; margin: 8px 0 28px; padding: 0; list-style: none; }
+.podio-r li { min-width: 0; }
+.podio-1 { order: 2; }
+.podio-2 { order: 1; }
+.podio-3 { order: 3; }
+.podio-r a { display: grid; color: var(--texto); }
+.podio-r a:hover { text-decoration: none; }
+.podio-arriba { display: grid; justify-items: center; gap: 6px; padding: 0 10px 16px; text-align: center; }
+.podio-r img { width: 80%; height: 150px; margin-bottom: 8px; object-fit: contain; mix-blend-mode: multiply; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.podio-1 img { height: 200px; }
+.podio-r a:hover img { transform: translateY(-6px); }
+.podio-nombre { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.podio-peldano { display: grid; justify-items: center; align-content: start; gap: 6px; height: 112px; padding: 22px 12px 0; border-radius: 22px 22px 6px 6px; background: var(--fondo); text-align: center; transition: background-color .2s; }
+.podio-2 .podio-peldano { height: 140px; }
+.podio-1 .podio-peldano { height: 190px; }
+.podio-r a:hover .podio-peldano { background: #fafafb; }
+.podio-num { color: #86868b; font-size: 4rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.podio-1 .podio-num { color: var(--texto); font-size: 5rem; }
+.podio-peldano small { color: var(--texto-3); font-size: .8125rem; }
+.ranking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 6px 28px; margin: 0; padding: 0; list-style: none; counter-reset: puesto 3; }
+.ranking li { counter-increment: puesto; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.ranking a { flex: 1; display: grid; grid-template-columns: 28px 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-width: 0; padding: 8px 10px; border-radius: 14px; color: var(--texto); transition: background-color .2s; }
+.ranking a::before { content: counter(puesto); text-align: right; color: var(--texto-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ranking a:hover { background: var(--banda-2); text-decoration: none; }
+.mn-foto { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--fondo); }
+.ranking img { width: 44px; height: 44px; object-fit: contain; }
+.mn-nombre { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .mn-precio { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mejor-nota .nota-pie { margin: 12px 0 0; }
 /* Lo mejor de cada sección */
@@ -408,17 +431,26 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 }
 /* Contacto (5/12/2026): una tarjeta por tema; abre el correo con el asunto ya puesto */
 .contacto { padding-top: 56px; }
-.contacto-intro { max-width: var(--ancho-texto); margin: 0 0 28px; color: var(--texto-2); font-size: 1.0625rem; }
-.contacto-temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.contacto-tema { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 180px; padding: 28px 16px; border-radius: var(--radio); background: var(--banda); color: var(--texto); font-weight: 600; text-align: center; transition: background-color .2s; }
+/* Contacto (9/12/2026, dibujo C aprobado): a la izquierda el título, el correo con «Copiar» y el aviso; a la derecha, los temas. */
+.contacto-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+.contacto-intro { max-width: 46ch; margin: 0 0 28px; color: var(--texto-2); font-size: 1.0625rem; }
+.contacto-etq { margin: 0; color: var(--texto-3); font-size: .9375rem; }
+.contacto-correo { display: inline-block; margin: 4px 0 14px; color: var(--texto); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.contacto-correo:hover { color: var(--acento); }
+.contacto-copiar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.contacto-copiado { color: var(--verde, #1a7f37); font-weight: 500; }
+.contacto-temas { display: grid; gap: 8px; }
+.contacto-tema { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 14px; border-radius: 16px; background: var(--banda); color: var(--texto); font-weight: 600; transition: background-color .2s; }
 .contacto-tema:hover { background: var(--banda-2); text-decoration: none; }
-.contacto-tema svg { width: 56px; height: 56px; color: var(--texto-2); }
-.contacto-nota { margin: 24px 0 0; color: var(--texto-3); font-size: .9375rem; }
-@media (max-width: 700px) {
+.contacto-ico { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--fondo); color: var(--acento); }
+.contacto-ico svg { width: 24px; height: 24px; }
+.contacto-flecha { flex: none; margin-left: auto; color: var(--texto-3); transition: color .2s, transform .3s cubic-bezier(.16, 1, .3, 1); }
+.contacto-tema:hover .contacto-flecha { color: var(--acento); transform: translateX(3px); }
+.contacto-nota { max-width: 52ch; margin: 20px 0 0; color: var(--texto-3); font-size: .875rem; }
+@media (max-width: 760px) {
   .contacto { padding-top: 32px; }
-  .contacto-temas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contacto-tema { min-height: 150px; padding: 20px 12px; }
-  .contacto-tema svg { width: 44px; height: 44px; }
+  .contacto-dos { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .contacto-correo { font-size: 1.25rem; }
 }
 
 /* Color de la portada (4/12/2026): tintes planos y muy claros, sin degradados ni sombras.
@@ -430,22 +462,14 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .presupuesto .barra-precio { padding: 18px 20px 16px; border-radius: var(--radio); background: var(--fondo); }
 .barritas i { cursor: help; }
 /* La nota, siempre en verde: el mismo color en la lista y las tarjetas */
-.mini .nota, .ranking .nota { display: inline-flex; align-items: baseline; align-self: flex-start; padding: 2px 9px; border-radius: var(--pastilla);
+.mini .nota, .ranking .nota, .podio-r .nota { display: inline-flex; align-items: baseline; align-self: flex-start; padding: 2px 9px; border-radius: var(--pastilla);
   background: var(--verde-suave); color: var(--verde); font-variant-numeric: tabular-nums; }
-.mini .nota small, .ranking .nota small { color: var(--verde); }
-.mini .nota.sin-dato, .ranking .nota.sin-dato { background: var(--banda); color: var(--texto-3); }
-/* Mejor nota: banda gris, dos columnas (1-5 y 6-10), nota bajo el nombre y el primero en blanco */
+.mini .nota small, .ranking .nota small, .podio-r .nota small { color: var(--verde); }
+.mini .nota.sin-dato, .ranking .nota.sin-dato, .podio-r .nota.sin-dato { background: var(--banda); color: var(--texto-3); }
+/* Mejor nota: banda gris (el podio y la lista del 9/12/2026 están más arriba, con .podio-r y .ranking) */
 .mejor-nota-banda { padding: 80px 0; background: var(--banda); } /* 5/12/2026: con la cabecera nueva y sin el recuadro de la nota */
 .mejor-nota { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.ranking { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 28px; }
-.ranking li { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px; border-bottom-color: #e1e1e6; }
-.ranking li::before { color: var(--texto-2); font-size: .9375rem; }
-.ranking li:first-child { border-radius: var(--radio-peq); border-bottom-color: transparent; background: var(--fondo); }
-.ranking img { width: 40px; height: 40px; padding: 3px; background: var(--fondo); }
-.ranking li:first-child img { background: var(--banda); }
-.mn-nombre { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
-.mn-nombre > span:first-child { max-width: 100%; }
-.ranking .nota { padding: 0 7px; font-size: .8125rem; }
+.ranking .nota { align-self: center; padding: 0 7px; font-size: .8125rem; }
 .ranking .nota small { font-size: 11px; }
 .mejor-nota-banda .nota-pie { margin: 14px 0 0; }
 .titulo-mini h3 { display: flex; align-items: center; gap: 10px; }
@@ -806,11 +830,23 @@ legend.filtro-titulo + * { clear: both; }
   .presupuesto .buscador { margin-top: 18px; }
   .minis { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .mini { grid-template-columns: minmax(0, 1fr) 84px; gap: 4px 14px; padding: 16px; }
+  .podio-r { gap: 8px; margin-bottom: 20px; }
+  .podio-arriba { gap: 4px; padding: 0 2px 12px; }
+  .podio-r img { width: 100%; height: 96px; }
+  .podio-1 img { height: 120px; }
+  .podio-nombre { font-size: .875rem; }
+  .podio-peldano { height: 72px; padding-top: 14px; border-radius: 16px 16px 4px 4px; }
+  .podio-2 .podio-peldano { height: 92px; }
+  .podio-1 .podio-peldano { height: 120px; }
+  .podio-num { font-size: 2.75rem; }
+  .podio-1 .podio-num { font-size: 3.5rem; }
+  .podio-peldano small { display: none; }
   .ranking { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
-  .ranking li { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; padding-inline: 10px; }
+  .ranking a { grid-template-columns: 22px 48px minmax(0, 1fr) auto; gap: 10px; padding-inline: 6px; }
+  .mn-foto { width: 48px; height: 48px; }
+  .ranking img { width: 38px; height: 38px; }
+  .mn-nombre { white-space: normal; }
   .mejor-nota-banda { padding: 44px 0 40px; }
-  .ranking img { display: none; } /* en el móvil, el nombre entero vale más que la foto pequeña */
-  .ranking span:not(.nota) { white-space: normal; }
   .botones-fila .btn { flex: 1 1 auto; }
 
 
@@ -1539,40 +1575,42 @@ body.con-bandeja .franja-filtros { bottom: 96px; }
 .cabeza-r h2 { margin: 0; font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.06; font-weight: 700; letter-spacing: -.035em; }
 .cabeza-r p { margin: 14px auto 0; color: var(--texto-2); font-size: 1.0625rem; line-height: 1.55; }
 
-/* Categorías en mosaico (receta «Features - Kinetic»: rejilla de tamaños distintos, color al pasar y un dato flotando) */
-.mosaico { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 14px; }
-.mosaico-pieza { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; border-radius: 24px;
-  background: var(--tinte, var(--banda)); color: var(--texto); isolation: isolate; }
-.mosaico-pieza:hover { text-decoration: none; }
-.mosaico-pieza:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
-.mosaico-pieza.grande { grid-column: span 2; grid-row: span 2; padding: 26px; }
-.mosaico-pieza.ancha { grid-column: span 2; }
-/* El filtro aísla las fotos: el color de la pieza va también detrás de ellas, para que el blanco de la foto se funda */
-.mosaico-fotos { position: absolute; inset: 14px 14px 64px; z-index: -1; display: flex; align-items: center; justify-content: center; gap: 4%;
-  background: var(--tinte, var(--banda)); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s; filter: saturate(.75); }
-.mosaico-fotos img { min-width: 0; width: auto; height: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.mosaico-pieza:not(.grande):not(.ancha) .mosaico-fotos img:nth-child(n+2) { display: none; }
-.mosaico-pieza.ancha .mosaico-fotos img:nth-child(3) { display: none; }
-.mosaico-pieza.grande .mosaico-fotos { inset: 70px 26px 110px; }
-.mosaico-pieza:hover .mosaico-fotos, .mosaico-pieza:focus-visible .mosaico-fotos { transform: scale(1.05); filter: saturate(1); }
-.mosaico-nombre { font-size: 1.0625rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
-.mosaico-pieza.grande .mosaico-nombre { font-size: 2rem; letter-spacing: -.035em; }
-.mosaico-cuenta { margin-top: 3px; color: var(--tinta, var(--texto-3)); font-size: .875rem; font-weight: 600; }
-.mosaico-ver { position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
-  background: var(--texto); color: #fff; font-size: .8125rem; font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
-.mosaico-pieza:hover .mosaico-ver, .mosaico-pieza:focus-visible .mosaico-ver { opacity: 1; transform: none; }
-.mosaico-dato { position: absolute; top: 16px; right: 16px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.9); border-radius: 999px;
-  background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
-.mosaico-dato b { color: var(--tinta, var(--texto)); }
-.mosaico + .nota-pie { margin: 14px 0 0; }
-@media (hover: none) { .mosaico-fotos { filter: none; } .mosaico-ver { display: none; } }
-@media (max-width: 900px) {
-  .mosaico { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; }
-  .mosaico-pieza.grande { grid-row: span 2; }
-  .mosaico-pieza.grande .mosaico-nombre { font-size: 1.5rem; }
-  .mosaico-dato { display: none; }
+/* Categorías en escaparate (9/12/2026, dibujo C de retoques-2026-12-09; fotos de ambiente hechas por el propietario con
+   Flow). Una foto grande que cambia al pasar por la lista (app.js, safe("escaparate")). En el móvil no hay «pasar por
+   encima»: la foto grande se esconde y cada fila lleva la suya en pequeño. */
+.cat-esc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; text-align: left; }
+.esc-vista { position: relative; aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: var(--banda); }
+.esc-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04);
+  transition: opacity .45s ease, transform .9s cubic-bezier(.16,1,.3,1); }
+.esc-foto.on { opacity: 1; transform: none; }
+.esc-foto.esc-producto { object-fit: contain; padding: 14%; }
+.esc-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.esc-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; gap: 16px; align-items: center; padding: 13px 18px;
+  border-radius: 16px; color: var(--texto); transition: background-color .2s; }
+.esc-fila:hover { text-decoration: none; }
+.esc-fila:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.esc-mini { display: none; }
+.esc-nombre { font-size: 1.3125rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+.esc-n { color: var(--texto-3); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.esc-fila svg { color: var(--tinta, var(--texto-3)); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .3s cubic-bezier(.16,1,.3,1); }
+.esc-fila.on { background: var(--tinte, var(--banda)); }
+.esc-fila.on .esc-n { color: var(--texto-2); }
+.esc-fila.on svg { opacity: 1; transform: none; }
+.cat-esc + .nota-pie { margin: 14px 0 0; }
+@media (max-width: 760px) {
+  .cat-esc { grid-template-columns: minmax(0, 1fr); }
+  .esc-vista { display: none; }
+  .esc-lista { gap: 4px; }
+  .esc-fila { grid-template-columns: 64px minmax(0, 1fr) auto 18px; gap: 14px; padding: 8px 12px 8px 8px; }
+  .esc-fila.on { background: none; }
+  .esc-fila.on .esc-n { color: var(--texto-3); }
+  .esc-fila svg { opacity: 1; transform: none; color: var(--texto-3); }
+  .esc-mini { display: block; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--tinte, var(--banda)); }
+  .esc-mini.esc-producto { object-fit: contain; padding: 6px; background: #fff; }
+  .esc-nombre { font-size: 1.0625rem; }
+  .esc-n { font-size: .8125rem; }
 }
-@media (prefers-reduced-motion: reduce) { .mosaico-fotos, .mosaico-ver { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .esc-foto { transform: none; transition: opacity .2s; } .esc-fila svg { transition: none; } }
 
 /* Cómo funciona Nexora (receta «How it Works 03 Kelo»: pestañas y tarjeta de cristal flotando). Dentro del cristal, piezas de la web en pequeño (cr-). */
 /* ===== 2 · Cómo funciona (receta «How it Works 03 Kelo»: pestañas y tarjeta de cristal flotando) ===== */
@@ -1704,6 +1742,18 @@ body.con-bandeja .franja-filtros { bottom: 96px; }
 .sube { opacity: 0; transform: translateY(40px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
 .sube.visto { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .sube { opacity: 1; transform: none; transition: none; } }
+/* Podio del Top 10 (9/12/2026): aquí el escalón entero no se desvanece, porque mientras tiene opacidad «multiply» deja ver
+   el fondo blanco de la foto. Primero sube el 3, luego el 2 y al final el 1: el escalón crece desde el suelo, la foto se
+   descubre de abajo arriba y luego sale el texto. Todo acaba antes de que app.js quite las clases (900 ms + retraso). */
+.podio-3 { --d: 0s; }
+.podio-2 { --d: .12s; }
+.podio-1 { --d: .24s; }
+.podio-r > li.sube { opacity: 1; transform: none; }
+.podio-r > li.sube .podio-peldano { transform: scaleY(0); transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.16, 1, .3, 1) var(--d); }
+.podio-r > li.sube img { clip-path: inset(100% 0 0 0); transform: translateY(16px); transition: clip-path .6s cubic-bezier(.16, 1, .3, 1) calc(var(--d) + .12s), transform .6s cubic-bezier(.16, 1, .3, 1) calc(var(--d) + .12s); }
+.podio-r > li.sube .podio-nombre, .podio-r > li.sube .nota { opacity: 0; transition: opacity .4s ease calc(var(--d) + .3s); }
+.podio-r > li.sube.visto .podio-peldano, .podio-r > li.sube.visto img { clip-path: inset(0); transform: none; }
+.podio-r > li.sube.visto .podio-nombre, .podio-r > li.sube.visto .nota { opacity: 1; }
 
 /* ==========================================================================
    Ficha de producto · «Bento vivo» (dibujo B, elegido por el propietario el 7/12/2026: «me gusta la b»).
@@ -2289,6 +2339,8 @@ main:has(> .bx) { padding-bottom: 0; }
 .mega-foto { grid-row: 1 / span 2; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 10px; background: #fff; overflow: hidden; }
 .mega-foto img { width: 100%; height: 100%; object-fit: contain; }
 .mega-foto-vacia { background: rgba(255,255,255,.55); }
+.mega-foto-amb { background: var(--banda); }
+.mega-foto-amb img { object-fit: cover; }
 .mega-punto { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--tinta, var(--texto-3)); }
 .mega-foto-vacia .mega-punto { opacity: .45; }
 .mega-cat-nombre { align-self: end; font-size: .875rem; font-weight: 600; line-height: 1.25; }

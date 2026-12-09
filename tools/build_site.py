@@ -2732,7 +2732,11 @@ def mega_html(productos):
         tinta = tinte_seccion(s["id"])
         n = s.get("_n", 0)
         top = foto_menu([p for p in productos if seccion_de(p) is s]) if n else None
-        if top:
+        amb = foto_categoria(s["id"], mini=True) if n else None
+        if amb:  # la foto de ambiente de la portada (9/12/2026, el propietario: «mete esas también en el botón de categoría»)
+            foto = (f'<span class="mega-foto mega-foto-amb"><img data-src="{e(amb)}" alt="" width="400" height="400" '
+                    f'loading="lazy" decoding="async"></span>')
+        elif top:
             foto = (f'<span class="mega-foto"><img data-src="{e(top["_imgs"][0])}" alt="{e(top["nombre"])}" width="800" height="800" '
                     f'loading="lazy" decoding="async"></span>')
         else:
@@ -3337,16 +3341,29 @@ def bloque_video(video, prods, cats):
 
 
 def bloque_mejor_nota(prods):
+    """Top 10 · Mejor nota (9/12/2026, dibujo A2 aprobado: «mejor nota a2»). Los 3 primeros en un podio con escalones
+    (el 1 en el centro y más alto; en el HTML van en orden 1-2-3 y el CSS los coloca). Del 4 al 10, lista con foto y sin rayas."""
     top = con_nota(prods)[:10]
     if not top:
         return ""
-    # Dos columnas (1-5 y 6-10): nombre con la nota debajo y el precio a la derecha.
+
+    def precio(p):
+        return f'<b class="mn-precio">{euros(p.get("precio")) or "—"}</b>' if PRECIOS else ""
+
+    def escalon(p, puesto):
+        sec = seccion_de(p)
+        cat = f'<small>{e(sec["corto"])}</small>' if sec else ""
+        return (f'<li class="podio-{puesto}" data-producto="{e(p["id"])}" data-nota="{media(p["_punt"])}">'
+                f'<a href="producto-{e(p["id"])}.html"><span class="podio-arriba">'
+                f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
+                f'<span class="podio-nombre">{e(p["nombre"])}</span>{nota_html(p)}{precio(p)}</span>'
+                f'<span class="podio-peldano"><span class="podio-num" aria-hidden="true">{puesto}</span>{cat}</span></a></li>')
+    podio = "".join(escalon(p, i + 1) for i, p in enumerate(top[:3]))
     filas = "".join(
         f'<li data-producto="{e(p["id"])}" data-nota="{media(p["_punt"])}"><a href="producto-{e(p["id"])}.html">'
-        f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
-        f'<span class="mn-nombre"><span>{e(p["nombre"])}</span>{nota_html(p)}</span></a>'
-        + (f'<b class="mn-precio">{euros(p.get("precio")) or "—"}</b>' if PRECIOS else "") + '</li>'
-        for p in top)
+        f'<span class="mn-foto"><img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600"></span>'
+        f'<span class="mn-nombre">{e(p["nombre"])}</span>{nota_html(p)}</a>{precio(p)}</li>'
+        for p in top[3:])
     fechas = sorted(p["precio_fecha"] for p in top if p.get("precio") is not None and p.get("precio_fecha"))
     if not fechas:
         cuando = ""
@@ -3359,7 +3376,8 @@ def bloque_mejor_nota(prods):
  <div class="envoltura mejor-nota">
   <div class="mejor-nota-lista">
     {cabeza_bloque("Top 10", "Mejor nota", "Los 10 con mejor nota de toda la web.", "r-mejor")}
-    <ol class="ranking">{filas}</ol>
+    <ol class="podio-r">{podio}</ol>
+    {f'<ol class="ranking" start="4">{filas}</ol>' if filas else ''}
     {f'<p class="nota-pie">{cuando}</p>' if cuando else ''}
   </div>
  </div>
@@ -3370,10 +3388,24 @@ FLECHA_VER = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
               'aria-hidden="true" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
 
+FOTOS_CAT = PLANTILLA / "categorias"  # fotos de ambiente de cada categoría (las hizo el propietario con Flow, 9/12/2026)
+FLECHA_FILA = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
+               'stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg>')
+
+
+def foto_categoria(sec_id, mini=False):
+    """La foto de ambiente de una categoría: assets/categorias/<id>.webp (1000 px) o <id>-mini.webp (400 px).
+    None si no la tiene. Origen: plantilla/categorias/ (se copia al generar)."""
+    nombre = f"{sec_id}-mini.webp" if mini else f"{sec_id}.webp"
+    return f"assets/categorias/{nombre}" if (FOTOS_CAT / nombre).is_file() else None
+
+
 def bloque_categorias(prods):
-    """Categorías en mosaico (5/12/2026, boceto aprobado; idea de la receta «Features - Kinetic» que trajo el propietario).
-    Sustituye a «¿Qué buscas?» y a «Lo mejor de cada sección»: una pieza por sección, de más a menos productos;
-    la primera, grande, y la 2.ª y la 7.ª, anchas. Cada una con su color y las fotos de sus 3 con mejor nota."""
+    """Categorías en escaparate (9/12/2026, dibujo C de .superpowers/brainstorm/retoques-2026-12-09/; el propietario:
+    «categoria c» y, con sus fotos, «me gusta»). Sustituye al mosaico del 5/12. A la izquierda, una foto grande de
+    ambiente; a la derecha, las categorías de más a menos productos. Al pasar el ratón (o el foco) por una, la foto
+    cambia (app.js, safe("escaparate")). En el móvil no hay foto grande: cada fila lleva la suya en pequeño.
+    Si una categoría no tiene foto de ambiente, sale la de su mejor valorado."""
     secs = []
     for i, sec in enumerate(secciones_con_productos()):
         suyos = [p for p in prods if seccion_de(p) is sec]
@@ -3382,24 +3414,29 @@ def bloque_categorias(prods):
     if not secs:
         return ""
     secs.sort(key=lambda x: -len(x[2]))  # estable: a igual número, el orden del menú
-    piezas = []
+    fotos, filas = [], []
     for k, (sec, i, suyos) in enumerate(secs):
-        top = con_nota(suyos)[:3] or suyos[:3]
-        tam = " grande" if k == 0 else " ancha" if k in (1, 6) else ""
-        fotos = "".join(f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">' for p in top)
-        nota = media(top[0]["_punt"]) if top and not top[0].get("_sin_valorar") else None
-        dato = f'<span class="mosaico-dato">Mejor nota <b>{nota_txt(nota)}</b></span>' if k == 0 and nota is not None else ""
-        piezas.append(
-            f'<a class="mosaico-pieza{tam}" href="categoria-{e(sec["id"])}.html" style="{tinte_seccion(sec["id"], i)}">{dato}'
-            f'<span class="mosaico-fotos" aria-hidden="true">{fotos}</span>'
-            f'<span class="mosaico-nombre">{e(sec["corto"])}</span><span class="mosaico-cuenta">{len(suyos)} productos</span>'
-            f'<span class="mosaico-ver" aria-hidden="true">Ver todos {FLECHA_VER}</span></a>')
+        on = " on" if k == 0 else ""
+        grande, mini, clase = foto_categoria(sec["id"]), foto_categoria(sec["id"], mini=True), ""
+        if not grande:
+            p = foto_menu(suyos)
+            grande = mini = img_tarjeta(p) if p else None
+            clase = " esc-producto"
+        if grande:
+            fotos.append(f'<img class="esc-foto{clase}{on}" data-esc="{k}" src="{e(grande)}" alt="" '
+                         f'loading="lazy" decoding="async" width="1000" height="1000">')
+        mini_html = (f'<img class="esc-mini{clase}" src="{e(mini)}" alt="" loading="lazy" decoding="async" width="400" height="400">'
+                     if mini else '<span class="esc-mini" aria-hidden="true"></span>')
+        filas.append(f'<li><a class="esc-fila{on}" href="categoria-{e(sec["id"])}.html" data-esc="{k}" '
+                     f'style="{tinte_seccion(sec["id"], i)}">{mini_html}<span class="esc-nombre">{e(sec["corto"])}</span>'
+                     f'<span class="esc-n">{len(suyos)} productos</span>{FLECHA_FILA}</a></li>')
     futuras = [s["corto"].lower() for s in SECCIONES if not s.get("_n")]
     lista_futuras = futuras[0] if len(futuras) == 1 else ", ".join(futuras[:-1]) + " y " + futuras[-1] if futuras else ""
     return f"""
 <section class="envoltura bloque-r" aria-labelledby="r-cats">
   {cabeza_bloque(f"{len(secs)} categorías", "Elige por categoría", "Entra en una y verás todos sus productos, ordenados por nota.", "r-cats")}
-  <div class="mosaico">{"".join(piezas)}</div>
+  <div class="cat-esc" data-escaparate><div class="esc-vista" aria-hidden="true">{"".join(fotos)}</div>
+  <ol class="esc-lista">{"".join(filas)}</ol></div>
   {f'<p class="nota-pie">Próximamente: {e(lista_futuras)}.</p>' if futuras else ''}
 </section>"""
 
@@ -3869,14 +3906,14 @@ TEMAS_CONTACTO = [
     ("Dato incorrecto", "He visto un dato incorrecto",
      '<path d="M30 9l9 9-20 20H10v-9z"/><path d="M26 13l9 9"/>',
      "Producto (nombre o enlace):\nQué dato está mal:\nDónde lo has visto bien (enlace oficial, si lo tienes):\n"),
+    ("Producto que falta", "Echo en falta un producto",
+     '<path d="M8 15l16-7 16 7v18l-16 7-16-7z"/><path d="M8 15l16 7 16-7M24 22v18"/>',
+     "Producto:\nPara qué apartado:\n"),
     ("Algo no funciona", "Algo no funciona en la web",
      '<rect x="15" y="14" width="18" height="24" rx="9"/><path d="M24 20v18M19 9l3 5M29 9l-3 5M15 23H8M33 23h7M15 32H9M33 32h6"/>',
      "Página (enlace):\nQué ha pasado:\nMóvil u ordenador:\n"),
     ("Idea para mejorar", "Tengo una idea para mejorar",
      '<path d="M18 31c-3-2.5-5-6-5-10a11 11 0 0 1 22 0c0 4-2 7.5-5 10v3H18z"/><path d="M19 39h10M21 43h6"/>', ""),
-    ("Producto que falta", "Echo en falta un producto",
-     '<path d="M8 15l16-7 16 7v18l-16 7-16-7z"/><path d="M8 15l16 7 16-7M24 22v18"/>',
-     "Producto:\nPara qué apartado:\n"),
     ("Privacidad", "Privacidad y mis datos",
      '<path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z"/><path d="M18 24l4 4 8-8"/>', ""),
     ("Otro tema", "Otro tema",
@@ -3885,25 +3922,35 @@ TEMAS_CONTACTO = [
 
 
 def pag_contacto(sitio, cats):
-    """Contacto (5/12/2026, captura del propietario): una tarjeta por tema que abre el correo con el asunto ya puesto
-    (y unas preguntas, si ayudan). Sin formularios: la web sigue sin recoger datos (ver Privacidad)."""
+    """Contacto (9/12/2026, dibujo C aprobado: «contacto la c»). A la izquierda, el título, el correo bien grande con
+    «Copiar correo» y el aviso de Amazon; a la derecha, los temas en una columna. Cada tema abre el correo con el asunto
+    ya puesto (y unas preguntas, si ayudan). Sin formularios: la web sigue sin recoger datos (ver Privacidad)."""
     correo = ((sitio.get("titular") or {}).get("email") or "").strip()
     if not correo:
-        avisar("Contacto: falta 'email' en datos/esquema.json > sitio > titular; las tarjetas no abren el correo.")
+        avisar("Contacto: falta 'email' en datos/esquema.json > sitio > titular; los temas no abren el correo.")
 
-    def tarjeta(asunto, texto, dibujo, preguntas):
+    def tema(asunto, texto, dibujo, preguntas):
         href = f"mailto:{correo}?subject={quote(sitio['nombre'] + ' · ' + asunto, safe='')}"
         if preguntas:
             href += f"&body={quote(preguntas, safe='')}"
-        return (f'<a class="contacto-tema" href="{e(href)}"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" '
-                f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{dibujo}</svg><span>{e(texto)}</span></a>')
+        return (f'<a class="contacto-tema" href="{e(href)}"><span class="contacto-ico"><svg viewBox="0 0 48 48" aria-hidden="true" '
+                f'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{dibujo}</svg></span>'
+                f'<span>{e(texto)}</span><svg class="contacto-flecha" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" '
+                f'stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>')
+    bloque_correo = f"""
+    <p class="contacto-etq">Nuestro correo</p>
+    <a class="contacto-correo" href="mailto:{e(correo)}">{e(correo)}</a>
+    <div class="contacto-copiar"><button class="btn btn-prim" type="button" data-copiar="{e(correo)}">Copiar correo</button><span class="contacto-copiado" role="status"></span></div>""" if correo else ""
     cuerpo = f"""
 <section class="envoltura contacto">
-  <h1>Contacto</h1>
-  <p class="contacto-intro">¿De qué quieres hablar? Elige un tema y se abrirá tu correo con el asunto ya escrito. Leemos todos los mensajes.</p>
-  <div class="contacto-temas">{"".join(tarjeta(*t) for t in TEMAS_CONTACTO)}</div>
-  <p class="contacto-nota">No vendemos ni enviamos nada. Para pedidos, envíos o devoluciones, escribe a la atención al cliente de Amazon.es.</p>
-  {f'<p class="contacto-nota">¿No se abre tu correo? Escríbenos a <a href="mailto:{e(correo)}">{e(correo)}</a>.</p>' if correo else ""}
+ <div class="contacto-dos">
+  <div class="contacto-info">
+    <h1>Escríbenos</h1>
+    <p class="contacto-intro">Elige un tema y se abrirá tu correo con el asunto ya escrito. Leemos todos los mensajes.</p>{bloque_correo}
+    <p class="contacto-nota">No vendemos ni enviamos nada. Para pedidos, envíos o devoluciones, escribe a la atención al cliente de Amazon.es.</p>
+  </div>
+  <div class="contacto-temas">{"".join(tema(*t) for t in TEMAS_CONTACTO)}</div>
+ </div>
 </section>"""
     return pagina(f"Contacto | {sitio['nombre']}",
                   "Escríbenos: ayuda para elegir, un dato incorrecto, algo que no funciona o una idea para mejorar la web.",
@@ -4173,6 +4220,9 @@ def main():
     for f in LOGOS.glob("*.svg"):  # logos de las marcas de la portada
         revisar_svg(f)
         shutil.copyfile(f, SALIDA / "assets" / "logos" / f.name)
+    (SALIDA / "assets" / "categorias").mkdir(exist_ok=True)
+    for f in FOTOS_CAT.glob("*.webp"):  # fotos de ambiente de las categorías (escaparate y menú)
+        shutil.copyfile(f, SALIDA / "assets" / "categorias" / f.name)
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
     imagen_compartir(sitio)
 
