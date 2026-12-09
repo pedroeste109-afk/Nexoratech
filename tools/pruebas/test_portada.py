@@ -174,7 +174,8 @@ class Portada(unittest.TestCase):
         temas = re.findall(r'<a class="contacto-tema" href="mailto:[^"?]+@[^"?]+\?subject=([^"&]+)', html)
         self.assertEqual(len(temas), 7)
         self.assertEqual(len(set(temas)), 7)
-        self.assertRegex(html, r"<h1[^>]*>Contacto</h1>")
+        self.assertRegex(html, r"<h1[^>]*>Escríbenos</h1>")  # 9/12/2026: diseño C aprobado, titular «Escríbenos»
+        self.assertEqual(html.count("<h1"), 1)
 
     # 5/12/2026, dibujo aprobado: arriba, el titular, el buscador y una fila curva con el mejor de cada sección
     def test_hero_titulo(self):
@@ -196,16 +197,20 @@ class Portada(unittest.TestCase):
         self.assertIn("data-hero-pausa", self.html)
         self.assertRegex(self.html, r'<div class="hero-busca"><form class="buscador" role="search" hidden>.*?id="q"')
 
-    def test_mosaico(self):  # 5/12/2026, receta «Kinetic»: en vez de «¿Qué buscas?» y «Lo mejor de cada sección»
-        m = bloque(self.html, 'class="mosaico"')
-        piezas = re.findall(r'<a class="mosaico-pieza ?(grande|ancha|)" href="(categoria-[^"]+\.html)" style="--tinte', m)
-        self.assertEqual(len(piezas), len(b.secciones_con_productos()))
-        self.assertEqual([t for t, _ in piezas].count("grande"), 1)
-        self.assertEqual([t for t, _ in piezas].count("ancha"), 2)
-        cuentas = [int(n) for n in re.findall(r'<span class="mosaico-cuenta">(\d+) productos</span>', m)]
+    def test_escaparate_categorias(self):  # 9/12/2026, dibujo C aprobado: escaparate con foto grande y lista de categorías
+        m = bloque(self.html, 'class="cat-esc"')
+        filas = re.findall(r'<a class="esc-fila(?: on)?" href="(categoria-[^"]+\.html)" data-esc="(\d+)" style="--tinte', m)
+        self.assertEqual(len(filas), len(b.secciones_con_productos()))
+        self.assertEqual([int(i) for _, i in filas], list(range(len(filas))))
+        self.assertEqual(m.count('class="esc-fila on"'), 1)  # la primera empieza encendida
+        fotos = re.findall(r'<img class="esc-foto[^"]*" data-esc="(\d+)" src="([^"]+)"', m)
+        self.assertEqual([int(i) for i, _ in fotos], list(range(len(filas))))  # una foto por fila, mismo número
+        for _, src in fotos:
+            self.assertTrue((self.salida / src).exists(), src)
+        cuentas = [int(n) for n in re.findall(r'<span class="esc-n">(\d+) productos</span>', m)]
         self.assertEqual(cuentas, sorted(cuentas, reverse=True))
         self.assertEqual(sum(cuentas), b.CIFRAS["productos"])
-        for _, h in piezas:
+        for h, _ in filas:
             self.assertTrue((self.salida / h).exists(), h)
         self.assertIn('<h2 id="r-cats">Elige por categoría</h2>', self.html)
         self.assertNotIn('class="sec-panel"', self.html)
@@ -250,7 +255,7 @@ class Portada(unittest.TestCase):
         self.assertNotIn('class="guia-card"', self.html)
 
     def test_orden_portada(self):  # 5/12/2026, boceto aprobado: de arriba abajo
-        marcas = ['class="hero"', 'class="mosaico"', 'id="r-como"', "data-mejor-nota", 'class="cifras-r"', 'class="notas-r"', 'id="r-marcas"']
+        marcas = ['class="hero"', 'class="cat-esc"', 'id="r-como"', "data-mejor-nota", 'class="cifras-r"', 'class="notas-r"', 'id="r-marcas"']
         pos = [self.html.find(m) for m in marcas]
         self.assertTrue(all(p > 0 for p in pos), dict(zip(marcas, pos)))
         self.assertEqual(pos, sorted(pos))
@@ -320,7 +325,7 @@ class Portada(unittest.TestCase):
         self.assertNotIn("nota-explica", self.html)  # la explicación de la nota pasa a «Cómo funciona», paso 2
 
     def test_bloques_viejos_fuera(self):
-        for viejo in ("cat-card", "data-usos", "escaparate", "antetitulo"):
+        for viejo in ("cat-card", "data-usos", 'class="escaparate', "antetitulo", 'class="mosaico'):  # 9/12: el escaparate de categorías usa data-escaparate
             self.assertNotIn(viejo, self.html, viejo)
 
     def test_enlaces_existen(self):

@@ -75,6 +75,10 @@ class MenuTarjetas(unittest.TestCase):
             carta = self.cartas[s["id"]]
             if not s["_n"]:
                 continue
+            amb = re.search(r'<span class="mega-foto mega-foto-amb"><img data-src="([^"]+)" alt="" width="400" height="400" loading="lazy" decoding="async"></span>', carta)
+            if amb:  # 9/12/2026: foto de ambiente de la categoría (decorativa: el nombre ya está en la tarjeta)
+                self.assertTrue((self.sitio / amb.group(1)).exists(), amb.group(1))
+                continue
             img = re.search(r'<img data-src="([^"]+)" alt="([^"]+)" width="800" height="800" loading="lazy" decoding="async">', carta)
             self.assertIsNotNone(img, s["id"])
             src, alt = img.groups()

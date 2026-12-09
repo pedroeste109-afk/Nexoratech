@@ -9,7 +9,7 @@
   "analitica": {"_que_es": "Contador de visitas sin cookies. Pega aquí el código (token) que te da Cloudflare Web Analytics; vacío = sin contador. No es una contraseña: es público y sale en la web.", "cloudflare": "7af0b3c53cc24727820fcc5359956dc5"},
   "google_search_console": {"_que_es": "Código de verificación de Google Search Console (método «Etiqueta HTML»: solo lo que va en content=\"...\"). Es público y sale en la web. Vacío = no se pone.", "codigo": "6rjGDLlMgJNT360hjRjxYFD9scHqdi1xMaolWVetPXU"},
   "ids_seguimiento": {"_que_es": "IDs de seguimiento de Amazon por red (se crean en Afiliados > Administrar ID de seguimiento; terminan en -21). Quien entra con ...?de=tiktok compra con el ID de TikTok. Vacío = se usa nexoratech0c-21.", "tiktok": "nexoratiktok0d-21", "instagram": "nexorainsta-21", "youtube": "nexorayoutube-21"},
-  "redes": {"_que_es": "Tus perfiles en redes (enlaces que empiezan por https://). Salen como iconos en el pie de todas las páginas; vacío = ese icono no sale.", "tiktok": "https://www.tiktok.com/@nexoratechshop", "instagram": "https://www.instagram.com/nexoratechshop/", "youtube": "https://www.youtube.com/@nexoratechshop"},
+  "redes": {"_que_es": "Tus perfiles en redes (enlaces que empiezan por https://). Salen como iconos en el pie de todas las páginas; vacío = ese icono no sale.", "tiktok": "https://www.tiktok.com/@nexoratech.shop", "instagram": "https://www.instagram.com/nexoratech.shop/", "youtube": "https://www.youtube.com/@nexoratechshop"},
   "mercado": "Amazon.es",
   "moneda": "EUR",
   "temporada": {
