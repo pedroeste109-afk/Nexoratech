@@ -144,6 +144,8 @@ Pruebas (desde la raíz): `python -I -m unittest discover -s 01-web/tools/prueba
 
 Productos nuevos: se piden a la IA, entran ocultos y marcados «nuevo», y se confirman en el panel (enlace de Amazon y precio de hoy). Para publicar: botón 🚀 Publicar del panel; sube a GitHub y GitHub genera la web (también cada noche).
 
+Copia de prueba en Cloudflare (plan B, desde el 9/12/2026): cada vez que se publica, Cloudflare genera también una copia en `https://nexora.pedroeste109.workers.dev`, con noindex (no se comparte ni se compra desde ella). La configura `wrangler.jsonc`; `build_site.py` escribe `sitio/_headers` y `sitio/_redirects` solo para ella. La web real sigue en GitHub Pages. Plan: `03-guia/plan-cloudflare-2026-12-09.md`.
+
 Para verla en tu PC: botón «💻 Ver en mi ordenador» del panel, o el comando de generar de `CLAUDE.md` y abrir `sitio/index.html`.
 
 ## Reglas

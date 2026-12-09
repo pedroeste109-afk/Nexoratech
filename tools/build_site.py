@@ -4228,9 +4228,8 @@ def main():
     for f in FOTOS_CAT.glob("*.webp"):  # fotos de ambiente de las categorías (escaparate y menú)
         shutil.copyfile(f, SALIDA / "assets" / "categorias" / f.name)
     (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
-    # Solo para la copia en Cloudflare (plan B, ver wrangler.jsonc). GitHub Pages no los usa.
-    # _redirects: con html_handling "none", Cloudflare no sirve la portada en "/" por sí solo.
-    escribir("_redirects", "/ /index.html 200\n")
+    # Solo para Cloudflare (ver wrangler.jsonc). GitHub Pages no los usa. _redirects se escribe más abajo,
+    # cuando ya están todas las páginas.
     # _headers: cabeceras que GitHub Pages no deja poner, y noindex en *.workers.dev para que Google no indexe la copia.
     escribir("_headers", "/*\n  X-Frame-Options: DENY\n  X-Content-Type-Options: nosniff\n"
              "  Strict-Transport-Security: max-age=31536000\n\n"
@@ -4240,6 +4239,13 @@ def main():
     base = (sitio.get("url_base") or "").rstrip("/")
     paginas = sorted(x.name for x in SALIDA.glob("*.html")
                      if x.name != "404.html" and NOINDEX.strip() not in x.read_text(encoding="utf-8"))
+    # _redirects (Cloudflare): con html_handling "none", Cloudflare no sirve la portada en "/" por sí solo.
+    # Y GitHub servía también las direcciones sin .html (/contacto): aquí llevan con 301 a la de .html,
+    # para que no se rompa ningún enlace de fuera (mudanza, 9/12/2026). Cloudflare admite 2.000 reglas fijas.
+    sin_html = sorted(x.stem for x in SALIDA.glob("*.html") if x.name != "404.html")
+    if len(sin_html) > 1900:
+        avisar(f"_redirects: {len(sin_html)} páginas, cerca del límite de 2.000 reglas de Cloudflare")
+    escribir("_redirects", "/ /index.html 200\n" + "".join(f"/{n} /{n}.html 301\n" for n in sin_html))
     if base:
         hoy = _dt.date.today().isoformat()
         escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
