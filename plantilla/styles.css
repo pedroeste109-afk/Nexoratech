@@ -87,6 +87,8 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .logo { display: flex; align-items: center; gap: 8px; color: var(--texto); font-weight: 600; font-size: 1.06rem; letter-spacing: -.02em; white-space: nowrap; }
 .logo:hover { text-decoration: none; }
 .logo svg { width: 22px; height: 22px; }
+.logo .logo-img { display: block; width: auto; height: 32px; }
+.pie-logo .logo-img { height: 42px; }
 .menu { display: flex; gap: 2px; margin-left: auto; align-items: center; }
 .menu a { color: var(--texto-2); padding: 8px 11px; border-radius: 8px; font-size: .875rem; }
 .menu a:hover { color: var(--texto); text-decoration: none; }

@@ -580,6 +580,9 @@ ICONO_LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" heig
               '<rect x="15" y="1.5" width="19" height="5.5" rx="2.75" fill="#fff" stroke="#d2d2d7" stroke-width=".8"/>'
               '<circle cx="35.5" cy="-6.5" r="2.8" fill="#fff" stroke="#d2d2d7" stroke-width=".8"/></g></svg>')
 
+# Logo de la marca (la nutria) para la cabecera y el pie. Original: 02-identidad/nutria/ (aprobado por el propietario: «Sí, ponla», 9/12)
+LOGO_MARCA = f'<img class="logo-img" src="assets/logo-nutria.png?v={VER}" alt="" width="118" height="128">'
+
 # Flecha de «se abre en otra web» (dibujada, no un signo de texto)
 ICONO_EXT = ('<svg class="icono-ext" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" '
              'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5"/></svg>')
@@ -1053,7 +1056,7 @@ def pie_html(sitio):
     {arriba}
     <div class="pie-medio" data-sube>
       <div class="pie-marca-col">
-        <a class="logo pie-logo" href="index.html">{ICONO_LOGO}<span>{nombre}</span></a>
+        <a class="logo pie-logo" href="index.html">{LOGO_MARCA}<span>{nombre}</span></a>
         <p class="pie-lema">{e(sitio.get("lema", ""))}</p>
         {redes_html(redes, sitio["nombre"])}
       </div>
@@ -1189,7 +1192,8 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(sitio["nombre"])}">
 <meta property="og:locale" content="es_ES">
-{redes}{meta_ids}{meta_google}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{redes}{meta_ids}{meta_google}<link rel="icon" href="assets/favicon.png?v={VER}" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v={VER}">
 <link rel="stylesheet" href="assets/styles.css?v={VER}">
 {extra_head}{ld}
 </head>
@@ -1199,7 +1203,7 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
 {cinta}
 <header class="cabecera">
   <div class="envoltura cabecera-fila">
-    <a class="logo" href="index.html">{ICONO_LOGO}<span>{e(sitio["nombre"])}</span></a>
+    <a class="logo" href="index.html">{LOGO_MARCA}<span>{e(sitio["nombre"])}</span></a>
     <button class="btn-categorias" type="button" aria-expanded="false" aria-controls="categorias" data-mega-btn>{ICONO_MENU}Categorías</button>
     <a class="comparar-movil" href="comparador.html" data-comparar-movil hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg><span class="comparar-texto">Comparador</span> <span class="contador" data-contador hidden></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="categorias" data-menu>Menú</button>
