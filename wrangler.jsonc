@@ -1,10 +1,12 @@
 {
-  // Copia de la web en Cloudflare (plan B, 9/12/2026). La web real sigue en GitHub Pages.
+  // La web en Cloudflare. Desde el 10/12/2026 (~08:23) sirve el dominio nexoratechshop.es; workers.dev queda como copia con noindex.
   // Cloudflare la genera desde este repositorio con: pip install pillow==12.3.0 && TZ=Europe/Madrid python tools/build_site.py
   // El nombre tiene que ser igual que el del proyecto en el panel de Cloudflare.
   "name": "nexora",
   "compatibility_date": "2026-12-09",
   "workers_dev": true,
+  // El dominio, el mismo que se puso a mano en Cloudflare (Domains). Así ninguna publicación lo quita.
+  "routes": [{ "pattern": "nexoratechshop.es", "custom_domain": true }],
   "assets": {
     "directory": "./sitio",
     // Mantiene las direcciones .html, como GitHub Pages (app.js las usa). La portada "/" la resuelve sitio/_redirects.

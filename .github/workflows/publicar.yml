@@ -37,3 +37,18 @@ jobs:
           path: sitio
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # Mudanza a Cloudflare (9/12/2026): cada noche (o a mano) se pide a Cloudflare que vuelva a generar la web.
+  # Al subir cambios no hace falta: Cloudflare ya la genera solo. La dirección (Deploy Hook) es secreta:
+  # va en los secretos del repositorio como CF_DEPLOY_HOOK, nunca en archivos. Si no está, no hace nada.
+  cloudflare:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK" ]; then echo "Sin CF_DEPLOY_HOOK: no se avisa a Cloudflare."; exit 0; fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK" -o /dev/null
+          echo "Cloudflare avisado: generará la web en unos minutos."
