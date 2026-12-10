@@ -18,6 +18,12 @@ DOCE = ["informatica", "gaming", "accesorios-informatica", "telefonia", "wearabl
         "belleza-salud", "hogar", "oficina", "sonido", "fotografia", "otras"]
 
 
+def llenas():
+    """Desde el 10/12/2026 (encargo de mejoras) el menú solo enseña las categorías con productos, en el orden de DOCE."""
+    con = {s["id"] for s in b.SECCIONES if s["_n"]}
+    return [sid for sid in DOCE if sid in con]
+
+
 def menu(html):
     i = html.index("data-mega")
     return html[i:html.index("</header>", i)]
@@ -66,15 +72,16 @@ class MenuTarjetas(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_doce_tarjetas_y_doce_paneles_en_orden(self):
-        self.assertEqual(list(self.cartas), DOCE)
-        self.assertEqual(list(self.pan), DOCE)
+    def test_tarjetas_y_paneles_en_orden_sin_vacias(self):
+        self.assertEqual(list(self.cartas), llenas())
+        self.assertEqual(list(self.pan), llenas())
 
     def test_con_productos_llevan_foto_del_mejor_con_alt_real(self):
         for s in b.SECCIONES:
-            carta = self.cartas[s["id"]]
             if not s["_n"]:
+                self.assertNotIn(s["id"], self.cartas)
                 continue
+            carta = self.cartas[s["id"]]
             amb = re.search(r'<span class="mega-foto mega-foto-amb"><img data-src="([^"]+)" alt="" width="400" height="400" loading="lazy" decoding="async"></span>', carta)
             if amb:  # 9/12/2026: foto de ambiente de la categoría (decorativa: el nombre ya está en la tarjeta)
                 self.assertTrue((self.sitio / amb.group(1)).exists(), amb.group(1))
@@ -89,16 +96,16 @@ class MenuTarjetas(unittest.TestCase):
             self.assertIn("mega-foto", carta)
             self.assertNotIn("pendiente", src)
 
-    def test_las_vacias_son_discretas(self):
+    def test_las_vacias_no_salen(self):
+        # 10/12/2026 (encargo de mejoras; antes salían discretas, con «Pronto»)
         vacias = [s["id"] for s in b.SECCIONES if not s["_n"]]
         self.assertTrue(vacias)
         for sid in vacias:
-            carta = self.cartas[sid]
-            self.assertIn("mega-cat-pronto", carta)
-            self.assertIn("mega-foto-vacia", carta)
-            self.assertNotIn("<img", carta)
-            self.assertIn(">Pronto<", carta)
-            self.assertIn(f'href="categoria-{sid}.html"', carta)  # se llega igual
+            self.assertNotIn(sid, self.cartas)
+            self.assertNotIn(sid, self.pan)
+            self.assertNotIn(f'href="categoria-{sid}.html"', self.m)
+        self.assertNotIn("mega-cat-pronto", self.m)
+        self.assertNotIn(">Pronto<", self.m)
 
     def test_las_con_productos_no_son_discretas(self):
         for s in b.SECCIONES:
@@ -112,6 +119,8 @@ class MenuTarjetas(unittest.TestCase):
 
     def test_los_numeros_del_panel_son_los_de_cada_subcategoria(self):
         for s in b.SECCIONES:
+            if not s["_n"]:
+                continue
             panel = self.pan[s["id"]]
             for x in s["_entradas"]:
                 if "grupo" in x:
@@ -121,23 +130,21 @@ class MenuTarjetas(unittest.TestCase):
                 if n:
                     self.assertIsNotNone(enlace, (s["id"], url))
                     self.assertEqual(int(enlace.group(1)), n, (s["id"], url))
-                else:  # sin productos: en la línea gris, el enlace sigue
+                else:  # sin productos: no sale (10/12/2026; antes, en una línea gris «Próximamente»)
                     self.assertIsNone(enlace, (s["id"], url))
-                    pronto = re.search(r'<p class="mega-pronto">.*?</p>', panel, re.S).group(0)
-                    self.assertIn(f'href="{url}"', pronto, (s["id"], url))
+                    self.assertNotIn(f'href="{url}"', panel, (s["id"], url))
 
-    def test_linea_proximamente_solo_con_vacias(self):
-        for s in b.SECCIONES:
-            hay = any("grupo" not in x and not b.CUENTA.get(b.id_entrada(x), 0) for x in s["_entradas"])
-            self.assertEqual('class="mega-pronto"' in self.pan[s["id"]], hay, s["id"])
-        self.assertIn("Próximamente", self.pan["otras"])  # una categoría vacía lo dice
+    def test_sin_proximamente(self):
+        # 10/12/2026 (encargo de mejoras): ni línea «Próximamente» ni categorías vacías en el menú
+        self.assertNotIn("mega-pronto", self.m)
+        self.assertNotIn("Próximamente", self.m)
 
     def test_ver_los_n_productos(self):
         for s in b.SECCIONES:
             if s["_n"]:
                 self.assertRegex(self.pan[s["id"]], rf'class="mas mega-mas" href="categoria-{s["id"]}.html">Ver (los {s["_n"]} productos|el producto) de ')
             else:
-                self.assertNotIn("mega-mas", self.pan[s["id"]])
+                self.assertNotIn(s["id"], self.pan)
 
     def test_columnas_segun_los_grupos(self):
         hogar = self.pan["hogar"]
@@ -166,12 +173,12 @@ class MenuTarjetas(unittest.TestCase):
 
     def test_aria_de_la_tarjeta(self):
         self.assertRegex(self.cartas["informatica"], r'aria-label="Informática, \d+ productos"')
-        self.assertIn('aria-label="Oficina, pronto"', self.cartas["oficina"])
+        self.assertNotIn(', pronto"', self.m)  # 10/12/2026: las vacías ya no salen
 
     def test_menu_en_todas_las_paginas(self):
         for nombre in ("contacto.html", "categoria-sonido.html", "apartado-portatiles.html"):
             html = (self.sitio / nombre).read_text(encoding="utf-8")
-            self.assertEqual(list(tarjetas(menu(html))), DOCE, nombre)
+            self.assertEqual(list(tarjetas(menu(html))), llenas(), nombre)
 
     def test_sin_nombres_del_dibujo_ni_css_muerto(self):
         css = (RAIZ / "plantilla" / "styles.css").read_text(encoding="utf-8")

@@ -2515,3 +2515,29 @@ main:has(> .bx) { padding-bottom: 0; }
 .otras-marcas { margin-top: 88px; }
 @media (max-width: 760px) { .otras-marcas { margin-top: 56px; } }
 
+
+/* Encargo de mejoras (10/12/2026, copia de prueba): «Visto en TikTok y Reels», calidad-precio del Top e ideas de regalo */
+.redes-fila { display: flex; gap: 16px; margin: 0; padding: 4px 2px 14px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; justify-content: safe center; }
+.redes-fila li { flex: 0 0 172px; scroll-snap-align: start; }
+.redes-carta { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.redes-foto { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radio); background: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px var(--linea-suave); }
+.redes-foto img { width: 100%; height: 100%; object-fit: contain; padding: 16px; }
+.redes-play { position: absolute; left: 10px; top: 10px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--texto); color: #fff; }
+.redes-nombre { font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+.redes-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.redes-carta:hover .redes-nombre { color: var(--acento); }
+.redes-carta:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: var(--radio); }
+.mn-cp { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: var(--texto-3); white-space: normal; }
+.podio-r .mn-cp { margin: 2px 0 6px; }
+.ideas-bloques .ideas-gama { align-items: center; gap: 4px 14px; }
+.ideas-gama .gama-barras { height: 22px; gap: 4px; }
+.ideas-gama .gama-barras i { width: 6px; border-radius: 2px; }
+.ideas-gama .gama-barras i:nth-child(1) { height: 9px; }
+.ideas-gama .gama-barras i:nth-child(2) { height: 15px; }
+.ideas-gama .gama-barras i:nth-child(3) { height: 22px; }
+.ideas-bloques { margin-top: 44px; padding-bottom: 88px; }
+.ideas-grupo { scroll-margin-top: 84px; }
+.ideas-grupo + .ideas-grupo { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--linea-suave); }
+.cabeza-ideas .apartados .subcat { display: inline-flex; align-items: center; gap: 8px; }
+.cabeza-ideas .apartados .gama-barras i.on { background: var(--tinta); }
+.ideas-gama .gama-barras i.on { background: var(--rojo); }

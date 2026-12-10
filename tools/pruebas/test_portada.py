@@ -314,15 +314,20 @@ class Portada(unittest.TestCase):
         self.assertIsNone(PROHIBIDAS.search(texto), PROHIBIDAS.search(texto) and PROHIBIDAS.search(texto).group(0))
 
     def test_mejor_nota(self):
+        # 10/12/2026 (encargo de mejoras): «Top calidad-precio» (antes «Mejor nota», por la nota media). El mismo
+        # podio, solo gama baja y media, de más a menos nota de calidad-precio.
         trozo = bloque(self.html, "data-mejor-nota")
         filas = re.findall(r'<li[^>]*data-producto="([^"]+)"[^>]*data-nota="([\d.]+)"', trozo)
         self.assertEqual(len(filas), 10)
         validos = {p["id"] for p in self.prods if not p["_sv"]}
+        por_id = {p["id"]: p for p in self.prods}
         for pid, _ in filas:
             self.assertIn(pid, validos)
-        notas = [float(n) for _, n in filas]
-        self.assertEqual(notas, sorted(notas, reverse=True))
-        self.assertIn('<h2 id="r-mejor">Mejor nota</h2>', trozo)  # 5/12/2026: cabecera nueva
+            self.assertIn(b.gama_web(por_id[pid]), ("baja", "media"), pid)
+        cps = [float(x.replace(",", ".")) for x in re.findall(r"Calidad-precio ([\d,]+)/10", trozo)]
+        self.assertEqual(len(cps), 10)
+        self.assertEqual(cps, sorted(cps, reverse=True))
+        self.assertIn('<h2 id="r-mejor">Top calidad-precio</h2>', trozo)
         self.assertNotIn("nota-explica", self.html)  # la explicación de la nota pasa a «Cómo funciona», paso 2
 
     def test_bloques_viejos_fuera(self):

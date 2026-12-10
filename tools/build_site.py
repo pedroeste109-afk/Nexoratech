@@ -898,6 +898,8 @@ def consejo_amigo(clave):
 
 
 MOSTRAR_CHAPA_REGALO = False  # 10/12/2026, el propietario: «quitar de mientras lo de idea de regalo». True la devuelve.
+MOSTRAR_REDES = False  # «Visto en TikTok y Reels» de la portada. 10/12/2026, el propietario: «no podemos subir ahora
+#   el apartado de los videos de tiktok y reels, luego si». True la enciende (y salen los marcados con "destacado_redes").
 
 
 def chapa_regalo(p):
@@ -1154,8 +1156,9 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         n = sitio.get("_n_ofertas", 0)
         saludo = TEMPORADA.get("saludo")
         # Franja de temporada (4/12/2026, a partir de capturas del propietario): blanca y arriba del todo. Regalo,
-        # «Navidad» con lucecitas encima, texto que lleva a las ideas de regalo y botón con el logo de Amazon,
-        # que lleva a sitio.temporada.enlace_amazon (el propietario lo pidió así).
+        # «Navidad» con lucecitas encima, texto y botón. Desde el 10/12/2026 (encargo de mejoras, dibujo aprobado)
+        # el texto y el botón llevan a nuestra página ideas-regalo.html, ya no a una búsqueda de Amazon
+        # (sitio.temporada.enlace_amazon se queda en esquema.json, sin usar). Con rebajas, llevan a ofertas.html.
         if n:
             etiqueta, frase, boton = TEMPORADA["titulo"], f'{n} producto{"s" if n != 1 else ""} rebajado{"s" if n != 1 else ""} en Amazon', "Ver rebajas"
         else:
@@ -1165,20 +1168,19 @@ def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", js
         # «Navidad» letra a letra, para que se mueva como una ola (styles.css); el lector de pantalla lee la palabra entera.
         palabra = TEMPORADA.get("palabra") or "Navidad"
         letras = "".join(f'<span class="letra" style="--i:{i}">{e(c)}</span>' for i, c in enumerate(palabra))
-        enlace = TEMPORADA.get("enlace_amazon")
-        if enlace:
-            boton_html = (f'<a class="cinta-boton" href="{e(enlace)}" target="_blank" rel="sponsored nofollow noopener" '
-                          f'aria-label="Ver regalos en Amazon (se abre en otra pestaña)">'
-                          f'<span class="boton-texto">Ver regalos<span class="solo-ancho"> en Amazon</span></span>{ICONO_EXT}</a>')
-        else:
+        destino = "ofertas.html" if n else "ideas-regalo.html"
+        if n:
             boton_html = f'<a class="cinta-boton" href="ofertas.html">{boton} <span aria-hidden="true">→</span></a>'
+        else:
+            boton_html = (f'<a class="cinta-boton" href="ideas-regalo.html"><span class="boton-texto">{boton}'
+                          f'<span class="solo-ancho"> de regalo</span></span> <span aria-hidden="true">→</span></a>')
         cinta = (f'<div class="cinta-temporada" data-temporada><div class="envoltura cinta-dentro">'
                  f'<span class="cinta-emoji cinta-regalo" aria-hidden="true">🎁</span>'
                  f'<span class="cinta-palabra">{luces_html(14, "luces luces-mini")}<span class="sr">{e(palabra)}</span>'
                  f'<span aria-hidden="true">{letras}</span></span>'
                  f'<span class="cinta-emoji cinta-arbol" aria-hidden="true">🎄</span>'
                  f'<span class="cinta-raya" aria-hidden="true"></span>'
-                 f'<a class="cinta-texto" href="ofertas.html"><small>{e(etiqueta)}</small><b>{e(frase)}</b></a>'
+                 f'<a class="cinta-texto" href="{destino}"><small>{e(etiqueta)}</small><b>{e(frase)}</b></a>'
                  f'{boton_html}</div></div>')
     ld = ""
     if jsonld:
@@ -2691,11 +2693,17 @@ def pag_seccion(sec, prods, sitio, cats, guias):
     return pagina(titulo, sec["intro"][:158], cuerpo, sitio, cats, canonical=f"categoria-{sec['id']}.html", activo=sec["id"])
 
 
-def pag_redireccion(sec, destino, sitio, cats):
-    """Direcciones viejas (secciones de antes del 5/12/2026 y categorías de datos): llevan a la nueva."""
-    cuerpo = f'<section class="envoltura texto"><h1>Esta sección se ha movido</h1><p><a class="btn btn-prim" href="{e(destino)}">Ir a {e(sec["nombre"])}</a></p></section>'
+def pag_redireccion(sec, destino, sitio, cats, vacia=False, canonical=None):
+    """Direcciones viejas (secciones de antes del 5/12/2026 y categorías de datos): llevan a la nueva.
+    Con `vacia`, una categoría o subcategoría sin productos (desde el 10/12/2026): lleva a su categoría o a la portada."""
+    if vacia:
+        a_inicio = destino == "index.html"
+        cuerpo = (f'<section class="envoltura texto"><h1>Aquí todavía no hay productos</h1>'
+                  f'<p><a class="btn btn-prim" href="{e(destino)}">{"Ir al inicio" if a_inicio else "Ir a " + e(sec["nombre"])}</a></p></section>')
+    else:
+        cuerpo = f'<section class="envoltura texto"><h1>Esta sección se ha movido</h1><p><a class="btn btn-prim" href="{e(destino)}">Ir a {e(sec["nombre"])}</a></p></section>'
     return pagina(f"{sec['nombre']} | {sitio['nombre']}", sec["intro"][:158], cuerpo, sitio, cats,
-                  canonical=f"categoria-{sec['id']}.html", activo=sec["id"],
+                  canonical=canonical or f"categoria-{sec['id']}.html", activo=sec["id"],
                   extra_head=NOINDEX + f'<meta http-equiv="refresh" content="0; url={e(destino)}">\n')
 
 
@@ -2727,7 +2735,8 @@ def url_entrada(x):
 
 
 def subcats_html(sec, url_actual=""):
-    """Fila de pastillas con todas las subcategorías de una categoría; las vacías, con «Pronto»."""
+    """Fila de pastillas con las subcategorías de una categoría que tienen productos (desde el 10/12/2026, encargo
+    de mejoras, las vacías ya no salen: antes iban en gris con «Pronto»)."""
     piezas = []
     for x in sec["_entradas"]:
         if "grupo" in x:
@@ -2736,9 +2745,6 @@ def subcats_html(sec, url_actual=""):
         actual = " aria-current=page" if url == url_actual else ""
         if n:
             piezas.append(f'<a class="chip subcat" href="{e(url)}"{actual}>{e(nombre_entrada(x))} <span class="cuenta">{n}</span></a>')
-        else:
-            piezas.append(f'<a class="chip subcat subcat-pronto" href="{e(url)}"{actual}>{e(nombre_entrada(x))} '
-                          f'<span class="etq-pronto">Pronto</span></a>')
     if not piezas:
         return ""
     return f'<nav class="apartados" data-subcats aria-label="Subcategorías de {e(sec["corto"])}">{"".join(piezas)}</nav>'
@@ -2769,11 +2775,11 @@ def mega_columnas(sec):
 def mega_html(productos):
     """Menú de categorías (opción 3 del dibujo, 7/12/2026): a la izquierda las 12 como tarjetas con tinte y la foto
     de su mejor valorado sobre blanco; a la derecha, la categoría elegida con sus subcategorías en columnas (según
-    sus grupos) y, abajo y en gris, las que aún no tienen productos. En el móvil, primero las 12 y luego las de la
+    sus grupos). Desde el 10/12/2026 (encargo de mejoras) solo salen las categorías y subcategorías con productos. En el móvil, primero las 12 y luego las de la
     elegida (app.js, safe("menu")). Las fotos llevan `data-src` y no `src`: Chrome baja las `loading=lazy` de un menú escondido si
     la hoja de estilos aún no ha llegado al leer la página; app.js les pone el `src` la primera vez que se abre el menú."""
     izq, der = [], []
-    for k, s in enumerate(SECCIONES):
+    for k, s in enumerate(secciones_con_productos()):  # sin las vacías (encargo de mejoras, 10/12/2026)
         tinta = tinte_seccion(s["id"])
         n = s.get("_n", 0)
         top = foto_menu([p for p in productos if seccion_de(p) is s]) if n else None
@@ -2790,7 +2796,7 @@ def mega_html(productos):
         izq.append(f'<li style="--k:{k}"><a class="mega-cat{"" if n else " mega-cat-pronto"}" href="categoria-{e(s["id"])}.html" '
                    f'data-mega-cat="{e(s["id"])}" style="{tinta}" aria-label="{e(s["corto"])}, {e(cuenta.lower())}">{foto}'
                    f'<span class="mega-cat-nombre">{e(s["corto"])}</span><span class="mega-cat-n">{cuenta}</span></a></li>')
-        grupos, vacias = mega_columnas(s)
+        grupos, _vacias = mega_columnas(s)
         cols = ""
         if grupos:
             bloques = []
@@ -2800,17 +2806,13 @@ def mega_html(productos):
                               f'<span class="mega-n">{m}</span></a></li>' for x, m in lista)
                 bloques.append(f'<div class="mega-g">{etq}<ul class="mega-subs">{lis}</ul></div>')
             cols = f'<div class="mega-grupos mega-g{min(len(grupos), 3)}">{"".join(bloques)}</div>'
-        pronto = ""
-        if vacias:
-            enl = "".join(f'<a href="{e(url_entrada(x))}">{e(nombre_entrada(x))}</a>' for x, _m in vacias)
-            pronto = f'<p class="mega-pronto"><span class="mega-pronto-etq">Próximamente</span><span class="mega-pronto-lista">{enl}</span></p>'
         ver = (f'<a class="mas mega-mas" href="categoria-{e(s["id"])}.html">Ver {"el producto" if n == 1 else f"los {n} productos"}'
                f' de {e(minuscula(s["corto"]))}</a>' if n else
                '<p class="mega-nada">Próximamente: todavía no hay productos en esta categoría.</p>')
         der.append(f'<div class="mega-panel" id="mega-{e(s["id"])}" data-mega-panel="{e(s["id"])}" style="{tinta}" hidden>'
                    f'<button type="button" class="mega-volver" data-mega-volver>‹ Todas las categorías</button>'
                    f'<p class="mega-titulo"><span class="mega-punto" aria-hidden="true"></span>{e(s["nombre"])}</p>{ver}'
-                   f'{cols}{pronto}</div>')
+                   f'{cols}</div>')
     return (f'<div class="mega" id="categorias" data-mega data-activa="">'
             f'<div class="envoltura mega-dentro"><ul class="mega-izq">{"".join(izq)}{{extra}}</ul>'
             f'<div class="mega-der">{"".join(der)}</div></div></div>')
@@ -2914,6 +2916,63 @@ def pag_zona(sec, x, prods, sitio, cats):
   <div class="rejilla">{tarjetas}</div>
 </section>"""
     return pagina(f"{x['nombre']} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats, canonical=url_entrada(x), activo=sec["id"])
+
+
+def pag_ideas_regalo(prods, sitio, cats):
+    """Ideas de regalo (encargo de mejoras, 10/12/2026): lo mejor de cada gama (baja, media y alta), de más a menos
+    nota, con 2 como mucho de cada categoría para que salgan variados. A ella lleva el botón de la barra de Navidad."""
+    partes, chips, primeros, todos = [], [], [], []
+    for g, (nombre, _n) in GAMA_WEB.items():
+        elegidos, por_sec = [], {}
+        for p in con_nota([p for p in prods if gama_web(p) == g]):
+            sec = (seccion_de(p) or {}).get("id")
+            if por_sec.get(sec, 0) < 2:
+                elegidos.append(p)
+                por_sec[sec] = por_sec.get(sec, 0) + 1
+            if len(elegidos) == 8:
+                break
+        if elegidos:
+            todos += elegidos
+            con_foto = con_foto_y_nota(elegidos)
+            if con_foto:
+                primeros.append((nombre, con_foto[0]))
+            barras = "".join(f'<i{" class=on" if i < _n else ""}></i>' for i in range(3))
+            chips.append(f'<a class="chip subcat" href="#gama-{g}"><span class="gama-barras" aria-hidden="true">{barras}</span>'
+                         f'{nombre} <span class="cuenta">{len(elegidos)}</span></a>')
+            partes.append(f'<div class="ideas-grupo" id="gama-{g}">'
+                          f'<h2 class="gama-titulo ideas-gama"><span class="gama-barras" aria-hidden="true">{barras}</span>{nombre}'
+                          f'<span>{len(elegidos)} ideas, de mejor a peor nota</span></h2>'
+                          f'<div class="rejilla">{"".join(tarjeta(p, cats[p["categoria"]], {"punt": p["_punt"]}) for p in elegidos)}</div></div>')
+    # A la derecha, la mejor idea de cada gama (las mismas fotos redondas que «Los mejor valorados» de las categorías)
+    fotos = "".join(
+        f'<li style="--k:{k}"><a class="cabeza-foto" href="producto-{e(p["id"])}.html" '
+        f'aria-label="{e(p["nombre"])}, la mejor idea de {e(minuscula(nombre))}, nota {nota_txt(media(p["_punt"]))} sobre 10">'
+        f'<img src="{e(p["_imgs"][0])}" alt="{e(p["nombre"])}" width="800" height="800" decoding="async">'
+        f'<span class="cabeza-nota" aria-hidden="true">{nota_txt(media(p["_punt"]))}</span></a></li>'
+        for k, (nombre, p) in enumerate(primeros))
+    fotos_html = (f'<div class="cabeza-fotos"><p class="cabeza-etq">La mejor de cada gama</p>'
+                  f'<ul class="cabeza-pila" aria-label="La mejor idea de cada gama">{fotos}</ul></div>') if fotos else ""
+    meta = (f'<ul class="cabeza-meta" aria-label="Datos de esta lista"><li><b>{len(todos)}</b> ideas</li>'
+            f'<li><b>{len(chips)}</b> gamas</li>'
+            f'<li>Mejor nota <b>{nota_txt(max(media(p["_punt"]) for p in todos))}</b>/10</li></ul>') if todos else ""
+    intro = "Lo mejor de cada gama, de más a menos nota. Elige la gama que encaja con tu regalo y empieza por arriba."
+    cuerpo = f"""
+<section class="cabeza-sec cabeza-ideas" style="--tinte:#fcefee;--tinta:#b3261e">
+  <div class="envoltura-ancha cabeza-sec-dentro">
+    <div class="cabeza-sec-texto">
+      <nav class="migas" aria-label="Estás en"><a href="index.html">Inicio</a> › <span>Ideas de regalo</span></nav>
+      <h1>Ideas de regalo</h1>
+      {meta}
+      <p class="entradilla">{e(intro)}</p>
+    </div>
+    {fotos_html}
+  </div>
+  <div class="envoltura-ancha"><nav class="apartados" aria-label="Ir a una gama">{"".join(chips)}</nav></div>
+</section>
+<section class="envoltura-ancha ideas-bloques">{"".join(partes)}</section>"""
+    return pagina(f"Ideas de regalo de tecnología por gama | {sitio['nombre']}",
+                  "Ideas de regalo de tecnología en gama baja, media y alta, con la nota de cada producto y su ficha.",
+                  cuerpo, sitio, cats, canonical="ideas-regalo.html")
 
 
 def valor_bloque(p, dato):
@@ -3385,10 +3444,37 @@ def bloque_video(video, prods, cats):
 </section>"""
 
 
+def bloque_redes(prods):
+    """«Visto en TikTok y Reels» (encargo de mejoras, 10/12/2026): justo debajo del buscador, los productos marcados
+    con "destacado_redes": true en productos.json, para quien llega de un vídeo. Sin ninguno marcado, no sale."""
+    if not MOSTRAR_REDES:
+        return ""
+    suyos = sorted((p for p in prods if p.get("destacado_redes")), key=lambda p: p.get("alta") or "", reverse=True)[:12]
+    if not suyos:
+        return ""
+    play = ('<span class="redes-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14">'
+            '<path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>')
+    cartas = "".join(
+        f'<li><a class="redes-carta" href="producto-{e(p["id"])}.html">'
+        f'<span class="redes-foto"><img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">{play}</span>'
+        f'<span class="redes-nombre">{e(p["nombre"])}</span>'
+        f'<span class="redes-meta">{chapa_gama(p)}{nota_html(p)}</span></a></li>'
+        for p in suyos)
+    return f"""
+<section class="envoltura bloque-r redes-r" aria-labelledby="r-redes">
+  {cabeza_bloque("En vídeo", "Visto en TikTok y Reels", "¿Vienes de un vídeo? Aquí lo tienes, sin buscarlo.", "r-redes")}
+  <ul class="redes-fila">{cartas}</ul>
+</section>"""
+
+
 def bloque_mejor_nota(prods):
-    """Top 10 · Mejor nota (9/12/2026, dibujo A2 aprobado: «mejor nota a2»). Los 3 primeros en un podio con escalones
-    (el 1 en el centro y más alto; en el HTML van en orden 1-2-3 y el CSS los coloca). Del 4 al 10, lista con foto y sin rayas."""
-    top = con_nota(prods)[:10]
+    """Top 10 · Calidad-precio (10/12/2026, encargo de mejoras; antes «Mejor nota», dibujo A2 aprobado: «mejor nota a2»).
+    Solo gama baja y media, de más a menos nota en calidad-precio (y, si empatan, nota media). Los 3 primeros en un
+    podio con escalones (el 1 en el centro y más alto; en el HTML van en orden 1-2-3 y el CSS los coloca). Del 4 al 10,
+    lista con foto y sin rayas."""
+    cp = lambda p: p["_punt"].get("calidad_precio") or 0
+    top = sorted((p for p in con_nota(prods) if gama_web(p) in ("baja", "media") and cp(p)),
+                 key=lambda p: (-cp(p), -(media(p["_punt"]) or 0)))[:10]
     if not top:
         return ""
 
@@ -3401,13 +3487,14 @@ def bloque_mejor_nota(prods):
         return (f'<li class="podio-{puesto}" data-producto="{e(p["id"])}" data-nota="{media(p["_punt"])}">'
                 f'<a href="producto-{e(p["id"])}.html"><span class="podio-arriba">'
                 f'<img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600">'
-                f'<span class="podio-nombre">{e(p["nombre"])}</span>{nota_html(p)}{precio(p)}</span>'
+                f'<span class="podio-nombre">{e(p["nombre"])}</span><small class="mn-cp">Calidad-precio {nota_txt(cp(p))}/10</small>'
+                f'{nota_html(p)}{precio(p)}</span>'
                 f'<span class="podio-peldano"><span class="podio-num" aria-hidden="true">{puesto}</span>{cat}</span></a></li>')
     podio = "".join(escalon(p, i + 1) for i, p in enumerate(top[:3]))
     filas = "".join(
         f'<li data-producto="{e(p["id"])}" data-nota="{media(p["_punt"])}"><a href="producto-{e(p["id"])}.html">'
         f'<span class="mn-foto"><img src="{e(img_tarjeta(p))}" alt="" loading="lazy" width="800" height="600"></span>'
-        f'<span class="mn-nombre">{e(p["nombre"])}</span>{nota_html(p)}</a>{precio(p)}</li>'
+        f'<span class="mn-nombre">{e(p["nombre"])}<small class="mn-cp">Calidad-precio {nota_txt(cp(p))}/10</small></span>{nota_html(p)}</a>{precio(p)}</li>'
         for p in top[3:])
     fechas = sorted(p["precio_fecha"] for p in top if p.get("precio") is not None and p.get("precio_fecha"))
     if not fechas:
@@ -3420,7 +3507,7 @@ def bloque_mejor_nota(prods):
 <section class="mejor-nota-banda" data-mejor-nota aria-labelledby="r-mejor">
  <div class="envoltura mejor-nota">
   <div class="mejor-nota-lista">
-    {cabeza_bloque("Top 10", "Mejor nota", "Los 10 con mejor nota de toda la web.", "r-mejor")}
+    {cabeza_bloque("Compra recomendada", "Top calidad-precio", "Los 10 con mejor nota en calidad-precio, de gama baja y media.", "r-mejor")}
     <ol class="podio-r">{podio}</ol>
     {f'<ol class="ranking" start="4">{filas}</ol>' if filas else ''}
     {f'<p class="nota-pie">{cuando}</p>' if cuando else ''}
@@ -3475,14 +3562,11 @@ def bloque_categorias(prods):
         filas.append(f'<li><a class="esc-fila{on}" href="categoria-{e(sec["id"])}.html" data-esc="{k}" '
                      f'style="{tinte_seccion(sec["id"], i)}">{mini_html}<span class="esc-nombre">{e(sec["corto"])}</span>'
                      f'<span class="esc-n">{len(suyos)} productos</span>{FLECHA_FILA}</a></li>')
-    futuras = [s["corto"].lower() for s in SECCIONES if not s.get("_n")]
-    lista_futuras = futuras[0] if len(futuras) == 1 else ", ".join(futuras[:-1]) + " y " + futuras[-1] if futuras else ""
     return f"""
 <section class="envoltura bloque-r" aria-labelledby="r-cats">
   {cabeza_bloque(f"{len(secs)} categorías", "Elige por categoría", "Entra en una y verás todos sus productos, ordenados por nota.", "r-cats")}
   <div class="cat-esc" data-escaparate><div class="esc-vista" aria-hidden="true">{"".join(fotos)}</div>
   <ol class="esc-lista">{"".join(filas)}</ol></div>
-  {f'<p class="nota-pie">Próximamente: {e(lista_futuras)}.</p>' if futuras else ''}
 </section>"""
 
 
@@ -3690,6 +3774,7 @@ def pag_inicio(prods, sitio, cats, guias):
         bloque_hero(prods),
         '\n<section class="envoltura" data-resultados hidden><h2>Resultados <small class="resultados-cuenta" data-resultados-cuenta aria-live="polite"></small></h2>'
         '<div class="rejilla" data-rejilla-busqueda></div></section>',
+        bloque_redes(prods),
         bloque_presupuesto(aps, marcado) if PRECIOS else "",
         bloque_categorias(prods),
         bloque_como_funciona(prods, cats),
@@ -4188,12 +4273,19 @@ def main():
         escribir(f"producto-{p['id']}.html", pag_producto(p, cat, sitio, cats, alternativas(p, mismos),
                                                             [s for s in mismos if s.get("subcategoria") == p.get("subcategoria")]))
 
-    for s in SECCIONES:  # todas salen; una sin productos, con «Próximamente» (decisión del propietario, 5/12/2026)
+    escribir("ideas-regalo.html", pag_ideas_regalo(productos, sitio, cats))
+    # Categorías y subcategorías vacías (10/12/2026, encargo de mejoras, el propietario: «me gusta»): ya no tienen
+    # página con «Próximamente» (decisión anterior, 5/12/2026). Su dirección se queda como desvío, sin indexar,
+    # a su categoría (o a la portada si la categoría entera está vacía), para que no se rompa ningún enlace viejo.
+    for s in SECCIONES:
         lista = [p for p in productos if seccion_de(p) is s]
-        escribir(f"categoria-{s['id']}.html", pag_seccion(s, lista, sitio, cats, guias))
+        if lista:
+            escribir(f"categoria-{s['id']}.html", pag_seccion(s, lista, sitio, cats, guias))
+        else:
+            escribir(f"categoria-{s['id']}.html", pag_redireccion(s, "index.html", sitio, cats, vacia=True))
     for s, a, cat, suyos, aps in paginas_ap:
         escribir(AP_URL[a["id"]], pag_apartado(s, a, cat, suyos, aps, sitio, cats, guias))
-    for s in SECCIONES:  # subcategorías sin filtros: zonas, «por X» y «Próximamente»
+    for s in SECCIONES:  # subcategorías sin filtros: zonas, «por X» y las vacías (desvío)
         for x in s["_entradas"]:
             xid = x.get("ap") or x.get("id")
             if not xid or (xid in APARTADO and CUENTA.get(xid)):
@@ -4203,7 +4295,8 @@ def main():
             elif "por" in x and CUENTA.get(xid):
                 html = pag_por(s, x, [p for p in productos if p["_ap"] == x["por"]["apartado"]], sitio, cats)
             else:
-                html = pag_proximamente(s, x, sitio, cats)
+                html = pag_redireccion(s, f"categoria-{s['id']}.html" if s.get("_n") else "index.html", sitio, cats,
+                                       vacia=True, canonical=AP_URL[xid])
             escribir(AP_URL[xid], html)
     # Direcciones viejas: primero las secciones de antes del 5/12/2026 («antes»), luego las categorías de datos.
     ids_sec = {s["id"] for s in SECCIONES}
@@ -4212,7 +4305,9 @@ def main():
         escribir(f"categoria-{v}.html", pag_redireccion(s, f"categoria-{s['id']}.html", sitio, cats))
     for cid, s in SECCION_CAT.items():
         if cid not in ids_sec and cid not in antes and s.get("_n"):
-            escribir(f"categoria-{cid}.html", pag_redireccion(s, url_apartado(apartados_de(cats[cid])[0]["id"], s), sitio, cats))
+            ap0 = apartados_de(cats[cid])[0]["id"]  # si su primer apartado está vacío (es un desvío), directo a la categoría
+            destino = url_apartado(ap0, s) if CUENTA.get(ap0) else f"categoria-{s['id']}.html"
+            escribir(f"categoria-{cid}.html", pag_redireccion(s, destino, sitio, cats))
 
     for g in guias:
         escribir(f"guia-{g['slug']}.html", pag_guia(g, cats[g["categoria"]], productos, sitio, cats))

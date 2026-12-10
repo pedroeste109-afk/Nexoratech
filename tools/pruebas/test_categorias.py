@@ -48,8 +48,9 @@ class Categorias(unittest.TestCase):
 
     def test_doce_categorias_en_orden(self):
         self.assertEqual([s["id"] for s in self.esquema["secciones"]], DOCE)
-        m = menu(self.index)
-        self.assertEqual(re.findall(r'data-mega-cat="([^"]+)"', m), DOCE)
+        m = menu(self.index)  # 10/12/2026: en el menú, solo las que tienen productos (mismo orden)
+        con = {s["id"] for s in b.SECCIONES if s["_n"]}
+        self.assertEqual(re.findall(r'data-mega-cat="([^"]+)"', m), [sid for sid in DOCE if sid in con])
 
     def test_cada_apartado_en_una_sola_categoria(self):
         reales = [a["id"] for c in self.esquema["categorias"] for a in c.get("subcategorias") or []]
@@ -67,14 +68,21 @@ class Categorias(unittest.TestCase):
             self.assertIn(f'url=categoria-{nueva}.html"', html, vieja)
             self.assertIn('content="noindex"', html)
 
-    def test_proximamente(self):
+    def test_vacias_son_un_desvio(self):
+        # 10/12/2026 (encargo de mejoras; antes, página «Próximamente»): una subcategoría vacía lleva a su categoría
+        # y una categoría entera vacía, a la portada. Sin indexar, fuera del sitemap y sin enlaces desde la web.
         html = self.leer("apartado-impresoras.html")
-        self.assertIn("Próximamente", html)
+        self.assertIn('url=categoria-informatica.html"', html)
+        self.assertNotIn("Próximamente", html)
         self.assertIn('content="noindex"', html)
         self.assertNotIn("apartado-impresoras.html", self.leer("sitemap.xml"))
-        oficina = self.leer("categoria-oficina.html")  # categoría entera vacía: sale, sin productos
-        self.assertIn("Próximamente", oficina)
-        self.assertIn('href="apartado-papeleria.html"', oficina)
+        oficina = self.leer("categoria-oficina.html")
+        self.assertIn('url=index.html"', oficina)
+        self.assertIn('content="noindex"', oficina)
+        self.assertNotIn("Próximamente", oficina)
+        self.assertNotIn("categoria-oficina.html", self.leer("sitemap.xml"))
+        self.assertNotIn('href="categoria-oficina.html"', self.index)
+        self.assertNotIn('href="apartado-impresoras.html"', self.index)
 
     def test_zona_con_sus_productos(self):
         zona = next(x for s in self.esquema["secciones"] for x in entradas(s) if x.get("id") == "zona-apple-moviles")
@@ -110,7 +118,8 @@ class Categorias(unittest.TestCase):
     def test_menu_en_todas_las_paginas(self):
         for nombre in ("contacto.html", "categoria-sonido.html", "apartado-diadema.html"):
             menu_ = menu(self.leer(nombre))
-            self.assertEqual(re.findall(r'data-mega-cat="([^"]+)"', menu_), DOCE, nombre)
+            con = {s["id"] for s in b.SECCIONES if s["_n"]}
+            self.assertEqual(re.findall(r'data-mega-cat="([^"]+)"', menu_), [sid for sid in DOCE if sid in con], nombre)
 
     def test_accesorios_gaming_en_dos_categorias(self):
         m = menu(self.index)
@@ -118,12 +127,14 @@ class Categorias(unittest.TestCase):
 
     def test_pastillas_de_la_categoria(self):
         # 7/12/2026: la cabecera de una página con filtros ya no lleva pastillas (el propietario: «no tiene sentido
-        # tener un hero así si ya tenemos filtros»). Siguen en las páginas sin filtros (zonas y «Próximamente») y en el menú.
+        # tener un hero así si ya tenemos filtros»). Siguen en las páginas sin filtros (zonas) y en el menú.
+        # Desde el 10/12/2026 (encargo de mejoras) las subcategorías vacías no salen (antes, en gris con «Pronto»).
         self.assertEqual(pastillas(self.leer("categoria-telefonia.html")), "")
         fila = pastillas(self.leer("apartado-zona-apple-moviles.html"))
         self.assertIn('href="apartado-zona-apple-moviles.html"', fila)
-        self.assertRegex(fila, r'class="chip subcat subcat-pronto"[^>]*href="apartado-moviles-basicos.html"')
-        self.assertIn('href="apartado-moviles-basicos.html"', menu(self.index))
+        self.assertNotIn("subcat-pronto", fila)
+        self.assertNotIn('href="apartado-moviles-basicos.html"', fila)
+        self.assertNotIn('href="apartado-moviles-basicos.html"', menu(self.index))
 
 
 if __name__ == "__main__":

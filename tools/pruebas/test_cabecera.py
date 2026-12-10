@@ -164,10 +164,10 @@ class CabezaEnLaWeb(unittest.TestCase):
         self.assertIn("cabeza-fotos", cab)  # lista productos: datos y fotos
         self.assertIn("data-subcats", cab)
         self.assertLess(cab.index("cabeza-sec-dentro"), cab.index("data-subcats"))
-        pron = cabecera(self.leer("apartado-moviles-basicos.html"))
-        self.assertIn("data-subcats", pron)
-        self.assertNotIn("cabeza-fotos", pron)
-        self.assertNotIn("cabeza-meta", pron)
+        # 10/12/2026 (encargo de mejoras): una subcategoría vacía ya no tiene cabecera, es un desvío a su categoría
+        vacia = self.leer("apartado-moviles-basicos.html")
+        self.assertNotIn('<section class="cabeza-sec"', vacia)
+        self.assertIn('url=categoria-telefonia.html"', vacia)
 
     def test_imagenes_de_la_cabecera_existen(self):
         for nombre in ("apartado-portatiles.html", "categoria-informatica.html"):
