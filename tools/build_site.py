@@ -17,6 +17,7 @@ de un producto a mano: se cambia el JSON y se vuelve a ejecutar este script.
 # del sistema que puede usar el panel (6/12/2026).
 from __future__ import annotations
 
+import collections
 import datetime as _dt
 import html
 import itertools
@@ -439,6 +440,34 @@ def gama_de(p, cat):
         corte1, corte2 = s["gamas"]
         return "economica" if precio < corte1 else ("media" if precio < corte2 else "alta")
     return p.get("gama") if p.get("gama") in NOMBRE_GAMA else None
+
+
+# Gama que se ve en la web (10/12/2026). El propietario: «pon gama alta , gama media , gama baja» y
+# «gama alta mas de 200 , gama media 50 200 y gama baja 50». Sale del precio guardado en productos.json;
+# la web solo pone las palabras, nunca las cifras. Va aparte de gama_de() (la de antes, por apartados).
+GAMA_WEB = {"baja": ("Gama baja", 1), "media": ("Gama media", 2), "alta": ("Gama alta", 3)}  # nombre y barritas
+
+
+def gama_web(p):
+    """'baja' (menos de 50 €), 'media' (de 50 a 200 €), 'alta' (más de 200 €) o None si no hay precio.
+    main() la guarda en «_gama_web» antes de quitar los precios apagados."""
+    if "_gama_web" in p:
+        return p["_gama_web"]
+    precio = p.get("precio")
+    if not precio:
+        return None
+    return "baja" if precio < 50 else "media" if precio <= 200 else "alta"
+
+
+def chapa_gama(p):
+    """Etiqueta de la tarjeta: tres barritas (1, 2 o 3 encendidas) y «Gama …». Opción B del dibujo
+    .superpowers/brainstorm/gama-2026-12-10/dibujo.html; el propietario: «me gusta la b»."""
+    g = gama_web(p)
+    if not g:
+        return ""
+    nombre, n = GAMA_WEB[g]
+    barras = "".join(f'<i{" class=on" if i < n else ""}></i>' for i in range(3))
+    return f'<span class="chapa chapa-gama" data-gama="{g}"><span class="gama-barras" aria-hidden="true">{barras}</span>{nombre}</span>'
 
 
 def marcar_renta(productos, cats):
@@ -868,8 +897,11 @@ def consejo_amigo(clave):
     return f'<p class="consejo-amigo" data-temporada>{ICONO_ACEBO}<span><b>Consejo de amigo:</b> {e(txt)}</span></p>'
 
 
+MOSTRAR_CHAPA_REGALO = False  # 10/12/2026, el propietario: «quitar de mientras lo de idea de regalo». True la devuelve.
+
+
 def chapa_regalo(p):
-    if not (TEMPORADA and p.get("_regalo")):
+    if not (MOSTRAR_CHAPA_REGALO and TEMPORADA and p.get("_regalo")):
         return ""
     return f'<span class="chapa chapa-regalo" data-temporada>{ICONO_REGALO}{e(TEMPORADA.get("regalo") or "Idea de regalo")}</span>'
 
@@ -1429,8 +1461,8 @@ def tarjeta(p, cat, extra=None, linea: str | None = None):
     chapa_ej = '<span class="chapa chapa-ejemplo">Ejemplo</span>' if p.get("ejemplo") else ""
     if len(p.get("versiones") or []) >= 2:
         chapa_ej += f'<span class="chapa chapa-versiones">{len(p["versiones"])} versiones</span>'
-    # Sin etiquetas de «barato/caro/económico»: la web solo da datos y la nota final (propietario, 4/12/2026).
-    chapa_ej += chapa_regalo(p)
+    # Sin «barato/caro/económico» (4/12/2026); la gama, con palabras, sí (10/12/2026, ver gama_web).
+    chapa_ej = chapa_gama(p) + chapa_ej + chapa_regalo(p)
     nota_html = (f'<span class="nota tarjeta-nota" title="Nota media del editor">{nota_txt(nota)}<small>/10</small></span>' if nota is not None
                  else f'<span class="nota tarjeta-nota sin-dato" title="{SIN_VALORAR if p.get("_sin_valorar") else "Sin nota todavía"}">—</span>')
     meta = f'<p class="tarjeta-meta">{marca_html}{chapa_ej}</p>' if (marca_html or chapa_ej) else ""
@@ -2132,6 +2164,8 @@ def ficha_filtro(p, f):
     nota = media(p["_punt"])
     if nota is not None and not p.get("_sin_valorar"):
         f = {**f, "c:_nota": nota}
+    if gama_web(p):
+        f = {**f, "g:gama": gama_web(p)}
     d = {"precio": p.get("precio"), "nota": nota, "marca": p.get("marca") or "—", "nuevo": fecha_nuevo(p),
          "f": f, "nombre": p.get("nombre") or "", "desc": descuento(p)}
     if p.get("lanzamiento"):
@@ -2401,6 +2435,13 @@ def panel_filtros(s, cat, prods, aps=None, sec=None, otros=None, arbol: str | No
         bloques.append(arbol_categorias(sec, aps))
     elif otros and sec:
         bloques.append(arbol_categorias(sec, otros, s["id"]))
+    # 1b. Gama (10/12/2026, dibujo gama-2026-12-10): abierta, justo debajo de la categoría
+    por_gama = collections.Counter(gama_web(p) for p in prods)
+    if any(por_gama[g] for g in GAMA_WEB):
+        lis = "".join(casilla("g:gama", g, nombre, por_gama[g]) for g, (nombre, _) in GAMA_WEB.items() if por_gama[g])
+        bloques.append(f'<details class="grupo-filtro filtro-gama" data-grupo-filtro data-nombre="Gama" open>'
+                       f'<summary>{icono("barras")}<span>Gama</span><b class="grupo-n" data-grupo-n hidden></b>'
+                       f'{icono("abajo", "ico ico-flecha")}</summary><div class="grupo-cuerpo"><ul class="opciones">{lis}</ul></div></details>')
     # 2. Marca (filtro_marca): en una sección sigue a la categoría
     marca = filtro_marca(prods, sigue=bool(aps))
     if marca:
@@ -3052,7 +3093,7 @@ def bloque_hero(prods):
   <div class="hero-marco">
     <p class="hero-sello"><b>{CIFRAS.get("productos", 0)}</b> productos comparados · <b>{CIFRAS.get("marcas", 0)}</b> marcas</p>
     <h1 class="hero-titulo" id="hero-titulo"><span>Tecnología comparada,</span><span>clara y sin humo</span></h1>
-    <p class="hero-sub">Cada producto, con los datos de su marca y una nota clara. <br>Mira cuál te conviene, compáralo con otros <br>y cómpralo en Amazon, sin pagar nada más.</p>
+    <p class="hero-sub">Cada producto, con los datos de su marca y una nota clara. <br>Mira cuál te conviene, compáralo con otros <br>y cómpralo en Amazon.</p>
     <svg class="hero-trazo hero-garabato" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M15 5 L7 35"/><path pathLength="1" d="M31 5 L23 35"/></svg>
     <p class="hero-nota hero-nota-1" aria-hidden="true">Toca uno<br>y mira su ficha</p>
     <svg class="hero-trazo hero-flecha-1" viewBox="0 0 200 170" aria-hidden="true"><path pathLength="1" d="M150 8 C 186 46, 176 112, 112 138 C 92 146, 70 150, 50 150"/><path pathLength="1" d="M66 136 L 48 150 L 68 162"/></svg>
@@ -3263,11 +3304,11 @@ def bloque_como_funciona(prods, cats):
          f'<a class="paso-boton" href="comparador.html#c={e(a["id"])},{e(b_["id"])}">Abrir el comparador {ir}</a>',
          f'<div class="cr-duelo"><div>{foto(a)}{e(a["nombre"])}</div><span class="cr-vs">vs</span><div>{foto(b_)}{e(b_["nombre"])}</div></div>'
          f'<ul class="cr-tabla">{tabla}</ul>', "#ebf7f0", True),
-        ("compra", "4. Compra en Amazon", "Paso 04 · Compra", "Cómpralo en Amazon, al mismo precio.",
+        ("compra", "4. Compra en Amazon", "Paso 04 · Compra", "Termina la compra en Amazon.",
          "El botón te lleva a Amazon.es. Si compras, Amazon nos da una pequeña comisión; a ti no te cuesta nada más.",
          f'<a class="paso-boton" href="producto-{e(a["id"])}.html">Ver un ejemplo {ir}</a>',
          f'<div class="cr-compra"><div class="cr-cabeza">{foto(a)}<div><b>{e(a["nombre"])}</b><small>Nota {nota_a}/10</small></div></div>'
-         f'{boton_amazon(a, "btn btn-amazon btn-grande")}<p class="cr-aviso">Enlace de afiliado · sin coste extra para ti</p></div>',
+         f'{boton_amazon(a, "btn btn-amazon btn-grande")}<p class="cr-aviso">Enlace de afiliado</p></div>',
          "#fff4e6", False),
     ]
     tabs = "".join(
@@ -3281,7 +3322,7 @@ def bloque_como_funciona(prods, cats):
         for i, (k, _et, sello, h3, texto, boton, vista, tinte, adorno) in enumerate(pasos))
     return f"""
 <section class="envoltura bloque-r" aria-labelledby="r-como">
-  {cabeza_bloque("Así de fácil", "Cómo funciona Nexora", "De la duda a la compra en cuatro pasos, sin registrarte y sin pagar nada más.", "r-como")}
+  {cabeza_bloque("Así de fácil", "Cómo funciona Nexora", "De la duda a la compra en cuatro pasos, sin registrarte.", "r-como")}
   <div class="pasos-r"><div class="pasos-pestanas" role="tablist" aria-label="Pasos">{tabs}</div>{paneles}</div>
 </section>"""
 
@@ -4076,6 +4117,8 @@ def main():
     marcar_renta(productos, cats)
     marcar_regalo(productos, cats)
     revisar_superlativos(productos, cats)
+    for p in productos:  # la gama se calcula antes de quitar los precios: así sale aunque estén apagados
+        p["_gama_web"] = gama_web(p)
     if not PRECIOS:
         # Precios apagados: siguen en productos.json, pero no llegan a ninguna página ni a db.js.
         # Se quitan aquí, después de calcular la nota (la calidad-precio los usa) y las ideas de regalo.
@@ -4243,9 +4286,13 @@ def main():
     # Y GitHub servía también las direcciones sin .html (/contacto): aquí llevan con 301 a la de .html,
     # para que no se rompa ningún enlace de fuera (mudanza, 9/12/2026). Cloudflare admite 2.000 reglas fijas.
     sin_html = sorted(x.stem for x in SALIDA.glob("*.html") if x.name != "404.html")
-    if len(sin_html) > 1900:
-        avisar(f"_redirects: {len(sin_html)} páginas, cerca del límite de 2.000 reglas de Cloudflare")
-    escribir("_redirects", "/ /index.html 200\n" + "".join(f"/{n} /{n}.html 301\n" for n in sin_html))
+    # Enlaces cortos para los vídeos (10/12/2026, paso 1 del encargo de mejoras; el propietario: «si»):
+    # /ir/<id> lleva a la ficha. 302 (temporal) para poder cambiar el destino más adelante sin que lo guarde el navegador.
+    cortos = sorted(x.stem[len("producto-"):] for x in SALIDA.glob("producto-*.html"))
+    if len(sin_html) + len(cortos) > 1900:
+        avisar(f"_redirects: {len(sin_html) + len(cortos)} reglas, cerca del límite de 2.000 de Cloudflare")
+    escribir("_redirects", "/ /index.html 200\n" + "".join(f"/{n} /{n}.html 301\n" for n in sin_html)
+             + "".join(f"/ir/{c} /producto-{c}.html 302\n" for c in cortos))
     if base:
         hoy = _dt.date.today().isoformat()
         escribir("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

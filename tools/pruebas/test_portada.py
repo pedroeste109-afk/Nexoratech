@@ -17,7 +17,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_site as b  # noqa: E402
 
-PROHIBIDAS = re.compile(r"\b(barat\w*|car[oa]s?|económic\w*|gama (alta|media|baja))\b", re.I)
+# «Gama alta/media/baja» sí se permite desde el 10/12/2026 (decisión del propietario; build_site.gama_web).
+PROHIBIDAS = re.compile(r"\b(barat\w*|car[oa]s?|económic\w*)\b", re.I)
 
 
 TEMPORADA_DE_PRUEBA = {"estilo": "navidad", "nombre": "Especial de prueba", "titulo": "Rebajas de prueba", "menu": "Rebajas",
@@ -349,7 +350,9 @@ class Portada(unittest.TestCase):
                 vistas += 1
         self.assertGreater(vistas, 100)
         con_regalo = [k for k, v in tarjetas.items() if "chapa-regalo" in v]
-        self.assertEqual(bool(con_regalo), "data-temporada-hasta=" in self.html, "«Idea de regalo» solo en temporada")
+        # Desde el 10/12/2026 la chapa se puede apagar (b.MOSTRAR_CHAPA_REGALO); encendida, solo en temporada.
+        esperada = b.MOSTRAR_CHAPA_REGALO and "data-temporada-hasta=" in self.html
+        self.assertEqual(bool(con_regalo), esperada, "«Idea de regalo» solo en temporada y con la chapa encendida")
 
     def test_buscador_sin_copia_del_molde(self):
         js = (self.salida / "assets" / "app.js").read_text(encoding="utf-8")

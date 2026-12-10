@@ -1246,6 +1246,7 @@
       var t = $(".opcion-texto", c.closest(".opcion"));
       var texto = t ? t.childNodes[0].textContent.trim() : c.value;
       if (c.getAttribute("data-f") === "ap" && c.closest("[data-arbol]")) return texto; // «Mandos», sin «Categoría:»
+      if (c.getAttribute("data-f") === "g:gama") return texto; // «Gama alta», sin «Gama:» delante
       var caja = c.closest("[data-nombre]") || c.closest("fieldset");
       var titulo = "";
       if (caja) titulo = caja.getAttribute("data-nombre") || ($("legend", caja) ? $("legend", caja).textContent.trim() : "");

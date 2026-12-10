@@ -220,6 +220,14 @@ mark { background: var(--amarillo-suave); color: var(--amarillo); padding: 0 .3e
 .chapa { display: inline-block; padding: 2px 9px; border-radius: var(--pastilla); font-size: .75rem; font-weight: 500; background: var(--fondo); color: var(--texto-2); }
 .chapa-oferta { background: var(--rojo-suave); color: var(--rojo); }
 .chapa-ejemplo { background: var(--amarillo-suave); color: var(--amarillo); }
+/* Gama (10/12/2026, opción B del dibujo gama-2026-12-10): tres barritas, 1-3 encendidas, y «Gama …» */
+.chapa-gama { display: inline-flex; align-items: center; gap: 6px; }
+.gama-barras { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+.gama-barras i { display: block; width: 3px; border-radius: 1px; background: var(--linea); }
+.gama-barras i:nth-child(1) { height: 4px; }
+.gama-barras i:nth-child(2) { height: 7px; }
+.gama-barras i:nth-child(3) { height: 10px; }
+.gama-barras i.on { background: var(--texto-2); }
 .nota { font-weight: 600; color: var(--texto); white-space: nowrap; }
 .nota small { font-size: .85em; font-weight: 400; color: var(--texto-3); margin-left: 1px; }
 .nota-grande { font-size: 3.25rem; font-weight: 500; letter-spacing: -.04em; line-height: 1; }

@@ -12,7 +12,7 @@ from test_portada import generar, PROHIBIDAS  # noqa: E402
 
 # Lista amplia, escrita aparte del generador a propósito (si el generador se queda corto, esta prueba lo caza).
 PRECIO_AMPLIO = re.compile(r"\b(precios?|asequibles?|dinero|gast(ar|o|os|ando)|rebaj\w*|coste\w*|euros?|descuent\w*|ofertas?|ahorr\w*|"
-                           r"barat\w*|car[oa]s?|económic\w*|gama (alta|media|baja))\b|€", re.I)
+                           r"barat\w*|car[oa]s?|económic\w*)\b|€", re.I)  # «gama …» se permite desde el 10/12/2026
 
 
 class FichaBento(unittest.TestCase):
