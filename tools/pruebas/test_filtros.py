@@ -54,10 +54,10 @@ class Piezas(unittest.TestCase):
         self.assertEqual(b.agrupar_opcion("sistema", "iOS 26"), "iOS (iPhone)")
         self.assertEqual(b.agrupar_opcion("procesador", "Snapdragon 6s Gen 3"), "Snapdragon")
 
-    def test_ram_por_valor(self):  # móviles: 8, 12 y 16 GB → casillas por valor
+    def test_ram_por_valor(self):  # móviles: 4, 8, 12 y 16 GB → casillas por valor (4 GB: Galaxy A18, 10/12/2026)
         f = b.filtro_campo({"id": "ram_gb", "etiqueta": "Memoria RAM", "tipo": "numero", "unidad": "GB"}, visibles("moviles"))
         self.assertEqual(f["clave"], "v:ram_gb")
-        self.assertEqual({o for o, _ in f["opciones"]}, {"8 GB", "12 GB", "16 GB"})
+        self.assertEqual({o for o, _ in f["opciones"]}, {"4 GB", "8 GB", "12 GB", "16 GB"})
 
     def test_bateria_por_tramos(self):  # muchos valores distintos → tramos
         f = b.filtro_campo({"id": "bateria_mah", "etiqueta": "Batería", "tipo": "numero", "unidad": "mAh"}, visibles("moviles"))

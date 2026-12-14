@@ -1139,7 +1139,48 @@ def pie_numeros():
             '<span>Comisión de Amazon, sin coste para ti</span>')
 
 
+TITULO_MAX = 60  # Google corta los títulos más largos (auditoría SEO de la fábrica, 14/12/2026)
+TITULO_PASOS = (
+    # (buscar, poner): se aplican en orden y solo mientras el título pase de TITULO_MAX.
+    (": análisis y ficha técnica |", ": análisis |"),
+    (": comparativa con filtros |", ": comparativa |"),
+    (": comparativa y análisis |", ": comparativa |"),
+    (" | Nexora Tech", " | Nexora"),
+    (": análisis |", " |"),
+    (": comparativa |", " |"),
+)
+
+
+def titulo_corto(titulo, maximo=TITULO_MAX):
+    """Acorta el <title> por reglas, sin perder el nombre de la página: primero el añadido
+    («análisis y ficha técnica» → «análisis»), luego la marca («Nexora Tech» → «Nexora»), luego
+    el añadido entero y, al final, el modelo entre paréntesis. Lo visible en la página no cambia."""
+    for buscar, poner in TITULO_PASOS:
+        if len(titulo) <= maximo:
+            return titulo
+        titulo = titulo.replace(buscar, poner, 1)
+    if len(titulo) > maximo:
+        titulo = re.sub(r" \([^()]*\)(?= \|)", "", titulo, count=1)
+    return titulo
+
+
+DESCRIPCION_MIN = 70  # Google rellena por su cuenta las descripciones muy cortas (auditoría SEO, 14/12/2026)
+DESCRIPCION_COLA = "Comparados con las notas del editor de Nexora Tech."
+
+
+def descripcion_completa(descripcion):
+    """Alarga las descripciones cortas con una frase fija y cierta, sin pasar de 158 letras."""
+    descripcion = (descripcion or "").strip()
+    if len(descripcion) >= DESCRIPCION_MIN:
+        return descripcion
+    if descripcion and descripcion[-1] not in ".!?…":
+        descripcion += "."
+    return f"{descripcion} {DESCRIPCION_COLA}".strip()[:158]
+
+
 def pagina(titulo, descripcion, cuerpo, sitio, cats, canonical="", activo="", jsonld=None, extra_head=""):
+    titulo = titulo_corto(titulo)
+    descripcion = descripcion_completa(descripcion)
     activo = SECCION_CAT[activo]["id"] if activo in SECCION_CAT and activo not in {s["id"] for s in SECCIONES} else activo  # una categoría marca su sección
     actual = " aria-current=page" if activo == "ofertas" else ""
     ofertas = ("" if not PRECIOS  # sin precios no hay rebajas: el botón del menú no sale
@@ -2915,7 +2956,10 @@ def pag_zona(sec, x, prods, sitio, cats):
   <p class="nota-pie">{len(prods)} producto{"s" if len(prods) != 1 else ""}, de mejor a peor nota.</p>
   <div class="rejilla">{tarjetas}</div>
 </section>"""
-    return pagina(f"{x['nombre']} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats, canonical=url_entrada(x), activo=sec["id"])
+    # Con la categoría en el título: «Zona Apple» sale en Telefonía y en Informática, y Google veía
+    # dos páginas con el mismo título (auditoría SEO de la fábrica, 14/12/2026).
+    return pagina(f"{x['nombre']} · {sec['corto']} | {sitio['nombre']}", intro[:158], cuerpo, sitio, cats,
+                  canonical=url_entrada(x), activo=sec["id"])
 
 
 def pag_ideas_regalo(prods, sitio, cats):

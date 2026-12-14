@@ -90,7 +90,7 @@ class Portada(unittest.TestCase):
     def test_marcas_con_logo(self):  # 5/12/2026: logo (archivo en plantilla/logos), sin números, todos del mismo tamaño
         self.assertRegex(self.html, r'<a class="marca con-logo" href="marca-samsung\.html" title="Samsung">'
                                     r'<img class="marca-logo[^"]*" src="assets/logos/samsung.svg" alt="Samsung"')
-        for marca in ("amazon", "logitech", "soundcore"):
+        for marca in ("amazon", "logitech", "tplink"):  # 10/12/2026: con los nuevos de Tapo, TP-Link entra y Soundcore sale
             self.assertIn(f'src="assets/logos/{marca}.svg"', self.html)
         bloque = self.html[self.html.index('<div class="marcas">'):]
         self.assertNotIn("<small>", bloque[:bloque.index("</div>")])
